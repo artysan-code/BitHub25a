@@ -10,6 +10,7 @@ slide:
   - "MITZ_UPFAL_Chapter-1.pdf"
   - "MITZ_UPFAL_Chapter-2.pdf"
   - "MITZ_UPFAL_Chapter-3.pdf"
+  - "MEDIAN-andy-10-2025.pdf"
   - "MITZ_UPFAL_Chapter-4.pdf"
 ---
 # Algoritmi randomizzati e probabilità
@@ -602,24 +603,34 @@ Due forme equivalenti, molto usate:
 
 > [!question] Domanda tipica d'esame
 > Enuncia e dimostra le disuguaglianze di Markov e di Chebyshev. Applicale alla probabilità di ottenere almeno $\frac34 n$ teste su $n$ lanci indipendenti e spiega perché Chebyshev dà un risultato molto migliore.
-## Bound di Chernoff e bilanciamento del carico
-Lezione 6 (22/10/2026), prima parte: l'ultima lezione dedicata alla probabilità. Si completano gli strumenti di **concentrazione** con i **bound di Chernoff**, che danno code esponenziali dove [[#Disuguaglianza di Chebyshev|Chebyshev]] dà code polinomiali, e li si applica al **bilanciamento del carico** con assegnazione casuale. La lezione 5 non è presente negli appunti. Nella seconda parte comincia il data mining vero e proprio ([[03 - Ricerca di oggetti simili#Trovare oggetti simili]]); da qui in poi la probabilità resta solo come strumento, da usare quando serve. Slide: MITZ_UPFAL_Chapter-3, pp. 13-24 (mediana randomizzata) e MITZ_UPFAL_Chapter-4, pp. 1-17 (Chernoff e lancio di monete); il bilanciamento del carico non è nelle slide (segue Kleinberg-Tardos) e le pp. 18-49 del Chapter-4 non sono state viste a lezione.
-### Ripresa: la mediana con il campionamento
-All'inizio si riprende l'algoritmo randomizzato per la **mediana** visto nella lezione precedente, che sceglie un campione $R$ di $n^{3/4}$ elementi dell'insieme $S$ da ordinare. L'idea dell'analisi:
-- in $n$ esperimenti indipendenti la **deviazione standard** è dell'ordine di $\sqrt n$: è di quanto ci si può discostare dal valore medio con probabilità significativa;
-- il campione ha $n^{3/4}$ elementi, **polinomialmente** più grande di $\sqrt n$ (il rapporto è $n^{1/4}$). Nel gergo del corso, una cosa è "leggermente più grande" se il rapporto è una costante, "abbastanza più grande" se è un logaritmo, "molto più grande" se è un polinomio;
-- se il campione fosse distribuito perfettamente, la sua mediana coinciderebbe con quella di $S$. Non lo è, ma può sbagliare di un fattore dell'ordine di $\sqrt n$: prendendo gli estremi $d$ e $u$ a circa metà campione $\pm\sqrt n$, la vera mediana cade tra i due con alta probabilità. Il contrario richiederebbe uno scostamento polinomialmente più grande della deviazione standard, che è altamente improbabile.
-#### L'algoritmo e la sua analisi (dalle slide)
-(MITZ_UPFAL_Chapter-3, pp. 13-24.) Input: $n=2k+1$ elementi di un universo totalmente ordinato; output: il $(k+1)$-esimo. Ordinare costa $O(n\log n)$ ed esiste un complicato algoritmo deterministico lineare; qui si vuole un algoritmo randomizzato semplice e lineare.
+## Mediana randomizzata con il campionamento
+Lezione 5 (20/10/2026), slide MEDIAN-andy-10-2025, pp. 13-27: prima applicazione algoritmica della [[#Disuguaglianza di Chebyshev|disuguaglianza di Chebyshev]]. Si calcola la **mediana** di $n$ elementi in tempo lineare con alta probabilità: si estrae un **campione casuale** di $n^{3/4}$ elementi, lo si usa per isolare un piccolo intervallo che contiene la mediana e si ordina solo quello. L'analisi mostra che i tre modi in cui l'algoritmo può fallire hanno ciascuno probabilità $O(n^{-1/4})$. Le pp. 28-41 (geometrica, coupon collector, legge dei grandi numeri) potrebbero essere state riprese nella stessa lezione: vedi [[#Il resto delle slide (pp. 28-41)]].
+
+> [!warning] Ricostruita dalle sole slide
+> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (MEDIAN-andy-10-2025.pdf, versione annotata a mano dal docente del capitolo 3 del Mitzenmacher-Upfal; le pp. 13-27 corrispondono alle pp. 13-24 di MITZ_UPFAL_Chapter-3, più tre pagine scritte a mano, le pp. 16, 23 e 25). Manca tutto ciò che il docente ha detto a voce (spiegazioni, esempi alla lavagna, indicazioni d'esame), e l'assegnazione di questi argomenti alla lezione del 20/10 è una deduzione: la lezione 4 si è fermata alla disuguaglianza di Chebyshev (p. 12 delle stesse slide) e la lezione 6 si apre riprendendo "l'analisi del median della volta scorsa" e la [[#Ripresa: la mediana con il campionamento|finestra di $\pm\sqrt n$]]. Le annotazioni a mano potrebbero risalire alla lezione dell'anno precedente (il file è dell'ottobre 2025).
+### Il problema
+> [!quote] Mediana di un insieme
+> La **mediana** di un insieme $X$ di $n$ elementi distinti è il $\lceil n/2\rceil$-esimo elemento più grande. Se $n=2k+1$ è l'elemento in posizione $k+1$ nell'ordine crescente (slide p. 13).
+
+È diversa dalla mediana di una variabile aleatoria vista nel [[#Valore atteso]]: qui è un elemento di un insieme finito. Ordinando l'insieme la si trova in $O(n\log n)$; esiste un algoritmo deterministico $O(n)$, ma è complicato e, annota il docente, "not suitable for most Big Data apps" (p. 13). L'obiettivo è un algoritmo randomizzato **semplice** e **lineare**.
+
+> [!quote] Problema (slide p. 14)
+> **Input**: un insieme $S$ di $n=2k+1$ elementi di un universo totalmente ordinato. **Output**: il $(k+1)$-esimo elemento più grande di $S$.
+
+Nel disegno delle slide gli elementi ordinati sono $s_1<s_2<\dots<s_n$ e la mediana è quella in mezzo. Nel seguito $M$ indica la mediana di $S$.
+### L'algoritmo
+> [!quote] Algoritmo (slide p. 15)
+> Si sceglie un campione $R$ abbastanza grande da essere "ben distribuito", si prendono due elementi $d$ e $u$ di $R$ appena sotto e appena sopra la mediana del campione, e si raccolgono in $C$ gli elementi di $S$ compresi tra loro. Se il campione è buono, $M\in C$ e $C$ è piccolo.
+
 ```pseudo
 \begin{algorithm}
 \caption{MedianaRandomizzata($S$)}
 \begin{algorithmic}
-\State $R \gets$ campione di $n^{3/4}$ elementi di $S$, scelti indipendentemente e uniformemente con reinserimento
+\State $R \gets$ multiinsieme di $n^{3/4}$ elementi di $S$, scelti indipendentemente e uniformemente con reinserimento
 \State ordina $R$
-\State $d \gets$ elemento di $R$ in posizione $\frac12 n^{3/4}-\sqrt n$ (dal più piccolo)
-\State $u \gets$ elemento di $R$ in posizione $\frac12 n^{3/4}+\sqrt n$ (dal più piccolo)
-\State confronta ogni $x \in S$ con $d$ e $u$: $C \gets \{x \in S : d \le x \le u\}$, $\ell_d \gets |\{x \in S : x < d\}|$, $\ell_u \gets |\{x \in S : x > u\}|$
+\State $d \gets$ il $(\frac12 n^{3/4}-\sqrt n)$-esimo elemento più piccolo di $R$
+\State $u \gets$ il $(\frac12 n^{3/4}+\sqrt n)$-esimo elemento più piccolo di $R$
+\State confrontando ogni $x \in S$ con $d$ e $u$: $C \gets \{x \in S : d \le x \le u\}$, $\ell_d \gets |\{x \in S : x < d\}|$, $\ell_u \gets |\{x \in S : x > u\}|$
 \If{$\ell_d > n/2 \lor \ell_u > n/2$}
   \State \Return FAIL
 \EndIf
@@ -627,20 +638,159 @@ All'inizio si riprende l'algoritmo randomizzato per la **mediana** visto nella l
   \State \Return FAIL
 \EndIf
 \State ordina $C$
-\State \Return l'elemento di $C$ in posizione $\lfloor n/2\rfloor-\ell_d+1$
+\State \Return il $(\lfloor n/2\rfloor-\ell_d+1)$-esimo elemento di $C$ nell'ordine crescente
 \end{algorithmic}
 \end{algorithm}
 ```
 
-Lo spazio di probabilità dell'algoritmo è l'insieme di tutte le scelte, con ripetizione, di $n^{3/4}$ elementi tra $n$ ($n^{n^{3/4}}$ punti); ogni punto determina $Y_1$, $Y_2$ e $|C|$ (slide, Chapter-3 p. 18). Calcolare le probabilità direttamente è troppo complicato, per questo si usano i limiti sulla deviazione dal valore atteso. L'intuizione (p. 16): insiemi di taglia inferiore a $n/\log n$ si ordinano in tempo lineare e, con alta probabilità, la mediana sta in $C$ con $|C|<n/\log n$.
+Le annotazioni a p. 15 indicano $d\in R^-$ e $u\in R^+$ (la metà inferiore e superiore del campione), segnano come **lineari** il calcolo di $C$, $\ell_d$, $\ell_u$, e spiegano l'ultimo passo: $C$ "parte" da $\ell_d$, cioè il primo elemento di $C$ ha posizione $\ell_d+1$ in $S$. Se $M\in C$, la sua posizione dentro $C$ è quindi $(k+1)-\ell_d=\lfloor n/2\rfloor-\ell_d+1$.
 
-Il campione ordinato ha $n^{3/4}\log n$ di costo, gli insiemi $C$ abbastanza piccoli si ordinano in tempo lineare e i confronti con $d$ e $u$ costano $O(n)$. L'algoritmo sbaglia a calcolare la mediana in tempo lineare solo se accade uno di tre eventi: $E_1$, meno di $\frac12n^{3/4}-\sqrt n$ campioni sono sotto la mediana; $E_2$, lo stesso sopra la mediana; $E_3$, $|C|>4n^{3/4}$. Il numero $Y_1$ di campioni sotto la mediana è somma di $n^{3/4}$ indicatrici indipendenti di media $\frac12$ e varianza $\frac14$, quindi $\mathbb{E}[Y_1]=\frac12n^{3/4}$ e $\mathrm{Var}[Y_1]=\frac14n^{3/4}$. Per Chebyshev
-$$\Pr[E_1]\le\Pr\big[|Y_1-\mathbb{E}[Y_1]|>\sqrt n\big]\le\frac{n^{3/4}/4}{n}=\frac14n^{-1/4}$$
-e lo stesso per $E_2$. Per $E_3$ si osserva che $|C|>4n^{3/4}$ implica che almeno $2n^{3/4}$ elementi di $C$ siano sopra la mediana o sotto: lo stesso argomento (pp. 21-24) dà $\Pr[E_3]\le\frac12n^{-1/4}$. L'algoritmo ha successo con probabilità almeno $1-n^{-1/4}$.
+**Costo** (nostra aggiunta, dai pezzi delle slide). Estrarre $R$ costa $O(n^{3/4})$ e ordinarlo $O(n^{3/4}\log n)=o(n)$; i confronti con $d$ e $u$ sono $2n$; se non si è fallito, $|C|\le4n^{3/4}$ e ordinarlo costa ancora $o(n)$. In totale $O(n)$. L'intuizione delle slide (p. 17) è più generale: un insieme di taglia minore di $n/\log n$ si ordina in tempo lineare.
+
+**Quando risponde, risponde bene** (nostra aggiunta). Se $\ell_d\le n/2$, almeno $k+1$ elementi di $S$ sono $\ge d$, quindi $M\ge d$; simmetricamente $\ell_u\le n/2$ dà $M\le u$. Superati i due test, $M\in C$ e l'ultimo passo restituisce proprio $M$. L'algoritmo non dà mai una risposta sbagliata: al più risponde FAIL, e si può ripetere (è il comportamento Las Vegas descritto in [[#Tipi di algoritmi randomizzati]]).
+#### Come si costruisce il campione
+Pagina scritta a mano (p. 16): $R$ si costruisce con $n^{3/4}$ estrazioni con reinserimento.
+
+```pseudo
+\begin{algorithm}
+\caption{CostruisciCampione($S$)}
+\begin{algorithmic}
+\State $R \gets \emptyset$
+\For{$i = 1$ \To $n^{3/4}$}
+  \State scegli $v \in S$ uniformemente a caso
+  \State $R \gets R \cup \{v\}$ \Comment{$v$ resta in $S$}
+\EndFor
+\State \Return $R$
+\end{algorithmic}
+\end{algorithm}
+```
+
+> [!quote] Fatto (slide p. 16)
+> Per ogni $v\in S$:
+> $$\Pr[v\in R]=1-\left(1-\frac1n\right)^{n^{3/4}}\sim1-e^{-n^{3/4}/n}\sim\frac1{n^{1/4}}=\frac{n^{3/4}}n$$
+
+Il primo passaggio è il complemento di "$v$ non viene mai estratto" ($n^{3/4}$ estrazioni indipendenti, ciascuna manca $v$ con probabilità $1-\frac1n$); il secondo usa $1-x\le e^{-x}$ (vedi [[#Corretto con alta probabilità]]), che per $x=\frac1n$ piccolo è quasi un'uguaglianza; il terzo usa $1-e^{-y}\approx y$ per $y=n^{-1/4}$ piccolo (nostra aggiunta). Ogni elemento di $S$ finisce nel campione con la stessa probabilità, circa $n^{-1/4}$, e la taglia attesa del campione è $\mathbb{E}[|R|]\sim n^{3/4}$.
+### Perché funziona: intuizione
+Il campione è sparso "più o meno" uniformemente tra gli elementi di $S$ (slide p. 17). Con $b=\frac12n^{3/4}-\sqrt n$, con alta probabilità valgono tre ipotesi:
+1. più di $b$ campioni sono **minori** della mediana ($|R^<|\ge b$): allora $d\le M$;
+2. più di $b$ campioni sono **maggiori** della mediana ($|R^>|\ge b$): allora $u\ge M$;
+3. la mediana sta in $C$ e $|C|$ è piccolo (le slide: $|C|<n/\log n$).
+
+Annotazione a p. 17: "se tutte le ipotesi 1-3 sono vere, il $(\lfloor n/2\rfloor-\ell_d+1)$-esimo elemento di $C$ è la mediana".
+
+Perché proprio $n^{3/4}$ e $\pm\sqrt n$ è spiegato a voce nella [[#Ripresa: la mediana con il campionamento|ripresa della lezione 6]]: la finestra $\pm\sqrt n$ è molto più larga della deviazione standard del numero di campioni sotto la mediana, che è $\frac12n^{3/8}$, e quindi uscirne è improbabile. Ogni campione "rappresenta" circa $n/n^{3/4}=n^{1/4}$ elementi di $S$, quindi tra $d$ e $u$, che distano $2\sqrt n$ posizioni nel campione, ci si aspettano circa $2\sqrt n\cdot n^{1/4}=2n^{3/4}$ elementi di $S$: da qui la soglia $4n^{3/4}$ per $|C|$, con un margine di un fattore 2 (nostra aggiunta).
+### Gli eventi cattivi
+Slide pp. 18-19. Si numerano i campioni $x_1,\dots,x_{n^{3/4}}$ e si definiscono le indicatrici
+$$Y_1^i=\begin{cases}1&\text{se il campione }x_i\text{ è minore della mediana}\\0&\text{altrimenti}\end{cases}\qquad Y_1=\sum_{i=1}^{n^{3/4}}Y_1^i$$
+cioè $Y_1$ è il numero di campioni sotto la mediana; analogamente $Y_2$ è il numero di campioni sopra la mediana.
+
+> [!quote] Eventi cattivi (slide p. 18)
+> L'algoritmo **non** calcola la mediana in tempo $O(n)$ se e solo se accade almeno uno dei tre eventi:
+> - $E_1$: $Y_1<\frac12n^{3/4}-\sqrt n$, cioè $R$ è troppo spostato a destra e $d$ è troppo grande;
+> - $E_2$: $Y_2<\frac12n^{3/4}-\sqrt n$, il caso simmetrico ($u$ troppo piccolo);
+> - $E_3$: $|C|$ troppo grande, cioè $R$ non è ben distribuito.
+
+In $E_1$ il $(\frac12n^{3/4}-\sqrt n)$-esimo campione non è più sotto la mediana, quindi $d\ge M$ e (se $d>M$) l'algoritmo fallisce al test su $\ell_d$; $E_2$ è il simmetrico, con $u\le M$ (nostra aggiunta).
+
+Lo spazio di probabilità (p. 19) è l'insieme di tutte le scelte con ripetizione di $n^{3/4}$ elementi tra $n$, e ha $n^{n^{3/4}}$ punti; ogni punto determina i valori di $Y_1$, $Y_2$ e $|C|$. Calcolare direttamente le probabilità è troppo complicato: si usano le **disuguaglianze sulla deviazione dal valore atteso**.
+### Teorema 1: $E_1$ ed $E_2$
+Le $Y_1^i$ sono Bernoulliane di parametro $\Pr[Y_1^i=1]\approx\frac12$ e, annota il docente, sono **mutuamente indipendenti**, perché le estrazioni lo sono (p. 20). Quindi, come per la [[#Bernoulliana e binomiale|binomiale]] e per la [[#Varianza|varianza di una somma di variabili indipendenti]]:
+$$\mathbb{E}[Y_1]=\frac12n^{3/4}\qquad\mathrm{Var}[Y_1]=\sum_{i=1}^{n^{3/4}}\mathrm{Var}[Y_1^i]=n^{3/4}\cdot\frac14$$
+
+> [!info] Il "$\approx\frac12$"
+> Le slide scrivono "not counting the median itself" (p. 20). Precisamente gli elementi sotto la mediana sono $k=\frac{n-1}2$, quindi $\Pr[Y_1^i=1]=\frac kn=\frac12-\frac1{2n}$, $\mathbb{E}[Y_1]$ è leggermente minore di $\frac12n^{3/4}$ e $\mathrm{Var}[Y_1^i]\le\frac14$. La differenza, $\frac12n^{-1/4}$, è trascurabile rispetto alla finestra $\sqrt n$ e non cambia il risultato (nostra aggiunta).
+
+> [!quote] Teorema 1 (slide p. 21)
+> $$\Pr[E_1]\le\frac14n^{-1/4}\qquad\Pr[E_2]\le\frac14n^{-1/4}\qquad\Pr[E_1\cup E_2]\le\frac24n^{-1/4}$$
+
+*Dimostrazione.*
+1. Se accade $E_1$, allora $Y_1$ sta sotto il suo valore atteso $\frac12n^{3/4}$ di più di $\sqrt n$, quindi $|Y_1-\mathbb{E}[Y_1]|>\sqrt n$.
+2. Per [[#Disuguaglianza di Chebyshev|Chebyshev]] con $a=\sqrt n$ e $\mathrm{Var}[Y_1]=\frac14n^{3/4}$:
+$$\Pr\left[Y_1<\tfrac12n^{3/4}-\sqrt n\right]\le\Pr\big[|Y_1-\mathbb{E}[Y_1]|>\sqrt n\big]\le\frac{\mathrm{Var}[Y_1]}{n}=\frac{n^{3/4}/4}{n}=\frac14n^{-1/4}$$
+3. Per $E_2$ si ripete lo stesso ragionamento con $Y_2$.
+4. Per lo [[#Richiami di probabilità|union bound]], $\Pr[E_1\cup E_2]\le\Pr[E_1]+\Pr[E_2]\le\frac24n^{-1/4}$. $\blacksquare$
+
+Il docente annota "w.h.p." (*with high probability*): la probabilità di errore va a zero come l'inverso di un polinomio, come richiesto dalla definizione di [[#Corretto con alta probabilità|alta probabilità]].
+### Lemma: $E_3$
+> [!quote] Lemma (slide p. 22)
+> $$\Pr[E_3]\le\frac12n^{-1/4}$$
+
+Si spezza $E_3$ in due eventi:
+- $\mathcal E_{3,1}$: almeno $2n^{3/4}$ elementi di $C$ sono **maggiori** della mediana;
+- $\mathcal E_{3,2}$: almeno $2n^{3/4}$ elementi di $C$ sono **minori** della mediana.
+
+**Se $|C|>4n^{3/4}$, accade almeno uno dei due** (pp. 22-23). È un fatto deterministico, che vale "per definizione di mediana": $M$ divide gli elementi di $C$ in quelli maggiori e quelli minori di $M$ (più eventualmente $M$ stesso); se entrambe le parti avessero meno di $2n^{3/4}$ elementi, $C$ ne avrebbe al più $4n^{3/4}$. Anzi, la pagina scritta a mano osserva che vale per **qualunque** $x\in S$ al posto di $M$ (p. 23).
+#### Limitare $\mathcal E_{3,1}$
+Sia $r=n^{3/4}$ la taglia del campione e $\delta=\sqrt n$ (notazione delle pp. 25-26). Ricordiamo che $u$ è il $(\frac12r+\delta)$-esimo elemento di $R$ ordinato e, per definizione di $C$, è il **più grande** elemento di $C$ (p. 24).
+
+> [!quote] Claim 1 (slide p. 25)
+> Poiché $u$ è il $(\frac12r+\delta)$-esimo elemento di $R$, i campioni maggiori di $u$ sono almeno
+> $$r-\left(\tfrac12r+\delta\right)=\tfrac12r-\delta=\tfrac12n^{3/4}-\sqrt n$$
+
+È "triviale": si contano le posizioni di $R$ da quella di $u$ in poi.
+
+> [!quote] Claim 2 (slide p. 25)
+> Se accade $\mathcal E_{3,1}$, allora $u$ ha posizione almeno $\frac12n+2r$ nell'ordine crescente di $S$; quindi gli elementi di $S$ maggiori di $u$ sono tutti tra i $\frac12n-2n^{3/4}$ più grandi di $S$.
+
+*Dimostrazione.* $M$ ha posizione circa $\frac12n$; sotto $\mathcal E_{3,1}$ ci sono almeno $2r$ elementi di $C$ sopra $M$, e tutti gli elementi di $C$ sono $\le u$. Quindi sopra $M$ e fino a $u$ ci sono almeno $2r$ elementi, e $u$ ha posizione almeno $\frac12n+2r$. $\blacksquare$
+
+> [!quote] Lemma A (slide p. 25)
+> Da Claim 1 e Claim 2: se accade $\mathcal E_{3,1}$, almeno $\frac12n^{3/4}-\sqrt n$ campioni di $R$ sono stati estratti tra i $\frac12n-2n^{3/4}$ elementi più grandi di $S$.
+
+Le slide (p. 24) riassumono la stessa catena: almeno $2n^{3/4}$ elementi di $C$ sopra la mediana $\Rightarrow$ $u$ è almeno il $(\frac12n+2n^{3/4})$-esimo in $S$ $\Rightarrow$ $R$ ha almeno $\frac12n^{3/4}-\sqrt n$ campioni tra i $\frac12n-2n^{3/4}$ elementi più grandi di $S$.
+
+> [!warning] "Largest" nelle slide
+> La pagina scritta a mano (p. 25) dice che $u$ è almeno il "$(\frac12n+2r)$-largest" in $S$ e conclude "tra i $(\frac12n+2r)$-largest"; la slide stampata (p. 24) dice "among the $\frac12n-2n^{3/4}$ largest". Le due frasi sono coerenti solo se la prima conta la posizione dal **più piccolo**: gli elementi sopra $u$ sono al più $n-(\frac12n+2r)=\frac12n-2r$. Qui si usa questa lettura, che è quella della dimostrazione stampata.
+
+Si definisce ora (p. 24) la variabile che conta questi campioni:
+$$X_i=\begin{cases}1&\text{se l'}i\text{-esimo campione è tra i }\frac12n-2n^{3/4}\text{ elementi più grandi di }S\\0&\text{altrimenti}\end{cases}\qquad X=\sum_{i=1}^{n^{3/4}}X_i$$
+Per il Lemma A, $\mathcal E_{3,1}$ implica $X\ge\frac12n^{3/4}-\sqrt n$.
+
+*Dimostrazione del Lemma su $E_3$* (slide pp. 26-27).
+1. Ogni campione è uniforme su $S$, quindi
+$$\Pr[X_i=1]=\frac{\frac12n-2n^{3/4}}{n}=\frac12-2n^{-1/4}$$
+e, essendo $X_i$ indicatrice, $\mathbb{E}[X_i]=\mathbb{E}[X_i^2]=\frac12-2n^{-1/4}$.
+2. $\mathrm{Var}[X_i]=\mathbb{E}[X_i^2]-\mathbb{E}[X_i]^2\le\frac14$ (una Bernoulliana di parametro $p$ ha varianza $p(1-p)\le\frac14$).
+3. Per linearità e per l'indipendenza delle estrazioni:
+$$\mathbb{E}[X]=n^{3/4}\left(\tfrac12-2n^{-1/4}\right)=\tfrac12n^{3/4}-2\sqrt n\qquad\mathrm{Var}[X]\le\tfrac14n^{3/4}$$
+4. L'evento $X\ge\frac12n^{3/4}-\sqrt n$ significa che $X$ supera il suo valore atteso di almeno $(\frac12n^{3/4}-\sqrt n)-(\frac12n^{3/4}-2\sqrt n)=\sqrt n$. Per Chebyshev:
+$$\Pr[\mathcal E_{3,1}]\le\Pr\left[X\ge\tfrac12n^{3/4}-\sqrt n\right]\le\Pr\big[|X-\mathbb{E}[X]|\ge\sqrt n\big]\le\frac{\mathrm{Var}[X]}{n}\le\frac{n^{3/4}/4}{n}=\frac14n^{-1/4}$$
+5. Simmetricamente $\Pr[\mathcal E_{3,2}]\le\frac14n^{-1/4}$.
+6. Poiché $E_3\subseteq\mathcal E_{3,1}\cup\mathcal E_{3,2}$, per lo union bound $\Pr[E_3]\le\frac12n^{-1/4}$. $\blacksquare$
+### Teorema finale
+> [!quote] Teorema (slide p. 27)
+> L'algoritmo MedianaRandomizzata calcola la mediana in tempo $O(n)$ con probabilità almeno
+> $$1-\big(\Pr[E_1]+\Pr[E_2]+\Pr[E_3]\big)\ge1-\frac14n^{-1/4}-\frac14n^{-1/4}-\frac12n^{-1/4}=1-\frac1{n^{1/4}}$$
+
+È lo union bound sui tre eventi cattivi: non serve sapere come dipendono tra loro.
 
 > [!warning] Precisazioni sulle slide
-> - L'evento $E_3$ è scritto come $|C|>n/\log n$ (pp. 16-17 e 21), mentre l'algoritmo e la dimostrazione usano la soglia $4n^{3/4}$: per $n$ abbastanza grande questa è più piccola, quindi basta.
-> - Il "$\sqrt n$" della spiegazione a lezione va letto così: la deviazione standard di $Y_1$ è $\sqrt{n^{3/4}/4}=\frac12n^{3/8}$ e la finestra $\pm\sqrt n$ è più larga di un fattore $2n^{1/8}$, da cui l'errore $O(n^{-1/4})$ di Chebyshev.
+> - L'evento $E_3$ è scritto come $|C|>n/\log n$ (pp. 17-18 e 22), mentre l'algoritmo e la dimostrazione usano la soglia $4n^{3/4}$: per $n$ abbastanza grande $4n^{3/4}<n/\log n$, quindi la dimostrazione copre anche l'evento delle slide.
+> - Nella definizione di $\mathcal E_{3,1}$ le slide alternano "almeno $2n^{3/4}$" (p. 22) e "$>2n^{3/4}$" (p. 23): per l'argomento non cambia nulla.
+> - Con soli strumenti del secondo momento l'errore è $n^{-1/4}$, piccolo ma polinomiale con esponente basso. Con i [[#I bound di Chernoff|bound di Chernoff]] della lezione 6 la stessa analisi darebbe una probabilità di errore molto più piccola (nostra osservazione, non nelle slide).
+
+> [!question] Domanda tipica d'esame
+> Descrivi l'algoritmo randomizzato per la mediana, spiega perché è lineare e dimostra che fallisce con probabilità al più $n^{-1/4}$. Dove si usa Chebyshev, dove l'indipendenza dei campioni, dove lo union bound?
+>
+> *Traccia con numeri* (nostro esempio). Con $n\approx10^8$: $|R|=n^{3/4}=10^6$ e $\sqrt n=10^4$, quindi $d$ è il $490\,000$-esimo campione e $u$ il $510\,000$-esimo. Ogni elemento di $S$ entra nel campione con probabilità circa $n^{-1/4}=\frac1{100}$. $Y_1$ ha media $5\cdot10^5$ e varianza $2{,}5\cdot10^5$ (deviazione standard 500): la finestra $10^4$ è 20 deviazioni standard, e Chebyshev dà $\Pr[E_1]\le\frac{2{,}5\cdot10^5}{10^8}=\frac1{400}$. $C$ ha circa $2n^{3/4}=2\cdot10^6$ elementi e si fallisce se supera $4\cdot10^6$. In tutto l'algoritmo fallisce con probabilità al più $n^{-1/4}=\frac1{100}$. Se $\ell_d=49\,010\,000$ e $n=2k+1$ con $k=5\cdot10^7$, la mediana è l'elemento $k-\ell_d+1=990\,001$ di $C$ ordinato.
+### Il resto delle slide (pp. 28-41)
+Dopo la mediana le slide riprendono la [[#Distribuzione geometrica|distribuzione geometrica]] (pp. 28-35) e il [[#Il coupon collector|coupon collector]] (pp. 31-38), poi la [[#Media di più campioni e legge dei grandi numeri|media di più campioni e la legge debole dei grandi numeri]] (pp. 39-41). Il contenuto è già negli appunti della lezione 4, a cui si rimanda. Non si sa se queste pagine siano state svolte il 20/10: nella lezione 6, dopo la ripresa della mediana, il docente dice di aver "fatto la geometrica", ma la geometrica era già stata introdotta nella lezione 4. Le annotazioni a mano, forse dell'anno precedente, indicano cosa è stato svolto:
+- "Fare" sulla definizione della geometrica (p. 28) e "Yes" sull'assenza di memoria (p. 29); "fatto" sul valore atteso (p. 30), con "memoryless process" accanto a $\mathbb{E}[Z]=\mathbb{E}[X]$;
+- sul coupon collector (pp. 31-32): per ogni pallina e ogni scatola la probabilità di finirci è $\frac1n$, indipendentemente dalle altre palline; la fase $i$ è il "time target", con $X_1=1$ e $p_i$ = probabilità di scegliere una scatola vuota;
+- "Skip" sulla varianza della geometrica (p. 33);
+- sul bound con Chebyshev (p. 37) il docente annota che le $X_i$ sono **mutuamente indipendenti**, e per questo la varianza della somma è la somma delle varianze;
+- sul bound diretto (p. 38): l'evento è "c'è almeno una scatola vuota", e con $2n\ln n$ palline la probabilità è al più $\left(e^{-2\ln n}\right)\cdot n\le\frac1n$ per lo union bound;
+- "fare" sulla media di più campioni (p. 39); sulla legge debole (p. 41) il docente aggiunge $\mathbb{E}[\bar X_n]=\mathbb{E}[X_i]$ e $\Pr[|\bar X_n-\mathbb{E}[\bar X_n]|>\varepsilon]\le\frac{\mathrm{Var}[X_i]}{n\varepsilon^2}$, ottenuta dal teorema sulla media e da Chebyshev.
+### Prossimi passi
+La [[#Bound di Chernoff e bilanciamento del carico|lezione 6]] riprende a voce l'idea dell'analisi ($n^{3/4}$ contro la deviazione standard) e introduce i **bound di Chernoff**, che per somme di variabili indipendenti danno code esponenziali dove Chebyshev dà code polinomiali, applicandoli poi al bilanciamento del carico.
+## Bound di Chernoff e bilanciamento del carico
+Lezione 6 (22/10/2026), prima parte: l'ultima lezione dedicata alla probabilità. Si completano gli strumenti di **concentrazione** con i **bound di Chernoff**, che danno code esponenziali dove [[#Disuguaglianza di Chebyshev|Chebyshev]] dà code polinomiali, e li si applica al **bilanciamento del carico** con assegnazione casuale. La lezione 5, senza registrazione, è ricostruita dalle slide in [[#Mediana randomizzata con il campionamento]]. Nella seconda parte comincia il data mining vero e proprio ([[03 - Ricerca di oggetti simili#Trovare oggetti simili]]); da qui in poi la probabilità resta solo come strumento, da usare quando serve. Slide: MITZ_UPFAL_Chapter-3, pp. 13-24 (mediana randomizzata) e MITZ_UPFAL_Chapter-4, pp. 1-17 (Chernoff e lancio di monete); il bilanciamento del carico non è nelle slide (segue Kleinberg-Tardos) e le pp. 18-49 del Chapter-4 non sono state viste a lezione.
+### Ripresa: la mediana con il campionamento
+All'inizio si riprende l'algoritmo randomizzato per la **mediana** visto nella lezione precedente, che sceglie un campione $R$ di $n^{3/4}$ elementi dell'insieme $S$ da ordinare. L'idea dell'analisi:
+- in $n$ esperimenti indipendenti la **deviazione standard** è dell'ordine di $\sqrt n$: è di quanto ci si può discostare dal valore medio con probabilità significativa;
+- il campione ha $n^{3/4}$ elementi, **polinomialmente** più grande di $\sqrt n$ (il rapporto è $n^{1/4}$). Nel gergo del corso, una cosa è "leggermente più grande" se il rapporto è una costante, "abbastanza più grande" se è un logaritmo, "molto più grande" se è un polinomio;
+- se il campione fosse distribuito perfettamente, la sua mediana coinciderebbe con quella di $S$. Non lo è, ma può sbagliare di un fattore dell'ordine di $\sqrt n$: prendendo gli estremi $d$ e $u$ a circa metà campione $\pm\sqrt n$, la vera mediana cade tra i due con alta probabilità. Il contrario richiederebbe uno scostamento polinomialmente più grande della deviazione standard, che è altamente improbabile.
+L'algoritmo, gli eventi cattivi e l'analisi con Chebyshev sono nella [[#Mediana randomizzata con il campionamento|sezione della lezione 5]], ricostruita dalle slide.
 ### I bound di Chernoff
 La parte probabilistica di questa lezione segue il libro di Kleinberg e Tardos, *Algorithm Design* (capitolo sugli algoritmi randomizzati). Il docente consiglia di studiare sul libro e non sulle slide, e per le varie forme del bound il capitolo 4 di Mitzenmacher e Upfal.
 

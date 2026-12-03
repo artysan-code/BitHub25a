@@ -130,3 +130,163 @@ Si dimezza quando gli elementi scendono sotto un **quarto**, non sotto la metà:
 > Come si mantiene la tabella quando $|S|$ cambia nel tempo? Enuncia la regola di raddoppio e dimezzamento (soglie $n>N$ e $n<N/4$) e spiega perché il costo ammortizzato per operazione è $O(1)$.
 ### Prossimi passi
 Le famiglie universali limitano le liste di trabocco solo **in valore atteso**: con sfortuna possono essere molto più lunghe. La prossima volta si vedrà il **doppio hashing randomizzato** (*perfect hashing*): la costruzione diventa lineare solo con alta probabilità, ma una volta costruita la struttura la ricerca costa $O(1)$ nel **caso peggiore**. È la parte *Perfect (Randomized) Hashing* delle stesse slide, pagine 19-26.
+## Hashing perfetto
+Lezione 10 (05/11/2026), slide *The Dictionary Problem and the Hash Functions* di Luciano Gualà e Andrea Clementi, parte *Perfect (Randomized) Hashing*, pp. 19-26: il **dizionario statico ottimo**. Con l'[[#Hashing universale|hashing universale]] le liste di trabocco sono corte solo in valore atteso; con un hashing a **due livelli** si ottiene ricerca in tempo $O(1)$ nel **caso peggiore**, spazio $O(n)$ e costruzione quasi lineare con alta probabilità.
+
+> [!warning] Ricostruita dalle sole slide
+> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (pp. 19-26, con le note scritte a mano dal docente). Manca tutto ciò che il docente ha detto a voce, e l'assegnazione di questi argomenti al 05/11 è una deduzione: i "Prossimi passi" della lezione 9 ([[#Hashing universale]]) annunciano proprio queste pagine "per la prossima volta", e la lezione 11 (10/11) apre un argomento nuovo, il modello stream, dicendo soltanto che la parte sul locality-sensitive hashing è stata esplorata, senza riferimenti espliciti a cosa sia stato fatto il 05/11.
+
+### Il problema del dizionario statico
+Il **dizionario statico** (slide p. 20): dato un insieme $S$ di $n$ elementi (chiavi), fissato una volta per tutte, costruire una struttura dati che supporti la **ricerca**. Rispetto al [[#Il problema del dizionario|problema del dizionario]] della lezione 9 non ci sono inserimenti e cancellazioni.
+
+> [!quote] Hashing perfetto (slide p. 20)
+> Una struttura per il dizionario statico con:
+> - tempo $O(1)$ **nel caso peggiore** per ogni ricerca;
+> - spazio $O(n)$;
+> - tempo di costruzione **quasi** lineare **con alta probabilità**.
+
+La randomizzazione si sposta tutta nella costruzione: una volta costruita la struttura, ogni ricerca costa $O(1)$ senza eccezioni. Con le sole famiglie universali, invece, il costo $O(1)$ era garantito solo [[#Famiglie universali|in valore atteso]].
+
+### L'idea: hashing a due livelli
+- **Primo livello**: una funzione $h_1:U\to\{0,\dots,m-1\}$ con $m=\Theta(n)$ distribuisce $S$ in una tabella $H$ di $m$ celle.
+- **Secondo livello**: al posto della lista di trabocco, ogni cella $j$ di $H$ punta a una **seconda tabella hash** di dimensione $m_j$, con la sua funzione $h_{2,j}$ (nota a mano: "1 hash table for each cell of $H$", slide p. 20).
+
+Il trucco è la dimensione delle tabelle di secondo livello: se nella cella $j$ finiscono $n_j$ elementi, la tabella ha $m_j\approx n_j^2$ celle, abbastanza perché $h_{2,j}$ non provochi **nessuna collisione**.
+
+### Costruzione del dizionario
+> [!quote] Costruzione (slide pp. 21-22)
+> - **Step 1**: si sceglie $h_1:U\to\{0,1,\dots,m-1\}$ uniformemente a caso da una famiglia universale, con $m=\Theta(n)$ (ad esempio un primo vicino a $n$), e si inseriscono tutti gli elementi con liste di trabocco usando $h_1$.
+> - **Step 1.5** (controllo della dimensione): se $\sum_{j=0}^{m-1}n_j^2>cn$, per una costante $c$ scelta dopo, si ripete lo Step 1.
+> - **Step 2**: per ogni $j\in\{0,1,\dots,m-1\}$:
+>     - $n_j$ è il numero di elementi mandati in $j$ da $h_1$;
+>     - si sceglie $h_{2,j}:U\to\{0,1,\dots,m_j-1\}$ uniformemente a caso da una famiglia universale, con $n_j^2\leq m_j\leq O(n_j^2)$;
+>     - si sostituisce la lista di trabocco della cella $j$ con una tabella hash di dimensione $m_j$ che usa $h_{2,j}$.
+> - **Step 2.5**: finché $h_{2,j}(u)=h_{2,j}(v)$ per qualche $u\neq v$ con $h_1(u)=h_1(v)$, si risceglie $h_{2,j}$ e si rifà l'hashing di quegli $n_j$ elementi.
+>
+> Risultato: **nessuna collisione al secondo livello** e **dimensione lineare**.
+
+```pseudo
+\begin{algorithm}
+\caption{CostruisciDizionarioPerfetto($S$)}
+\begin{algorithmic}
+\State $n \gets |S|$, $m \gets$ un primo con $m = \Theta(n)$
+\Repeat
+  \State scegli $h_1$ uniformemente a caso da una famiglia universale $U \to \{0,\dots,m-1\}$
+  \State inserisci ogni $u \in S$ nella lista della cella $h_1(u)$ di $H$
+  \State $n_j \gets$ lunghezza della lista $j$, per $j = 0,\dots,m-1$
+\Until{$\sum_{j=0}^{m-1} n_j^2 \leq c\,n$}
+\For{$j = 0$ \textbf{to} $m-1$}
+  \State $m_j \gets$ un valore con $n_j^2 \leq m_j \leq O(n_j^2)$
+  \Repeat
+    \State scegli $h_{2,j}$ uniformemente a caso da una famiglia universale $U \to \{0,\dots,m_j-1\}$
+    \State inserisci gli $n_j$ elementi della lista $j$ nella tabella $T_j$ di $m_j$ celle con $h_{2,j}$
+  \Until{in $T_j$ non ci sono collisioni}
+  \State la cella $j$ di $H$ memorizza $h_{2,j}$ e un puntatore a $T_j$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+```
+
+Le note a mano (slide pp. 21-22) sottolineano due cose:
+- $n_j$ è una **variabile aleatoria** che dipende dalla scelta di $h_1\in\mathcal H$;
+- anche la struttura associata a ogni cella è una tabella hash ("this is also a 2nd hash table"); al secondo livello $n_j$ elementi finiscono in $\Theta(n_j^2)$ celle, quindi le collisioni sono **improbabili**.
+
+#### Perché serve lo Step 1.5
+Nota a mano del docente (slide p. 23): poiché $|S|=n$, vale $\sum_{j=0}^{m-1}n_j=n$, ma le tabelle di secondo livello hanno $m_j=\Theta(n_j^2)$ celle, e la loro dimensione totale
+$$\sum_jm_j=\sum_j\Theta(n_j^2)$$
+potrebbe essere $\omega(n)$, **superlineare**: è l'errore da evitare. Il punto è che $n_j$ è una variabile aleatoria che l'algoritmo **non controlla**, mentre $m_j$ è un parametro **scelto** dall'algoritmo, $m_j:=\Theta(n_j^2)$. Ad esempio, se $h_1$ mandasse tutti gli elementi nella stessa cella, servirebbe una tabella di $\Theta(n^2)$ celle *(nostra aggiunta)*. Lo Step 1.5 scarta le $h_1$ che portano a una somma dei quadrati troppo grande.
+
+### La ricerca
+Le slide non scrivono l'algoritmo di ricerca; segue dalla struttura *(nostra aggiunta)*: per cercare $u$ si calcola $j=h_1(u)$, poi $k=h_{2,j}(u)$, e si confronta $u$ con l'unico elemento eventualmente presente nella cella $k$ della tabella $T_j$. Poiché al secondo livello non ci sono collisioni, ogni cella contiene al più un elemento di $S$: due valutazioni di funzioni hash e un confronto, cioè $O(1)$ nel caso peggiore (con il modello word-RAM della [[#Prima costruzione: prodotto scalare modulo $m$|prima costruzione]], dove calcolare una funzione hash costa $O(1)$).
+
+```pseudo
+\begin{algorithm}
+\caption{Cerca($u$) (nostra aggiunta)}
+\begin{algorithmic}
+\State $j \gets h_1(u)$
+\If{$n_j = 0$}
+  \State \Return "assente"
+\EndIf
+\State $k \gets h_{2,j}(u)$
+\If{$T_j[k] = u$}
+  \State \Return "presente"
+\Else
+  \State \Return "assente"
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+```
+
+**Spazio** *(nostra aggiunta, le slide riportano solo l'enunciato "space $O(n)$")*: la tabella $H$ ha $m=\Theta(n)$ celle, ciascuna con la descrizione di $h_{2,j}$ (un numero costante di parole nel modello word-RAM) e un puntatore; le tabelle di secondo livello occupano $\sum_jm_j=\sum_jO(n_j^2)=O(cn)=O(n)$ grazie allo Step 1.5.
+
+### Tempo di costruzione: lo Step 2.5
+Gli Step 1 e 2 costano $O(n)$; il controllo dello Step 1.5 si analizza a parte (slide p. 24).
+
+> [!quote] Lemma (slide p. 24)
+> Fissati $h_1$ e la cella $j$, scegliendo $h_{2,j}$ uniformemente a caso in una famiglia universale con $m_j\geq n_j^2$:
+> $$\Pr_{h_{2,j}}\big[\exists\,u\neq v\in S,\ h_1(u)=h_1(v)=j:\ h_{2,j}(u)=h_{2,j}(v)\big]<\frac12$$
+
+**Dimostrazione.**
+- Sia $S_j$ l'insieme degli $n_j$ elementi con $h_1(u)=j$, e per ogni coppia $u\neq v$ di $S_j$ sia $\mathcal E_{u,v}$ l'evento $h_{2,j}(u)=h_{2,j}(v)$.
+- Poiché $h_{2,j}$ è universale su $m_j\geq n_j^2$ celle, $\Pr[\mathcal E_{u,v}]\leq\frac1{m_j}\leq\frac1{n_j^2}$ (la slide sottolinea: "Universal Hashing on $m=n^2$ !!!!!").
+- Le coppie non ordinate di $S_j$ sono $\binom{n_j}2=\frac12n_j(n_j-1)$.
+- Per lo [[02 - Algoritmi randomizzati e probabilità#Richiami di probabilità|union bound]]:
+$$\Pr[\text{errore}]\leq\sum_{\substack{u,v\in S_j\\u\neq v}}\Pr[\mathcal E_{u,v}]\leq\frac12n_j(n_j-1)\cdot\frac1{n_j^2}<\frac12\qquad\blacksquare$$
+
+Quindi ogni tentativo dello Step 2.5 sulla cella $j$ riesce con probabilità almeno $\frac12$, indipendentemente dai tentativi precedenti (ogni volta $h_{2,j}$ è scelta di nuovo). Per ogni $j$ (con $h_1$ fissata):
+- il numero di tentativi è dominato da una [[02 - Algoritmi randomizzati e probabilità#Distribuzione geometrica|variabile geometrica]] di parametro $\frac12$, quindi $\mathbb E[\#\text{tentativi}]\leq2$;
+- con alta probabilità bastano $O(\log n)$ tentativi *(nostra aggiunta: la probabilità che servano più di $k$ tentativi è al più $2^{-k}$, che per $k=2\log_2n$ vale $\frac1{n^2}$; con lo union bound sulle $m=\Theta(n)$ celle, tutte le celle finiscono entro $2\log_2n$ tentativi con probabilità almeno $1-O(\frac1n)$)*;
+- ogni tentativo costa $O(n_j)$ (si rifà l'hashing degli $n_j$ elementi).
+
+Il tempo totale dello Step 2.5 è
+$$\sum_j(\#\text{tentativi per }j)\cdot O(n_j)=O(\log n)\sum_jO(n_j)=O(n\log n)\quad\text{con alta probabilità.}$$
+Nota a mano del docente: in valore atteso il tempo dello Step 2.5 è $\Theta(n)$ *(nostra aggiunta: per la linearità del valore atteso, $\sum_j\mathbb E[\#\text{tentativi per }j]\cdot O(n_j)\leq2\sum_jO(n_j)=O(n)$)*.
+
+### Tempo di costruzione: lo Step 1.5
+**Idea** (slide p. 25): si mostra che $\mathbb E\big[\sum_jn_j^2\big]=\Theta(n)$ e poi si usa la [[02 - Algoritmi randomizzati e probabilità#Disuguaglianza di Markov|disuguaglianza di Markov]].
+
+Per ogni coppia ordinata $(u,v)\in S\times S$ (anche con $u=v$) sia $X_{u,v}$ la variabile di collisione: $X_{u,v}=1$ se $h_1(u)=h_1(v)$, $0$ altrimenti.
+
+> [!quote] Fatto A (slide p. 25)
+> $$\sum_{j=0}^{m-1}n_j^2=\sum_{u\in S}\sum_{v\in S}X_{u,v}$$
+
+**Dimostrazione** (nota a mano, slide p. 26).
+- Le coppie $(u,v)$ con $u$ e $v$ in celle diverse hanno $X_{u,v}=0$ e non contribuiscono.
+- Si fissi una cella $j$ e siano $z_1,\dots,z_{n_j}$ gli elementi mandati in $j$. Per tutte le coppie $(z_\ell,z_k)$ con $\ell,k=1,\dots,n_j$ la variabile $X_{z_\ell,z_k}$ vale 1, e le coppie sono $n_j\cdot n_j=n_j^2$.
+- Sommando su tutte le celle: $\sum_{u\in S}\sum_{v\in S}X_{u,v}=n_0^2+n_1^2+\dots+n_{m-1}^2$. $\blacksquare$
+
+> [!quote] Lemma (slide p. 25)
+> Se $m\geq n$, allora $\mathbb E\big[\sum_jn_j^2\big]\leq2n$, e per $c\geq4$
+> $$\Pr\Big[\sum_{j=0}^{m-1}n_j^2>cn\Big]\leq\frac12$$
+
+**Dimostrazione.**
+- Per il Fatto A e la linearità del valore atteso, e poiché ogni $X_{u,v}$ è binaria:
+$$\mathbb E\Big[\sum_jn_j^2\Big]=\sum_{u\in S}\sum_{v\in S}\mathbb E[X_{u,v}]=\sum_{u\in S}\underbrace{\sum_{v\in S}\Pr[h_1(u)=h_1(v)]}_{\leq1+\frac nm}$$
+- La somma interna è la lunghezza attesa della lista di trabocco di $u\in S$: per la [[#Famiglie universali|proposizione sulle liste di trabocco]] (il "THM 1" della nota a mano) è al più $1+\frac nm$.
+- Quindi $\mathbb E\big[\sum_jn_j^2\big]\leq n\big(1+\frac nm\big)=n+\frac{n^2}m\leq2n$, perché $m\geq n$. (1)
+- $\sum_jn_j^2$ è non negativa, e per la disuguaglianza di Markov e la (1):
+$$\Pr\Big[\sum_jn_j^2>cn\Big]\leq\frac{\mathbb E\big[\sum_jn_j^2\big]}{cn}\leq\frac{2n}{cn}=\frac2c\leq\frac12\quad\text{scegliendo }c\geq4\qquad\blacksquare$$
+
+Come per lo Step 2.5: il numero atteso di ripetizioni dello Step 1 è al più 2, con alta probabilità ne bastano $O(\log n)$, e ognuna costa $O(n)$; quindi lo Step 1 con il suo controllo costa $O(n\log n)$ con alta probabilità.
+
+> [!info] Riassunto
+> | | costo |
+> |---|---|
+> | ricerca | $O(1)$ nel caso peggiore |
+> | spazio | $O(n)$ |
+> | costruzione | $O(n\log n)$ con alta probabilità, $O(n)$ in valore atteso |
+>
+> La riga sul valore atteso della costruzione combina le note a mano ($\mathbb E[\#\text{tentativi}]\leq2$ per entrambi i controlli e $\mathbb E(\text{tempo}(2.5))=\Theta(n)$) *(nostra aggiunta come sintesi)*.
+
+> [!question] Domanda tipica d'esame
+> Descrivi l'hashing perfetto a due livelli per il dizionario statico. Perché le tabelle di secondo livello hanno $\Theta(n_j^2)$ celle, e perché serve il controllo $\sum_jn_j^2\leq cn$? Dimostra che lo Step 2.5 riesce con probabilità almeno $\frac12$ per tentativo, e che $\mathbb E[\sum_jn_j^2]\leq2n$ (Fatto A e Markov).
+>
+> **Traccia su un esempio** *(nostra aggiunta, numeri inventati)*. $n=6$, $m=7$, e $h_1$ distribuisce gli elementi con $(n_0,\dots,n_6)=(3,0,1,2,0,0,0)$.
+> - Step 1.5 con $c=4$: $\sum_jn_j^2=9+0+1+4=14\leq cn=24$, si accetta $h_1$.
+> - Step 2: $m_0=9$, $m_2=1$, $m_3=4$ (scegliendo $m_j=n_j^2$), le celle vuote non hanno tabella.
+> - Step 2.5: per la cella 0 la probabilità di collisione è al più $\binom32\cdot\frac19=\frac13<\frac12$; per la cella 3 è al più $\binom22\cdot\frac14=\frac14$; per la cella 2 (un solo elemento) è nulla.
+> - Spazio: $7$ celle di primo livello più $9+1+4=14$ di secondo livello, $21=O(n)$.
+> - Ricerca di $u$ con $h_1(u)=0$ e $h_{2,0}(u)=5$: si guarda solo la cella 5 di $T_0$, un confronto.
+
+### Prossimi passi
+Le slide sull'hashing finiscono qui (p. 26). La lezione successiva registrata (lezione 11, 10/11) lascia il problema degli oggetti simili e passa al [[05 - Data stream#Il modello stream, pattern matching e campionamento|**modello stream**]]: data sketch, impronte di Karp-Rabin e pattern matching su stream, campionamento uniforme.

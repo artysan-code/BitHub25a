@@ -6,68 +6,88 @@ slide: ["01"]
 capitolo: "Kleinberg-Tardos cap. 4"
 ---
 # Greedy e Interval Scheduling
-Il paradigma **greedy** (goloso) affronta problemi di ottimizzazione costruendo la soluzione passo dopo passo: ad ogni passo si compie la scelta *localmente* ottima — senza ritornare indietro — sperando (e dimostrando!) che la sequenza di scelte locali produca la soluzione *globalmente* ottima. Non tutti i problemi ammettono algoritmi greedy corretti: la difficoltà sta nel dimostrare l'ottimalità, tipicamente tramite *greedy stays ahead* o un argomento di scambio (*exchange argument*). Questa nota introduce il paradigma e lo applica ai problemi di Interval Scheduling e Interval Partitioning. Per gli algoritmi di ordinamento richiamati nell'analisi della complessità vedere [[04 - Algoritmi di Ordinamento]]; per la struttura dati coda con priorità usata in Interval Partitioning vedere [[07 - Code con Priorità e Heap]]. Gli item d'esame su questi due problemi stanno nella palestra [[Esercizi 01 - Greedy e Interval Scheduling]], richiamata sezione per sezione.
-## Il paradigma Greedy
-Un algoritmo **greedy** costruisce la soluzione **un pezzo alla volta**: a ogni passo compie la scelta che sembra migliore *in quel momento* — la scelta *localmente* ottima — e **non la rimette mai in discussione**. Non esplora alternative, non torna indietro, non confronta soluzioni complete tra loro. È questo a renderlo **semplice e veloce**: quasi sempre un **ordinamento** seguito da una **scansione lineare**. Il prezzo della rapidità è che le scelte locali **non è detto** convergano all'ottimo globale.
+Questa nota introduce il paradigma **greedy** e lo applica a due problemi:
 
-Lo schema di un greedy è quasi sempre lo stesso:
+- **Interval Scheduling**: con una sola risorsa, eseguire il maggior numero possibile di attività;
+- **Interval Partitioning**: eseguire tutte le attività usando il minor numero possibile di risorse.
+
+La fonte sono le [[01_Interval_scheduling_2025.pdf|slide 01]]: ogni «slide p. N» è un link che apre il PDF a quella pagina. Come si scrive la risposta allo scritto è in fondo, in [[#5. Come si porta all'esame]]. Gli esercizi svolti sono nella palestra [[Esercizi 01 - Greedy e Interval Scheduling]].
+
+Collegamenti: l'ordinamento è in [[04 - Algoritmi di Ordinamento]], la coda con priorità in [[07 - Code con Priorità e Heap]].
+## 1. Il paradigma greedy
+Immagina una sala e tante richieste di riunione, ognuna con un'ora di inizio e una di fine. Vuoi farcene stare il più possibile. Un algoritmo greedy («goloso») decide **una richiesta alla volta**, seguendo un ordine fissato all'inizio, e **non torna mai indietro** su una scelta fatta.
+
+Le slide lo riassumono in una riga: si considerano i job in un ordine naturale, e si prende ogni job se è compatibile con quelli già presi (slide [[01_Interval_scheduling_2025.pdf#page=4|p. 4]]).
+
+Lo schema è quasi sempre lo stesso:
+
 1. si fissa un **criterio d'ordine** con cui esaminare gli elementi;
-2. si scorrono gli elementi in quell'ordine e si **aggiunge** alla soluzione quello corrente se è *ammissibile* (compatibile con le scelte già fatte);
+2. si scorrono gli elementi in quell'ordine, e si **aggiunge** alla soluzione quello corrente se è compatibile con le scelte già fatte;
 3. non si ripensa **mai** a una scelta passata.
 
-> [!warning] Il criterio è tutto — e l'ottimalità va dimostrata
-> Il cuore di un algoritmo greedy è **quale** criterio d'ordine si sceglie: lo stesso problema ne ammette molti plausibili e, in generale, **solo alcuni portano all'ottimo**. Per Interval Scheduling vedremo che su 4 criteri ragionevoli **solo uno** (earliest finish time) funziona. Un greedy quindi **non è mai "ovviamente" corretto**: l'ottimalità va *provata*, non data per scontata. E se non riesci a dimostrarla, spesso è il segnale che il problema chiede la [[04 - Programmazione Dinamica I (Weighted Independent Set)|programmazione dinamica]], non un greedy.
-### Tecniche di dimostrazione dell'ottimalità *(extra nel nome, non nel contenuto)*
-Le due tecniche standard per dimostrare che un algoritmo greedy è ottimo sono le seguenti. I **nomi** non compaiono nelle slide del corso — che presentano la dimostrazione di Interval Scheduling come «Lemma + Teorema per assurdo», senza etichettarla — e vengono da Kleinberg-Tardos §4.1; ricorrono però nelle tracce d'esame (es. la V/F del 12/09/2023 qui sotto, che cita l'*Exchange Argument*), quindi vanno conosciuti per nome. Il *contenuto* invece è materia d'esame piena: la proprietà di *greedy stays ahead* è stata chiesta per esteso il 22/06/2022 (Es. 2.3, «Max 5 righe»).
+Per questo un greedy è **semplice e veloce**: quasi sempre è un ordinamento seguito da una sola passata. Il prezzo è che a ogni passo fa la scelta che sembra migliore *in quel momento*, e la somma di tante scelte locali **non è detto** dia l'ottimo. *(extra, non da slide)*
 
-> [!quote] Proprietà — Greedy stays ahead
-> Si dimostra che, ad ogni passo $r$, la soluzione parziale greedy è "almeno buona quanto" qualunque soluzione parziale ottima fino allo stesso passo. Formalmente, si esibisce una misura quantitativa $\phi(r)$ tale che $\phi_{\text{greedy}}(r) \leq \phi_{\text{OPT}}(r)$ (o $\geq$, a seconda della misura), e si procede per induzione su $r$. L'ottimalità globale segue applicando il lemma all'ultimo passo.
+**Il criterio è tutto.** Lo stesso problema ammette molti ordini plausibili, e in generale solo alcuni portano all'ottimo. Per Interval Scheduling se ne provano quattro e ne funziona uno solo. Quindi un greedy non è mai «ovviamente» corretto: l'ottimalità va **dimostrata**. Se non ci si riesce, spesso è il segnale che il problema chiede la [[04 - Programmazione Dinamica I (Weighted Independent Set)|programmazione dinamica]]. *(extra, non da slide)*
+## 2. Interval Scheduling
+Una sola risorsa (una sala, una macchina) e tanti **job**, ognuno con un orario di inizio e di fine che non si può spostare. Due job sono **compatibili** se non si sovrappongono. Si vuole eseguire il **maggior numero** di job. Il greedy giusto, come si vedrà, prende sempre il job che finisce prima.
+### 2.1 Il problema
 
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#La proprietà chiave che dimostra l'ottimalità|la proprietà chiave — 22/06/2022, max 5 righe]]
-
-> [!quote] Proprietà — Exchange argument (argomento di scambio)
-> Si prende una soluzione ottima $\text{OPT}$ qualunque e si mostra che è possibile trasformarla nella soluzione greedy $G$ tramite una sequenza di piccole modifiche (**scambi**), senza peggiorarne il valore. Ogni scambio sostituisce un elemento di $\text{OPT}$ con il corrispondente elemento scelto dal greedy, e si dimostra che il valore non decresce. Al termine si conclude $\text{cost}(G) \geq \text{cost}(\text{OPT})$ e quindi $G$ è ottimo.
-
-> [!info] Come si legge — quale tecnica di dimostrazione usare
-> "Greedy stays ahead" è la tecnica naturale quando la soluzione cresce per aggiunta incrementale (come in Interval Scheduling). L'exchange argument è preferibile quando si vuole confrontare direttamente due soluzioni complete, come in problemi di scheduling con penalità (minimize lateness) o nella dimostrazione delle proprietà di taglio per i MST (cfr. [[03 - Minimum Spanning Tree]]).
-## Interval Scheduling
-### Definizione del problema
-> [!quote] Definizione — Interval Scheduling
+> [!quote] Definizione — Interval Scheduling (slide p. 3)
 > **Input:** un insieme di $n$ intervalli $I_1, \ldots, I_n$; l'intervallo $I_i$ ha tempo di inizio $s_i$ e tempo di fine $f_i$.
-> **Soluzione ammissibile:** un sottoinsieme $S$ di intervalli mutualmente compatibili, ovvero tale che per ogni $I_i, I_j \in S$ i due intervalli non si sovrappongono ($f_i \leq s_j$ oppure $f_j \leq s_i$).
+>
+> **Soluzione ammissibile:** un sottoinsieme $S$ di intervalli mutualmente compatibili, cioè tale che per ogni $I_i, I_j \in S$ i due intervalli non si sovrappongono: $f_i \leq s_j$ oppure $f_j \leq s_i$.
+>
 > **Misura (da massimizzare):** la cardinalità $|S|$, cioè il numero di intervalli schedulati.
 
-Il problema è anche detto **job scheduling su una singola risorsa**: ogni intervallo è un "job" con inizio e fine, la risorsa (macchina, aula, processore) può gestire un solo job alla volta, e si vuole eseguire il massimo numero di job.
+La slide ([[01_Interval_scheduling_2025.pdf#page=3|p. 3]]) dice «non si sovrappongono» a parole; la formula $f_i \leq s_j$ oppure $f_j \leq s_i$ è nostra, ma conviene scriverla all'esame perché rende la definizione verificabile.
 
-**Notazione.** $J$ è l'insieme dei job e $j \in J$ è il singolo job; $s(j)$ e $f(j)$ ne denotano inizio e fine. È la stessa **notazione funzionale** usata nelle dimostrazioni più sotto, e rende leggibile il confronto $f(j^*)$ — a pedici diventerebbe $f_{j^*}$, un pedice dentro un pedice. *(Le slide scrivono equivalentemente $s_j$ e $f_j$.)*
+![[is_istanza_compatibili.png]]
+*L'esempio della slide p. 2: D e G si sovrappongono, quindi sono incompatibili; B, E, H sono a due a due compatibili.*
 
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#Definizione formale di IS|definizione formale di IS — 21/01/2025, max 5 righe]]
-### Schemi greedy candidati e controesempi
-Uno schema naturale è: *considera i job in un certo ordine, aggiungili a $S$ se compatibili con quelli già scelti*. Quali ordini funzionano?
+Il problema è anche detto **job scheduling su una singola risorsa**: la risorsa (macchina, aula, processore) può gestire un solo job alla volta.
 
-| Ordine               | Idea                                           | Ottimo?                                                                         |
-| -------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------- |
-| Earliest start time  | ordine crescente di $s(j)$                     | No — un job lunghissimo blocca tutto                                            |
-| Earliest finish time | ordine crescente di $f(j)$                     | **Sì** (dimostrato sotto)                                                       |
-| Shortest interval    | ordine crescente di $f(j) - s(j)$              | No — un intervallo corto al centro può escludere due più lunghi non sovrapposti |
-| Fewest conflicts     | ordine crescente del numero di conflitti $c_j$ | No — controesempio costruibile facilmente                                       |
+**Notazione.** $J$ è l'insieme dei job e $j$ il singolo job. Le slide scrivono inizio e fine come $s_j$ e $f_j$; nella dimostrazione ([[01_Interval_scheduling_2025.pdf#page=27|p. 27]]) usano anche la forma con le parentesi, $f(i_r)$. Qui si usa $s(j)$ e $f(j)$ anche altrove, perché compare $f(j^*)$, che a pedici diventerebbe un pedice dentro un pedice.
+### 2.2 Quale ordine? Tre ordini sbagliati
+Lo schema è: considera i job in un certo ordine, e aggiungili a $S$ se sono compatibili con quelli già scelti. Le slide provano quattro ordini (slide [[01_Interval_scheduling_2025.pdf#page=4|p. 4]]):
 
-> [!warning] Controesempi per gli ordini errati
-> *Earliest start time*: un unico job $[0, 100]$ blocca tutti i job $[1,2], [3,4], \ldots$ che partono dopo ma sono compatibili tra loro.
-> *Shortest interval*: il job corto $[2, 4]$ si sovrappone sia a $[0, 3]$ sia a $[3, 6]$, quindi il greedy sceglie $[2, 4]$ ed esclude entrambi (1 job soltanto); l'ottimo prende invece $[0, 3]$ e $[3, 6]$, tra loro compatibili ($f = 3 \leq s = 3$) → 2 job.
-> *Fewest conflicts*: serve una configurazione in cui il job con **meno conflitti** è proprio quello che spezza l'ottimo. Quattro job disgiunti in fila $B_1=[0,2]$, $B_2=[3,5]$, $B_3=[6,8]$, $B_4=[9,11]$; sopra di essi **tre** copie di $[1,4]$ (a cavallo di $B_1$ e $B_2$), **una sola** copia di $[4,7]$ (a cavallo di $B_2$ e $B_3$) e **tre** copie di $[7,10]$ (a cavallo di $B_3$ e $B_4$). Conteggio dei conflitti: $[4,7]$ ne ha **2** (solo $B_2$ e $B_3$), $B_1$ e $B_4$ ne hanno 3, tutti gli altri 4. Il greedy parte quindi da $[4,7]$, che elimina $B_2$ e $B_3$, e chiude con $\{[4,7], B_1, B_4\}$ → **3 job**; l'ottimo prende $B_1, B_2, B_3, B_4$ → **4 job**. *(Istanza numerica che realizza la figura della slide p. 5.)*
+| Ordine | Si considerano i job… | Funziona? |
+|---|---|---|
+| Earliest start time | per inizio crescente | no |
+| Earliest finish time | per fine crescente | **sì** |
+| Shortest interval | per durata crescente | no |
+| Fewest conflicts | per numero di conflitti crescente | no |
 
-![[is_controesempi_ordini.png]]
-Le tre configurazioni della slide p. 5, in grigio scuro il job che il criterio sbagliato sceglie per primo. In alto *earliest start time*: il job lungo in basso viene preso per primo e blocca i quattro corti. Al centro *shortest interval*: il job corto centrale è incompatibile con entrambi i lunghi, che fra loro sarebbero compatibili. In basso *fewest conflicts*: il job centrale ha solo 2 conflitti (contro i 3 dei due laterali scuri e i 4 di tutti gli altri), il greedy lo prende per primo e si preclude due dei quattro job della fila superiore.
+Per dire che un ordine è sbagliato basta **un controesempio**: un'istanza concreta in cui il greedy con quell'ordine prende meno job dell'ottimo. Le slide disegnano i controesempi senza numeri (slide [[01_Interval_scheduling_2025.pdf#page=5|p. 5]]); qui ci sono con i numeri, come vanno scritti all'esame.
 
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#Controesempio al criterio «intervallo più corto»|controesempio all'intervallo più corto — 22/06/2022, 19/02/2024, max 3 righe]]
+**Ordine per inizio.** Un job lungo L = [0, 9] e quattro job corti: a = [1, 2], b = [3, 4], c = [5, 6], d = [7, 8].
 
-> [!info] Regola — Earliest finish time contro earliest start time
-> Ordinare per **tempo di inizio** lascia che un job lunghissimo (es. $[0,100]$) occupi la risorsa e blocchi tutti i job successivi, anche quando fra loro sarebbero compatibili. Ordinare per **tempo di fine** libera la risorsa il prima possibile, e massimizza le opportunità che restano: è la ragione strutturale per cui dei quattro criteri candidati funziona solo questo.
+- Il greedy prende L, che inizia per primo. Tutti gli altri si sovrappongono a L e vengono scartati: **1 job**.
+- L'ottimo prende a, b, c, d, compatibili tra loro: **4 job**.
 
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#Ordine per tempo di inizio in Interval Scheduling|l'ordine per inizio non è ottimo — 20/07/2026, max 5 righe]]
-### Algoritmo earliest-finish-time-first
-L'unico ordine che garantisce l'ottimalità è **earliest finish time**: si processa ogni job in ordine crescente di tempo di fine e lo si aggiunge alla soluzione se compatibile con l'ultimo job selezionato.
+![[is_ce_inizio.png]]
+
+**Ordine per durata.** x = [0, 3], c = [2, 4], y = [3, 6].
+
+- Il greedy prende c, il più corto. Si sovrappone sia a x sia a y, che vengono scartati: **1 job**.
+- L'ottimo prende x e y. Sono compatibili: x finisce a 3 e y inizia a 3, e toccarsi non è sovrapporsi. **2 job**.
+
+![[is_ce_durata.png]]
+
+**Ordine per numero di conflitti.** Serve un'istanza in cui il job con meno conflitti è proprio quello che rovina l'ottimo. È la figura della slide p. 5, con i numeri.
+
+- L'istanza: una fila di quattro job disgiunti, B1 = [0, 2], B2 = [3, 5], B3 = [6, 8], B4 = [9, 11]; sopra, tre copie di [1, 4], una sola di m = [4, 7] e tre copie di [7, 10].
+- I conflitti: m ne ha 2 (B2 e B3), B1 e B4 ne hanno 3, tutti gli altri 4.
+- Il greedy prende m, che elimina B2 e B3; poi B1 e B4: **3 job**.
+- L'ottimo prende B1, B2, B3, B4: **4 job**.
+
+![[is_ce_conflitti.png]]
+*p1, p2, p3 sono le tre copie di [1, 4]; q1, q2, q3 le tre copie di [7, 10]. B1 e B4 sono presi sia dal greedy sia dall'ottimo.*
+
+Questo terzo controesempio è il più difficile da ricostruire. All'esame sono usciti i primi due; del terzo basta saper spiegare perché fallisce: il job con meno conflitti può stare proprio in mezzo a due job dell'ottimo.
+
+**Perché funziona l'ordine per fine.** Ordinare per fine libera la risorsa il prima possibile, e così lascia il massimo spazio ai job che restano. *(extra, non da slide: la ragione intuitiva; la prova è in 2.4)*
+### 2.3 L'algoritmo earliest-finish-time-first
+Si scorrono i job in ordine crescente di fine, e si prende ogni job compatibile con l'**ultimo** job preso (slide [[01_Interval_scheduling_2025.pdf#page=6|p. 6]]).
 
 ```pseudo
 \begin{algorithm}
@@ -87,145 +107,147 @@ L'unico ordine che garantisce l'ottimalità è **earliest finish time**: si proc
 \end{algorithm}
 ```
 
-> [!info] Implementazione — earliest-finish-time-first in $O(n \log n)$
-> - L'ordinamento iniziale per tempo di fine richiede $O(n \log n)$ — cfr. [[04 - Algoritmi di Ordinamento]] (MergeSort o HeapSort).
-> - Il ciclo esegue $n$ iterazioni, ognuna in $O(1)$: il controllo di compatibilità si riduce a confrontare $s(j)$ con $f(j^*)$ (il tempo di fine dell'ultimo job inserito), poiché $S$ contiene sempre intervalli compatibili e il nuovo job deve solo non sovrapporsi all'ultimo.
-> - Totale: $O(n \log n)$.
+**Perché basta confrontarsi con l'ultimo job preso.** I job arrivano in ordine di fine, quindi l'ultimo preso, $j^*$, è quello che finisce più tardi fra quelli in $S$. Se il nuovo job inizia dopo la fine di $j^*$, inizia anche dopo la fine di tutti gli altri. Il controllo è un solo confronto, $s(j) \geq f(j^*)$, che costa $O(1)$ invece di $O(|S|)$ (slide [[01_Interval_scheduling_2025.pdf#page=26|p. 26]]).
 
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#Il criterio di ordinamento corretto|il criterio corretto — 21/01/2025, max 2 righe]]
-### Esempio di esecuzione
-Otto job (A–H). Prima si **ordina per tempo di fine** (l'ordine di lettura diventa B, C, A, E, D, F, G, H), poi si scorre la lista **una volta sola**.
+**Complessità.** L'ordinamento costa $O(n \log n)$ (MergeSort o HeapSort, vedi [[04 - Algoritmi di Ordinamento]]); la passata costa $O(n)$, un confronto per job. In tutto $O(n \log n)$, dominato dall'ordinamento.
 
-| Job (per fine) | $s_i$ | $f_i$ |
-|---|---|---|
-| B | 1 | 3 |
-| C | 2 | 4 |
-| A | 0 | 5 |
-| E | 3 | 6 |
-| D | 4 | 8 |
-| F | 5 | 9 |
-| G | 5 | 10 |
-| H | 7 | 11 |
+**Esempio.** Gli otto job della slide p. 2, che sono anche quelli della demo (slide [[01_Interval_scheduling_2025.pdf#page=7|pp. 7-25]]). Ordinati per fine, l'ordine di lettura è B, C, A, E, D, F, G, H. Poi si scorre la lista una volta sola, tenendo $j^*$ = ultimo job preso.
 
-Sull'asse dei tempi (`|===|` job scelto dal greedy, `|---|` scartato; due job si *toccano* quando $f_i = s_j$, e sono compatibili):
+| Passo | Job | Inizio | Fine | Confronto $s(j) \geq f(j^*)$ | Esito |
+|---|---|---|---|---|---|
+| 1 | B | 1 | 4 | è il primo | **preso**, $j^* = B$ |
+| 2 | C | 3 | 5 | 3 ≥ 4? no | scartato |
+| 3 | A | 0 | 6 | 0 ≥ 4? no | scartato |
+| 4 | E | 4 | 7 | 4 ≥ 4? sì | **preso**, $j^* = E$ |
+| 5 | D | 3 | 8 | 3 ≥ 7? no | scartato |
+| 6 | F | 5 | 9 | 5 ≥ 7? no | scartato |
+| 7 | G | 6 | 10 | 6 ≥ 7? no | scartato |
+| 8 | H | 8 | 11 | 8 ≥ 7? sì | **preso**, $j^* = H$ |
 
-```
-    0  1  2  3  4  5  6  7  8  9  10 11   <- tempo
-B*     |=====|
-C         |-----|
-A   |--------------|
-E*           |========|
-D               |-----------|
-F                  |-----------|
-G                  |--------------|
-H*                       |===========|
-```
+![[is_eft_esecuzione.png]]
+*Le linee rosse segnano la fine dell'ultimo job preso; a destra il confronto di ogni passo.*
 
-Si scorre la lista tenendo $j^*$ = **ultimo job selezionato**, e si prende il job corrente solo se $s(j) \geq f(j^*)$:
+Risultato: {B, E, H}, 3 job. È ottimo: in questa istanza non esistono 4 job a due a due compatibili. È la stessa soluzione della slide p. 25.
+### 2.4 Perché è ottimo
+L'idea: si mettono in fila, in ordine di fine, i job del greedy e quelli di una soluzione ottima. Il greedy **non resta mai indietro**: il suo 1° job finisce non più tardi del 1° dell'ottimo, il 2° non più tardi del 2°, e così via. Se l'ottimo avesse un job in più, quel job inizierebbe dopo la fine dell'ultimo job del greedy: il greedy l'avrebbe trovato libero e l'avrebbe preso.
 
-| # | Job | Confronto $s(j) \geq f(j^*)$ | Esito | Nuovo $j^*$ |
-|---|---|---|---|---|
-| 1 | B | — (è il primo) | **preso** | B ($f=3$) |
-| 2 | C | $2 \geq 3$? no | scartato | B |
-| 3 | A | $0 \geq 3$? no | scartato | B |
-| 4 | E | $3 \geq 3$? **sì** | **preso** | E ($f=6$) |
-| 5 | D | $4 \geq 6$? no | scartato | E |
-| 6 | F | $5 \geq 6$? no | scartato | E |
-| 7 | G | $5 \geq 6$? no | scartato | E |
-| 8 | H | $7 \geq 6$? **sì** | **preso** | H ($f=11$) |
+La prova ha due pezzi: un lemma per induzione (slide [[01_Interval_scheduling_2025.pdf#page=27|p. 27]]) e un teorema per assurdo (slide [[01_Interval_scheduling_2025.pdf#page=28|p. 28]]). Notazione: $i_1, \ldots, i_k$ sono i job del greedy e $j_1, \ldots, j_m$ quelli di una soluzione ottima, entrambi in ordine di fine.
 
-Soluzione: $S = \{B, E, H\}$, $|S| = 3$ — ottima (in questa istanza non esistono 4 job a due a due compatibili).
-### Dimostrazione di ottimalità
-La dimostrazione usa la tecnica *greedy stays ahead* e procede in due passi: un lemma per induzione, poi il teorema per assurdo.
+> [!quote] Lemma (slide p. 27)
+> Per ogni $r = 1, \ldots, k$ vale $f(i_r) \leq f(j_r)$: il $r$-esimo job del greedy finisce non più tardi del $r$-esimo job dell'ottimo.
 
-Siano $i_1, i_2, \ldots, i_k$ i job selezionati dall'algoritmo greedy (ordinati per finish time), e siano $j_1, j_2, \ldots, j_m$ i job di una soluzione ottima (ordinati per finish time). Denotiamo con $f(i_r)$ il tempo di fine del job $i_r$.
+> [!check]- Dimostrazione del lemma, per induzione su $r$ — prova a scriverla prima di aprire
+> **Caso base, $r = 1$.** Il greedy prende come primo job quello che finisce prima di tutti; $j_1$ è un job qualunque, quindi $f(i_1) \leq f(j_1)$.
+>
+> **Passo induttivo, $r > 1$.** Ipotesi: $f(i_{r-1}) \leq f(j_{r-1})$.
+> 1. Nell'ottimo $j_r$ è compatibile con $j_{r-1}$, quindi $s(j_r) \geq f(j_{r-1})$.
+> 2. Per l'ipotesi, $f(j_{r-1}) \geq f(i_{r-1})$; quindi $s(j_r) \geq f(i_{r-1})$.
+> 3. Allora $j_r$ inizia dopo la fine di $i_{r-1}$, che fra i job già presi dal greedy è quello che finisce più tardi: $j_r$ è compatibile con tutti.
+> 4. Quando il greedy sceglieva il suo $r$-esimo job, $j_r$ era quindi tra i candidati disponibili.
+> 5. Il greedy prende sempre il candidato che finisce prima, perciò $f(i_r) \leq f(j_r)$. $\square$
 
-> [!quote] Lemma — Greedy stays ahead per Interval Scheduling
-> Per ogni $r = 1, 2, \ldots, k$ vale:
-> $$f(i_r) \leq f(j_r)$$
-> Ovvero: il $r$-esimo job scelto dal greedy finisce *non più tardi* del $r$-esimo job scelto dall'ottimo.
+![[is_lemma_schema.png]]
+*Il passo induttivo: $j_r$ inizia dopo la fine di $i_{r-1}$ (linea tratteggiata), quindi era libero anche per il greedy.*
 
-**Dimostrazione (per induzione su $r$).**
+> [!quote] Teorema (slide p. 28)
+> L'algoritmo earliest-finish-time-first è ottimo.
 
-*Caso base ($r = 1$).*
-1. Il greedy sceglie come primo job quello con il **minimo tempo di fine in assoluto**.
-2. $j_1$ è un job qualunque, quindi il suo tempo di fine non può essere più piccolo.
-3. Perciò $f(i_1) \leq f(j_1)$. $\square$
+> [!check]- Dimostrazione del teorema, per assurdo — prova a scriverla prima di aprire
+> 1. Supponiamo che il greedy non sia ottimo: $m > k$.
+> 2. Il lemma con $r = k$ dà $f(i_k) \leq f(j_k)$.
+> 3. Poiché $m > k$, l'ottimo ha un job in più, $j_{k+1}$, compatibile con $j_k$: $s(j_{k+1}) \geq f(j_k) \geq f(i_k)$.
+> 4. Dunque $j_{k+1}$ è compatibile con tutti i job del greedy, che continuando a scorrere la lista l'avrebbe preso.
+> 5. Contraddizione: il greedy non si sarebbe fermato a $k$ job. Quindi $m = k$. $\square$
 
-*Passo induttivo ($r > 1$).* **Ipotesi induttiva:** $f(i_{r-1}) \leq f(j_{r-1})$.
-1. Nell'ottimo $j_r$ è compatibile con $j_{r-1}$, quindi $s(j_r) \geq f(j_{r-1})$.
-2. Per ipotesi induttiva $f(j_{r-1}) \geq f(i_{r-1})$.
-3. Concatenando (1) e (2): $s(j_r) \geq f(i_{r-1})$.
-4. Quindi $j_r$ è compatibile anche con i job $i_1, \ldots, i_{r-1}$ già scelti dal greedy: inizia dopo la fine di $i_{r-1}$, che fra quelli ha il tempo di fine **massimo**.
-5. Allora, nel momento in cui il greedy sceglieva il suo $r$-esimo job, $j_r$ era **fra i candidati disponibili**.
-6. Il greedy prende sempre il candidato con **tempo di fine minimo**, perciò $f(i_r) \leq f(j_r)$. $\square$
+![[is_teorema_schema.png]]
+*Se l'ottimo avesse un job in più, $j_{k+1}$ inizierebbe dopo la fine di $i_k$ e sarebbe libero per il greedy.*
+### 2.5 Le due tecniche di dimostrazione
+*(extra, non da slide: le slide fanno «lemma + teorema per assurdo» senza dare un nome alla tecnica; i nomi vengono da Kleinberg-Tardos §4.1)* I nomi però compaiono nelle tracce: nella traccia del [[ASD_compito2023_09_12_mod2.pdf|12/09/2023]] un'affermazione parla di *Exchange Argument*. Conviene riconoscerli.
 
-![[is_lemma_greedy_stays_ahead.png]]
-Lo schema della slide p. 27 per il passo induttivo: al passo $r$ il job $j_r$ dell'ottimo inizia dopo la fine di $j_{r-1}$ e quindi — per ipotesi induttiva — dopo la fine di $i_{r-1}$. È perciò **disponibile** anche al greedy (linea tratteggiata), che però sceglie il candidato con finish time minimo: da qui $f(i_r) \leq f(j_r)$.
+**Greedy stays ahead, «il greedy non resta mai indietro».** Si sceglie una misura dei progressi passo per passo e si dimostra per induzione che il greedy è sempre almeno avanti quanto l'ottimo; all'ultimo passo se ne ricava che è ottimo. È esattamente la prova di 2.4: la misura è «quando finisce il $r$-esimo job». Si usa quando la soluzione cresce un pezzo alla volta.
 
-> [!quote] Teorema — Ottimalità di earliest-finish-time-first
-> L'algoritmo earliest-finish-time-first è ottimale: produce un insieme di job compatibili di cardinalità massima.
+**Exchange argument, «scambio dopo scambio».** Si prende una soluzione ottima qualunque e la si trasforma, un piccolo scambio alla volta, nella soluzione del greedy, senza mai peggiorarla. Alla fine il greedy vale quanto l'ottimo.
 
-**Dimostrazione (per assurdo).**
-1. Supponiamo che il greedy **non** sia ottimo, cioè $m > k$: l'ottimo seleziona più job.
-2. Applichiamo il lemma con $r = k$ e otteniamo $f(i_k) \leq f(j_k)$.
-3. Poiché $m > k$, l'ottimo contiene un job in più, $j_{k+1}$.
-4. Nell'ottimo $j_{k+1}$ è compatibile con $j_k$, quindi $s(j_{k+1}) \geq f(j_k)$; unendo al passo 2, $s(j_{k+1}) \geq f(i_k)$.
-5. Dunque $j_{k+1}$ è compatibile con **tutti** i job $i_1, \ldots, i_k$ scelti dal greedy.
-6. Ma allora il greedy, proseguendo la scansione, l'avrebbe trovato compatibile e **aggiunto** a $S$: la sua soluzione non si sarebbe fermata a $k$ job.
-7. **Contraddizione** — non può essere $m > k$. Quindi $m = k$ e il greedy è ottimo. $\square$
+Un esempio sullo stesso problema. Prendi una soluzione ottima. Il suo primo job $j_1$ non finisce prima di $i_1$, perché il greedy ha preso il job che finisce prima di tutti. Sostituisci $j_1$ con $i_1$: finisce prima, quindi resta compatibile con $j_2, j_3, \ldots$, e il numero di job non cambia. Hai di nuovo una soluzione ottima, che ora comincia come quella del greedy. Ripetendo lo scambio sul secondo job, poi sul terzo, l'ottimo diventa la soluzione del greedy.
 
-![[is_teorema_assurdo.png]]
-Lo schema della slide p. 28: se l'ottimo avesse $m > k$ job, il job $j_{k+1}$ (in blu) inizierebbe dopo $f(j_k) \geq f(i_k)$ e sarebbe quindi compatibile con **tutta** la soluzione greedy — che allora lo avrebbe selezionato invece di fermarsi a $k$ job. È la contraddizione che chiude la dimostrazione.
+Lo ritroverai nella dimostrazione della proprietà del taglio per i [[03 - Minimum Spanning Tree|minimi alberi ricoprenti]], e nei problemi di scheduling con penalità (minimize lateness).
+## 3. Interval Partitioning
+Ora le lezioni vanno fatte **tutte**, e ognuna ha un orario fisso. La domanda è quante **aule** servono, al minimo. La risposta sta in un numero solo: il momento più affollato della giornata. Se alle 9:30 ci sono 3 lezioni in corso insieme, servono almeno 3 aule. Il greedy giusto prende le lezioni in ordine di inizio e apre un'aula nuova solo quando tutte quelle aperte sono occupate.
+### 3.1 Il problema
 
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#Schema della dimostrazione di ottimalità|schema della dimostrazione — 21/01/2025, max 10 righe]]
-### Complessità
-| Fase | Costo |
-|---|---|
-| Ordinamento per finish time | $O(n \log n)$ |
-| Scansione e costruzione di $S$ | $O(n)$ |
-| **Totale** | $O(n \log n)$ |
-
-> [!info] Come si legge — Perché il test di compatibilità costa $O(1)$
-> I job sono processati in ordine di finish time crescente, quindi $j^*$ (l'ultimo aggiunto a $S$) ha sempre il **finish time massimo** fra quelli in $S$. Se il nuovo job è compatibile con $j^*$ lo è automaticamente con tutti gli altri, che finiscono ancora prima: basta il confronto $s(j) \geq f(j^*)$, cioè $O(1)$ per job invece di $O(|S|)$. Il ciclo costa quindi $O(n)$, e il totale $O(n\log n)$ è dominato dall'ordinamento.
-## Interval Partitioning
-### Definizione del problema
-> [!quote] Definizione — Interval Partitioning
+> [!quote] Definizione — Interval Partitioning (slide p. 32)
 > **Input:** un insieme di $n$ intervalli $I_1, \ldots, I_n$; l'intervallo $I_i$ ha tempo di inizio $s_i$ e tempo di fine $f_i$.
-> **Soluzione ammissibile:** una partizione degli intervalli in sottoinsiemi $C_1, \ldots, C_d$ (detti **classi** o **aule**) tali che ogni $C_i$ contiene solo intervalli mutualmente compatibili.
+>
+> **Soluzione ammissibile:** una partizione degli intervalli in sottoinsiemi $C_1, \ldots, C_d$, detti **classi** o **aule**, tali che ogni $C_i$ contiene solo intervalli mutualmente compatibili.
+>
 > **Misura (da minimizzare):** il numero di classi $d$.
 
-Il problema modella l'assegnamento di lezioni universitarie alle aule: ogni lezione ha un orario fisso e non può essere spostata, si vuole minimizzare il numero di aule necessarie.
+Il problema modella l'assegnazione delle lezioni alle aule: gli orari sono fissi, e si vuole usare il minor numero di aule (slide [[01_Interval_scheduling_2025.pdf#page=32|p. 32]]).
 
-![[ip_istanza_4_aule.png]]
-L'istanza di riferimento delle slide (10 lezioni $a$–$j$, dalle 9 alle 16:30) in una schedulazione **ammissibile ma non ottima**, che usa 4 aule: ogni aula contiene solo lezioni a due a due compatibili, quindi la soluzione è valida — semplicemente non è la migliore. Più avanti la stessa istanza viene servita con 3 aule, che è l'ottimo. Il problema non è trovare *una* schedulazione, ma quella con il numero minimo di aule.
+![[ip_istanza_4_aule_it.png]]
+*L'esempio delle slide: 10 lezioni dalle 9:00 alle 16:30 sistemate in 4 aule. È valido, ma non ottimo: la stessa istanza si serve con 3 aule (slide [[01_Interval_scheduling_2025.pdf#page=30|pp. 30-31]]).*
+### 3.2 La profondità: quante aule servono almeno
+In ogni istante, quante lezioni sono **in corso insieme**? Il massimo di questo conteggio si chiama **profondità**, e si scoprirà che è esattamente il numero di aule che servono.
 
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#Definizione formale di IP|definizione formale di IP — 18/02/2025, 30/06/2026, 09/09/2025]]
-### Lower bound: la profondità
-Tutto il problema ruota attorno a una domanda: in ogni istante, quante lezioni sono **in corso contemporaneamente**? Il massimo di questo conteggio — il **picco di sovrapposizioni** — è la *profondità*, e si rivelerà essere **esattamente** il numero di aule necessarie.
+![[ip_depth_esempi.png]]
+*A sinistra il picco: nell'istante 3,5 le tre lezioni sono in corso insieme, profondità 3. A destra due lezioni che si toccano senza sovrapporsi: profondità 1.*
 
-> [!quote] Definizione — Profondità
-> La **profondità** (*depth*) di un insieme di intervalli **aperti** è il massimo numero di intervalli che contengono uno stesso punto dell'asse temporale (slide p. 49):
-> $$\text{depth} = \max_{t} \bigl|\{I_i : s_i < t < f_i\}\bigr|$$
-> Che gli intervalli si prendano **aperti** non è un dettaglio: è ciò che rende la definizione coerente con la compatibilità, perché due intervalli con $f_i = s_j$ si toccano in un punto ma non si sovrappongono, e in nessun istante contribuiscono entrambi al conteggio. La convenzione semiaperta $[s_i, f_i)$ dà lo stesso valore di depth.
+> [!quote] Definizione — Profondità (slide p. 49)
+> La **profondità** (*depth*) di un insieme di intervalli **aperti** è il massimo numero di intervalli che contengono uno stesso punto.
 
-> [!quote] Proprietà — Lower bound sulla profondità
-> Qualunque soluzione ammissibile richiede almeno $\text{depth}$ classi: in ogni punto $t$ in cui si sovrappongono $\text{depth}$ intervalli, tali intervalli devono stare in classi distinte.
+In formula *(nostra: la slide lo dice a parole)*: $\text{depth} = \max_{t} |\{I_i : s_i < t < f_i\}|$.
 
-Questa proprietà fornisce un lower bound immediato e non dipende dall'algoritmo usato: vale per *ogni* soluzione possibile. L'intuizione è diretta: nell'istante di picco quelle $\text{depth}$ lezioni sono **tutte in corso insieme**, e due lezioni simultanee non possono condividere un'aula — quindi servono **almeno** $\text{depth}$ aule, qualunque strategia si adotti.
+**Perché intervalli aperti.** [1, 3] e [3, 5] si toccano nell'istante 3, ma una finisce quando l'altra comincia: possono stare nella stessa aula. Con gli intervalli aperti nessun istante sta dentro entrambe, e il conteggio torna con la compatibilità. La convenzione semiaperta $[s_i, f_i)$ dà lo stesso valore. La slide p. 31 lo dice in una riga: gli intervalli sono aperti, quindi alle 14:00 bastano 3 aule.
 
-> [!warning] Profondità ≠ numero di conflitti
-> Non confondere la profondità con il *numero di coppie di intervalli che si sovrappongono*: la profondità guarda **un singolo istante** e conta quanti intervalli sono attivi lì dentro — è un **picco di contemporaneità**, non un totale di conflitti. Esempio: i tre intervalli $[1,4]$, $[2,5]$, $[3,6]$ sono in corso **tutti insieme** nell'istante $t = 3.5$ → profondità $= 3$ → servono almeno $3$ aule.
+> [!quote] Proprietà — Limite inferiore (slide p. 49)
+> Qualunque soluzione usa almeno $\text{depth}$ aule.
 
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#La depth e il suo ruolo|la depth e il suo ruolo — 18/02/2025, 28/09/2022]]
-### Schemi greedy candidati e ordine corretto
-Per Interval Partitioning il template greedy è: *considera le lezioni in un certo ordine; assegnala a una classe compatibile se esiste, altrimenti apri una nuova classe*. L'ordine corretto è **earliest start time** (ordine crescente di $s(j)$); gli altri tre ordini ammettono controesempi — la slide p. 34 ne mostra uno per *earliest finish time*, uno per *shortest interval* e uno per *fewest conflicts*, tutti con il greedy che apre 3 aule dove ne bastano 2. Quello per finish time è ricostruito numericamente nelle due domande d'esame qui sotto.
+Il motivo: nell'istante più affollato quelle lezioni sono tutte in corso insieme, e due lezioni contemporanee non possono stare nella stessa aula. Il limite non dipende dall'algoritmo: vale per ogni soluzione possibile.
 
-![[ip_controesempi_ordini.png]]
-I tre controesempi della slide p. 34: in ciascuno il greedy con l'ordine sbagliato apre **3 aule** (le righe numerate 1, 2, 3) su un'istanza che ne richiede solo 2. In grigio scuro la lezione corta che, processata al momento sbagliato, occupa un'aula già "sprecata" e costringe ad aprirne una terza.
+**La profondità non è il numero di conflitti.** Guarda un solo istante e conta quante lezioni sono in corso lì; non conta quante coppie si sovrappongono in tutta la giornata. Per esempio [1, 4], [2, 5] e [3, 6] sono in corso tutte e tre nell'istante 3,5: profondità 3.
+### 3.3 Quale ordine? E quale aula?
+Lo schema delle slide è: si considerano le lezioni in un ordine naturale; si assegna ogni lezione a un'aula libera («quale?»); se non ce n'è nessuna, si apre un'aula nuova (slide [[01_Interval_scheduling_2025.pdf#page=33|p. 33]]).
 
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#Ordine per finish time in Interval Partitioning|controesempio all'ordine per finish time — 09/09/2025, 30/06/2026]]
-### Algoritmo earliest-start-time-first
+L'ordine giusto è **per tempo di inizio**. Gli altri tre (per fine, per durata, per numero di conflitti) hanno controesempi: la slide [[01_Interval_scheduling_2025.pdf#page=34|p. 34]] ne disegna uno per ciascuno, senza numeri, con il greedy che apre 3 aule dove ne bastano 2.
+
+> [!warning] Il «quale?» della slide conta
+> Quando più aule sono libere, lo schema non dice quale usare. Con l'ordine **per inizio** la scelta non conta: la prova in 3.5 vale per qualunque aula. Con l'ordine **per fine** la scelta conta: il controesempio qui sotto funziona solo se la lezione va nell'aula «sbagliata». Nella risposta va quindi detta la regola di scelta.
+
+*(I numeri dei controesempi sono nostri e sono verificati con un programma che prova tutte le scelte possibili. La regola «l'aula che si è liberata prima» viene dall'implementazione della slide p. 48, pensata per l'ordine per inizio: applicarla all'ordine per fine è una nostra estensione.)*
+
+**Ordine per fine.** A = [0, 4], B = [1, 2], C = [3, 7], D = [5, 6]. Profondità 2, quindi bastano 2 aule. Ordine per fine: B, A, D, C.
+
+1. B apre l'aula 1.
+2. A inizia a 0 e si sovrappone a B: apre l'aula 2.
+3. D inizia a 5 e sta in tutte e due le aule. Con la regola «l'aula che si è liberata prima» va nell'aula 1.
+4. C inizia a 3: si sovrappone a D nell'aula 1 e ad A nell'aula 2. Apre l'**aula 3**.
+
+Il greedy usa 3 aule, l'ottimo 2: {B, C} e {A, D}. Se al passo 3 D andasse nell'aula 2, C entrerebbe nell'aula 1 e il greedy userebbe 2 aule.
+
+![[ip_ce_fine.png]]
+
+**Ordine per durata.** A = [0, 1], B = [3, 5], C = [0, 3], D = [1, 5]. Profondità 2. Ordine per durata: A (1), B (2), C (3), D (4).
+
+1. A apre l'aula 1; B non si sovrappone ad A e va nell'aula 1.
+2. C si sovrappone ad A: apre l'aula 2.
+3. D si sovrappone a B nell'aula 1 e a C nell'aula 2: apre l'**aula 3**.
+
+Il greedy usa 3 aule, l'ottimo 2: {A, D} e {C, B}. Qui la scelta dell'aula non conta: a ogni passo c'è al massimo un'aula libera.
+
+![[ip_ce_durata.png]]
+
+**Ordine per numero di conflitti.** A = [0, 1], B = [2, 3], C = [0, 2], D = [1, 3]. Profondità 2. A e B hanno 1 conflitto ciascuno, C e D ne hanno 2: ci sono pareggi, e lo schema non dice come risolverli. L'ordine A, B, C, D è ammesso.
+
+1. A apre l'aula 1; B non si sovrappone ad A e va nell'aula 1.
+2. C si sovrappone ad A: apre l'aula 2.
+3. D si sovrappone a B nell'aula 1 e a C nell'aula 2: apre l'**aula 3**.
+
+Il greedy usa 3 aule, l'ottimo 2: {A, D} e {C, B}.
+
+![[ip_ce_conflitti.png]]
+### 3.4 L'algoritmo earliest-start-time-first
+Si scorrono le lezioni in ordine di inizio. Ogni lezione va in un'aula libera qualunque; se non ce n'è, si apre un'aula nuova (slide [[01_Interval_scheduling_2025.pdf#page=35|p. 35]]).
+
 ```pseudo
 \begin{algorithm}
 \caption{Earliest-Start-Time-First($J$) — partiziona $J$ nel minimo numero di classi}
@@ -245,90 +267,137 @@ I tre controesempi della slide p. 34: in ciascuno il greedy con l'ordine sbaglia
 \end{algorithm}
 ```
 
-> [!info] Implementazione — coda con priorità per le classi, $O(n \log n)$
-> La chiave per l'efficienza è scegliere opportunamente "quale" classe compatibile usare quando ce ne sono più di una. Si usa una **[[07 - Code con Priorità e Heap|coda con priorità (min-heap)]]** con chiave = tempo di fine dell'ultima lezione nella classe:
-> - **INSERT** per aprire una nuova classe.
-> - **FIND-MIN** per trovare la classe con il tempo di fine più precoce: se $f_{\min} \leq s(j)$ la lezione $j$ è compatibile e viene assegnata a quella classe.
-> - **INCREASE-KEY** (o equivalente) per aggiornare il tempo di fine della classe appena usata a $f(j)$.
+**Implementazione e complessità** (slide [[01_Interval_scheduling_2025.pdf#page=48|p. 48]]). Le aule stanno in una [[07 - Code con Priorità e Heap|coda con priorità (min-heap)]], con chiave = l'ora in cui finisce l'ultima lezione dell'aula.
+
+- **FIND-MIN** trova l'aula che si libera prima: se si libera entro l'inizio della lezione, la lezione va lì; altrimenti tutte le aule sono occupate.
+- **INSERT** apre un'aula nuova.
+- **INCREASE-KEY** aggiorna l'aula appena usata con la fine della nuova lezione.
+
+Sono $O(n)$ operazioni sulla coda, ognuna $O(\log n)$: in tutto $O(n \log n)$, più $O(n \log n)$ per l'ordinamento. Questa implementazione sceglie sempre l'aula che si è liberata prima; la slide lo annota come osservazione, e la scelta non cambia la correttezza.
+
+**Esempio.** Le 10 lezioni delle slide, prese in ordine di inizio (demo, slide [[01_Interval_scheduling_2025.pdf#page=36|pp. 36-47]]). Risultato: aula 1 = a, e, h; aula 2 = b, g, i; aula 3 = c, d, f, j.
+
+![[ip_depth_3_aule_it.png]]
+*Alle 9:30 a, b e c sono in corso insieme: profondità 3, e l'algoritmo usa proprio 3 aule (la stessa figura è a p. 49).*
+
+Che usi esattamente tante aule quanta è la profondità non è un caso di questa istanza: è l'uguaglianza dimostrata qui sotto.
+### 3.5 Perché è ottimo
+L'idea, in due disuguaglianze:
+
+- **Nessuno fa meglio della profondità**: nel momento più affollato ogni lezione in corso vuole un'aula sua.
+- **Il greedy non fa peggio della profondità**: quando apre l'aula numero $d$, tutte le $d-1$ aule aperte hanno una lezione in corso; con la nuova lezione sono $d$ lezioni insieme, quindi la profondità è almeno $d$.
+
+Prima un'osservazione (slide [[01_Interval_scheduling_2025.pdf#page=50|p. 50]]): l'algoritmo non mette mai due lezioni incompatibili nella stessa aula, perché una lezione entra in un'aula solo se è compatibile con quelle già dentro.
+
+> [!quote] Teorema (slide p. 50)
+> L'algoritmo earliest-start-time-first è ottimo: usa esattamente $\text{depth}$ aule.
+
+> [!check]- Dimostrazione — prova a scriverla prima di aprire
+> Sia $d$ il numero di aule usate dall'algoritmo. Per l'osservazione, la soluzione è valida.
 >
-> Totale: $O(n)$ operazioni sulla coda, ciascuna $O(\log n)$ → $O(n \log n)$ complessivo (più $O(n \log n)$ per l'ordinamento).
+> **Parte A, $d \geq \text{depth}$.** Per il limite inferiore ogni soluzione valida usa almeno $\text{depth}$ aule; quella dell'algoritmo è valida, quindi $d \geq \text{depth}$.
 >
-> **Osservazione:** questa implementazione sceglie sempre la classe con il finish time più precoce compatibile con $j$ — una scelta localmente ottima che non influisce sulla correttezza ma è naturale con un min-heap.
-### Esempio di esecuzione
-10 lezioni (a–j) distribuite in una giornata; l'algoritmo le processa per ora di inizio e le assegna a 3 aule:
+> **Parte B, $\text{depth} \geq d$.**
+> 1. Sia $j$ la lezione che fa aprire l'aula $d$, l'ultima.
+> 2. L'algoritmo apre un'aula nuova solo se $j$ è incompatibile con una lezione in ognuna delle altre $d-1$ aule: ognuna di quelle lezioni finisce dopo $s(j)$.
+> 3. Le lezioni arrivano in ordine di inizio, quindi ognuna di quelle lezioni è iniziata non dopo $s(j)$.
+> 4. Nell'istante $s(j) + \epsilon$ ci sono quindi $d$ lezioni in corso insieme: le $d-1$ e $j$. L'$\epsilon$ serve perché gli intervalli sono aperti.
+> 5. Per definizione di profondità, $\text{depth} \geq d$. $\square$
+>
+> **Conclusione.** $d = \text{depth}$: l'algoritmo usa il minimo numero di aule possibile. $\square$
 
-![[ip_depth_3_aule.png]]
-La schedulazione prodotta da earliest-start-time-first sulla stessa istanza della figura precedente: aula 1 = $a, e, h$; aula 2 = $b, g, i$; aula 3 = $c, d, f, j$. La banda rossa segna l'istante di picco (le 9:30), dove sono in corso insieme $a$, $b$ e $c$: $\text{depth} = 3$.
-
-L'algoritmo alloca esattamente tante aule quanta è la profondità dell'istanza — qui 3 — ed è proprio l'uguaglianza $d = \text{depth}$ dimostrata più sotto: è questo a renderlo ottimo, non il fatto che su questa istanza sembri funzionare.
-### Dimostrazione di ottimalità
-> [!quote] Proprietà — Ammissibilità delle assegnazioni
-> L'algoritmo earliest-start-time-first non schedula mai due lezioni incompatibili nella stessa classe: una nuova lezione viene assegnata a una classe solo se il suo start time è $\geq$ del finish time dell'ultima lezione già assegnata a quella classe.
-
-> [!quote] Teorema — Ottimalità di earliest-start-time-first
-> L'algoritmo earliest-start-time-first alloca esattamente $\text{depth}$ classi, ed è quindi ottimale.
-
-**Dimostrazione.** Sia $d$ il numero di classi allocate dall'algoritmo; si vuole mostrare che $d = \text{depth}$.
-
-*Passo 0 — la soluzione è ammissibile.* Per l'Osservazione qui sopra, l'algoritmo non assegna mai due lezioni incompatibili alla stessa classe: quella prodotta è dunque una soluzione valida.
-
-*Parte A — $d \geq \text{depth}$.*
-1. Per la proprietà di lower bound, **ogni** soluzione ammissibile richiede almeno $\text{depth}$ classi.
-2. La soluzione dell'algoritmo è ammissibile (Passo 0).
-3. Perciò $d \geq \text{depth}$. $\square$
-
-*Parte B — $\text{depth} \geq d$.*
-1. Consideriamo il momento in cui l'algoritmo apre la classe numero $d$ (l'ultima), e sia $j$ la lezione che ne ha forzato l'apertura.
-2. L'algoritmo apre una classe nuova solo se $j$ è **incompatibile** con l'ultima lezione di **ognuna** delle $d-1$ classi già aperte.
-3. "Incompatibile" significa che quella lezione **finisce dopo $s(j)$**, cioè è ancora in corso quando $j$ inizia.
-4. Le lezioni sono processate in **ordine di inizio crescente**, quindi ognuna di quelle $d-1$ lezioni ha inizio $\leq s(j)$.
-5. Da (3) e (4): ognuna di quelle $d-1$ lezioni soddisfa $\text{inizio} \leq s(j) < \text{fine}$, cioè è **ancora in corso subito dopo $s(j)$**.
-6. Aggiungendo anche $j$, nell'istante $s(j) + \epsilon$ coesistono **$d$ lezioni simultaneamente attive** (la slide p. 50 scrive esattamente «$d$ lectures overlapping at time $s_j + \epsilon$»: l'$\epsilon$ serve perché gli intervalli si contano aperti).
-7. Per definizione di profondità, $\text{depth} \geq d$. $\square$
-
-*Conclusione.* Da A e B segue $d = \text{depth}$: l'algoritmo usa esattamente il numero minimo di classi, quindi è **ottimale**. $\square$
-
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#Ordine per tempo di inizio in Interval Partitioning|correttezza dell'ordine per inizio — 30/06/2026, max 10 righe]]
-### Complessità
-| Fase | Costo |
-|---|---|
-| Ordinamento per start time | $O(n \log n)$ |
-| Ciclo con operazioni sulla coda con priorità | $O(n \log n)$ |
-| **Totale** | $O(n \log n)$ |
-
-→ **Palestra**: [[Esercizi 01 - Greedy e Interval Scheduling#Algoritmo e complessità, senza correttezza|algoritmo e complessità — 09/09/2025, max 5 righe]]
-## Confronto riassuntivo
-| Problema | Obiettivo | Ordine greedy | Struttura ausiliaria | Complessità |
+![[ip_dimostrazione_parte_b.png]]
+*La Parte B: quando $j$ fa aprire l'aula $d$, in ognuna delle $d-1$ aule c'è una lezione iniziata prima di $s(j)$ che finisce dopo.*
+## 4. Riepilogo
+| Problema | Obiettivo | Ordine giusto | Struttura di supporto | Costo |
 |---|---|---|---|---|
-| Interval Scheduling | max job compatibili | Earliest finish time | — (solo variabile $j^*$) | $O(n \log n)$ |
-| Interval Partitioning | min classi (aule) | Earliest start time | Min-heap per finish time classi | $O(n \log n)$ |
+| Interval Scheduling | massimo numero di job | per **fine** | nessuna, solo $j^*$ | $O(n \log n)$ |
+| Interval Partitioning | minimo numero di aule | per **inizio** | min-heap delle aule | $O(n \log n)$ |
 
-> [!info] Regola — Perché i due problemi ordinano in modo diverso
-> Gli obiettivi sono opposti, e l'ordine segue l'obiettivo. In **Interval Scheduling** la risorsa è una sola e si massimizzano i job accettati: conviene liberarla il prima possibile, quindi si guarda **chi finisce prima**. In **Interval Partitioning** le lezioni si servono tutte e si minimizzano le risorse: si processa **in ordine di inizio** e si conta quante devono coesistere, perché il picco di sovrapposizioni — la profondità — è il numero minimo di aule, e il greedy lo raggiunge esattamente.
-## Checklist d'esame
-Greedy allo scritto compare **sempre come Esercizio 2** (teoria pura), nella tripla *definizione formale → controesempio → dimostrazione di correttezza*; Interval Scheduling e Interval Partitioning sono i due problemi su cui viene chiesta. Questa sezione elenca ciò che va prodotto **a penna, senza guardare**, entro il limite di righe della traccia.
+**Perché i due problemi ordinano in modo diverso** *(extra, non da slide)*. In Interval Scheduling la risorsa è una sola e si vogliono accettare più job possibile: conviene liberarla il prima possibile, quindi si guarda chi finisce prima. In Interval Partitioning le lezioni si fanno tutte e si vogliono usare meno aule: si procede in ordine di inizio e si conta quante lezioni devono stare insieme. Il picco, la profondità, è il numero minimo di aule, e il greedy lo raggiunge esattamente.
+## 5. Come si porta all'esame
+Allo scritto questi due problemi escono nell'Es. 2: in 9 tracce su 27, più una volta nell'Es. 1. La forma è quasi sempre la stessa: definizione, poi controesempio a un ordine sbagliato (o l'ordine giusto), poi dimostrazione. Le domande una per una, con le risposte modello, sono nella palestra [[Esercizi 01 - Greedy e Interval Scheduling]].
 
-> [!info] Regola — cosa devi saper produrre a penna
-> 1. **Definizioni** (max 5 righe, schema `Input` / `Soluzione ammissibile` / `Misura`): IS e IP, con la condizione di compatibilità scritta per esteso ($f_i \leq s_j$ oppure $f_j \leq s_i$) — è l'unico punto verificabile della definizione.
-> 2. **Controesempi costruiti sul momento**: per IS i tre ordini sbagliati (earliest start, shortest interval, fewest conflicts); per IP l'ordine per finish time. Sempre con istanza numerica **e** confronto dei due esiti ("greedy 3 job vs ottimo 4").
-> 3. **Dimostrazioni scritte per esteso**: per IS il lemma $f(i_r) \leq f(j_r)$ per induzione più il teorema per assurdo; per IP la doppia disuguaglianza $d \geq \text{depth}$ e $\text{depth} \geq d$.
-> 4. **Pseudocodice + complessità**: EFT-first con il test di compatibilità $s(j) \geq f(j^*)$ in $O(1)$; EST-first con il min-heap delle classi (INSERT / FIND-MIN / INCREASE-KEY). Entrambi $O(n \log n)$, dominati dall'ordinamento.
-> 5. **Depth**: definizione su intervalli aperti e il suo **doppio ruolo** — lower bound per ogni soluzione ammissibile *e* valore esattamente raggiunto dal greedy. È il collegamento che trasforma una definizione in un argomento di ottimalità, ed è quello che le tracce chiedono.
-## Mappa nota ↔ slide
-Riferimenti a `Materiale Didattico/Modulo II/Slide/01_Interval_scheduling_2025.pdf` (50 pagine), per studiare la slide tenendo la nota come riscontro.
+Le risposte qui sotto sono nostre: il professore non pubblica soluzioni, e non sappiamo con certezza cosa premia in correzione. Sono costruite sulle slide.
+### 5.1 Lo schema di ogni risposta
+| Cosa chiede | Righe | Cosa ci va, in quest'ordine |
+|---|---|---|
+| Definizione | 5 | input; soluzione ammissibile, con la compatibilità scritta come formula; misura, dicendo se si massimizza o si minimizza |
+| Ordine giusto | 1-2 | il criterio in una frase |
+| Controesempio | 3-5 | istanza con i numeri; cosa fa il greedy; cosa fa l'ottimo; i due conteggi a confronto. Per IP anche la profondità e la regola di scelta dell'aula |
+| Dimostrazione | 10 | i passi chiave in ordine, una riga ciascuno, e la conclusione |
+| Algoritmo e complessità | 5 | ordine, passata, struttura di supporto, costo di ogni fase, costo totale |
+### 5.2 Due esercizi interi, scritti come sul foglio
+**Interval Scheduling**, Es. 2 della traccia del [[ASD_compito2025_01_21_mod2.pdf|21/01/2025]].
 
-| Sezione della nota | Slide |
-|---|---|
-| Il paradigma Greedy | p. 4 (greedy template) |
-| Tecniche di dimostrazione dell'ottimalità | — *(extra: Kleinberg-Tardos §4.1)* |
-| Interval Scheduling — definizione | pp. 2-3 (p. 3 = definizione formale) |
-| Schemi greedy candidati e controesempi | pp. 4-5 |
-| Algoritmo earliest-finish-time-first | p. 6; implementazione $O(n \log n)$ p. 26 |
-| Esempio di esecuzione | pp. 7-25 (demo passo-passo) |
-| Dimostrazione di ottimalità (IS) | p. 27 (lemma), p. 28 (teorema) |
-| Interval Partitioning — definizione | pp. 30-32 (p. 32 = definizione formale) |
-| Schemi greedy candidati e ordine corretto | pp. 33-34 (controesempi) |
-| Algoritmo earliest-start-time-first | p. 35; implementazione $O(n \log n)$ p. 48 |
-| Esempio di esecuzione | pp. 36-47, 49 |
-| Lower bound: la profondità | p. 49 |
-| Dimostrazione di ottimalità (IP) | p. 50 |
+*A. «Si definisca formalmente IS.» (Max 5 righe)*
+
+Input: $n$ intervalli $I_1, \ldots, I_n$; $I_i$ ha inizio $s_i$ e fine $f_i$.
+Soluzione ammissibile: un sottoinsieme $S$ di intervalli a due a due compatibili, cioè per ogni $I_i, I_j \in S$ vale $f_i \leq s_j$ oppure $f_j \leq s_i$.
+Misura: $|S|$, da massimizzare.
+
+*B. «Si definisca il criterio di ordinamento degli intervalli che porta all'algoritmo greedy corretto.» (Max 2 righe)*
+
+Si considerano gli intervalli in ordine crescente di tempo di fine, e si prende ogni intervallo compatibile con quelli già presi.
+
+*C. «Si dimostri a grandi linee perché l'algoritmo del punto (B) trova sempre una soluzione ottima del problema.» (Max 10 righe)*
+
+Siano $i_1, \ldots, i_k$ gli intervalli del greedy e $j_1, \ldots, j_m$ quelli di una soluzione ottima, in ordine di fine.
+Lemma: per ogni $r \leq k$, $f(i_r) \leq f(j_r)$. Per $r = 1$ vale perché il greedy prende l'intervallo che finisce prima.
+Per $r > 1$: $s(j_r) \geq f(j_{r-1}) \geq f(i_{r-1})$ per ipotesi induttiva, quindi $j_r$ era disponibile per il greedy, che ha preso quello che finisce prima: $f(i_r) \leq f(j_r)$.
+Teorema: se fosse $m > k$, per il lemma $s(j_{k+1}) \geq f(j_k) \geq f(i_k)$, quindi $j_{k+1}$ sarebbe compatibile con tutto il greedy, che l'avrebbe preso. Contraddizione: $m = k$.
+
+**Interval Partitioning**, Es. 2 della traccia del [[ASD_compito2026_09_22_mod2.pdf|22/09/2026]], identico a quello del [[ASD_compito2026_06_30_mod2.pdf|30/06/2026]].
+
+*1. «Si definisca formalmente il problema.» (Max 5 righe)*
+
+Input: $n$ intervalli $I_1, \ldots, I_n$; $I_i$ ha inizio $s_i$ e fine $f_i$.
+Soluzione ammissibile: una partizione degli intervalli in classi $C_1, \ldots, C_d$ tale che gli intervalli di ogni classe siano a due a due compatibili: per $I_i, I_j$ nella stessa classe, $f_i \leq s_j$ oppure $f_j \leq s_i$.
+Misura: il numero di classi $d$, da minimizzare.
+
+*2. «Si mostri che l'algoritmo greedy che ordina gli intervalli per tempo di fine non trova sempre la soluzione ottima.» (Max 5 righe)*
+
+Istanza: $A = [0,4]$, $B = [1,2]$, $C = [3,7]$, $D = [5,6]$; profondità 2, l'ottimo usa 2 classi: $\{B, C\}$ e $\{A, D\}$.
+Ordine per fine: $B, A, D, C$. $B$ apre la classe 1; $A$ si sovrappone a $B$ e apre la classe 2.
+$D$ sta in entrambe; scegliendo la classe che si è liberata prima va nella classe 1.
+$C$ si sovrappone a $D$ nella classe 1 e ad $A$ nella classe 2: apre una terza classe.
+Il greedy usa 3 classi contro le 2 ottime: non è sempre ottimo.
+
+*3. «Si argomenti sulla correttezza dell'algoritmo greedy che ordina gli intervalli per tempo di inizio.» (Max 10 righe)*
+
+Sia $d$ il numero di classi aperte dal greedy e $\text{depth}$ il massimo numero di intervalli aperti che contengono uno stesso punto.
+Il greedy mette un intervallo in una classe solo se è compatibile con quelli già dentro: la soluzione è ammissibile.
+($d \geq \text{depth}$) Nel punto di massima sovrapposizione ci sono $\text{depth}$ intervalli in corso, che devono stare in classi diverse: ogni soluzione, anche quella del greedy, usa almeno $\text{depth}$ classi.
+($\text{depth} \geq d$) Sia $j$ l'intervallo che fa aprire la classe $d$: è incompatibile con un intervallo in ognuna delle altre $d-1$ classi, e ognuno di questi finisce dopo $s_j$.
+Gli intervalli sono ordinati per inizio, quindi ognuno di essi è iniziato non dopo $s_j$.
+Nell'istante $s_j + \epsilon$ sono quindi in corso $d$ intervalli, e $\text{depth} \geq d$.
+Allora $d = \text{depth}$, il minimo possibile: il greedy è ottimo.
+### 5.3 Gli errori che costano punti
+**Nelle definizioni.** Scrivere «non si sovrappongono» senza la formula $f_i \leq s_j$ oppure $f_j \leq s_i$; dimenticare se la misura si massimizza (IS) o si minimizza (IP).
+
+**Nei controesempi.**
+- Descrivere l'idea a parole («un job lungo blocca tutto») senza un'istanza con i numeri: non è un controesempio.
+- Non chiudere con il confronto: quanti job o aule usa il greedy, quanti l'ottimo.
+- In IP con l'ordine per fine, non dire in quale aula va la lezione quando ce n'è più di una libera: con l'altra scelta il greedy trova l'ottimo, e il controesempio cade.
+- Contare come sovrapposti due intervalli che si toccano, come [0, 1] e [1, 3]: possono stare nella stessa aula.
+
+**Sulla profondità.** Usare intervalli chiusi, e contare la profondità sbagliata; confonderla con il numero di conflitti.
+
+**Nelle dimostrazioni.**
+- In IS, dire che il greedy è ottimo «perché sceglie sempre il migliore»: serve il lemma $f(i_r) \leq f(j_r)$, con il caso base.
+- In IP, fare solo $d \geq \text{depth}$: dice solo che nessuno fa meglio della profondità. Quella che prova l'ottimalità del greedy è $\text{depth} \geq d$.
+- Scambiare gli ordini: IS si ordina per **fine**, IP per **inizio**.
+
+**In generale.** Sforare il limite di righe. Prima si scrivono i passi chiave, poi, se resta spazio, i dettagli.
+### 5.4 Dove è uscito
+**Interval Scheduling**
+- [[ASD_compito2022_06_22_mod2.pdf|22/06/2022]]: ordine giusto, controesempio per durata, proprietà chiave (il lemma).
+- [[ASD_compito2023_09_12_mod2.pdf|12/09/2023]]: Es. 1, affermazioni; una cita l'*Exchange Argument*.
+- [[ASD_compito2024_02_19_mod2.pdf|19/02/2024]]: definizione, controesempio per durata, ordine giusto, idea della dimostrazione.
+- [[ASD_compito2025_01_21_mod2.pdf|21/01/2025]]: definizione, ordine giusto, idea della dimostrazione.
+- [[ASD_compito2026_07_20_mod2.pdf|20/07/2026]]: definizione, controesempio per inizio, idea della dimostrazione.
+
+**Interval Partitioning**
+- [[ASD_compito2022_09_28_mod2.pdf|28/09/2022]] e [[ASD_compito2025_02_18_mod2.pdf|18/02/2025]]: definizione, profondità e il suo ruolo.
+- [[ASD_compito2025_09_09_mod2.pdf|09/09/2025]]: definizione, controesempio per fine, descrizione dell'algoritmo e complessità.
+- [[ASD_compito2026_06_30_mod2.pdf|30/06/2026]] e [[ASD_compito2026_09_22_mod2.pdf|22/09/2026]]: definizione, controesempio per fine, correttezza dell'ordine per inizio.

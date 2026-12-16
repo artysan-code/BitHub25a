@@ -106,19 +106,27 @@ L'arco $(x, y)$ che fornisce il minimo è l'arco "arancione" di $y$, cioè il ca
 > L'operazione `decreaseKey` sugli heap richiede un **puntatore diretto** all'elemento nella coda. Si mantiene semplicemente un array di puntatori indicizzato per nodo: durante l'`insert` del nodo $v$ si memorizza il puntatore all'elemento nella coda, così `decreaseKey` è immediatamente localizzabile.
 
 > [!example] Esecuzione su un grafo di esempio
-> Si consideri il grafo orientato con nodi $\{s, A, B, C, D, E\}$ dal corso (slide 37–53):
+> Grafo orientato della slide 14 (p. 47), con sorgente $s = A$ e nodi $\{A, B, C, D, E\}$. Gli archi, con il loro peso, sono:
+> - $A \to B$: $10$; $A \to C$: $3$;
+> - $B \to C$: $1$; $C \to B$: $4$; $B \to D$: $2$;
+> - $C \to D$: $8$; $C \to E$: $2$;
+> - $D \to E$: $7$; $E \to D$: $9$.
 >
-> | Passo | Nodo estratto | $D_{sB}$ | $D_{sA}$ | $D_{sC}$ | $D_{sD}$ | $D_{sE}$ |
-> |---|---|---|---|---|---|---|
-> | Inizio | — | $+\infty$ | $+\infty$ | $+\infty$ | $+\infty$ | $+\infty$ |
-> | 1 | $s$ (dist=0) | $10$ | $1$ | $3$ | $+\infty$ | $+\infty$ |
-> | 2 | $C$ (dist=3) | $7$ | $1$ | — | $+\infty$ | $5$ |
-> | 3 | $A$ (dist=1) | $7$ | — | — | $+\infty$ | $5$ |
-> | 4 | $E$ (dist=5) | $7$ | — | — | $9$ | — |
-> | 5 | $B$ (dist=7) | — | — | — | $9$ | — |
-> | 6 | $D$ (dist=9) | — | — | — | — | — |
+> Ogni cella riporta la stima corrente $D_{sv}$; tra parentesi il padre di $v$ in $T$. I valori coincidono con quelli delle slide 44-53 (B: $10 \to 7$, D: $11 \to 9$, E: $5$).
 >
-> Le distanze finali da $s$ sono: $d(s,A)=1$, $d(s,B)=7$, $d(s,C)=3$, $d(s,D)=9$, $d(s,E)=5$.
+> | Passo | Nodo estratto | $D_{sB}$ | $D_{sC}$ | $D_{sD}$ | $D_{sE}$ |
+> |---|---|---|---|---|---|
+> | Inizio | — | $+\infty$ | $+\infty$ | $+\infty$ | $+\infty$ |
+> | 1 | $A$ (dist $=0$) | $10$ ($A$) | $3$ ($A$) | $+\infty$ | $+\infty$ |
+> | 2 | $C$ (dist $=3$) | $7$ ($C$) | — | $11$ ($C$) | $5$ ($C$) |
+> | 3 | $E$ (dist $=5$) | $7$ ($C$) | — | $11$ ($C$) | — |
+> | 4 | $B$ (dist $=7$) | — | — | $9$ ($B$) | — |
+> | 5 | $D$ (dist $=9$) | — | — | — | — |
+>
+> Al passo 1 si estrae $A$ e si scoprono $B$ e $C$. Al passo 2 si estrae $C$ (la stima più bassa, $3$): la via $A \to C \to B$ costa $3 + 4 = 7 < 10$ e abbassa $B$; $D$ ed $E$ sono scoperti. Al passo 3 $E$ non migliora nessuno ($5 + 9 = 14 > 11$). Al passo 4 si estrae $B$ e la via $A \to C \to B \to D$ costa $7 + 2 = 9 < 11$.
+>
+> Le distanze finali da $s$ sono: $d(s,A)=0$, $d(s,B)=7$, $d(s,C)=3$, $d(s,D)=9$, $d(s,E)=5$; l'albero dei cammini minimi ha gli archi $A \to C$, $C \to B$, $C \to E$, $B \to D$.
+
 ## Correttezza
 La correttezza si basa sul seguente lemma, dimostrato per assurdo.
 
@@ -166,7 +174,7 @@ $$n \cdot O(1) + n \cdot O(\log n) + m \cdot O(1) = O(m + n \log n)$$
 > [!info] Confronto heap binario vs heap di Fibonacci
 > - **Heap binario** — complessità $O(m \log n)$. Semplice da implementare. Conveniente su **grafi sparsi** dove $m = O(n)$: si ottiene $O(n \log n)$, uguale all'heap di Fibonacci.
 > - **[[07 - Code con Priorità e Heap|Heap di Fibonacci]]** — complessità $O(m + n \log n)$. Più complesso da implementare ma **mai peggiore** dell'heap binario, e **strettamente migliore** su grafi densi. Su grafi densi con $m = \Theta(n^2)$: heap binario dà $O(n^2 \log n)$, heap di Fibonacci dà $O(n^2)$.
-> - Per confronto: con un array non ordinato si ottiene $O(n^2)$, che sulle stesse reti dense è **migliore** dell'heap binario ma peggiore dell'heap di Fibonacci.
+> - Per confronto: con un array non ordinato si ottiene $O(n^2)$, che sulle stesse reti dense è **migliore** dell'heap binario e **uguale** a quello di Fibonacci (ma più semplice da implementare). Su grafi sparsi, invece, è peggiore di entrambi.
 
 La scelta pratica dipende dalla densità del grafo:
 - $m \ll n^2$ (grafo sparso) $\Rightarrow$ heap binario o Fibonacci equivalenti; heap binario preferito per semplicità.

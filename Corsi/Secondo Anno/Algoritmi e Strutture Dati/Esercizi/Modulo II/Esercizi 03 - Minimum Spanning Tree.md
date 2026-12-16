@@ -11,7 +11,7 @@ MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, 
 
 > [!info] Come leggere le citazioni delle domande d'esame
 > Ogni callout `[!question]` riporta la posizione esatta nella traccia, perché **cambia il tipo di risposta richiesto**:
-> - **Es. 1.1 n. K «quale è vera»** — la $K$-esima affermazione del blocco a scelta multipla: cinque affermazioni, **una sola vera**. Va individuata, non argomentata (il perché serve a te per scartare in fretta).
+> - **Es. 1.1 n. K «quale è vera»** — la $K$-esima affermazione del blocco a scelta multipla: cinque affermazioni. La traccia chiede «quale è vera», ma **più di una può essere letteralmente vera** (per esempio, il 16/07/2024, sull'Union-Find, ne ha quattro su cinque; altrove la traccia dice «per ognuna»): ogni affermazione va quindi giudicata da sola, non per esclusione. Il verdetto va individuato, non argomentato (il perché serve a te per scartare in fretta).
 > - **Es. 1.2 «motiva in 5 righe»** — la claim singola che segue il blocco: qui il **perché fa parte della risposta**, e senza motivazione il punto non si prende.
 > - **Es. 2.1 / 2.2 / 2.3** — le sotto-domande di teoria: tipicamente definizione formale, enunciato, dimostrazione. Il limite di righe, quando la traccia lo indica, è riportato accanto alla data.
 >
@@ -141,7 +141,7 @@ MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, 
 >
 > **Perché.** A differenza della cut property (che garantisce l'inclusione del minimo di un taglio), non esiste una proprietà simmetrica per il minimo di un ciclo: la cycle property parla solo del **massimo** del ciclo, non del minimo.
 >
-> **Come può essere escluso.** Un arco leggero interno a un ciclo può comunque essere escluso da ogni MST se, per il taglio che separa i suoi estremi, esiste un percorso alternativo esterno al ciclo di costo complessivo ancora minore: è la cut property applicata a *quel* taglio a decidere l'esclusione, non la cycle property.
+> **Come può essere escluso.** Un arco leggero interno a un ciclo può comunque essere escluso da ogni MST se i suoi estremi sono collegati da un altro percorso **in cui ogni arco pesa meno di $e$** (non basta che la somma sia minore): allora $e$ è l'arco più pesante del ciclo formato da $e$ e da quel percorso, e per la cycle property non sta in alcun MST se è l'unico massimo. Esempio: $C$ è il ciclo $u\,v\,p\,q$ con $uv=1$ e $vp=pq=qu=5$, e c'è un nodo $x$ con $ux=vx=0{,}5$. In $C$ l'arco più leggero è $uv$, ma nel ciclo $u\,x\,v$ è l'unico massimo: nessun MST lo contiene (l'MST costa $0{,}5+0{,}5+5+5=11$).
 >
 > Le due proprietà non sono simmetriche: la cut property vincola i minimi dei tagli, la cycle property vincola i massimi dei cicli; non esiste un analogo che vincoli i minimi dei cicli.
 ### Peso di un arco fuori da $T$ rispetto agli archi di $T$
@@ -167,7 +167,7 @@ MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, 
 > [!info]- Risposta modello
 > Vera.
 >
-> **Perché.** È (nella sostanza) la contronominale della cycle property applicata a $T$: se $T$ non è minimo, esiste un arco $e \in T$ scambiabile con un arco $f \notin T$ per ottenere un albero di costo minore o uguale. Aggiungendo $f$ a $T$ si crea un ciclo, e $e$ ne deve essere l'arco di peso **massimo** — altrimenti lo scambio $T \cup \{f\} \setminus \{e\}$ non ridurrebbe (o pareggerebbe) il costo.
+> **Perché.** È la contronominale del criterio di ottimalità che discende dalla cycle property: se ogni $f \notin T$ fosse un arco di peso massimo del proprio ciclo fondamentale, $T$ sarebbe un MST. Quindi, se $T$ non è un MST, esiste un $f \notin T$ che **non** è il più pesante del ciclo che forma con $T$. In quel ciclo l'unico arco fuori da $T$ è proprio $f$, perciò un arco di peso massimo del ciclo sta in $T$: è l'$e$ cercato, e lo scambio $T \cup \{f\} \setminus \{e\}$ abbassa il costo.
 >
 > È lo stesso argomento di scambio alla base della dimostrazione di ottimalità di Kruskal e Prim: ogni volta che un albero non è ottimo, esiste una coppia $(e, f)$ di questo tipo che permette di migliorarlo.
 ### Massimo di un ciclo vs massimo di tutti i cicli
@@ -189,7 +189,7 @@ MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, 
 >
 > **Controesempio.** Se $e$ è un **ponte** (bridge) di $G$ — cioè la sua rimozione disconnette il grafo — allora $e$ non appartiene ad alcun ciclo di $G$, quindi non può essere l'arco più leggero di nessun ciclo, pur essendo necessariamente parte di ogni spanning tree, MST incluso.
 >
-> L'affermazione varrebbe se si aggiungesse l'ipotesi che $e$ appartenga ad almeno un ciclo: in quel caso $e$ è comunque il più leggero solo del ciclo fondamentale indotto da un particolare $T$, non necessariamente di ogni ciclo che lo contiene (cfr. domanda precedente).
+> Anche aggiungere l'ipotesi che $e$ appartenga a un ciclo non basta. Nel triangolo con pesi $1,2,3$ l'MST è $\{1,2\}$: l'arco $e$ di peso $2$ sta nell'unico ciclo del grafo, ma lì l'arco più leggero è quello di peso $1$. La cut property dice un'altra cosa: $e \in T$ è il minimo del **taglio** indotto da $T \setminus \{e\}$, non il minimo di un ciclo.
 ### Cut property e archi non minimi
 > [!question] Domanda d'esame — Cut property e archi non minimi
 > **D:** Enuncia la cut property e spiega come si usa per mostrare che un albero ricoprente $T$ non è minimo. *(traccia 13/06/2024 · Es. 1.2 · «max 5 righe»)*
@@ -367,7 +367,7 @@ MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, 
 >
 > **Perché.** In generale i due problemi ottimizzano criteri diversi ([[10 - Cammini Minimi e Dijkstra#Il problema SSSP e l'albero dei cammini minimi|SSSP e albero dei cammini minimi]]) — costo totale dell'albero per Prim, distanza dalla sorgente per l'albero dei cammini minimi — e producono alberi diversi.
 >
-> **Controesempio (concettuale).** Un nodo lontano da $s$ ma raggiungibile con un arco di attacco molto economico viene incluso presto da Prim, anche se il suo cammino minimo dalla sorgente lungo l'albero di Prim è più lungo del cammino minimo reale: Prim minimizza il costo del singolo arco di attacco, non la distanza cumulativa.
+> **Controesempio.** Nodi $s,a,b$ con $sa=2$, $sb=2{,}5$, $ab=1$. Prim da $s$ prende prima $sa$ (peso $2$), poi tra $sb=2{,}5$ e $ab=1$ sceglie $ab$: l'albero è $\{sa, ab\}$, di costo $3$, e in esso $d(s,b)=2+1=3$. Ma in $G$ la distanza è $d(s,b)=2{,}5$ (arco diretto), quindi l'albero di Prim non è un albero dei cammini minimi; quello dei cammini minimi è $\{sa, sb\}$, di costo $4{,}5$. Prim minimizza il peso del singolo arco di attacco, non la distanza cumulativa.
 ### Pesi tutti uguali: SPT e MST
 > [!question] Domanda d'esame — Pesi tutti uguali: SPT e MST
 > **D:** *(Vero o Falso)* «Se tutti i pesi di G sono uguali, allora ogni albero dei cammini minimi di G rispetto a una qualsiasi sorgente s è anche un MST di G.» *(traccia 18/07/2025 · Es. 1.1 n. 3 · «quale è vera»)*

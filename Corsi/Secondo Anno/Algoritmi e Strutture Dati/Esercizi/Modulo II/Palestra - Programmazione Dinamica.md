@@ -11,7 +11,7 @@ nota:
 ---
 # Palestra — Programmazione Dinamica
 Tutto l'allenamento della DP in un posto solo: **su cosa esercitarsi**. La teoria e la procedura — i cinque passi, come si scrive ciascuna forma, il repertorio dei problemi noti — stanno in [[Formulario Modulo II#Programmazione Dinamica]] e qui non si ripetono.
-Dentro ci sono quattro cose: il **riconoscimento** (da una traccia mai vista alla forma della tabella, ricavato dall'audit delle 24 tracce), le **otto tracce d'esame** su cui allenarsi con indizio e soluzione richiudibili, le **cinque tracce risolte** per intero, e le **domande di teoria** realmente uscite ai compiti.
+Dentro ci sono quattro cose: il **riconoscimento** (da una traccia mai vista alla forma della tabella, ricavato dall'audit delle 24 tracce), le **otto tracce d'esame** su cui allenarsi con indizio e soluzione richiudibili, **altre sette tracce** con la sola soluzione richiudibile, le **cinque tracce risolte** per intero, e le **domande di teoria** realmente uscite ai compiti.
 
 > [!info] Otto famiglie qui, sei forme nel Formulario — è la stessa cosa
 > Questo file classifica le tracce in **otto famiglie** `F1`-`F8`, perché serve a dire *quale traccia somiglia a quale*. Il Formulario le raggruppa in **sei forme**, perché lì serve a dire *come si scrive la pagina*. La corrispondenza è questa, e non c'è nessun contenuto in più o in meno da una parte o dall'altra:
@@ -35,7 +35,7 @@ Sono state lette integralmente le **24 tracce** del Modulo II presenti in `Mater
 - **1** è in formato Gualà ma a **due soli esercizi**, senza Es. 3: 19/02/2024 (Gualà & Clementi).
 - **17** hanno l'Esercizio 3 nella forma canonica «progettate un algoritmo di programmazione dinamica che…». Sono il corpus di questo catalogo.
 
-Di queste 17, **12 hanno già uno svolgimento completo** scritto nella cartella `Esercizio 3 - Programmazione Dinamica/` (attualmente non nel working tree: sta nel commit `181c327`, recuperabile con `git show`). Le **5 restanti** — 22/06/2022, 18/07/2022, 28/09/2022, 20/07/2026, 08/09/2026 — sono risolte in fondo a questo file.
+Di queste 17, **10 sono svolte nelle sezioni più in basso**: le otto della sezione «Progettazione — Esercizio 3» e quelle della sezione «Le cinque tracce senza svolgimento» (22/06/2022, 18/07/2022, 28/09/2022, 20/07/2026, 08/09/2026; tre di queste, 28/09/2022, 20/07/2026 e 08/09/2026, compaiono anche in Progettazione). Le **7 restanti** (13/06/2024, 16/07/2024, 09/09/2024, 24/09/2024, 21/01/2025, 18/02/2025, 26/06/2025) sono svolte nella sezione «Altre sette tracce svolte»: così **tutte e 17** le tracce originali hanno uno svolgimento. Due tracce più recenti, 16/02/2026 e 22/09/2026, hanno un Es. 3 nella stessa forma e sono nell'indice come «da svolgere»; le statistiche qui sopra e sotto contano le 17 originali.
 ## La consegna — cosa è invariante e cosa no
 Su 17 tracce con Es. 3:
 
@@ -224,29 +224,31 @@ Le famiglie dicono *che forma ha la tabella*. I twist dicono *cosa è stato camb
 > [!warning] Il twist non cambia solo la ricorrenza, cambia dove si legge la risposta
 > Aggiungere una dimensione sposta quasi sempre la risposta da «l'ultima cella» a un $\min$/$\max$ finale: su $b$ se il budget è «esattamente», su $s$ se lo stato finale può essere inammissibile, su $i$ se il sottoproblema è vincolato a terminare in $i$. Rileggere il passo 1 prima di scrivere la risposta è l'ultimo controllo che conviene fare sempre.
 ## Indice completo — traccia per traccia
-Le 17 tracce in ordine cronologico. La colonna «svolto» rimanda al file in `Esercizio 3 - Programmazione Dinamica/` (commit `181c327`); «§» rimanda alla sezione finale di questo file.
+Le 17 tracce in ordine cronologico, più due recenti ancora da svolgere. La colonna «Svolto» dice dove sta la soluzione **in questo file**: «Prog.» è la sezione «Progettazione — Esercizio 3», «Altre» la sezione «Altre sette tracce svolte», «§» la sezione «Le cinque tracce senza svolgimento»; «da svolgere» vuol dire che non esiste alcuna soluzione scritta.
 
 | Data | Problema | Famiglia | Innesto | Tabella | Costo | Ob. | Svolto |
 |---|---|---|---|---|---|---|---|
 | 22/06/2022 | Pila di monete (PrimaDiTre / SecondaDiDue) | F1 | T2 | $\text{OPT}(i)$ suffisso | $\Theta(n)$ | max | § |
 | 18/07/2022 | Noleggio furgoni rosso e giallo | F1 copertura | T2 | $\text{OPT}(i)$ suffisso | $\Theta(n)$ | min | § |
-| 28/09/2022 | Comizi elettorali con budget $B$ | F4 su base F1 | T1 | $\text{OPT}(j,b)$ | $O(n\min(B,n))$ | max | § |
-| 13/06/2024 | Pizza a gusti misti | F6 | T7 | $\text{OPT}(l,r)$ | $\Theta(n^2)$ | max | `01` |
-| 16/07/2024 | Scavatore e batteria | F4 su base F1 | T1 | $\text{OPT}(i,b)$ suffisso | $\Theta(n\Delta)$ *pseudo-pol.* | max | `02` |
-| 09/09/2024 | Due pile di fiches | F7 | T7 | $\text{OPT}(i,j)$ | $\Theta(nm)$ | max | `03` |
-| 24/09/2024 | Sessione d'esami (bonus: pillola) | F3 | T4 | $\text{OPT}(j)$ / $\text{OPT}(j,t)$ | $\Theta(n)$ | max | `04` |
-| 21/01/2025 | Operatori $+,\times,\pm$ e target $N$ | F4 booleano | T1 T6 | $\text{OPT}(i,v)$ | $\Theta(nM)$ *pseudo-pol.* | bool | `05` |
-| 18/02/2025 | Vincita con pause obbligate | F1 | T2 | $\text{OPT}(j)$ | $\Theta(n)$ | max | `06` |
-| 26/06/2025 | BurgerGata e coupon | F2 | T3 | $\text{OPT}(j)$ vincolato | $O(n^2)$ | max | `07` |
-| 18/07/2025 | Tube Invaders | F2 | T3 | $\text{OPT}(i)$ vincolato | $O(n^2)$ | max | `08` |
-| 09/09/2025 | Job su due macchine | F4 contatore | T5 | $\text{OPT}(i,k)$ | $\Theta(n^2)$ | min | `09` |
-| 23/09/2025 | Colorazione case con budget di rosso | F5 | T1 T4 | $\text{OPT}(i,c,b)$ | $\Theta(n\min(k,n))$ | min | `10` |
-| 02/02/2026 | La linea della metro D | F8 | — | $\text{OPT}(i,j)$ | $\Theta(nm)$ | min | `11` |
-| 30/06/2026 | Minimum dominating set with discounts | F5 | T4 | $\text{OPT}(i,s)$, $\lvert S\rvert=5$ | $\Theta(n)$ | min | `12` |
-| 20/07/2026 | Canguro | F8 | T1 | $\text{OPT}(i,j,s)$ | $\Theta(nmk)$ | max | § |
-| 08/09/2026 | Almost monochromatic LIS | F2 | T1 | $\text{OPT}(i,t)$ | $O(n^2k)$ | max | § |
+| 28/09/2022 | Comizi elettorali con budget $B$ | F4 su base F1 | T1 | $\text{OPT}(j,b)$ | $O(n\min(B,n))$ | max | §, Prog. |
+| 13/06/2024 | Pizza a gusti misti | F6 | T7 | $\text{OPT}(l,r)$ | $\Theta(n^2)$ | max | Altre |
+| 16/07/2024 | Scavatore e batteria | F4 su base F1 | T1 | $\text{OPT}(i,b)$ suffisso | $\Theta(n\Delta)$ *pseudo-pol.* | max | Altre |
+| 09/09/2024 | Due pile di fiches | F7 | T7 | $\text{OPT}(i,j)$ | $\Theta(nm)$ | max | Altre |
+| 24/09/2024 | Sessione d'esami (bonus: pillola) | F3 | T4 | $\text{OPT}(j)$ / $\text{OPT}(j,t)$ | $\Theta(n)$ | max | Altre |
+| 21/01/2025 | Operatori $+,\times,\pm$ e target $N$ | F4 booleano | T1 T6 | $\text{OPT}(i,v)$ | $\Theta(nM)$ *pseudo-pol.* | bool | Altre |
+| 18/02/2025 | Vincita con pause obbligate | F1 | T2 | $\text{OPT}(j)$ | $\Theta(n)$ | max | Altre |
+| 26/06/2025 | BurgerGata e coupon | F2 | T3 | $\text{OPT}(j)$ vincolato | $O(n^2)$ | max | Altre |
+| 18/07/2025 | Tube Invaders | F2 | T3 | $\text{OPT}(i)$ vincolato | $O(n^2)$ | max | Prog. |
+| 09/09/2025 | Job su due macchine | F4 contatore | T5 | $\text{OPT}(i,k)$ | $\Theta(n^2)$ | min | Prog. |
+| 23/09/2025 | Colorazione case con budget di rosso | F5 | T1 T4 | $\text{OPT}(i,c,b)$ | $\Theta(n\min(k,n))$ | min | Prog. |
+| 02/02/2026 | La linea della metro D | F8 | — | $\text{OPT}(i,j)$ | $\Theta(nm)$ | min | Prog. |
+| 16/02/2026 | Porcospini colorati (cambio colore con penale $\alpha$) | — | — | — | — | max | da svolgere |
+| 30/06/2026 | Minimum dominating set with discounts | F5 | T4 | $\text{OPT}(i,s)$, $\lvert S\rvert=5$ | $\Theta(n)$ | min | Prog. |
+| 20/07/2026 | Canguro | F8 | T1 | $\text{OPT}(i,j,s)$ | $\Theta(nmk)$ | max | §, Prog. |
+| 08/09/2026 | Almost monochromatic LIS | F2 | T1 | $\text{OPT}(i,t)$ | $O(n^2k)$ | max | §, Prog. |
+| 22/09/2026 | La dura vita dello studente lavoratore (promosso e affitto pagato) | — | — | — | — | bool | da svolgere |
 ## Progettazione — Esercizio 3
-Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/09/2022 — non è in ordine di data: sta in testa perché è il più semplice e la traccia stessa offre un sottocaso con punteggio parziale. Gli altri sette seguono in ordine di data decrescente.
+Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/09/2022 — non è in ordine di data: sta in testa perché è il più semplice e la traccia stessa offre un sottocaso con punteggio parziale. Gli altri sette seguono in ordine di data decrescente, tranne la linea della metro D (02/02/2026), che chiude.
 ### Comizi elettorali con budget
 > [!question] Domanda d'esame — Comizi elettorali
 > **D:** «State preparando la campagna elettorale in vista delle elezioni e volete pianificare dei comizi per aumentare la vostra chance di vincere. Davanti a voi avete $n$ giorni ma gli esperti dicono che non tutti i giorni garantiscono la stessa visibilità. In particolare, sapete che fare un comizio il giorno $i$ vi farà guadagnare $v_i$ voti. Regole di fairness impongono che **non potete fare comizi per due giorni consecutivi**. Inoltre, i soldi a vostra disposizione per organizzare gli eventi sono limitati e **il numero di comizi deve essere al più $B$**. Progettate un algoritmo di programmazione dinamica che calcoli il numero massimo di voti che potete guadagnare.
@@ -479,7 +481,7 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 >
 > Lettura finale: $30+0=30$, $21+2=23$, $16+3=\mathbf{19}$, $15+20=35$. Risposta **19**, con i job 1 e 2 sulla macchina $B$.
 > **Qui si vede perché la trappola è cattiva**: $\text{OPT}[3][3] = 15$ è la cella **più piccola** dell'ultima riga, ma una volta aggiunto $c_3 = 20$ diventa l'assegnazione **peggiore di tutte**. Chi legge $\text{OPT}[n][n]$, o il minimo nudo della riga senza sommare $c_h$, sbaglia di 16 su 19.
-> E non si può scandire $h$ fermandosi al primo peggioramento: la parte variabile è non crescente in $h$, il costo fisso è non decrescente, ma **nessuna delle due è convessa**, quindi il totale non è monotono né unimodale. Vanno provati tutti gli $n+1$ valori.
+> E non si può scandire $h$ fermandosi al primo peggioramento: la parte variabile $\text{OPT}[n][h]$ è non crescente (e anzi convessa, perché i risparmi si prendono in ordine decrescente), il costo fisso $c_h$ è non decrescente ma **arbitrario**, non necessariamente convesso: la somma non è monotona né unimodale. Con i risparmi $[9,5,1]$ dell'esempio e $c=(0,10,10,10)$ i totali sono $30,31,26,25$, che salgono e poi scendono. Vanno provati tutti gli $n+1$ valori.
 >
 > **Controllo indipendente.** Siccome $b_i \le a_i$ sempre, per un $h$ fissato conviene mettere su $B$ gli $h$ job con **risparmio $a_i - b_i$ più grande**: quindi $\text{OPT}[n][h] = \sum_i a_i - (\text{somma degli } h \text{ risparmi maggiori})$. Sull'istanza sopra: $\sum a = 30$ e gli scarti sono $[9,5,1]$, da cui $30 - \{0, 9, 14, 15\} = \{30, 21, 16, 15\}$, che è esattamente l'ultima riga ✓.
 > Attenzione però: questa scorciatoia risolve il problema in $O(n\log n)$, ma è un **greedy**, e la traccia chiede programmazione dinamica. Usala per verificarti, e semmai citala in due righe alla fine — non al posto della DP.
@@ -566,8 +568,191 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **Perturbazione che esibisce la trappola.** Metti una bifora anche in $(2,3)$: allora $\text{OPT}[2][3] = 11 + \min\{12,\,5\} = 16$, mentre $\text{OPT}[1][3]$ resta 12. La risposta diventa **12, in riga 1**, e chi avesse letto $\text{OPT}[n][m]$ risponderebbe 16. Tienitelo in tasca: è la stessa trappola della LIS in un'altra veste.
 >
 > **Nota sulla lettura della traccia.** Ho assunto che $(1,1)$ sia la posizione di partenza e quindi non vada liberata. Se invece la si considerasse da scavare, basta porre $\text{OPT}[1][1] = \text{cost}(1,1)$: cambia solo il caso base, non il resto.
+## Altre sette tracce svolte
+Sette item, tutti **Esercizio 3** di tracce reali, in ordine di data: dal 13/06/2024 al 26/06/2025. Stessa forma della sezione precedente: la domanda con la traccia, poi una sola soluzione richiudibile. Prova a scrivere i cinque passi prima di aprirla.
+### Pizza a gusti misti
+> [!question] Domanda d'esame — Pizza a gusti misti
+> **D:** «I tuoi amici Alice e Bob ti hanno invitato a cena a casa loro e avete ordinato una teglia di pizza con gusti misti. La pizza arriva in un cartone rettangolare che contiene $n$ pezzi di pizza già tagliati allineati in una lunga striscia. Non tutti i gusti ti piacciono allo stesso modo. Se mangi il pezzo $i$-esimo (immagina i pezzi numerati da sinistra a destra) godi $g_i$. Ora, quando prendi un pezzo di pizza, per questioni di praticità, puoi scegliere solo uno dei due pezzi esterni (quelli interni si porterebbero via troppa mozzarella dai pezzi adiacenti e i tuoi amici non sarebbero contenti). Tu sei ospite e sei invitato per primo a scegliere il primo pezzo da mangiare. Una volta scelto il pezzo, Alice e Bob si mangeranno i due più esterni fra quelli che restano, e poi toccherà ancora te scegliere. Se per esempio tu decidi di mangiare il pezzo numero 1 (quello più a sinistra), Alice e Bob mangeranno il numero 2 e il numero $n$. Mentre se scegli il pezzo più a destra, loro mangeranno il numero 1 e il numero $n-1$. E così via.
+> Progetta un algoritmo di programmazione dinamica che calcola il massimo godimento ottenibile, dove il godimento che ottieni da un sottoinsieme di pezzi $S \subseteq \{1,2,\ldots,n\}$ è definito come $g(S)=\sum_{i\in S} g_i$. Si discuta la complessità temporale dell'algoritmo proposto.» *(traccia 13/06/2024 · Es. 3 · 11 punti)*
+
+> [!info]- Soluzione
+> **1 · Sottoproblema.** $\text{OPT}(l,r)$ = il massimo godimento ottenibile quando sul tavolo restano i pezzi $l,\ldots,r$ ed è il tuo turno. Servono **due** indici perché un turno completo toglie pezzi da entrambi i lati: se mangi il pezzo $1$ e loro mangiano $2$ e $n$, resta $[3,\,n-1]$.
+>
+> **2 · Ricorrenza.** Hai solo due mosse (i due pezzi esterni) e Alice e Bob non scelgono: mangiano sempre gli estremi. Quindi **nessun $\min$**, solo $\max$ sulle tue due scelte.
+> - mangi $l$: incassi $g_l$; resta $[l+1,r]$; loro tolgono $l+1$ e $r$; tocca a te su $[l+2,\,r-1]$;
+> - mangi $r$: incassi $g_r$; resta $[l,r-1]$; loro tolgono $l$ e $r-1$; tocca a te su $[l+1,\,r-2]$.
+> $$\text{OPT}(l,r)=\max\{\,g_l+\text{OPT}(l+2,r-1),\ \ g_r+\text{OPT}(l+1,r-2)\,\}$$
+>
+> **3 · Casi base.** $\text{OPT}(l,r)=0$ per ogni $l>r$ (nessun pezzo). Va scritto con la **disuguaglianza**, non con $l=r+1$: la ricorrenza produce anche $l=r+2$ e $l=r+3$. Da qui escono da soli $\text{OPT}(l,l)=g_l$ e $\text{OPT}(l,l+1)=\max\{g_l,g_{l+1}\}$.
+>
+> **4 · Ordine e risposta.** Per lunghezza crescente $d=r-l$ da $0$ a $n-1$, per ogni $d$ tutti gli $l$ (con $r=l+d$): le due celle lette hanno lunghezza minore di $d$. Risposta: $\text{OPT}(1,n)$.
+>
+> **5 · Complessità.** $\Theta(n^2)$ celle, $O(1)$ ciascuna: **$\Theta(n^2)$ tempo e spazio**. Polinomiale, non pseudo-polinomiale: i valori $g_i$ compaiono solo come addendi.
+>
+> **Esempio.** $g=[3,9,1,2]$. Prendere l'estremo più grande ($3$) lascia a loro il $9$ e dà $3+1=4$. Prendere il $2$ (pezzo $4$) fa mangiare a loro $1$ e $3$ e ti lascia il $9$: $2+9=11$. La ricorrenza dà $\max\{3+\text{OPT}(3,3),\ 2+\text{OPT}(2,2)\}=\max\{4,11\}=11$.
+>
+> **La trappola.** Scrivere $\min$ per analogia col gioco a due giocatori che si alternano: qui l'avversario non ottimizza nulla e conta solo ciò che mangi tu. Seconda trappola: traslare male gli indici (a sinistra $l$ avanza di $2$ e $r$ arretra di $1$; a destra il contrario).
+
+### Scavatore e batteria
+> [!question] Domanda d'esame — Scavatore e batteria
+> **D:** «Controlli uno scavatore robotico utilizzato per estrarre oro da una miniera. La miniera è divisa in $n$ tratte disposte linearmente. Conosci la quantità di oro che è seppellita sotto ogni tratta. In particolare, sai che se scavi nella tratta $i$ troverai $v_i$ unità di oro. Lo scavatore ha una batteria di $\Delta$ unità, e inizialmente è posizionato sulla tratta $1$ con la batteria completamente carica. I controlli dello scavatore ti permettono di eseguire le seguenti manovre:
+> - **muovere** lo scavatore in avanti di una o due posizioni: se lo scavatore si trova nella tratta $i$ puoi spostarlo nella tratta $i+1$ o $i+2$. Questa manovra consuma $s$ unità di batteria (indipendentemente se ti muovi di $1$ o di $2$);
+> - **scavare**: se lo scavatore è sulla tratta $i$ questa manovra ti permette di estrarre le $v_i$ unità di oro sotto la tratta. L'energia consumata dalla manovra è di $t$ unità di batteria. Si assuma $t>s$.
+>
+> Progettare un algoritmo di programmazione dinamica che calcoli il massimo numero di unità di oro estraibili dalla miniera. Si discuta la complessità temporale dell'algoritmo proposto.» *(traccia 16/07/2024 · Es. 3 · 11 punti)*
+
+> [!info]- Soluzione
+> **1 · Sottoproblema.** $\text{OPT}(i,b)$ = il massimo oro estraibile proseguendo dalla tratta $i$ in poi, con batteria residua $b$, **prima** di aver scavato in $i$. Il secondo indice serve perché la posizione non dice quanta batteria è stata consumata arrivandoci. Lo scavatore va solo avanti, quindi il sottoproblema è un **suffisso**. Non serve l'indice «ho già scavato qui»: si assume che l'oro di una tratta si estragga una volta sola (la traccia non lo scrive) e ogni spostamento lascia la tratta per sempre.
+>
+> **2 · Ricorrenza.** Dalla tratta $i$ si combina «scavo sì/no» con «poi mi fermo / mi sposto di $1$ / mi sposto di $2$». Il salto di $2$ costa $s$, non $2s$.
+> $$\text{OPT}(i,b)=\max\begin{cases}0 \\ \text{OPT}(i+1,b-s),\ \ \text{OPT}(i+2,b-s) & b\ge s\\ v_i & b\ge t\\ v_i+\text{OPT}(i+1,b-t-s),\ \ v_i+\text{OPT}(i+2,b-t-s) & b\ge t+s\end{cases}$$
+>
+> **3 · Casi base.** $\text{OPT}(n+1,b)=\text{OPT}(n+2,b)=0$ per ogni $b$: due sentinelle, perché da $n$ un salto di $2$ arriva a $n+2$. Il neutro è $0$ (fermarsi subito è sempre lecito), non $+\infty$.
+>
+> **4 · Ordine e risposta.** Per $i$ **decrescente** da $n$ a $1$ (ogni cella legge $i+1$ e $i+2$), per ogni $i$ tutti i $b$ da $0$ a $\Delta$. Risposta: $\text{OPT}(1,\Delta)$.
+>
+> **5 · Complessità.** $(n+2)(\Delta+1)$ celle, al più sei termini ciascuna: **$\Theta(n\Delta)$ tempo**, spazio riducibile a $O(\Delta)$ con tre righe. **Pseudo-polinomiale**: $\Delta$ compare come valore, non come numero di bit.
+>
+> **Esempio.** $n=4$, $v=(3,10,2,8)$, $s=1$, $t=3$, $\Delta=6$. $\text{OPT}(4,\cdot)=8$ da $b\ge3$; $\text{OPT}(3,b)=2,8,8,8$ per $b=3,\ldots,6$; $\text{OPT}(2,b)=10$ da $b\ge3$; $\text{OPT}(1,3)=3$ e $\text{OPT}(1,b)=10$ per $b\ge4$. Risposta $\text{OPT}(1,6)=10$: un passo ($1$) e uno scavo ($3$) sulla tratta $2$, costo $4\le 6$.
+>
+> **La trappola.** Dimenticare il ramo «scavo e mi fermo» (serve quando $t\le b<t+s$) o scrivere $2s$ per il salto lungo. Riempire per $i$ crescente per analogia col Knapsack: qui il sottoproblema è a suffisso.
+
+### Due pile di fiches
+> [!question] Domanda d'esame — Due pile di fiches
+> **D:** «Un casinò di Las Vegas ha ideato il seguente gioco promozionale per attrarre nuovi giocatori. All'ingresso del casinò ci sono due grosse pile di fiches, etichettate $A$ e $B$. La pila $A$ contiene $n$ fiches ed il valore della generica $i$-esima fiche dal fondo di $A$ è $a_i>0$. La pila $B$ contiene $m$ fiches ed il valore della generica $i$-esima fiche dal fondo di $B$ è $b_i>0$. Il gioco funziona come segue: il giocatore effettua una sequenza di mosse, dove ogni mossa consiste nel selezionare una delle pile tra $A$ e $B$ ed eseguire entrambe le seguenti azioni:
+> - rimuovere e tenere per sé la fiche in cima alla pila selezionata;
+> - rimuovere e scartare due fiches dalla cima della pila non selezionata.
+>
+> Il gioco continua fino al momento in cui non esistono più mosse ammissibili (cioè fino a quando almeno una delle due pile diventa vuota, o entrambe le pile hanno esattamente una fiche). Progettate un algoritmo di programmazione dinamica che prende in input $m$, $n$, ed i valori di tutte le fiches nelle pile $A$ e $B$ e restituisce il massimo valore complessivo delle fiches che un giocatore riesce a tenere per sé. Si discuta la complessità temporale dell'algoritmo proposto.» *(traccia 09/09/2024 · Es. 3 · 11 punti)*
+
+> [!info]- Soluzione
+> **1 · Sottoproblema.** $\text{OPT}(i,j)$ = il massimo valore che puoi ancora tenere quando in $A$ restano $i$ fiches (cima $a_i$) e in $B$ ne restano $j$ (cima $b_j$). Servono due indici: ogni mossa tocca **entrambe** le pile, e quante fiches restano in una dipende da quante mosse hai fatto sull'altra.
+>
+> **2 · Ricorrenza.** Due mosse, ciascuna ammissibile solo se la pila scartata ha almeno due fiches.
+> - selezioni $A$ (se $i\ge1$, $j\ge2$): tieni $a_i$, $A$ passa a $i-1$, $B$ a $j-2$;
+> - selezioni $B$ (se $j\ge1$, $i\ge2$): tieni $b_j$, $B$ passa a $j-1$, $A$ a $i-2$;
+> - se nessuna è ammissibile, il gioco è finito: $0$.
+> $$\text{OPT}(i,j)=\max\begin{cases}a_i+\text{OPT}(i-1,j-2) & i\ge1,\ j\ge2\\ b_j+\text{OPT}(i-2,j-1) & j\ge1,\ i\ge2\\ 0\end{cases}$$
+>
+> **3 · Casi base.** $\text{OPT}(0,j)=0$ e $\text{OPT}(i,0)=0$: con una pila vuota non c'è alcuna mossa. Lo stato «entrambe a una fiche» non è un caso a parte: dà $0$ perché nessun ramo è ammissibile.
+>
+> **4 · Ordine e risposta.** Per $i$ crescente da $0$ a $n$ (le dipendenze stanno nelle righe $i-1$ e $i-2$), per ogni $i$ tutti i $j$. Risposta: $\text{OPT}(n,m)$.
+>
+> **5 · Complessità.** $(n+1)(m+1)$ celle, $O(1)$ ciascuna: **$\Theta(nm)$ tempo e spazio**, $O(m)$ spazio con tre righe. Polinomiale: $n$ e $m$ sono conteggi di fiches.
+>
+> **Esempio.** $A=(1,1,1)$, $B=(9,1,1)$. Selezionare $B$ per prima dà $1+1=2$. Selezionare $A$ per prima scarta $b_3,b_2$ e lascia $b_1=9$ in cima a $B$: $1+9=10$. Ricorrenza: $\text{OPT}(3,3)=\max\{1+\text{OPT}(2,1),\ 1+\text{OPT}(1,2)\}=\max\{1+9,\ 1+1\}=10$.
+>
+> **La trappola.** Scambiare le pile: il valore tenuto ($a_i$ o $b_j$) appartiene alla pila che scende di $1$, non a quella che scende di $2$. E ricordare che «$i$-esima dal fondo» significa che con $i$ fiches residue la cima è $a_i$.
+
+### Scheduling esami e pillola
+> [!question] Domanda d'esame — Scheduling esami e pillola
+> **D:** «La sessione di esami comincerà domani. Ci sono $n$ giorni davanti a te e ogni giorno c'è un esame e tu ancora non hai cominciato a studiare. Ma hai intenzione di rimetterti in riga. Meglio tardi che mai, del resto, no?
+> Gli esami non sono tutti uguali. Per ogni $i$, sai che l'esame che si tiene il giorno $i$ è relativo ad un insegnamento da $c_i$ crediti e sai che per prepararlo ti occorreranno almeno $g_i$ giorni di studio consecutivi. Hai le tue modalità. Sai concentrarti su un solo esame alla volta: studi per un esame, lo sostieni e solo dal giorno dopo averlo sostenuto cominci a pensare e a studiare per il prossimo esame (il giorno in cui fai un esame esci con il tuo miglior amico Walter Bianchi per festeggiare).
+> Progetta un algoritmo di programmazione dinamica che ti suggerisca il massimo numero di crediti che puoi acquisire in questa sessione.
+> *Bonus (per il punteggio pieno):* da quando hai saputo che il matematico Paul Erdős faceva ampiamente uso di anfetamine per essere scientificamente più produttivo, ti sei procurato dal tuo amico Walter una pillolina che, ti ha assicurato, può essenzialmente dimezzare i giorni di studio necessari per superare un esame. In particolare, se prendi la pillola con lo scopo di preparare l'esame del giorno $i$, il numero di giorni necessari per preparare l'esame diventa $\lceil g_i/2\rceil$. Hai una sola pillola e quindi puoi usare questo trucco una sola volta. Sai progettare un algoritmo in grado di calcolare il numero di crediti massimi ottenibili nella sessione anche in questo caso?» *(traccia 24/09/2024 · Es. 3 · 11 punti)*
+
+> [!info]- Soluzione
+> **Lettura.** Sostenere l'esame $j$ occupa i giorni $j-g_j,\ldots,j$ (studio più esame): due esami scelti sono compatibili se i blocchi non si sovrappongono. L'esame $j$ è prendibile solo se lo studio può cominciare dal giorno $1$ in poi, cioè $g_j\le j-1$.
+>
+> **Parte base.**
+> **1 · Sottoproblema.** $\text{OPT}(j)$ = i massimi crediti ottenibili usando solo i giorni $1,\ldots,j$. L'indice è un giorno di calendario, non un conteggio di esami.
+>
+> **2 · Ricorrenza.** Il giorno $j$ è l'esame di quel giorno: o non lo sostieni, o lo sostieni e i giorni liberi restano $1,\ldots,j-g_j-1$.
+> $$\text{OPT}(j)=\begin{cases}\text{OPT}(j-1) & g_j>j-1\\ \max\{\text{OPT}(j-1),\ c_j+\text{OPT}(j-g_j-1)\} & g_j\le j-1\end{cases}$$
+>
+> **3 · Casi base.** $\text{OPT}(0)=0$.
+>
+> **4 · Ordine e risposta.** $j$ crescente da $1$ a $n$ (il salto $j-g_j-1<j$ punta sempre indietro). Risposta: $\text{OPT}(n)$.
+>
+> **5 · Complessità.** $n+1$ celle, $O(1)$ ciascuna: **$\Theta(n)$**. Il predecessore si calcola con una sottrazione: il calendario è già ordinato, non serve ordinare né cercare.
+>
+> **Bonus: la pillola.** Serve un secondo indice, ma di *condizione*: solo due valori.
+> **1 · Sottoproblema.** $\text{OPT}(j,t)$ = i massimi crediti con i giorni $1,\ldots,j$, con $t=0$ se la pillola è ancora disponibile e $t=1$ se non lo è più (già usata, oppure rinunciata).
+>
+> **2 · Ricorrenza.** Sia $g'_j=\lceil g_j/2\rceil$.
+> $$\text{OPT}(j,0)=\text{come }\text{OPT}(j)\text{ con indice }0$$
+> $$\text{OPT}(j,1)=\max\begin{cases}\text{OPT}(j-1,1)\\ c_j+\text{OPT}(j-g_j-1,1) & g_j\le j-1\\ c_j+\text{OPT}(j-g'_j-1,0) & g'_j\le j-1\end{cases}$$
+> Il terzo ramo è l'unico che consuma la pillola: legge lo stato $0$ e scrive nello stato $1$.
+>
+> **3 · Casi base.** $\text{OPT}(0,0)=\text{OPT}(0,1)=0$.
+>
+> **4 · Ordine e risposta.** $j$ crescente. Risposta: $\max\{\text{OPT}(n,0),\text{OPT}(n,1)\}$ (in realtà coincide con $\text{OPT}(n,1)$, che include anche le soluzioni senza pillola).
+>
+> **5 · Complessità.** $2(n+1)$ celle: **$\Theta(n)$**. Resta lineare perché il secondo indice ha due valori fissi, non una capacità.
+>
+> **Esempio.** $c=[5,3,8,10]$, $g=[0,2,1,3]$. Senza pillola: $\text{OPT}=5,5,13,13$, risposta $13$ (esami $1$ e $3$). Con la pillola sull'esame $4$: $g'_4=2$, quindi $c_4+\text{OPT}(1,0)=10+5=15$; risposta $15$.
+>
+> **La trappola.** Calcolare il predecessore come $j-g_j$ invece di $j-g_j-1$ (il giorno $j-g_j$ è il primo di studio, occupato). Nel bonus, scrivere il ramo della pillola dentro lo stato $0$: lo stato di arrivo di quella mossa è $1$.
+
+### Operatori e target
+> [!question] Domanda d'esame — Operatori e target
+> **D:** «Ti è data una sequenza di $n$ interi $s_1,s_2,\ldots,s_n$ e un intero target $N$. Fra ogni coppia di numeri $s_i$ e $s_{i+1}$ devi mettere un operatore preso dall'insieme $\{+,\times,\pm\}$, che sono l'operatore di somma ($+$), moltiplicazione ($\times$), e di skip ($\pm$). L'operatore $\pm$ ha la seguente semantica: $a\pm b=a+b-b=a$. Gli operatori vengono valutati da sinistra a destra e il tuo obiettivo è capire se puoi ottenere il valore $N$.
+> Per esempio, per la sequenza $s_1=1$, $s_2=2$, $s_3=30$, $s_4=8$ è possibile ottenere $N=10$: $1\times2\pm30+8=(1\times2)\pm30+8=2\pm30+8=(2\pm30)+8=2+8=10$, mentre non è possibile ottenere $N=15$.
+> Progettate un algoritmo di programmazione dinamica che prende in input la sequenza e l'intero target $N$ e restituisce `true` se è possibile ottenere $N$, `false` altrimenti. Si discuta la complessità temporale dell'algoritmo proposto.» *(traccia 21/01/2025 · Es. 3 · 11 punti)*
+
+> [!info]- Soluzione
+> **1 · Sottoproblema.** $\text{OPT}(i,v)=\texttt{true}$ se e solo se esiste una scelta di operatori fra $s_1,\ldots,s_i$ che dà **esattamente** il valore $v$. Non è un problema di ottimizzazione: la tabella è booleana. Il secondo indice è il valore accumulato, perché sapere «si può arrivare a $N$ col prefisso $i$» non dice nulla sul passo successivo: serve **quale** valore intermedio si è prodotto. Il range di $v$ è $[-M,M]$ con
+> $$B_1=|s_1|,\quad B_i=\max\{B_{i-1}+|s_i|,\ B_{i-1}\cdot|s_i|,\ B_{i-1}\},\quad M=B_n.$$
+> Il bound vale per induzione sui tre operatori. Non basta $[-N,N]$: un $\pm$ scarta valori enormi che un $+$ successivo può riportare vicino al target.
+>
+> **2 · Ricorrenza.** Per $i\ge2$, un valore $v$ al passo $i$ viene da un valore del passo $i-1$ tramite uno dei tre operatori (le celle fuori da $[-M,M]$ valgono `false`):
+> $$\text{OPT}(i,v)=\text{OPT}(i-1,v)\ \vee\ \text{OPT}(i-1,v-s_i)\ \vee\ \bigl[s_i\ne0\wedge s_i\mid v\wedge\text{OPT}(i-1,v/s_i)\bigr]\ \vee\ [s_i=0\wedge v=0]$$
+> Il primo termine è $\pm$, il secondo $+$, gli ultimi due $\times$. Con $s_i=0$ il prodotto dà sempre $0$ (e la riga precedente ha sempre almeno un valore vero).
+>
+> **3 · Casi base.** $\text{OPT}(1,v)=\texttt{true}$ se e solo se $v=s_1$: prima del primo operatore c'è un solo numero.
+>
+> **4 · Ordine e risposta.** $i$ crescente da $2$ a $n$; ogni riga dipende solo dalla precedente, l'ordine su $v$ è libero. Risposta: $\text{OPT}(n,N)$ (`false` subito se $N\notin[-M,M]$).
+>
+> **5 · Complessità.** $n(2M+1)$ celle, $O(1)$ ciascuna: **$\Theta(nM)$ tempo**, $O(M)$ spazio con due righe. **Pseudo-polinomiale**, con una cautela: $M$ non è un dato d'input ma deriva dai numeri, e se $|s_i|\ge2$ per ogni $i$ vale $M\ge2^n$, quindi in pratica esponenziale in $n$.
+>
+> **Esempio.** $s=(1,2,30,8)$. Riga $1$: $\{1\}$. Riga $2$: $\{1,2,3\}$. Riga $3$: $\{1,2,3,30,31,32,33,60,90\}$. Riga $4$: $\{1,2,3,8,9,10,11,16,24,30,31,32,33,38,39,40,41,60,68,90,98,240,248,256,264,480,720\}$. Qui $10$ c'è ($2\in$ riga $3$ e $2+8=10$), $15$ no; i bound sono $1,3,90,720$ e l'ultimo è raggiunto.
+>
+> **La trappola.** Dimenticare $s_i=0$ nel prodotto (divisione per zero) e usare $[-N,N]$ come range. Attenzione anche alla valutazione: da sinistra a destra, senza precedenza.
+
+### Vincita con pause obbligate
+> [!question] Domanda d'esame — Vincita con pause obbligate
+> **D:** «Siete appena tornati da un viaggio nel tempo e mentre eravate nel futuro avete preso i numeri vincenti della lotteria settimanale. Così ora avete $n$ numeri vincenti, per ognuna delle prossime $n$ settimane. Conoscete anche il valore della vincita $v_i$ per ogni settimana $i$. Ora, il problema è che la polizia sta cercando i viaggiatori nel tempo, quindi dovete cercare di non destare sospetti. Così decidete di giocare alla lotteria con il seguente vincolo: fra una vincita e l'altra devono esserci almeno $3$ settimane in cui non vincete. Progettate un algoritmo di programmazione dinamica che calcola il valore massimo che riuscirete a guadagnare nelle prossime $n$ settimane. Si discuta la complessità temporale dell'algoritmo proposto.» *(traccia 18/02/2025 · Es. 3 · 11 punti)*
+
+> [!info]- Soluzione
+> **1 · Sottoproblema.** $\text{OPT}(j)$ = il massimo guadagno considerando solo le prime $j$ settimane e rispettando il vincolo. Un solo indice basta: dopo una vincita, il passato che conta è solo «le tre settimane prima sono vuote».
+>
+> **2 · Ricorrenza.** Due casi sulla settimana $j$. Se vinci in $j$ e in $i<j$, le settimane strettamente in mezzo sono $j-i-1\ge3$, cioè $i\le j-4$.
+> $$\text{OPT}(j)=\max\{\text{OPT}(j-1),\ \ v_j+\text{OPT}(j-4)\}$$
+>
+> **3 · Casi base.** $\text{OPT}(j)=0$ per ogni $j\le0$: con la convenzione sugli indici non positivi non servono quattro casi base scritti a mano, e la formula ritrova $\text{OPT}(1)=v_1$, $\text{OPT}(2)=\max\{v_1,v_2\}$, e così via.
+>
+> **4 · Ordine e risposta.** $j$ crescente da $1$ a $n$. Risposta: $\text{OPT}(n)$.
+>
+> **5 · Complessità.** $n+1$ celle, $O(1)$ ciascuna: **$\Theta(n)$ tempo**, $O(1)$ spazio con una finestra di quattro celle. Non dipende né dai $v_i$ né dalla costante $3$.
+>
+> **Esempio.** $v=[5,8,1,0,0,6]$: $\text{OPT}=5,8,8,8,8,14$; la risposta è $14$ (settimane $2$ e $6$, con le settimane $3,4,5$ in mezzo). Con $v=[10,0,10]$ il salto $j-2$ darebbe $20$, ma fra le settimane $1$ e $3$ c'è una sola pausa: la risposta corretta è $10$.
+>
+> **La trappola.** Copiare dal caso «non due consecutive» il salto $j-2$, oppure scrivere $j-3$ confondendo «tre settimane di pausa» con «distanza tre».
+
+### BurgerGata e coupon
+> [!question] Domanda d'esame — BurgerGata e coupon
+> **D:** «Vicino la vostra università ha aperto un nuovo fast food, il BurgerGata. Come lancio pubblicitario, i titolari hanno organizzato un'iniziativa denominata Menu & Coupon che sarà attiva per i prossimi $n$ giorni, a pranzo. Potete trovare i dettagli sul sito di BurgerGata. Per ogni giorno $i=1,\ldots,n$, il locale mette a disposizione un menù fisso al prezzo di $p_i$ euro e un coupon di valore $c_i$, che può essere utilizzato per intero e in un'unica soluzione solo in un giorno successivo. I coupon non sono cumulabili e ogni volta che un coupon è utilizzato viene disattivato. In particolare, se l'ultima volta che avete mangiato al BurgerGata è stato il giorno $i$ e decidete di tornarci il giorno $j>i$, allora lo sconto effettivo che ottenete è di $\min\{p_j,c_i\}$ euro. In compenso vi mettete in tasca il coupon di valore $c_j$ che potete utilizzare la prossima volta. (Se per esempio avete un coupon di valore $c_i=30$ e lo usate un giorno in cui il menù ha costo $p_j=10$, essenzialmente bruciate $20$ euro del valore del coupon.)
+> Il vostro obiettivo è quello di decidere i giorni in cui andare da BurgerGata in modo da massimizzare lo sconto totale effettivo, ovvero la somma degli sconti effettivi ottenuti nei singoli pranzi. Progettate un algoritmo di programmazione dinamica che calcoli il massimo sconto totale effettivo che potete ottenere dall'iniziativa. Si discuta la complessità temporale dell'algoritmo proposto.» *(traccia 26/06/2025 · Es. 3 · 11 punti)*
+
+> [!info]- Soluzione
+> **1 · Sottoproblema.** $\text{OPT}(j)$ = il massimo sconto totale di una sequenza di visite nei giorni $1,\ldots,j$ che **termina esattamente al giorno $j$**. Vincolare l'ultimo giorno è ciò che rende un solo indice sufficiente: il coupon in tasca dopo la visita di $j$ è $c_j$, senza altro da ricordare. Un $\text{OPT}(j)$ «sui primi $j$ giorni» che conservi solo il totale non direbbe quale coupon resta, e due catene con coupon finali diversi non si confronterebbero.
+>
+> **2 · Ricorrenza.** Si guarda la visita immediatamente precedente a $j$: non esiste (la catena parte da $j$, nessuno sconto), oppure è un giorno $i<j$, e qualunque $i$ è ammissibile.
+> $$\text{OPT}(j)=\max\Bigl\{0,\ \max_{1\le i<j}\bigl(\text{OPT}(i)+\min\{p_j,c_i\}\bigr)\Bigr\}$$
+> Prezzo del giorno di arrivo $j$, coupon del giorno di partenza $i$.
+>
+> **3 · Casi base.** $\text{OPT}(1)=0$: il primo pranzo non ha coupon da spendere.
+>
+> **4 · Ordine e risposta.** $j$ crescente da $1$ a $n$: servono tutte le celle $i<j$. Risposta: $\max_{1\le j\le n}\text{OPT}(j)$. Poiché prezzi e coupon sono non negativi, aggiungere il giorno $n$ in fondo a una catena non fa perdere nulla, quindi il massimo coincide con $\text{OPT}(n)$; scrivere il $\max$ è comunque la forma sicura.
+>
+> **5 · Complessità.** $n$ celle, $O(j)$ ciascuna per scandire i predecessori: $\sum_j O(j)=$ **$O(n^2)$ tempo**, $O(n)$ spazio. Non esiste un predecessore unico calcolabile in $O(1)$: la scelta è multipla.
+>
+> **Esempio.** $p=[10,5,20]$, $c=[3,50,1]$. La catena $1\to3$ vale $\min\{20,3\}=3$; la catena $1\to2\to3$ vale $\min\{5,3\}+\min\{20,50\}=3+20=23$. Ricorrenza: $\text{OPT}(2)=3$, $\text{OPT}(3)=\max\{0,\ 0+3,\ 3+20\}=23$. Il giorno $2$ rende poco sul momento, ma lascia in tasca il coupon da $50$.
+>
+> **La trappola.** Scambiare gli argomenti del $\min$ (è $\min\{p_j,c_i\}$) o dichiarare $O(n)$ per analogia con i problemi a salto fisso: il ciclo interno scandisce tutti i predecessori.
+
 ## Le cinque tracce senza svolgimento
-Le altre dodici hanno già uno svolgimento esteso nella cartella `Esercizio 3 - Programmazione Dinamica/`. Qui ci sono le cinque che mancavano, in forma compatta: sottoproblema, casi base, ricorrenza, risposta, costo e la trappola specifica.
+Sono tracce senza svolgimento esteso (la sezione «Progettazione» ne ha otto con soluzione richiudibile e «Altre sette tracce svolte» altre sette; restano senza soluzione solo 16/02/2026 e 22/09/2026, vedi l'indice). Qui ci sono cinque soluzioni, in forma compatta: sottoproblema, casi base, ricorrenza, risposta, costo e la trappola specifica.
 ### 22/06/2022 · Pila di monete — F1
 Pila di $n$ monete, la $i$-esima dall'alto vale $v_i$. **PrimaDiTre** (serve pila $\ge 3$): intaschi la moneta in cima e butti le due successive. **SecondaDiDue** (serve pila $\ge 2$): butti la prima e intaschi la successiva. Massimizzare il guadagno.
 **Sottoproblema.** $\text{OPT}(i)$ $=$ massimo guadagno ottenibile quando la pila residua è $v_i, v_{i+1}, \ldots, v_n$, con $v_i$ in cima. Sono $n$ sottoproblemi più tre sentinelle.
@@ -608,10 +793,10 @@ $$\text{OPT}(i) = \min \begin{cases} g_i + \text{OPT}(i+1) \\[2pt] g_i + \text{O
 **Risposta.** $\text{OPT}(1)$ — lecito perché in $1$ un furgone ci deve essere per forza. **Ordine.** $i$ decrescente. **Costo.** $\Theta(n)$ celle $\times$ $O(1)$: $\Theta(n)$ tempo e spazio.
 
 > [!warning] Errata corrige — la ricorrenza a due termini è SBAGLIATA
-> La versione compatta $\text{OPT}(i) = \min\{g_i + \text{OPT}(i+2),\ r_i + \text{OPT}(i+3)\}$, che segue dall'indicizzare sul «primo giorno scoperto», **non calcola l'ottimo**. Controesempio: l'istanza della **figura del compito stesso**, $n=7$, $r=(10,11,11,11,7,9,6)$, $g=(9,10,12,9,7,8,10)$. Il testo dichiara $\text{Opt}=10+9+7=26$: rosso in $1$ (copre $1$-$3$), giallo in $4$ (copre $4$-$5$), rosso in $5$ (copre $5$-$7$) — e il giorno $5$ è coperto **due volte**. La versione compatta restituisce $27$, perché per coprire $\{6,7\}$ è costretta a noleggiare in $6$ (costo $8$) e non vede il rosso in $5$ a costo $7$. Verificato per enumerazione esaustiva: su $3000$ istanze casuali con $n \le 9$ la versione compatta sbaglia nel **34%** dei casi, la versione a cinque rami in nessuno.
+> La versione compatta $\text{OPT}(i) = \min\{g_i + \text{OPT}(i+2),\ r_i + \text{OPT}(i+3)\}$, che segue dall'indicizzare sul «primo giorno scoperto», **non calcola l'ottimo**. Controesempio: l'istanza della **figura del compito stesso**, $n=7$, $r=(10,11,11,11,7,9,6)$, $g=(9,10,12,9,7,8,10)$. Il testo dichiara $\text{Opt}=10+9+7=26$: rosso in $1$ (copre $1$-$3$), giallo in $4$ (copre $4$-$5$), rosso in $5$ (copre $5$-$7$) — e il giorno $5$ è coperto **due volte**. La versione compatta restituisce $27$, perché per coprire $\{6,7\}$ è costretta a noleggiare in $6$ (costo $8$) e non vede il rosso in $5$ a costo $7$. Verificato con un programma (la versione a cinque rami coincide con l'enumerazione esaustiva su $300$ istanze con $n \le 7$): su $3000$ istanze casuali, con $n$ uniforme in $1..9$ e costi $r_i,g_i$ interi uniformi in $1..12$ (seme fisso), la versione compatta sbaglia in $873$ casi ($\approx 29\%$); la percentuale dipende da come si estraggono le istanze, ma non è mai nulla, perché l'istanza del compito è già un controesempio.
 
 > [!info] Perché il prof, sul wifi, ne scrive solo tre
-> L'**esercitazione 2** (ripetitori $L$ e $H$) è lo stesso problema, e Gualà scrive $\text{Opt}[i]=\min\{L_i+\text{Opt}[i+1],\ L_i+\text{Opt}[i+2],\ H_i+\text{Opt}[i+3]\}$ — tre termini invece di cinque. Non è una semplificazione gratuita: la traccia del wifi dichiara $H_i \ge L_i$, e sotto quell'ipotesi i due rami mancanti, $H_i+\text{Opt}[i+1]$ e $H_i+\text{Opt}[i+2]$, sono **dominati** dai corrispondenti con $L_i$. Verificato: con $H_i \ge L_i$ la forma a tre termini è corretta su $3000$ istanze su $3000$; togliendo quell'ipotesi sbaglia nel $22\%$ dei casi. Nei furgoni $r_i$ e $g_i$ non sono ordinati, quindi **servono tutti e cinque i rami**. Morale: un'ipotesi sui costi enunciata nel testo non è decorazione, è ciò che autorizza a potare la ricorrenza.
+> L'**esercitazione 2** (ripetitori $L$ e $H$) è lo stesso problema, e Gualà scrive $\text{Opt}[i]=\min\{L_i+\text{Opt}[i+1],\ L_i+\text{Opt}[i+2],\ H_i+\text{Opt}[i+3]\}$ — tre termini invece di cinque. Non è una semplificazione gratuita: la traccia del wifi dichiara $H_i \ge L_i$, e sotto quell'ipotesi i due rami mancanti, $H_i+\text{Opt}[i+1]$ e $H_i+\text{Opt}[i+2]$, sono **dominati** dai corrispondenti con $L_i$. Verificato con lo stesso programma ($n$ uniforme in $1..9$, costi interi uniformi in $1..12$, per $H_i \ge L_i$ si ordina la coppia estratta): con $H_i \ge L_i$ la forma a tre termini è corretta su $3000$ istanze su $3000$; togliendo quell'ipotesi sbaglia in $527$ casi su $3000$ ($\approx 18\%$ con questa estrazione). Nei furgoni $r_i$ e $g_i$ non sono ordinati, quindi **servono tutti e cinque i rami**. Morale: un'ipotesi sui costi enunciata nel testo non è decorazione, è ciò che autorizza a potare la ricorrenza.
 
 > [!info] La formulazione a prefisso, equivalente
 > Lo stesso problema si indicizza anche in avanti: $\text{OPT}(j)$ $=$ costo minimo per coprire i giorni $1,\ldots,j$, e il giorno $j$ è coperto da un furgone che parte in $s$ con $s \le j \le s + \text{span} - 1$, quindi $$\text{OPT}(j) = \min\Bigl\{\ \min_{s\,\in\,\{j-1,\,j\}} \bigl(g_s + \text{OPT}(s-1)\bigr),\ \ \min_{s\,\in\,\{j-2,\,j-1,\,j\}} \bigl(r_s + \text{OPT}(s-1)\bigr)\ \Bigr\}$$ con $\text{OPT}(j)=0$ per $j\le 0$ e i soli $s \ge 1$. È la forma standard della **copertura di una linea con intervalli pesati** e dà anch'essa $26$ sull'istanza del prof. Le due sono equivalenti: usa quella che ti viene, ma dichiara lo stato con precisione.
@@ -814,7 +999,7 @@ Item **realmente comparsi** ai compiti, più uno costruito su Hirschberg. Non so
 >
 > **Confronto.** Rispetto alla DP standard ($\Theta(mn)$ tempo e spazio), Hirschberg mantiene lo stesso ordine di tempo ma riduce lo spazio da quadratico a lineare — il vantaggio è puramente sullo spazio.
 ## Trappole ricorrenti
-Le stesse otto ricorrono nei dodici svolgimenti. Sono raggruppate per il passo in cui scattano.
+Le stesse otto ricorrono nelle tracce di questo catalogo. Sono raggruppate per il passo in cui scattano.
 
 | Passo | Trappola | Come si smaschera |
 |---|---|---|

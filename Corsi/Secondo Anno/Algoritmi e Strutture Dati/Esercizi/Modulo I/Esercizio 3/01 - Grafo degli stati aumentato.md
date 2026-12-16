@@ -109,12 +109,12 @@ La penalità dipende dal colore dell'**ultimo arco percorso**: stato $(v,c_{\tex
   \EndFor
 \EndFor
 \State $d \gets$ \Call{Dijkstra}{$(V',E')$, $(s,\bot)$}
-\State \Return $\min_{c \in \{1,2,3\}} d[(t,c)]$
+\State \Return $\min_{c \in \{1,2,3,\bot\}} d[(t,c)]$ \Comment{$c=\bot$ solo se $s=t$: cammino vuoto, costo $0$}
 \end{algorithmic}
 \end{algorithm}
 ```
 ### Complessità e correttezza
-$|V'|=4n$, $|E'|=O(m)$ (fattore $4$) → Dijkstra **$O(m+n\log n)$**. La penalità si paga sul **cambio** di colore, non a ogni arco; il primo arco non paga (stato $\bot$); il fattore costante $4$ non altera l'ordine. $\blacksquare$
+Se $s=t$ la risposta è $0$ (cammino vuoto, nessun arco e quindi nessuna penalità): è $d[(s,\bot)]=0$, e per questo il minimo finale include anche $\bot$. Si assume $w(e)\geq 0$ (necessario per Dijkstra). $|V'|=4n$, $|E'|=O(m)$ (fattore $4$) → Dijkstra **$O(m+n\log n)$**. La penalità si paga sul **cambio** di colore, non a ogni arco; il primo arco non paga (stato $\bot$); il fattore costante $4$ non altera l'ordine. $\blacksquare$
 ## E · Teletrasporti a uso limitato
 > [!question] Traccia — 23/09/2025
 > Grafo orientato $G$; si parte da $s$ con riserva di forza $\Delta$ e ogni arco $e$ costa $c(e)$. Un insieme $U\subseteq V$ di stanze consente, per ogni coppia $x,y\in U$, di teletrasportarsi $x\to y$ al costo $\gamma(x,y)$ la **prima** volta, $5\gamma(x,y)$ la **seconda**; un terzo teletrasporto è fatale. Decidere se si raggiunge $t$ con forza $\leq\Delta$.

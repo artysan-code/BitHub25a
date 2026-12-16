@@ -47,9 +47,11 @@ Preprocessing $\Theta(n)$ (una scansione), query $O(1)$ (accesso diretto). Spazi
 > Costruire $\text{next}$ left-to-right è errato: elaborando $i$ i valori a destra non sono ancora stati visti. La scansione dev'essere right-to-left.
 ## B · Prefix sum + ricerca binaria
 > [!question] Traccia — 24/09/2024
-> Un'azienda ha capitale iniziale $L$; nel giorno $i$ incassa $A[i]\geq 0$ euro. Progettare una struttura, con preprocessing $o(n)$ per query, che risponda a $\text{query}(x)$: il **primo giorno** in cui la liquidità è **almeno $x$**, se esiste, altrimenti $-1$. Fornire i due pseudocodici e analizzarne le complessità.
+> Un'azienda ha capitale iniziale $L$; nel giorno $i$ incassa $A[i]\geq 0$ euro. Progettare una struttura dati, costruita a partire da $A$, che risponda a $\text{query}(x)$ in tempo $o(n)$: il **primo giorno** in cui la liquidità è **almeno $x$**, se esiste, altrimenti $-1$. Fornire gli pseudocodici dettagliati della costruzione e della query e analizzarne le complessità temporali. *(Il testo non dice nulla sul caso $x\leq L$: si sceglie una convenzione, sotto.)*
 ### Idea risolutiva
 La liquidità a fine giorno $i$ è $P[i]=L+\sum_{j=1}^{i}A[j]$, con $P[0]=L$. Poiché $A[i]\geq 0$, $P$ è **monotona non decrescente**: si può quindi trovare il minimo $i$ con $P[i]\geq x$ con una **ricerca binaria** su $P$ ($O(\log n)$, dunque $o(n)$). Se $P[n]<x$ la soglia non è mai raggiunta → $-1$.
+
+**Convenzione per $x\leq L$.** La traccia non la specifica. Se $x\leq L$ il fabbisogno è già coperto prima di ogni incasso (è $P[0]=L\geq x$): la ricerca binaria sotto restituisce allora $0$, che si dichiara come «nessun giorno di attesa». Chi preferisce un giorno in $1..n$ restituisce $1$ in quel caso, con un controllo $x\leq P[0]$ in testa alla query; l'importante è dichiarare la scelta.
 ### Pseudocodici
 ```pseudo
 \begin{algorithm}

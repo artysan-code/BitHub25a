@@ -45,7 +45,7 @@ La fattibilità è **monotona in $\ell$**: se con $\ell$ ogni nodo è raggiungib
 \end{algorithm}
 ```
 ## Complessità
-Ogni `fattibile` costruisce $G_\ell$ ed esegue una BFS: $O(n+m)$. La ricerca binaria la invoca $O(\log k)$ volte → $O((n+m)\log k)$. Con $k\leq m$ (i livelli utili sono al più quanti gli archi) e un grafo connesso ($m\geq n-1$), il costo è **$O(m\log m)$**, il punteggio pieno.
+Ogni `fattibile` costruisce $G_\ell$ ed esegue una BFS: $O(n+m)$. La ricerca binaria la invoca $O(\log k)$ volte → $O((n+m)\log k)$. Il costo è **$O(m\log m)$**, il punteggio pieno, sotto due ipotesi che la traccia non scrive e vanno dichiarate. (1) $k\leq m$, oppure si cerca solo fra i livelli **effettivamente presenti** negli archi, che sono al più $m$ e si ottengono ordinando le etichette in $O(m\log m)$: in quel caso $\log k$ si sostituisce con $\log m$. (2) $G$ connesso, quindi $m\geq n-1$ e $n=O(m)$: se non lo è, $\ell=k$ non è fattibile (una BFS lo mostra) e si risponde $-1$ subito.
 ## Correttezza
 > [!quote] Invariante — monotonia della fattibilità
 > Se il livello $\ell$ è fattibile, lo è ogni $\ell'>\ell$: $G_{\ell'}\supseteq G_\ell$ ha tutti gli archi di $G_\ell$, quindi le distanze BFS da $s$ non aumentano e la condizione $d[v]\leq h$ continua a valere.

@@ -6,7 +6,7 @@ slide: "8"
 capitolo: "Kleinberg-Tardos cap. 8"
 ---
 # NP-Completezza e Riduzioni
-La teoria dell'intrattabilità studia quali problemi computazionali non ammettono algoritmi efficienti — cioè polinomiali nel tempo — e perché. Invece di sperare di trovare un algoritmo ottimo per ciascuno, l'idea fondamentale è classificare i problemi rispetto alla loro **difficoltà relativa** tramite le **riduzioni polinomiali**: se so risolvere Y efficientemente, riesco a risolvere anche X? Le nozioni di classe P, NP e NP-completezza nascono da questa domanda e hanno implicazioni concrete per la progettazione di algoritmi. Questa nota è strettamente collegata a [[04 - Programmazione Dinamica I (Weighted Independent Set)]], dove il problema Independent Set su grafi generali emerge come variante intrattabile di quello su grafi a intervalli.
+La teoria dell'intrattabilità studia quali problemi computazionali non ammettono algoritmi efficienti — cioè polinomiali nel tempo — e perché. Invece di sperare di trovare un algoritmo ottimo per ciascuno, l'idea fondamentale è classificare i problemi rispetto alla loro **difficoltà relativa** tramite le **riduzioni polinomiali**: se so risolvere Y efficientemente, riesco a risolvere anche X? Le nozioni di classe P, NP e NP-completezza nascono da questa domanda e hanno implicazioni concrete per la progettazione di algoritmi. Questa nota è strettamente collegata a [[04 - Programmazione Dinamica I (Weighted Independent Set)]], dove il problema Independent Set su grafi generali emerge come variante intrattabile di quello su un cammino.
 ## Pattern e anti-pattern nella progettazione
 Il corso ha presentato vari **pattern** algoritmici: greedy ([[01 - Greedy e Interval Scheduling]]), divide et impera ([[03 - Equazioni di Ricorrenza|equazioni di ricorrenza]]), programmazione dinamica ([[04 - Programmazione Dinamica I (Weighted Independent Set)]], [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]], [[06 - Programmazione Dinamica III (Sequence Alignment e Bellman-Ford)]]), dualità e flussi ([[07 - Flussi di Rete (Max-Flow e Min-Cut)]]), riduzioni e ricerca locale. Accanto ai pattern esistono però degli **anti-pattern**, ovvero famiglie di problemi per le quali certe garanzie sono verosimilmente irraggiungibili:
 
@@ -182,7 +182,7 @@ Domanda fondamentale: esistono problemi NP-completi «naturali»?
 >
 > **Dimostrazione — Vertex Cover $\in$ NP.** Si usa come certificato l'insieme $C$ stesso: $|C| \leq |V|$, quindi la dimensione del certificato è polinomiale in $|V|$. Il certificatore verifica in tempo $O(|V| + |E|)$ che $|C| \leq k$ e che, scorrendo tutti gli archi di $E$, ciascuno abbia almeno un estremo in $C$ (test di appartenenza in $O(1)$ con un vettore booleano indicizzato sui vertici). Poiché sia la dimensione del certificato sia il tempo di verifica sono polinomiali nella dimensione dell'istanza, Vertex Cover $\in$ NP.
 ### Asimmetria di NP e co-NP
-Per i problemi in NP servono certificati brevi **solo per le istanze yes**. Per SAT si prova che una formula è soddisfacibile mostrando un assegnamento, ma non è chiaro come provare che una formula **non** lo è (UN-SAT). Stesso discorso per HAMILTON-CYCLE (si mostra una permutazione dei nodi) contro NO-HAMILTON-CYCLE. SAT e HAMILTON-CYCLE sono NP-completi e $\text{SAT} \equiv_P \text{UN-SAT}$, $\text{HAMILTON-CYCLE} \equiv_P \text{NO-HAMILTON-CYCLE}$, ma né UN-SAT né NO-HAMILTON-CYCLE sono noti in NP. Altri due problemi che probabilmente non stanno in NP: CHECKERS (in una scacchiera $n \times n$, il nero può garantirsi la vittoria?) e CO-LONGEST-PATH (la lunghezza del cammino semplice più lungo è $\leq k$?).
+Per i problemi in NP servono certificati brevi **solo per le istanze yes**. Per SAT si prova che una formula è soddisfacibile mostrando un assegnamento, ma non è chiaro come provare che una formula **non** lo è (UN-SAT). Stesso discorso per HAMILTON-CYCLE (si mostra una permutazione dei nodi) contro NO-HAMILTON-CYCLE. SAT e HAMILTON-CYCLE sono NP-completi e $\text{SAT} \equiv_P \text{UN-SAT}$, $\text{HAMILTON-CYCLE} \equiv_P \text{NO-HAMILTON-CYCLE}$, ma né UN-SAT né NO-HAMILTON-CYCLE sono noti in NP. *(extra, non da slide)* Qui $\equiv_P$ va letto con la riduzione di Cook, che può chiamare l'oracolo e **negare** la sua risposta; con una trasformazione di Karp, che conserva il sì e il no, l'equivalenza non è nota. Altri due problemi che probabilmente non stanno in NP: CHECKERS (in una scacchiera $n \times n$, il nero può garantirsi la vittoria?) e CO-LONGEST-PATH (la lunghezza del cammino semplice più lungo è $\leq k$?).
 
 > [!quote] Definizione — Complemento e co-NP
 > Dato un problema decisionale $X$, il suo **complemento** $\overline{X}$ è lo stesso problema con le risposte yes e no invertite. Esempio: $X = \{4, 6, 8, 9, 10, 12, 14, 15, \dots\}$ (i numeri composti), $\overline{X} = \{2, 3, 5, 7, 11, 13, 17, 23, 29, \dots\}$ (i primi, ignorando 0 e 1).
@@ -214,7 +214,7 @@ Gli $n$ vertici di $S$ sono **indipendenti**: nessuna coppia è collegata da un 
 ```
 Esempio: $\{a, c, d\}$ non è indipendente ($a$–$d$ è un arco); $\{b, d\}$ è indipendente.
 
-Questo problema si collega direttamente a [[04 - Programmazione Dinamica I (Weighted Independent Set)]]: lì il grafo è un **cammino** (struttura a intervalli), il che lo rende risolvibile in tempo polinomiale con DP. Su grafi generali diventa NP-completo.
+Questo problema si collega direttamente a [[04 - Programmazione Dinamica I (Weighted Independent Set)]]: lì il grafo è un **cammino**, il che lo rende risolvibile in tempo polinomiale con DP. Su grafi generali diventa NP-completo.
 ### Vertex Cover
 > [!quote] Definizione — Vertex Cover
 > Dato un grafo $G = (V, E)$ e un intero $k$, il problema **Vertex Cover** chiede: esiste un sottoinsieme $C \subseteq V$ di $|C| \leq k$ vertici tale che ogni arco di $E$ abbia **almeno un** estremo in $C$?
@@ -234,7 +234,7 @@ I vertici in $C$ "coprono" tutti gli archi.
 > [!quote] Definizione — Set Cover
 > Dato un universo $U$ di elementi, una collezione $\mathcal{S}$ di sottoinsiemi di $U$ e un intero $k$, il problema **Set Cover** chiede: esistono $\leq k$ sottoinsiemi in $\mathcal{S}$ la cui unione è $U$?
 
-**Esempio:** $U = \{1,2,3,4,5,6,7\}$, $S_a = \{3,7\}$, $S_b = \{2,4\}$, $S_c = \{3,4,5,6\}$, $S_d = \{5\}$, $S_e = \{1\}$, $S_f = \{1,2,6,7\}$, $k = 2$: si cerca una coppia di insiemi che copra tutto $U$.
+**Esempio:** $U = \{1,2,3,4,5,6,7\}$, $S_a = \{3,7\}$, $S_b = \{2,4\}$, $S_c = \{3,4,5,6\}$, $S_d = \{5\}$, $S_e = \{1\}$, $S_f = \{1,2,6,7\}$, $k = 2$: si cerca una coppia di insiemi che copra tutto $U$. La risposta è sì: $S_c \cup S_f = \{3,4,5,6\} \cup \{1,2,6,7\} = U$.
 
 **Applicazione pratica:** dati $m$ software e $n$ funzionalità desiderate, ogni software fornisce un sottoinsieme di funzionalità; si vuole ottenere tutte le $n$ funzionalità usando il minor numero di software.
 
@@ -260,7 +260,7 @@ I vertici in $C$ "coprono" tutti gli archi.
 >
 > **SAT**: data una formula CNF $\Phi$, esiste un assegnamento di verità che soddisfa $\Phi$?
 >
-> **3-SAT**: come SAT, ma ogni clausola contiene **esattamente 3 letterali** distinti.
+> **3-SAT**: come SAT, ma ogni clausola contiene **esattamente 3 letterali** (la slide dice solo «exactly 3 literals»; che siano distinti è una precisazione *(extra, non da slide)*).
 
 **Esempio di istanza 3-SAT soddisfacibile:**
 $$\Phi = (x_1 \vee x_2 \vee \overline{x_3}) \wedge (\overline{x_1} \vee x_2 \vee x_4) \wedge (\overline{x_2} \vee \overline{x_3} \vee \overline{x_4})$$
@@ -301,11 +301,11 @@ Clausola 1       Clausola 2        Clausola 3
 > [!question] Domanda tipica d'esame — Definizioni formali di 3-SAT e Independent Set
 > **D:** «1. Si definiscano formalmente i problemi decisionali 3-SAT e Independet Set. (Max 5 righe).» *(chiesto il 09/09/2024)*
 > **R:**
-> **3-SAT.** Data una formula booleana $\Phi$ in forma normale congiuntiva (CNF), in cui ogni clausola contiene esattamente 3 letterali distinti, esiste un assegnamento di verità alle variabili che soddisfa $\Phi$, cioè rende vero almeno un letterale in ciascuna clausola?
+> **3-SAT.** Data una formula booleana $\Phi$ in forma normale congiuntiva (CNF), in cui ogni clausola contiene esattamente 3 letterali, esiste un assegnamento di verità alle variabili che soddisfa $\Phi$, cioè rende vero almeno un letterale in ciascuna clausola?
 >
 > **Independent Set.** Dato un grafo $G=(V,E)$ e un intero $k$, esiste un sottoinsieme $S \subseteq V$ con $|S| \geq k$ tale che nessun arco di $E$ abbia entrambi gli estremi in $S$ (i vertici di $S$ sono a due a due non adiacenti)?
 >
-> ⏱️ **Se la traccia dà 5 righe**: una definizione per riga (istanza + domanda), senza esempi né commenti. **Non omettere mai** la condizione "esattamente 3 letterali distinti" per 3-SAT e "$|S| \geq k$" con "nessun arco con entrambi gli estremi in $S$" per Independent Set: sono le clausole che rendono la definizione formale, non solo intuitiva.
+> ⏱️ **Se la traccia dà 5 righe**: una definizione per riga (istanza + domanda), senza esempi né commenti. **Non omettere mai** la condizione "esattamente 3 letterali" per 3-SAT e "$|S| \geq k$" con "nessun arco con entrambi gli estremi in $S$" per Independent Set: sono le clausole che rendono la definizione formale, non solo intuitiva.
 
 > [!question] Domanda tipica d'esame — Da Independent Set polinomiale a 3-SAT polinomiale
 > **D:** «2. Si mostri come è possibile utilizzare un (ipotetico) algoritmo polinomiale per Independet Set per risolvere 3-SAT. (Max 5 righe)» *(chiesto il 09/09/2024)*
@@ -349,6 +349,8 @@ I problemi possono essere formulati in tre modi diversi ma equivalenti:
 - ($\leq_P$) Il problema decisionale è un caso speciale del problema di ricerca.
 - ($\geq_P$) Per trovare un vertex cover di dimensione $\leq k$: si determina con il problema decisionale se ne esiste uno di dimensione $\leq k$; poi si cerca un vertice $v$ tale che $G - \{v\}$ abbia un vertex cover di dimensione $\leq k-1$ (qualsiasi vertice di un vertex cover di dimensione $\leq k$ ha questa proprietà; $G - \{v\}$ elimina $v$ e gli archi incidenti). Si include $v$ nel cover e si cerca ricorsivamente un vertex cover di dimensione $\leq k-1$ in $G - \{v\}$. Ogni passo usa il problema decisionale; in totale si effettuano $O(n)$ chiamate, ciascuna polinomiale. $\square$
 
+*(extra, non da slide)* Perché $O(n)$ e non $O(nk)$: basta una sola passata sui vertici, perché un vertice scartato resta scartato. Se dopo aver incluso un altro vertice $u$ il vertice $v$ andasse bene, il cover trovato insieme a $u$ sarebbe un cover della dimensione cercata che contiene $v$ già prima, e $v$ non sarebbe stato scartato.
+
 **Dimostrazione (FIND-VERTEX-COVER $\equiv_P$ FIND-MIN-VERTEX-COVER):**
 - ($\leq_P$) Il problema di ricerca è un caso speciale del problema di ottimizzazione.
 - ($\geq_P$) Per trovare un vertex cover di dimensione minima: si cerca la dimensione $k^*$ del vertex cover minimo con una **ricerca binaria** (o lineare) su $k$, poi si risolve il problema di ricerca per $k^*$. Con la ricerca binaria sono $O(\log n)$ chiamate, ciascuna polinomiale. $\square$
@@ -365,7 +367,7 @@ I problemi possono essere formulati in tre modi diversi ma equivalenti:
 Quando si dimostra che un problema è NP-completo, le opzioni per la progettazione cambiano radicalmente. Si rinuncia a una di tre caratteristiche (Apx I, p. 3): tempo polinomiale, istanze arbitrarie, soluzione ottima.
 1. **Algoritmi di approssimazione** (rinuncia alla soluzione ottima): in tempo polinomiale, su istanze arbitrarie, con una soluzione entro un fattore $\alpha$ dall'ottimo (sezione successiva).
 2. **Algoritmi parametrizzati** (*FPT*) *(extra, non da slide)*: risolvere esattamente ma in tempo $f(k) \cdot n^{O(1)}$, dove $k$ è un parametro "piccolo" (es. dimensione della soluzione).
-3. **Casi speciali trattabili** (rinuncia alle istanze arbitrarie): come in [[04 - Programmazione Dinamica I (Weighted Independent Set)]] (grafi a intervalli) o [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]] (Knapsack con $W$ piccolo), trovare restrizioni del problema risolvibili in poly-time.
+3. **Casi speciali trattabili** (rinuncia alle istanze arbitrarie): come in [[04 - Programmazione Dinamica I (Weighted Independent Set)]] (grafi a cammino) o [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]] (Knapsack con $W$ piccolo), trovare restrizioni del problema risolvibili in poly-time.
 4. **Euristiche** *(extra, non da slide)*: sacrificare le garanzie formali per soluzioni buone in pratica.
 
 > [!warning] Attenzione alle ipotesi implicite *(extra, non da slide)*
@@ -480,7 +482,7 @@ Un algoritmo greedy elementare fornisce una 2-approssimazione per Vertex Cover (
 ```
 
 > [!quote] Teorema — Approx-Vertex-Cover è una 2-approssimazione
-> Sia $M$ l'insieme degli archi selezionati al passo 4 (un **matching** massimale). Ogni arco di $M$ richiede almeno un vertice nel vertex cover ottimo, quindi $|M| \leq \text{OPT}$. L'algoritmo aggiunge entrambi gli estremi per ogni arco in $M$: $|C| = 2|M| \leq 2 \cdot \text{OPT}$.
+> Sia $M$ l'insieme degli archi selezionati dall'istruzione «scegli un arco» (un **matching** massimale). Ogni arco di $M$ richiede almeno un vertice nel vertex cover ottimo, quindi $|M| \leq \text{OPT}$. L'algoritmo aggiunge entrambi gli estremi per ogni arco in $M$: $|C| = 2|M| \leq 2 \cdot \text{OPT}$.
 
 > [!question] Domanda tipica d'esame — V/F: un solo nodo per arco di M?
 > **D:** *(Vero o Falso)* «ESERCIZIO N. 2. Si consideri l'algoritmo ALG(G=(V,E)), 2-approssimante per il problema Min-Vertex Cover,  basato sul calcolo di un Maximal Matching M di G(V,E). Si selezioni tutte e sole le affermazioni che si ritengano vere.
@@ -556,7 +558,7 @@ Un algoritmo greedy elementare fornisce una 2-approssimazione per Vertex Cover (
 ## Riepilogo
 | Problema | Classe | Strategia |
 |---|---|---|
-| Independent Set (grafi a intervalli) | P | DP ([[04 - Programmazione Dinamica I (Weighted Independent Set)]]) |
+| Independent Set (grafi a cammino) | P | DP ([[04 - Programmazione Dinamica I (Weighted Independent Set)]]) |
 | Independent Set (grafi generali) | NP-completo | — |
 | Vertex Cover | NP-completo ($\equiv_P$ Indep. Set) | 2-approx greedy *(extra, non da slide)* |
 | Set Cover | NP-completo (da Vertex Cover) | greedy logaritmico *(extra, non da slide)* |

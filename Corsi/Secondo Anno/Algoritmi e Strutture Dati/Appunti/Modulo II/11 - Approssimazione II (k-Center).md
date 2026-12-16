@@ -54,7 +54,7 @@ Idea della slide: scegliere ripetutamente come nuovo centro il sito **più lonta
 \end{algorithm}
 ```
 
-L'algoritmo mette sempre i centri **sui siti**. La slide mostra un'esecuzione con $k = 4$, passo per passo (un centro aggiunto alla volta, figure), e alla fine il raggio $r(C)$ ottenuto.
+Al primo giro $C$ è vuoto e nessun sito è «più lontano» degli altri: il primo centro è un sito **qualsiasi** *(extra, non da slide)*. L'algoritmo mette sempre i centri **sui siti**. La slide mostra un'esecuzione con $k = 4$, passo per passo (un centro aggiunto alla volta, figure), e alla fine il raggio $r(C)$ ottenuto.
 
 > [!info] Osservazione
 > Al termine dell'algoritmo tutti i centri in $C$ sono a **distanza almeno $r(C)$** a due a due.

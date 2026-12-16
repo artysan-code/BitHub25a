@@ -50,7 +50,7 @@ Il caso medio corrisponde al tempo su istanze "tipiche". Il problema pratico è 
 ### Caso migliore
 Il caso migliore è il minimo su tutte le istanze di dimensione $n$. Raramente è utile come garanzia, ma può comparire nelle analisi e negli esercizi.
 ## Notazione asintotica: intuizione
-Consideriamo un caso reale: l'algoritmo `fibonacci3` (vedi [[01 - Il Problema di Fibonacci]]) ha complessità
+Consideriamo, come esempio generico, un algoritmo ipotetico il cui tempo di esecuzione (numero di righe eseguite) è
 
 $$T(n) = \begin{cases} 71n^2 + 100\lfloor n/4 \rfloor + 7 & \text{se } n \text{ è pari} \\ 70n^2 + 150\lfloor(n+1)/4\rfloor + 5 & \text{se } n \text{ è dispari} \end{cases}$$
 

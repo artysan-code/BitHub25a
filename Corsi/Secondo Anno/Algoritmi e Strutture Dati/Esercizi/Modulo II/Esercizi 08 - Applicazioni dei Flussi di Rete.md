@@ -64,7 +64,7 @@ Palestra della nota [[08 - Applicazioni dei Flussi di Rete]]. Le risposte sono i
 > [!info]- Risposta modello
 > **Idea.** Un insieme di cammini nodo-disgiunti non può attraversare due volte lo stesso nodo interno, ma la rete originale non ha capacità sui nodi — solo sugli archi. Serve quindi introdurre un collo di bottiglia per ogni nodo.
 >
-> **Costruzione (node splitting).** Ogni nodo $v \neq s,t$ si sdoppia in $v_{in}$ e $v_{out}$, collegati da un arco interno $(v_{in}, v_{out})$ di capacità 1: al più 1 unità di flusso può attraversare $v$. Ogni arco originale $(u,v)$ diventa $(u_{out}, v_{in})$ con capacità $+\infty$, così i vincoli restano solo sui nodi.
+> **Costruzione (node splitting).** Ogni nodo $v \neq s,t$ si sdoppia in $v_{in}$ e $v_{out}$, collegati da un arco interno $(v_{in}, v_{out})$ di capacità 1: al più 1 unità di flusso può attraversare $v$. Ogni arco originale $(u,v)$ diventa $(u_{out}, v_{in})$ con capacità **1** (non $+\infty$): i vincoli restano sui nodi, e un eventuale arco diretto $(s,t)$, che non attraversa nodi interni, non rende il flusso illimitato — porta al più una unità, cioè un cammino $s,t$.
 >
 > **Correttezza.** Vale lo stesso argomento di corrispondenza biunivoca dei cammini arco-disgiunti: un flusso intero di valore $k$ (teorema di integralità) satura $k$ archi interni distinti, quindi individua $k$ nodi interni distinti attraversati da $k$ cammini $s \leadsto t$ nodo-disgiunti, e viceversa. Il Max-Flow sulla rete sdoppiata vale dunque quanto il massimo numero di cammini nodo-disgiunti nel grafo originale.
 >

@@ -234,7 +234,7 @@ Criterio corretto: **earliest start time** (gli altri tre hanno controesempi).
 | Heap binario | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | $O(m\log n)$ |
 | Heap di Fibonacci | $O(1)$ | $O(\log n)$ | $O(1)$ amm. | $O(m + n\log n)$ |
 
-**Kruskal** $= O(m\log m) = O(m\log n)$ per l'ordinamento ($m \leq \binom{n}{2}$) più $O(m)$ find e $n-1$ union: **totale $O(m\log n)$, dominato dall'ordinamento**. È lineare solo se gli archi arrivano già ordinati o sono ordinabili in tempo lineare.
+**Kruskal** $= O(m\log m) = O(m\log n)$ per l'ordinamento ($m \leq \binom{n}{2}$) più $O(m)$ find e $n-1$ union: **totale $O(m\log n)$, dominato dall'ordinamento**. Con gli archi già ordinati (o ordinabili in tempo lineare) resta il costo di Union-Find: $O(m+n\log n)$ con QuickFind + union by size, $O(m\,\alpha(n))$ con QuickUnion con compressione dei cammini; quindi *quasi* lineare, non lineare in senso stretto.
 
 > [!warning] Il $\log$ moltiplicativo e quello additivo
 > In Kruskal il $\log n$ è **moltiplicativo** e non sparisce mai; in Prim-Fibonacci è **additivo**, quindi con $m = \Theta(n\sqrt n)$ il termine $n\log n$ è assorbito e Prim è $\Theta(m)$, lineare. Da qui le risposte **opposte** alle due domande gemelle (Kruskal 09/09/2025 falsa · Prim 23/09/2025 vera).
@@ -461,7 +461,7 @@ In pratica BFM termina prima: l'arco $(v,w)$ si riesamina alla passata $i+1$ sol
 > Siano $G=(V,E,s,t,c)$ e $f$ un flusso in $G$. La **rete residua** è $G_f = (V,E_f,s,t,c_f)$ con
 > $$E_f = \{\, e \in E : f(e) < c(e) \,\} \;\cup\; \{\, e^{\text{rev}} = (v,u) : e=(u,v) \in E,\; f(e) > 0 \,\}$$
 > e **capacità residue** $c_f(e) = c(e) - f(e)$ sugli archi **diretti**, $c_f(e^{\text{rev}}) = f(e)$ sugli **inversi**.
-> **Proprietà chiave**: $f'$ è un flusso in $G_f$ **se e solo se** $f + f'$ è un flusso in $G$.
+> **Proprietà chiave**: se $f'$ è un flusso in $G_f$, il flusso **aumentato** $f\uparrow f'$, con $(f\uparrow f')(e)=f(e)+f'(e)-f'(e^{\text{rev}})$ (sugli archi inversi si sottrae), è un flusso in $G$ di valore $\operatorname{val}(f)+\operatorname{val}(f')$.
 > Le due condizioni **non sono alternative**: un arco con $0 < f(e) < c(e)$ mette in $E_f$ **entrambi** gli archi.
 
 > [!quote] Definizione — Cammino aumentante e bottleneck
@@ -523,7 +523,7 @@ In pratica BFM termina prima: l'arco $(v,w)$ si riesamina alla passata $i+1$ sol
 |---|---|---|
 | **Bipartite Matching** | $s \to L$ cap. 1; archi $L \to R$ cap. $\infty$; $R \to t$ cap. 1 | archi $L \to R$ con flusso 1 |
 | **Cammini arco-disgiunti** | $s,t$ già nel grafo; **tutti** gli archi cap. 1 | decomposizione del flusso in cammini |
-| **Cammini nodo-disgiunti** | *node splitting*: $v \to v_{in}, v_{out}$ con arco cap. 1; archi originali cap. $\infty$ | come sopra |
+| **Cammini nodo-disgiunti** | *node splitting*: $v \to v_{in}, v_{out}$ con arco cap. 1; archi originali cap. **1** (con $\infty$ un arco diretto $s\to t$ renderebbe il flusso illimitato) | come sopra |
 | **Image Segmentation** | $s \to i$ cap. $a_i$; $i \to t$ cap. $b_i$; $(i,j)$ cap. $p_{ij}$ | **taglio minimo**: $A$ = foreground, $B$ = background |
 | **Baseball Elimination** | $s \to g_{xy}$ cap. $r_{xy}$; $g_{xy} \to x,y$ cap. $\infty$; $x \to t$ cap. $W^* - w_x$, con $W^* = w_z + r_z$ | $z$ **non** eliminato $\iff$ il flusso satura tutti gli archi da $s$, cioè vale $\sum r_{xy}$ |
 

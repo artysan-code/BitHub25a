@@ -52,8 +52,9 @@ Useremo le seguenti notazioni standard per tutto il corso:
 > [!quote] Definizione — DAG
 > Un **DAG** (Directed Acyclic Graph) è un grafo orientato **privo di cicli**. È la struttura tipica per modellare dipendenze tra compiti (es. propedeuticità tra esami, moduli software).
 ### Grafi particolari
-Il **grafo totalmente sconnesso** ha $V \neq \emptyset$ e $E = \emptyset$. Il **grafo completo** $K_n$ ha un arco tra ogni coppia di nodi, con $m = \frac{n(n-1)}{2}$. In generale, un grafo senza cappi né archi paralleli ha:
+Il **grafo totalmente sconnesso** ha $V \neq \emptyset$ e $E = \emptyset$. Il **grafo completo** $K_n$ ha un arco tra ogni coppia di nodi, con $m = \frac{n(n-1)}{2}$. In generale, un grafo **non orientato** senza cappi né archi paralleli ha:
 $$0 \leq m \leq \frac{n(n-1)}{2} = \Theta(n^2)$$
+Un grafo **orientato** senza cappi né archi paralleli può avere un arco per ogni coppia ordinata di nodi, quindi $0 \leq m \leq n(n-1) = \Theta(n^2)$.
 ### Alberi come grafi
 > [!quote] Definizione — Albero (come grafo)
 > Un **albero** è un grafo connesso e aciclico.
@@ -65,7 +66,7 @@ $$0 \leq m \leq \frac{n(n-1)}{2} = \Theta(n^2)$$
 - *Caso base*: $|V| = 1 \Rightarrow |E| = 0 = |V| - 1$. ✓
 - *Caso induttivo*: $|V| > 1$. Poiché $T$ è connesso e aciclico ha almeno una **foglia** (nodo di grado 1; se tutti avessero grado $\geq 2$ ci sarebbe un ciclo). Rimuovendo la foglia si ottiene un albero con $n-1$ nodi che, per ipotesi induttiva, ha $n-2$ archi. Quindi $T$ ha $n-1$ archi. ✓
 
-Per un grafo connesso con $n$ nodi e $m$ archi vale quindi $n - 1 \leq m \leq \frac{n(n-1)}{2}$, cioè $m = \Omega(n)$ e $m = O(n^2)$.
+Per un grafo non orientato connesso con $n$ nodi e $m$ archi vale quindi $n - 1 \leq m \leq \frac{n(n-1)}{2}$ (nel caso orientato il limite superiore è $n(n-1)$), cioè $m = \Omega(n)$ e $m = O(n^2)$.
 
 > [!info] Attenzione: $m \geq n-1$ non implica connessione
 > Se un grafo ha $m \geq n - 1$ archi, **non è detto** che sia connesso. Per garantire la connessione servono almeno $\binom{n-1}{2} + 1$ archi (i.e. un grafo completo su $n-1$ nodi più un nodo isolato ha $\frac{(n-1)(n-2)}{2}$ archi ma è sconnesso).
@@ -139,7 +140,7 @@ Con liste di adiacenza: il ciclo esterno considera ogni nodo al più una volta (
 
 > [!info] Osservazioni sulla complessità
 > 1. Se il grafo è connesso, $m \geq n - 1$ e quindi $O(n + m) = O(m)$.
-> 2. Poiché $m \leq \frac{n(n-1)}{2}$, si ha $O(n + m) = O(n^2)$ nel caso peggiore (grafo denso).
+> 2. Poiché $m \leq \frac{n(n-1)}{2}$ (non orientato; $m \leq n(n-1)$ se orientato), si ha $O(n + m) = O(n^2)$ nel caso peggiore (grafo denso).
 > 3. Per $m = o(n^2)$ (grafo sparso), le liste di adiacenza sono asintoticamente più efficienti della matrice.
 
 > [!question] Domanda tipica d'esame

@@ -7,6 +7,7 @@ nota: "[[02 - Union-Find]]"
 ---
 # Esercizi — Union-Find
 Palestra della nota [[02 - Union-Find]]. Ogni item è una **domanda d'esame reale**, con traccia, posizione e limite verbatim; la risposta modello sta in un callout **richiudibile**, da aprire solo dopo aver scritto la propria. Un item è chiuso quando la risposta esce senza aprire il callout.
+Le tracce chiedono spesso «quale delle seguenti affermazioni è vera», ma **più di una può essere letteralmente vera** (16/07/2024: quattro su cinque): ogni affermazione va giudicata da sola, non per esclusione.
 Nel campione Union-Find allo scritto è **sempre analisi di costi e proprietà**: lo pseudocodice della struttura non è mai stato chiesto. Ricorre invece la richiesta di **costruire a mano** una sequenza che realizzi un caso peggiore.
 
 > [!warning] La trappola ricorrente
@@ -151,7 +152,7 @@ Nel campione Union-Find allo scritto è **sempre analisi di costi e proprietà**
 > [!info]- Risposta modello
 > **$O(n^{5/2})$.**
 >
-> **Giustificazione.** Senza union by size la `find` costa $O(n)$ nel caso peggiore (l'albero degenera in lista), quindi le $O(|E|)$ find costano $O(n^{3/2} \cdot n) = O(n^{5/2})$. Questo termine domina sia l'ordinamento $O(n^{3/2}\log n)$ sia le union ($O(n^2)$ in totale, e $n^2 = o(n^{5/2})$).
+> **Giustificazione.** La traccia non nomina la struttura: si assume **QuickUnion** (con QuickFind la `find` costerebbe $O(1)$ ma ogni `union` $O(n)$, e il totale sarebbe $O(n^{3/2}\log n + n^2)=O(n^2)$, non $O(n^{5/2})$). Senza union by size, in QuickUnion la `find` costa $O(n)$ nel caso peggiore (l'albero degenera in lista), quindi le $O(|E|)$ find costano $O(n^{3/2} \cdot n) = O(n^{5/2})$. Questo termine domina sia l'ordinamento $O(n^{3/2}\log n)$ sia le union (in QuickUnion due `find` più un collegamento $O(1)$, già contate nelle $O(n^{3/2})$ find).
 >
 > ⏱️ **In 1 riga**: scrivi solo $O(n^{5/2})$ — **il valore finale non va mai omesso**, la giustificazione è ciò che si taglia se lo spazio manca.
 ### Kruskal con QuickFind + union by size, archi già ordinati

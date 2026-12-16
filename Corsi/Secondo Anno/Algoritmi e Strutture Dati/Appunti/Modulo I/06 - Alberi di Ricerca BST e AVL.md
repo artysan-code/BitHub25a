@@ -19,19 +19,19 @@ La **visita in ordine simmetrico** (sinistra → radice → destra) di un BST re
 - **Caso base** $h = 1$: i due figli $u$ e $v$ soddisfano `chiave(u) ≤ chiave(r) < chiave(v)` per la proprietà di ricerca.
 - **Passo induttivo**: supposta la correttezza per altezza $< h$, il sottoalbero sinistro (altezza $h - 1$) produce chiavi $\le$ `chiave(r)` in ordine crescente, il sottoalbero destro (altezza $h - 1$) produce chiavi $>$ `chiave(r)` in ordine crescente; concatenando si ottiene la sequenza ordinata.
 
-Esempio di BST con $n = 10$ nodi:
+Esempio di BST con $n = 11$ nodi:
 
 ```
-           15
-          /  \
-         6    18
-        / \  /  \
-       3   8 17  20
-      / \   \
-     2   4   13
-             /
-            9
-Visita simmetrica: 2 3 4 6 8 9 13 15 17 18 20
+    ____15___
+   /         \
+  _6        18_
+ /  \      /   \
+ 3  7__   17  20
+/ \    \
+2 4   13
+     /
+     9
+Visita simmetrica: 2 3 4 6 7 9 13 15 17 18 20
 ```
 
 > [!question] Domanda tipica d'esame
@@ -84,17 +84,15 @@ Il **successore** di un nodo $u$ è il nodo con la minima chiave strettamente ma
 - **Caso 2 — $u$ non ha figlio destro:** si risale verso la radice finché non si incontra il primo antenato $p$ di cui $u$ è nel sottoalbero **sinistro**; $p$ è il successore.
 
 ```
-           15          ← suc(8): caso 1 → min(sottoalbero destro di 8) = 9
-          /  \
-         6    18
-        / \  /  \
-       3   8 17  20
-              \
-              13
-              /
-             9
-suc(6): caso 1 → min(sottoalbero destro di 6) = 8
-suc(13): caso 2 → risale fino a 8, poi a 6, poi a 15 (15 ha 6 come figlio sinistro) → suc = 15
+    _____15___                 suc(6): caso 1, minimo del sottoalbero destro (8 → 7) = 7
+   /          \               suc(8): caso 1, minimo del sottoalbero destro (13 → 9) = 9
+  _6_        18_              suc(13): caso 2, 13 è figlio destro di 8, 8 è figlio destro di 6,
+ /   \      /   \                      6 è figlio sinistro di 15 → suc = 15
+ 3   8__   17  20
+/ \ /   \
+2 4 7  13
+      /
+      9
 ```
 
 ```pseudo
@@ -154,18 +152,18 @@ Il nuovo elemento viene inserito sempre come **foglia**, simulando una ricerca c
 
 Correttezza: per costruzione ogni antenato di $u$ lo contiene nel sottoalbero corretto.
 
-Esempio — `insert(e, 8)` nell'albero `[15, 6, 18, 3, 9, 17, 20, 2, 4, 7, 13]`:
+Esempio — `insert(e, 8)` nell'albero `[15, 6, 18, 3, 9, 17, 20, 2, 4, 7, 13, 10]`: il cammino è 15, 6, 9, 7 (8 ≤ 15, 8 ≤ 6 è falso quindi destra, 8 ≤ 9, 8 > 7) e 8 diventa figlio destro di 7.
 ```
-Prima                     Dopo
-     15                       15
-    /  \                      /  \
-   6    18                   6    18
-  / \  /  \                 / \  /  \
- 3   9 17  20              3   9 17  20
-/ \ /     \               / \ /     \
-2  4 7    13              2  4 7    13
-                               \
-                                8   ← nuovo nodo (8 ≤ 9, va a sx di 9... ma 8 > 7 → dx di 7)
+Prima:                Dopo:
+    ______15___           _______15___
+   /           \         /            \
+  _6_         18_       _6__         18_
+ /   \       /   \     /    \       /   \
+ 3   9___   17  20     3   _9___   17  20
+/ \ /    \            / \ /     \
+2 4 7   13            2 4 7    13
+       /                   \  /
+      10                   8 10
 ```
 #### Delete
 La cancellazione distingue tre casi in base al numero di figli del nodo $u$ da rimuovere:
@@ -176,19 +174,20 @@ La cancellazione distingue tre casi in base al numero di figli del nodo $u$ da r
 
 **Caso 3 — $u$ ha due figli:** non si può rimuovere $u$ direttamente. Si individua il **predecessore** (o successore) $v$ di $u$ — che ha al più un figlio — si copia il contenuto di $v$ in $u$, e si rimuove fisicamente $v$ (che ricade nei casi 1 o 2).
 
+Esempio — `delete(3)` nell'albero `[15, 6, 18, 3, 9, 17, 20, 2, 4, 7, 13, 5, 10]`, dove il nodo 3 ha due figli (2 e 4). Successore di 3 = 4 (minimo del sottoalbero destro, che ha un figlio destro 5); predecessore di 3 = 2:
 ```
-delete(u) con u avente chiave 4, due figli:
-
-     15
-    /  \
-   6    18
-  / \  /  \
- 3   9 17  20
-/ \ /
-2  4 7            → u = nodo(4), predecessore v = nodo(2) (max del sottoalbero sx di 4)
-   /\                  oppure successore v = nodo(7) (min del sottoalbero dx di 4)
-  ...
+Prima:                 Con il successore:    Con il predecessore:
+     ______15___           ______15___           ______15___
+    /           \         /           \         /           \
+  __6_         18_       _6_         18_      __6_         18_
+ /    \       /   \     /   \       /   \    /    \       /   \
+ 3    9___   17  20     4   9___   17  20    2    9___   17  20
+/ \  /    \            / \ /    \             \  /    \
+2 4  7   13            2 5 7   13             4  7   13
+   \    /                     /                \    /
+   5   10                    10                5   10
 ```
+Con il successore: la chiave 4 viene copiata in $u$ e il nodo fisico 4 sparisce, sostituito dal suo unico figlio 5. Con il predecessore: la chiave 2 viene copiata in $u$ e la foglia 2 sparisce.
 
 ```pseudo
 \begin{algorithm}
@@ -257,15 +256,16 @@ Albero bilanciato con $\beta = 0$ per tutti i nodi:
 ```
 Albero AVL con fattori non tutti nulli — è comunque AVL (tutti $|\beta| \le 1$):
 ```
-              15  (β=+1)
-            /    \
-     (β=-1) 6      18 (β=-1)
-           / \       \
-     (β=0)3   8(β=-1) 20(β=-1)
-         / \   \          \
-        2   4   10(β=0)    25(β=0)
-               /  \
-          (β=0)9  13(β=0)
+    _______15___
+   /            \
+  _6_          18_
+ /   \        /   \
+ 3   8__     17  20_
+/ \ /   \           \
+2 4 7  10_         25
+      /   \
+      9  13
+β: 15:+1  6:-1  8:-1  18:-1  20:-1  (tutti gli altri nodi 0)
 ```
 Albero **NON** AVL — presenta fattori $|\beta| = 2$ in più nodi:
 ```
@@ -428,21 +428,38 @@ Simmetrico al caso SD. Si applicano:
 > [!info] Perché basta una sola rotazione per insert
 > Dopo la rotazione, l'altezza del sottoalbero ruotato **torna uguale** a quella che aveva prima dell'inserimento (si ricade sempre nel sottocaso (i) del caso SS o DD, o nei casi SD/DS). Pertanto nessun altro nodo verso la radice si sbilancia: **una sola rotazione (semplice o doppia) è sempre sufficiente**.
 
-**Esempio — `insert(e, 10)` nell'AVL:**
+**Esempio — `insert(e, 10)` nell'AVL** (albero delle slide). L'albero iniziale ha tutti i fattori in $\{-1,0,+1\}$; dopo l'inserimento BST di 10 (maggiore di 9, quindi figlio destro di 9) i fattori cambiano lungo il cammino:
 ```
-Prima dell'insert:         Dopo l'insert di 10:      Rotazione SD su nodo 13:
-      15 (β=+1)                 15 (β=+2)                  15
-     /    \                    /    \                      /    \
-    6      18                 6      18                   6      18
-   / \    /  \               / \    /  \                 / \    /  \
-  3   8  17  20             3   8  17  20               3   8  17  20
- / \ / \                   / \ / \                     / \ / \
-2  4 7  13                2  4 7  13(β=+2)            2  4 7  10(β=0)
-                                  /                             / \
-                                 9(β=0)                        9  13
-                                  \
-                                  10(β=0)
+Prima dell'insert:     Dopo l'insert BST di 10:
+    _____15___             _______15___
+   /          \           /            \
+  _6_        18_         _6_          18_
+ /   \      /   \       /   \        /   \
+ 3   8__   17  20_      3   8____   17  20_
+/ \ /   \         \    / \ /     \         \
+2 4 7  13        25    2 4 7  __13        25
+      /                      /
+      9                      9_
+                               \
+                              10
+β non nulli, prima: 6:-1 8:-1 13:+1 15:+1 18:-1 20:-1
+β non nulli, dopo:  6:-2 8:-2 9:-1 13:+2 15:+2 18:-1 20:-1
 ```
+Il nodo critico più profondo è 13 ($\beta = +2$) e il suo figlio sinistro 9 ha $\beta = -1$: **caso SD**. Si ruota a sinistra su 9 e a destra su 13, e 10 diventa la radice del sottoalbero:
+```
+Dopo la rotazione SD su 13:
+    _______15___
+   /            \
+  _6_          18_
+ /   \        /   \
+ 3   8__     17  20_
+/ \ /   \           \
+2 4 7  10_         25
+      /   \
+      9  13
+β non nulli: 6:-1 8:-1 15:+1 18:-1 20:-1
+```
+L'altezza del sottoalbero ruotato è tornata a quella di prima dell'inserimento (2), quindi 8, 6 e 15 hanno di nuovo fattori in $\{-1,0,+1\}$ e non servono altre rotazioni.
 ### Delete nell'AVL
 ```pseudo
 \begin{algorithm}
@@ -467,17 +484,32 @@ Prima dell'insert:         Dopo l'insert di 10:      Rotazione SD su nodo 13:
 > [!warning] Delete richiede fino a $O(\log n)$ rotazioni
 > Diversamente dall'insert, nella cancellazione la rotazione può **abbassare l'altezza** del sottoalbero ribilanciato di 1 rispetto a prima della cancellazione, propagando lo sbilanciamento verso la radice. Occorre quindi risalire l'intero cammino fino alla radice, applicando una rotazione per ogni livello sbilanciato: nel caso peggiore $O(\log n)$ rotazioni.
 
-**Esempio — `delete(18)` con rotazioni a cascata:**
+**Esempio — `delete(18)` con rotazioni a cascata** (albero delle slide, con il predecessore al posto del successore). Sotto ogni albero sono elencati i fattori di bilanciamento diversi da zero:
 ```
-Prima:                   Dopo cancellazione 18        Dopo rot. DD su 20:
-    15(β=+1)             (predecessore 17 sale):
-   /    \                    15(β=+2)                      15(β=+1)
-  6      18(β=-1)           /    \                        /    \
- / \    /    \             6      20(β=-2)               6      17(β=0)
-3   8  17    20           / \    /    \                 / \    /    \
-                         3   8  17    25               3   8 13     20
-                                \                             \      \
-                                13                            (...)  25
+Prima:                 Dopo la cancellazione BST di 18:
+    _____15___             _____15_
+   /          \           /        \
+  _6_        18_         _6_      17_
+ /   \      /   \       /   \        \
+ 3   8__   17  20_      3   8__     20_
+/ \ /   \         \    / \ /   \       \
+2 4 7  13        25    2 4 7  13      25
+      /                      /
+      9                      9
+β non nulli, prima: 6:-1 8:-1 13:+1 15:+1 18:-1 20:-1
+β non nulli, dopo:  6:-1 8:-1 13:+1 15:+1 17:-2 20:-1
+```
+Il nodo che ha preso il posto di 18 ha $\beta = -2$ e il figlio destro 20 ha $\beta = -1$: è il **caso DD**, una rotazione a sinistra porta 20 al suo posto, con figli 17 e 25. L'altezza di quel sottoalbero è scesa da 2 a 1, quindi lo sbilanciamento sale: la radice 15 ha $\beta = +2$ e il figlio sinistro 6 ha $\beta = -1$, cioè **caso SD**. Si ruota a sinistra su 6 e a destra su 15, e 8 diventa la nuova radice:
+```
+Dopo il ribilanciamento (due rotazioni):
+    _8____
+   /      \
+  _6     15___
+ /  \   /     \
+ 3  7  13    20_
+/ \   /     /   \
+2 4   9    17  25
+β non nulli: 6:+1 13:+1
 ```
 Continuando a risalire, se il padre della radice del sottoalbero appena ribilanciato risulta a sua volta sbilanciato, si applica un'ulteriore rotazione.
 ### Campo altezza nei nodi

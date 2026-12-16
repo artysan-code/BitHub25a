@@ -166,8 +166,8 @@ Chiamata iniziale: `MergeSort(A, 1, n)`.
 
 > [!quote] Teorema — Complessità del Merge Sort
 > La complessità temporale del Merge Sort soddisfa la ricorrenza
-> $$T(n) = 2\,T(n/2) + O(n).$$
-> Applicando il [[03 - Equazioni di Ricorrenza#4. Teorema Master|Teorema Master]] (caso 2, con $a=b=2$, $f(n)=O(n)$) si ottiene $T(n) = \Theta(n \log n)$.
+> $$T(n) = 2\,T(n/2) + \Theta(n).$$
+> Applicando il [[03 - Equazioni di Ricorrenza#4. Teorema Master|Teorema Master]] (caso 2, con $a=b=2$, $f(n)=\Theta(n)$) si ottiene $T(n) = \Theta(n \log n)$. Il caso 2 richiede $f(n)=\Theta(n^{\log_b a})=\Theta(n)$: vale perché `Merge` fonde due sequenze di lunghezze $n_1$ e $n_2$ in tempo $\Theta(n_1+n_2)=\Theta(n)$, non solo $O(n)$ (la slide scrive $O(n)$).
 
 **Complessità spaziale:** il Merge Sort **non ordina in loco** — utilizza $\Theta(n)$ memoria ausiliaria (l'array $X$ nelle chiamate attive non è mai sovrapposto; le chiamate ricorsive attive contemporaneamente sono $O(\log n)$, ciascuna con memoria costante esclusa quella di Merge).
 
@@ -258,11 +258,86 @@ I vantaggi rispetto alla versione deterministica:
 ### Heap Sort
 Heap Sort adotta lo stesso **approccio incrementale** del Selection Sort — seleziona iterativamente il massimo — ma usa un **max-heap** come struttura dati ausiliaria per ridurre il costo di ogni estrazione da $O(n)$ a $O(\log n)$.
 
-Per la definizione di heap, le proprietà strutturali, la procedura `fixHeap` e la costruzione tramite `heapify` si rimanda a [[07 - Code con Priorità e Heap]]. Si richiamano qui solo le proprietà essenziali:
-- il massimo è nella radice;
-- l'altezza di un heap con $n$ nodi è $O(\log n)$;
-- `fixHeap` ripristina la proprietà heap in $O(\log n)$;
-- `heapify` costruisce un heap in tempo $O(n)$.
+Le definizioni e le procedure che servono a Heap Sort sono quelle della slide 6; la [[07 - Code con Priorità e Heap|nota 07]] le riprende per la coda con priorità.
+
+**Max-heap.** Un **heap** associato a un insieme $S$ è un albero binario radicato tale che:
+1. è completo fino al penultimo livello, e le foglie dell'ultimo livello sono tutte compattate a sinistra (struttura rafforzata);
+2. gli elementi di $S$ sono memorizzati nei nodi (ogni nodo $v$ memorizza un solo elemento, di chiave `chiave(v)`);
+3. `chiave(padre(v))` $\ge$ `chiave(v)` per ogni nodo $v$ diverso dalla radice.
+
+Il **min-heap** si ottiene invertendo la disuguaglianza del punto 3. L'ordine vale solo lungo i cammini radice-foglia, non tra fratelli: perciò il massimo sta nella radice, ma il vettore non è ordinato.
+
+**Altezza.** Sia $h$ l'altezza di un heap con $n$ nodi. I livelli fino al penultimo formano un albero binario completo di altezza $h-1$, con $2^h - 1$ nodi, e l'ultimo livello ne ha almeno uno: $n \ge 1 + \sum_{i=0}^{h-1} 2^i = 2^h$. Quindi $h \le \log_2 n$, cioè $h = O(\log n)$.
+
+**Vettore posizionale.** Per la struttura rafforzata l'heap sta in un vettore $A$, numerando i nodi per livelli da sinistra a destra a partire da $1$: `sin(i)` $= 2i$, `des(i)` $= 2i+1$, `padre(i)` $= \lfloor i/2 \rfloor$. Il vettore può essere più lungo del numero di elementi dell'heap, che si indica con `heapsize[A]`. Ad esempio, l'heap con radice $16$ e figli $14$ e $10$ è il vettore $\langle 16, 14, 10, 8, 7, 9, 3, 2, 4, 1\rangle$.
+
+**fixHeap.** Si assume che i sottoalberi radicati nei figli di $i$ siano heap, ma che la chiave in $i$ possa essere minore di quella di un figlio. La procedura scambia la chiave di $i$ con quella del figlio maggiore, se questa è più grande, e prosegue nel sottoalbero in cui è scesa la chiave.
+
+```pseudo
+\begin{algorithm}
+\caption{fixHeap($i, A$)}
+\begin{algorithmic}
+\State $s \gets 2i$, $d \gets 2i+1$
+\If{$s \leq \mathit{heapsize}[A]$ e $A[s] > A[i]$}
+  \State $\mathit{massimo} \gets s$
+\Else
+  \State $\mathit{massimo} \gets i$
+\EndIf
+\If{$d \leq \mathit{heapsize}[A]$ e $A[d] > A[\mathit{massimo}]$}
+  \State $\mathit{massimo} \gets d$
+\EndIf
+\If{$\mathit{massimo} \neq i$}
+  \State scambia $A[i]$ e $A[\mathit{massimo}]$
+  \State \Call{fixHeap}{$\mathit{massimo}, A$}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+```
+
+Ogni chiamata fa un lavoro costante e poi scende di un livello, quindi `fixHeap` costa $O(h) = O(\log n)$.
+
+**Estrazione del massimo.** Si copia nella radice la chiave della foglia più a destra dell'ultimo livello (la posizione `heapsize`), si rimuove la foglia (nel vettore basta decrementare `heapsize`) e si richiama `fixHeap` sulla radice: tempo $O(\log n)$.
+
+**heapify.** Costruisce un heap da un vettore qualsiasi, con la tecnica del divide et impera: si rendono heap i due sottoalberi, poi si richiama `fixHeap` sulla radice.
+
+```pseudo
+\begin{algorithm}
+\caption{Heapify($H$) — $H$ è l'albero, vuoto o con sottoalberi $H_{sx}$ e $H_{dx}$}
+\begin{algorithmic}
+\If{$H$ non è vuoto}
+  \State \Call{Heapify}{$H_{sx}$}
+  \State \Call{Heapify}{$H_{dx}$}
+  \State \Call{fixHeap}{radice di $H$, $H$}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+```
+
+Sul vettore posizionale corrisponde a chiamare `Heapify(1)`, con `Heapify(i)` che richiama sé stessa su $2i$ e $2i+1$ se $i \le$ `heapsize` e poi esegue `fixHeap(i, A)` *(forma per il vettore: sulla slide è lasciata come esercizio)*.
+
+*Costo.* Sia $n'\ge n$ il numero di nodi dell'heap completo fino all'ultimo livello con la stessa altezza $h$ di quello con $n$ nodi: $n' \le 2n$ e $T(n) \le T(n')$. Con $n'$ nodi i due sottoalberi hanno $(n'-1)/2$ nodi ciascuno, perciò $T(n') = 2\,T((n'-1)/2) + O(\log n') \le 2\,T(n'/2) + O(\log n')$, che per il [[03 - Equazioni di Ricorrenza#4. Teorema Master|Teorema Master]] dà $T(n') = O(n')$ (qui $\log n' = O(n'^{1-\varepsilon})$). Quindi $T(n) \le T(n') = O(n') = O(2n) = O(n)$.
+
+**Esempio della slide**. Input $A = \langle 4, 1, 3, 2, 16, 9, 10, 14, 8, 7\rangle$, $n=10$. Le chiamate di `fixHeap` di `Heapify` avvengono nell'ordine dei nodi $8, 9, 4, 10, 5, 2, 6, 7, 3, 1$; i soli che cambiano il vettore sono:
+- `fixHeap(4)`: scambia $2 \leftrightarrow 14$, vettore $\langle 4,1,3,14,16,9,10,2,8,7\rangle$;
+- `fixHeap(2)`: scambia $1 \leftrightarrow 16$ e poi $1 \leftrightarrow 7$, vettore $\langle 4,16,3,14,7,9,10,2,8,1\rangle$;
+- `fixHeap(3)`: scambia $3 \leftrightarrow 10$, vettore $\langle 4,16,10,14,7,9,3,2,8,1\rangle$;
+- `fixHeap(1)`: la radice $4$ scende fino alla posizione $9$, e il risultato è $\langle 16,14,10,8,7,9,3,2,4,1\rangle$, un heap (coincide con la slide).
+
+Poi le $n-1=9$ estrazioni di Heap Sort (dopo ogni scambio, il vettore e `heapsize`):
+
+| $i$ | `heapsize` dopo lo scambio | vettore dopo `fixHeap(1, A)` |
+|:-:|:-:|:--|
+| 10 | 9 | $\langle 14,8,10,4,7,9,3,2,1 \mid 16\rangle$ |
+| 9 | 8 | $\langle 10,8,9,4,7,1,3,2 \mid 14,16\rangle$ |
+| 8 | 7 | $\langle 9,8,3,4,7,1,2 \mid 10,14,16\rangle$ |
+| 7 | 6 | $\langle 8,7,3,4,2,1 \mid 9,10,14,16\rangle$ |
+| 6 | 5 | $\langle 7,4,3,1,2 \mid 8,9,10,14,16\rangle$ |
+| 5 | 4 | $\langle 4,2,3,1 \mid 7,8,9,10,14,16\rangle$ |
+| 4 | 3 | $\langle 3,2,1 \mid 4,7,8,9,10,14,16\rangle$ |
+| 3 | 2 | $\langle 2,1 \mid 3,4,7,8,9,10,14,16\rangle$ |
+| 2 | 1 | $\langle 1 \mid 2,3,4,7,8,9,10,14,16\rangle$ |
+
+La barra separa l'heap (a sinistra) dalla parte già ordinata. Alla fine $A = \langle 1,2,3,4,7,8,9,10,14,16\rangle$.
 
 ```pseudo
 \begin{algorithm}
@@ -459,6 +534,9 @@ $$T(n) = O\!\left(n \cdot \frac{\log k}{\log n}\right).$$
 \If{$b > k$}
   \State $b \gets k$
 \EndIf
+\If{$a > b$} \Comment{precisione oltre la slide: intervallo vuoto (ad esempio $a>k$)}
+  \State \Return $0$
+\EndIf
 \If{$a \leq 1$}
   \State \Return $Y[b]$
 \Else
@@ -472,6 +550,8 @@ $$T(n) = O\!\left(n \cdot \frac{\log k}{\log n}\right).$$
 > - **Costruzione:** $O(n+k)$.
 > - **Ogni query:** $O(1)$ — una sola sottrazione.
 > - **Spazio:** $O(k)$.
+
+*(extra, non da slide)* Il controllo $a > b$ evita di leggere $Y[a-1]$ fuori dall'array quando $a > k+1$, e restituisce $0$ per un intervallo vuoto.
 
 La correttezza si basa sul fatto che $Y[b] - Y[a-1]$ conta esattamente gli elementi in $[a, b]$: $Y[b]$ è il numero di elementi $\le b$, e $Y[a-1]$ è il numero di elementi $\le a-1$ (ovvero $< a$).
 

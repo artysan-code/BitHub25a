@@ -35,7 +35,7 @@ Si usa un **AVL** come insieme delle figurine **possedute distinte**: si inseris
 \end{algorithm}
 ```
 ### Complessità
-$n+3k$ operazioni, ciascuna `Search`/`Insert` su un AVL di taglia $\leq n+3k$, cioè $O(\log(n+k))$: tempo $O((n+k)\log(n+k))$, che è $o(nk)$ (batte la scansione naive $O(nk)$ che confronta ogni figurina dei pacchetti con tutto $A$). Memoria $O(n_{\text{dist}})=o(N)$ poiché $n_{\text{dist}}\leq n+3k \ll N$.
+$n+3k$ operazioni, ciascuna `Search`/`Insert` su un AVL di taglia $\leq n+3k$, cioè $O(\log(n+k))$: tempo $O((n+k)\log(n+k))$, che è $o(nk)$ **sotto l'ipotesi implicita** che $n$ e $k$ crescano entrambi e $\log(n+k)=o(\min(n,k))$ (per esempio $n=k$, o $k$ polinomiale in $n$): se $n=O(1)$ o $k=O(1)$ il bound $o(nk)$ non vale per nessun algoritmo che legga l'input, e $(n+k)\log(n+k)$ non è $o(nk)$ (batte la scansione naive $O(nk)$ che confronta ogni figurina dei pacchetti con tutto $A$). Memoria $O(n_{\text{dist}})=o(N)$ se $n+3k=o(N)$, ipotesi della traccia ($n\ll N$), poiché $n_{\text{dist}}\leq n+3k$.
 ### Correttezza
 Inserendo solo se assente, l'AVL contiene esattamente le figurine **distinte** possedute (di $A$ e dei pacchetti), quindi $\mathit{dist}=|A\cup P_1\cup\cdots\cup P_k|$. Le figurine mancanti sono quelle di $\{1,\dots,N\}$ non possedute, cioè $N-\mathit{dist}$. $\blacksquare$
 

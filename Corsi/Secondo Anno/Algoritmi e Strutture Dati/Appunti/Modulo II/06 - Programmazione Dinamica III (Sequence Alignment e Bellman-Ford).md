@@ -34,7 +34,7 @@ Come si legge un allineamento: le due stringhe sono incolonnate carattere per ca
 >   P   A   L   E   T   T   E
 >   P   A   L   –   A   T   E
 > ```
-> Costo = $\delta + \alpha_{EA}$ = $2 + 1 = 3$ (1 gap, 1 mismatch).
+> Costo = $\delta + \alpha_{TA}$ = $2 + 1 = 3$ (un gap, sulla `E`; un mismatch, `T` con `A`).
 > Questo è l'allineamento ottimo per questi parametri.
 ### Struttura della sotto-soluzione ottima
 **Definizione del sotto-problema.** Sia $\text{OPT}(i, j)$ il costo minimo dell'allineamento dei prefissi $x_1 \ldots x_i$ e $y_1 \ldots y_j$.
@@ -102,7 +102,7 @@ La distanza di edit è **2**, e corrisponde all'allineamento
 un solo gap, sulla `G` che $Y$ non ha: costo $\delta = 2$. Il **traceback** è proprio il cammino che ripercorre a ritroso le scelte vincenti — diagonale, sopra, diagonale — dall'angolo in basso a destra fino a $(0,0)$.
 
 > [!info] Come orientarsi nella matrice
-> **Diagonale = consumo un carattere da entrambe le stringhe** (li accoppio). **Sopra = consumo solo da $X$** (gap su $Y$). **Sinistra = consumo solo da $Y$** (gap su $X$). Ogni mossa avanza di un carattere in almeno una delle due stringhe: per questo il cammino ha lunghezza al più $m + n$ e l'algoritmo termina.
+> **Diagonale = consumo un carattere da entrambe le stringhe** (li accoppio). **Sopra = consumo solo da $X$** ($x_i$ resta senza corrispondenza, caso 2a). **Sinistra = consumo solo da $Y$** ($y_j$ resta senza corrispondenza, caso 2b). Ogni mossa avanza di un carattere in almeno una delle due stringhe: per questo il cammino ha lunghezza al più $m + n$ e l'algoritmo termina.
 
 > [!quote] Teorema — Complessità Sequence Alignment
 > L'algoritmo DP calcola la distanza di edit (e un allineamento ottimo tramite traceback) di due stringhe di lunghezze $m$ e $n$ in tempo $\Theta(mn)$ e spazio $\Theta(mn)$.
@@ -145,10 +145,10 @@ La matrice $\Theta(mn)$ può essere proibitiva per stringhe lunghe. Hirschberg (
 **Prima osservazione — spazio $O(m+n)$ per il valore.**
 Per calcolare la colonna $j$ della matrice basta la colonna $j-1$: si mantengono quindi solo due vettori di lunghezza $m+1$ (la colonna corrente e quella precedente), riducendo lo spazio a $O(m+n)$. Il problema è che questo non permette il traceback: si perde la struttura dell'allineamento.
 
-**Grafo di edit.** Si interpreta la matrice DP come un grafo orientato in cui ogni nodo $(i,j)$ ha:
-- un arco diagonale verso $(i-1, j-1)$ di peso $\alpha_{x_i y_j}$,
-- un arco verticale verso $(i-1, j)$ di peso $\delta$,
-- un arco orizzontale verso $(i, j-1)$ di peso $\delta$.
+**Grafo di edit.** Si interpreta la matrice DP come un grafo orientato in cui in ogni nodo $(i,j)$ entrano:
+- un arco diagonale da $(i-1, j-1)$ di peso $\alpha_{x_i y_j}$,
+- un arco verticale da $(i-1, j)$ di peso $\delta$,
+- un arco orizzontale da $(i, j-1)$ di peso $\delta$.
 
 ![[dp3_grafo_edit_distance.png]]
 Il cambio di punto di vista che rende possibile Hirschberg: la matrice DP diventa un **grafo**, e allineare due stringhe diventa cercare un cammino minimo da $(0,0)$ a $(m,n)$. Sulla figura si vedono i tre archi uscenti da un nodo con i rispettivi pesi — diagonale $\alpha_{x_i y_j}$, verticale e orizzontale $\delta$ — e un cammino evidenziato in blu. Il lemma scritto in alto, $f(i,j) = \text{OPT}(i,j)$, è ciò che autorizza a leggere la tabella come distanze. (slide numerata «17», pagina 16 del PDF)
@@ -350,7 +350,7 @@ Dunque $W$ è un ciclo negativo. $\square$
 $$d[v] = d[t] + \ell(v_1,v_2) + \ldots + \ell(v_{k-1},v_k) = 0 + \ell(P)$$
 Per il Teorema 2, $d[v]$ è la lunghezza minima di qualsiasi cammino $v \leadsto t$; dunque $P$, che ha proprio lunghezza $d[v]$, è un cammino minimo. $\square$
 ### Rilevamento di cicli negativi
-Per rilevare cicli negativi raggiungibili da $t$, si esegue una **passata aggiuntiva** ($i = n$) dopo le $n-1$ normali:
+Per rilevare i cicli negativi **da cui si può raggiungere $t$**, si esegue una **passata aggiuntiva** ($i = n$) dopo le $n-1$ normali:
 
 ```pseudo
 \begin{algorithm}
@@ -367,12 +367,12 @@ Per rilevare cicli negativi raggiungibili da $t$, si esegue una **passata aggiun
 ```
 
 > [!quote] Lemma — Correttezza del rilevamento
-> Se esiste un ciclo negativo raggiungibile da $t$, la passata $n$ lo rileva.
+> Se esiste un ciclo negativo da cui si può raggiungere $t$, la passata $n$ lo rileva.
 
 > [!warning] Le slide chiamano «Lemma 6» due enunciati diversi
 > Sulla pagina 46 del PDF il Lemma 6 dice che *ogni ciclo diretto nel grafo dei successori è negativo*; sulla pagina 50 lo stesso numero è riusato per *la passata $n$ rileva il ciclo negativo*. Sono risultati distinti. Questa nota numera il primo e lascia il secondo senza numero, chiamandolo per esteso: se incroci nota e slide, non cercare una corrispondenza fra i numeri.
 
-**Dimostrazione (per assurdo).** Se non ci fosse nessun ciclo negativo, la passata $n$ non cambierebbe nulla (le distanze sono già ottime dopo $n-1$ passate, per il Teorema 2). Se invece esiste un ciclo negativo $W = v_1 \to \ldots \to v_k \to v_1$, si assuma per assurdo che il test $d[v] > d[w] + \ell_{vw}$ della passata aggiuntiva sia sempre falso. Allora $d[v_i] \leq d[v_{i+1}] + \ell(v_i, v_{i+1})$ per ogni $i$ (indici ciclici, $v_{k+1} = v_1$). Sommando lungo $W$ e semplificando i $d[\cdot]$ si ottiene $\ell(W) \geq 0$, che contraddice $\ell(W) < 0$. $\square$
+**Dimostrazione (per assurdo).** Se non ci fosse nessun ciclo negativo, la passata $n$ non cambierebbe nulla (le distanze sono già ottime dopo $n-1$ passate, per il Teorema 2). Se invece esiste un ciclo negativo $W = v_1 \to \ldots \to v_k \to v_1$, si assuma per assurdo che il test $d[v] > d[w] + \ell_{vw}$ della passata aggiuntiva sia sempre falso. Da ogni nodo di $W$ si raggiunge $t$, quindi dopo $n-1$ passate tutti i $d[v_i]$ sono finiti e si possono semplificare: è qui che serve l'ipotesi, perché un ciclo che non raggiunge $t$ resta a $+\infty$ e non viene visto. Allora $d[v_i] \leq d[v_{i+1}] + \ell(v_i, v_{i+1})$ per ogni $i$ (indici ciclici, $v_{k+1} = v_1$). Sommando lungo $W$ e semplificando i $d[\cdot]$ si ottiene $\ell(W) \geq 0$, che contraddice $\ell(W) < 0$. $\square$
 
 La passata aggiuntiva esamina ogni arco una volta sola, quindi costa $O(m)$ — lo stesso di una passata normale — e **non cambia** la complessità asintotica $O(mn)$ dell'algoritmo.
 ### Esempio di esecuzione
@@ -391,7 +391,7 @@ E ───2───> B
 ![[dp3_bfm_esempio_grafo.png]]
 Il grafo come lo disegna la slide. Il pozzo è il nodo etichettato **A**, ma nell'ordine di visita è chiamato $t$: sono lo stesso nodo. I due archi curvi fra $B$ e $D$ vanno letti con attenzione — sono **due archi distinti in versi opposti**, $B \to D$ di peso 1 e $D \to B$ di peso 2 — ed è lì che si sbaglia a copiare. (slide numerata «40», pagina 39 del PDF)
 
-**Esecuzione.** L'algoritmo è *single-destination*: $d[v]$ è la stima corrente della distanza da $v$ **verso** $t$, e processare il nodo $v$ significa rilassare i suoi archi **uscenti**, cioè $d[v] \gets \min_{(v,w) \in E}\{\ell_{vw} + d[w]\}$. Gli aggiornamenti sono in-place: un nodo processato più tardi nella stessa passata vede già i valori freschi di quelli processati prima.
+**Esecuzione.** L'algoritmo è *single-destination*: $d[v]$ è la stima corrente della distanza da $v$ **verso** $t$, e processare il nodo $v$ significa rilassare i suoi archi **uscenti**, cioè $d[v] \gets \min_{(v,w) \in E}\{\ell_{vw} + d[w]\}$. Gli aggiornamenti sono in-place: un nodo processato più tardi nella stessa passata vede già i valori freschi di quelli processati prima. Lo pseudocodice sopra scorre invece i nodi di arrivo $w$ e aggiorna i loro predecessori: il confronto sull'arco $(v,w)$ è lo stesso, cambia solo l'ordine. Le tabelle intermedie possono quindi differire, le distanze finali no.
 
 | passata | $d[t]$ | $d[D]$ | $d[C]$ | $d[B]$ | $d[E]$ |
 |---|---|---|---|---|---|

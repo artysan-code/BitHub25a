@@ -103,7 +103,7 @@ $$w_3 = 5 \quad\text{contro}\quad w_2 + w_4 = 8$$
 e nessun ordinamento dei singoli pesi può farlo emergere, perché la quantità $w_2 + w_4$ non compare da nessuna parte nella lista ordinata. Il greedy vede sempre e solo *il prossimo nodo*, mai *ciò che quel nodo esclude*.
 
 > [!warning] Il greedy non funziona per WIS
-> Non esiste alcun criterio di scelta locale che garantisca di trovare l'ottimo globale per il Weighted Independent Set — e non serve cercarne uno migliore: il problema è strutturale, sta nel confrontare un nodo con un altro nodo invece che con la somma di ciò che esclude.
+> Il greedy che ordina i nodi per peso non garantisce l'ottimo globale per il Weighted Independent Set, e cambiare l'ordine dei singoli nodi non tocca il difetto: il problema è strutturale, sta nel confrontare un nodo con un altro nodo invece che con la somma di ciò che esclude.
 > È utile ricordare **il contrasto con l'Interval Scheduling non pesato** ([[01 - Greedy e Interval Scheduling]]): lì il greedy *è* ottimo, perché scegliere il job che finisce prima non pregiudica mai nulla — lascia la massima libertà residua, e questo si dimostra con l'argomento *greedy stays ahead*. Qui invece ogni scelta ne preclude altre di valore arbitrariamente maggiore, e nessun argomento del genere può funzionare. È la domanda d'orale tipica: *perché il greedy va bene lì e non qui?*
 ### Divide et impera
 L'idea è dividere il cammino a metà, risolvere ricorsivamente il WIS su ciascuna metà e poi ricombinare. Il problema è che la **ricombinazione è difficile**: un nodo selezionato nell'ultima posizione della metà sinistra e uno nella prima posizione della metà destra potrebbero essere adiacenti, generando un conflitto. Risolverlo in modo generico riporta alla complessità esponenziale.
@@ -303,7 +303,7 @@ In particolare $\text{OPT}[n]$ è il peso ottimo di $G_n = G$, che è quanto l'a
 A tabella finita, i valori si leggono meglio incolonnati sopra il grafo:
 
 ![[dp1_opt_values.png]]
-Ogni $\text{OPT}[j]$ sta sopra il proprio nodo $v_j$. Si legge la ricorrenza a occhio: sotto $v_5$ (peso 3) il valore resta 12 perché $3 + \text{OPT}[3] = 12$ batte di poco $\text{OPT}[4] = 9$; sotto $v_6$ (peso 10) si arriva a $10 + \text{OPT}[4] = 19$. (slide 24)
+Ogni $\text{OPT}[j]$ sta sopra il proprio nodo $v_j$. Si legge la ricorrenza a occhio: sotto $v_5$ (peso 3) il valore sale da 9 a 12, perché $3 + \text{OPT}[3] = 12$ supera $\text{OPT}[4] = 9$; sotto $v_6$ (peso 10) si arriva a $10 + \text{OPT}[4] = 19$. (slide 24)
 
 Il valore ottimo è $\text{OPT}[6] = 19$, corrispondente all'insieme $\{v_1, v_3, v_6\}$ (lo verificheremo con la ricostruzione).
 ### Complessità di WIS-BottomUp
@@ -359,9 +359,11 @@ Partendo da $j = n$ e percorrendo il vettore $\text{OPT}$ a ritroso:
 **Traccia sull'esempio** ($\text{OPT} = [1, 4, 9, 9, 12, 19]$, pesi $[1, 4, 8, 4, 3, 10]$):
 
 ```
-j=6: OPT[5]=12, w[6]+OPT[4]=10+9=19 → 19≥12 → aggiungi v6, j←4
-j=4: OPT[3]=9,  w[4]+OPT[2]=4+4=8   → 9≥8   → non aggiungere, j←3
-j=3: OPT[2]=4,  w[3]+OPT[1]=8+1=9   → 9≥4   → aggiungi v3, j←1
+test: OPT[j-1] ≥ w[j]+OPT[j-2]?   sì → v_j escluso, j←j-1   no → aggiungi v_j, j←j-2
+
+j=6: OPT[5]=12, w[6]+OPT[4]=10+9=19 → 12≥19? no → aggiungi v6, j←4
+j=4: OPT[3]=9,  w[4]+OPT[2]=4+4=8   → 9≥8?   sì → v4 escluso,  j←3
+j=3: OPT[2]=4,  w[3]+OPT[1]=8+1=9   → 4≥9?   no → aggiungi v3, j←1
 j=1: uscita dal while (j<3)
      j=1 (non j=2): aggiungi v1
 
@@ -421,7 +423,7 @@ Le quattro proprietà che i sottoproblemi devono avere, dalla slide successiva. 
 > Se la risposta richiede di ricordare **più di una** informazione — come nel Knapsack, dove serve sapere anche quanta capacità resta — allora i sottoproblemi hanno **due indici** invece di uno, e la tabella diventa bidimensionale. È il segnale che distingue $\text{OPT}[j]$ da $\text{OPT}[i][w]$.
 
 > [!warning] Regola — il passo 4 quasi mai è «l'ultima cella», e i motivi sono quattro
-> Su questi otto problemi la risposta coincide con l'ultima cella della tabella **una volta sola**. Vale la pena vedere il conto, perché è il punto in cui si buttano via tutti gli altri quattro passi fatti bene.
+> La tabella usa i problemi d'esame della [[Palestra - Programmazione Dinamica]]: alla prima lettura basta guardare la colonna di destra, i problemi si incontrano lì. La risposta è una cella singola **solo in due casi**, Comizi e Canguro (più Tube Invaders, se lo stato è scelto in quel modo). Vale la pena vedere il conto, perché è il punto in cui si buttano via tutti gli altri quattro passi fatti bene.
 >
 > | problema | dove si legge la risposta |
 > |---|---|
@@ -505,21 +507,25 @@ La logica: se $v$ non è incluso ($B[v]$), per ciascun figlio si prende il megli
 **Traccia del calcolo sull'esempio** (bottom-up dalle foglie alla radice):
 
 ```
-Foglie:  A[3]=3, B[3]=0 | A[1]=1, B[1]=0 | A[2]=2, B[2]=0 | A[3]=3, B[3]=0 | A[3]=3, B[3]=0
+Nomi dei nodi (tra parentesi il peso):
+  radice r (2), con figli p (7) e q (6)
+  foglie di p: a (3), b (1)      foglie di q: c (2), d (3), e (3)
 
-Nodo 7 (figli: 3, 1):
-  B[7] = A[3]+A[1] = 3+1 = 4
-  A[7] = max{4, 7+B[3]+B[1]} = max{4, 7+0+0} = 7
+Foglie:  A[a]=3 | A[b]=1 | A[c]=2 | A[d]=3 | A[e]=3      B = 0 per tutte
 
-Nodo 6 (figli: 2, 3, 3):
-  B[6] = A[2]+A[3]+A[3] = 2+3+3 = 8
-  A[6] = max{8, 6+B[2]+B[3]+B[3]} = max{8, 6+0+0+0} = 8
+Nodo p (peso 7, figli a, b):
+  B[p] = A[a]+A[b] = 3+1 = 4
+  A[p] = max{4, 7+B[a]+B[b]} = max{4, 7+0+0} = 7
 
-Radice 2 (figli: 7, 6):
-  B[2] = A[7]+A[6] = 7+8 = 15
-  A[2] = max{15, 2+B[7]+B[6]} = max{15, 2+4+8} = max{15, 14} = 15
+Nodo q (peso 6, figli c, d, e):
+  B[q] = A[c]+A[d]+A[e] = 2+3+3 = 8
+  A[q] = max{8, 6+B[c]+B[d]+B[e]} = max{8, 6+0+0+0} = 8
 
-OPT = A[radice] = 15  ✓
+Radice r (peso 2, figli p, q):
+  B[r] = A[p]+A[q] = 7+8 = 15
+  A[r] = max{15, 2+B[p]+B[q]} = max{15, 2+4+8} = max{15, 14} = 15
+
+OPT = A[r] = 15  ✓
 ```
 
 **Ordine di risoluzione**: bottom-up sull'albero (dalle foglie alla radice). La soluzione cercata è $A[r]$ dove $r$ è la radice.

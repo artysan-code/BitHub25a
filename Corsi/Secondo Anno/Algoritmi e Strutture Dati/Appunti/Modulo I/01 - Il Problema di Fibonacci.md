@@ -87,7 +87,7 @@ Servono due lemmi per contare foglie e nodi interni.
 > In un albero binario in cui ogni nodo interno ha esattamente due figli, il numero di nodi interni è pari al numero di foglie meno 1.
 > **Dimostrazione** (per induzione sul numero di nodi dell'albero):
 > - Caso base: l'albero ha solo la radice (una foglia), $i=0$ nodi interni, $f=1$ foglia; $i = f - 1 = 0$. ✓
-> - Caso induttivo: si prende una coppia di foglie sorelle e si rimuovono entrambe. Il padre diventa una foglia nel nuovo albero $T'$ con $i' = i-1$ nodi interni e $f' = f-1$ foglie. Per ipotesi induttiva $i' = f' - 1$, cioè $i-1 = f-1-1$, quindi $i = f-1$. ✓
+> - Caso induttivo: l'albero ha più di un nodo, quindi ha almeno un nodo interno. Si prende un nodo interno $v$ di profondità massima: i suoi due figli hanno profondità maggiore, quindi non sono interni e sono entrambi foglie (esiste dunque una coppia di foglie sorelle, figlie di $v$). Si rimuovono entrambe. Il padre diventa una foglia nel nuovo albero $T'$ con $i' = i-1$ nodi interni e $f' = f-1$ foglie. Per ipotesi induttiva $i' = f' - 1$, cioè $i-1 = f-1-1$, quindi $i = f-1$. ✓
 
 Dai due lemmi, il tempo totale di fibonacci2(n) è:
 
@@ -123,7 +123,7 @@ fibonacci3 è **corretto** (calcola $F_n$ esattamente, senza aritmetica in virgo
 
 $$T(n) \leq 2n + 3 = O(n)$$
 
-Per $n=45$: $T(45) \leq 93$ righe — contro le $3{,}4$ miliardi di fibonacci2. Un miglioramento di circa 38 milioni di volte.
+Per $n=45$: $T(45) \leq 93$ righe — contro le $3{,}4$ miliardi di fibonacci2. Un miglioramento di circa 37 milioni di volte ($3\,404\,709\,508 / 93 \approx 3{,}66 \cdot 10^7$).
 
 **Spazio**: l'array Fib occupa $n$ celle, quindi $O(n)$.
 ### Algoritmo 4 — Iterativo con spazio costante

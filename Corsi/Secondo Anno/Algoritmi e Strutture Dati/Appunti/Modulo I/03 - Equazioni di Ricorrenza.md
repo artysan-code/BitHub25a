@@ -70,7 +70,7 @@ Se $a > 1$, a ogni passo il numero di chiamate si moltiplica, producendo un albe
 ### 1.3 Caso con due chiamate ricorsive — $T(n) = T(n-1) + T(n-2) + 1$
 Questa ricorrenza corrisponde esattamente all'algoritmo [[01 - Il Problema di Fibonacci|fibonacci2]] ricorsivo, in cui ogni chiamata di dimensione $n$ genera due chiamate di dimensione $n-1$ e $n-2$.
 **Upper bound (maggiorazione):** si maggiora con $R(n) = 2R(n-1)+1$, che dà $R(n) = \Theta(2^n)$, quindi $T(n) = O(2^n)$.
-**Lower bound (albero della ricorsione):** l'albero delle chiamate ricorsive è identico all'albero di fibonacci2. Ogni nodo costa $O(1)$, quindi $T(n)$ è proporzionale al numero di nodi. I nodi del livello $k$ sono quanti modi ci sono di decomporre $n$ in somme di 1 e 2, il che cresce come $\Theta(\phi^n)$ dove $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$ (numero aureo). Poiché $\phi < 2$, si ha $T(n) = o(2^n)$.
+**Lower bound (albero della ricorsione):** l'albero delle chiamate ricorsive è identico all'albero di fibonacci2. Ogni nodo costa $O(1)$, quindi $T(n)$ è proporzionale al numero di nodi. Il numero di nodi si conta con i due lemmi di [[01 - Il Problema di Fibonacci#Albero della ricorsione di fibonacci2]]: le foglie sono $F_n$ e i nodi interni sono $F_n - 1$, quindi i nodi sono $2F_n - 1$ e $T(n) = \Theta(F_n)$ (esattamente $3F_n - 2$ se si contano le righe eseguite). Poiché $F_n = \Theta(\phi^n)$ con $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$ (numero aureo) e $\phi < 2$, si ha $T(n) = \Omega(\phi^n)$ e $T(n) = o(2^n)$.
 
 > [!example] Fibonacci2: stima del numero di nodi
 > L'albero delle chiamate di fibonacci2 ha $\Theta(\phi^n)$ nodi, perché i livelli si espandono esattamente con i numeri di Fibonacci. Il costo per nodo è $O(1)$, quindi:

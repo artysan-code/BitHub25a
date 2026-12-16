@@ -33,7 +33,7 @@ Il **problema del matching perfetto** (in grafi bipartiti) chiede di trovare un 
 Un matching è un insieme di archi che non condividono estremi: ogni nodo è toccato al più una volta.
 ### Costruzione della rete
 Per risolvere il Bipartite Matching tramite Max-Flow si costruisce il grafo diretto $G' = (L \cup R \cup \{s, t\},\ E')$ come segue:
-- Ogni arco $(u, v) \in E$ (con $u \in L$, $v \in R$) diventa un arco **diretto** da $u$ a $v$ con capacità $+\infty$ (o 1 — equivalente poiché i flussi risulteranno 0/1).
+- Ogni arco $(u, v) \in E$ (con $u \in L$, $v \in R$) diventa un arco **diretto** da $u$ a $v$ con capacità $+\infty$ (o 1: il valore del flusso massimo non cambia, perché in ogni $u$ entra al più 1. Per il legame tra taglio minimo e vertex cover serve invece $+\infty$).
 - Si aggiunge un arco da $s$ a ogni nodo $u \in L$ con capacità $1$.
 - Si aggiunge un arco da ogni nodo $v \in R$ a $t$ con capacità $1$.
 
@@ -89,17 +89,10 @@ Due cammini sono arco-disgiunti se non condividono alcun arco — possono invece
 ### Costruzione della rete (grafo diretto)
 La riduzione al Max-Flow è immediata: assegnare **capacità 1 a ogni arco** del grafo $G$, mantenendo la stessa struttura. La rete $G'$ coincide con $G$ con tutte le capacità unitarie.
 
-```
-         2 ──────► 5
-        ↗ ╲       ↗ ╲
-       /   ↘     /   ↘
-s ──────► 3 ────────► 6 ──────► t
-       ╲   ↗     ╲   ↗
-        ↘ /       ↘ /
-         4 ──────► 7
-```
+Il grafo della slide ha 2 cammini arco-disgiunti, $s \to 2 \to 3 \to 7 \to t$ e $s \to 3 \to 4 \to 7 \to 6 \to t$: passano entrambi per i nodi $3$ e $7$, ma non usano mai lo stesso arco ([[07_Network_Flow_II_2025.pdf#page=14|p. 14]]).
 
-Nel grafo sopra esistono 2 cammini arco-disgiunti: ad esempio $s \to 2 \to 5 \to t$ e $s \to 4 \to 7 \to t$.
+![[app_cammini_disgiunti_esempio.png]]
+*In blu e in rosso i due cammini arco-disgiunti.*
 
 ![[app_cammini_disgiunti_riduzione.png]]
 La riduzione è la più economica di tutte: si mette capacità 1 su ogni arco e si lascia il grafo com'è.
@@ -119,7 +112,7 @@ Questo è direttamente il teorema Max-Flow Min-Cut applicato a $G'$: la capacit�
 ### Cammini disgiunti in grafi non diretti
 **Esercizio (dalle slide):** dato un grafo non orientato $G = (V, E)$ e due nodi $s$ e $t$, trovare il massimo numero di cammini $s$–$t$ arco-disgiunti, progettando un algoritmo basato sul Max-Flow. La slide mostra lo stesso disegno prima con 2 cammini arco-disgiunti e poi con 3.
 
-**Soluzione.** Per grafi **non orientati**, si sostituisce ogni arco $\{u, v\}$ con **due archi diretti antiparalleli** $(u, v)$ e $(v, u)$, ciascuno con capacità 1. Il risultato di Max-Flow sulla rete così costruita fornisce il massimo numero di cammini arco-disgiunti nel grafo originale non orientato.
+**Soluzione** *(extra, non da slide: la slide lascia l'esercizio aperto)*. Per grafi **non orientati**, si sostituisce ogni arco $\{u, v\}$ con **due archi diretti antiparalleli** $(u, v)$ e $(v, u)$, ciascuno con capacità 1. Il risultato di Max-Flow sulla rete così costruita fornisce il massimo numero di cammini arco-disgiunti nel grafo originale non orientato. Resta un dettaglio: il flusso potrebbe usare sia $(u,v)$ sia $(v,u)$, cioè due volte lo stesso arco di $G$. In quel caso si azzerano entrambi: la conservazione e il valore del flusso non cambiano, e ogni arco di $G$ risulta usato al più una volta.
 
 > [!warning] Cammini nodo-disgiunti *(extra, non da slide)*
 > Il problema dei **cammini nodo-disgiunti** (vertex-disjoint paths, nessun nodo interno in comune) si riduce al Max-Flow con una tecnica di **node splitting**: ogni nodo $v$ (eccetto $s$ e $t$) viene rimpiazzato da due nodi $v_{in}$ e $v_{out}$ collegati da un arco $(v_{in}, v_{out})$ di capacità 1. Ogni arco $(u,v)$ del grafo originale diventa $(u_{out}, v_{in})$ con capacità $+\infty$. Il massimo flusso nella rete risultante corrisponde al massimo numero di cammini nodo-disgiunti.
@@ -232,7 +225,7 @@ Si costruisce la rete $G'$ con le seguenti componenti:
 - **Nodi-team** $x$ per ogni $x \in S'$: rappresentano ogni team diverso da $z$.
 - Arco $(s, g_{xy})$ con capacità $r_{xy}$: le partite tra $x$ e $y$ da distribuire.
 - Archi $(g_{xy}, x)$ e $(g_{xy}, y)$ con capacità $+\infty$: le vittorie possono andare a $x$ o $y$.
-- Arco $(x, t)$ con capacità $W^* - w_x = w_z + r_z - w_x$: massimo numero di vittorie aggiuntive che $x$ può ottenere senza superare $W^*$.
+- Arco $(x, t)$ con capacità $W^* - w_x = w_z + r_z - w_x$: massimo numero di vittorie aggiuntive che $x$ può ottenere senza superare $W^*$. Prima va escluso il caso banale: se qualche $x$ ha già $w_x > W^*$ questa capacità sarebbe negativa, ma allora $z$ è eliminato e la rete non serve.
 
 ```
                         ∞               W*-w₁

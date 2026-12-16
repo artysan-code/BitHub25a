@@ -116,7 +116,7 @@ $$\Pr[h_a(x) = h_a(y)] \leq \frac{1}{m} \qquad \square$$
 > $$h_{a,b}(x) = \bigl[(ax + b) \bmod p\bigr] \bmod m$$
 > La famiglia è $\mathcal{H} = \{h_{a,b} : a, b \in U\}$.
 
-La slide presenta questa famiglia come un'altra famiglia universale, senza dimostrarlo. *(extra, non da slide)* Qui una funzione è individuata da **due** valori $a, b$ (contro il vettore $a$ della famiglia precedente) e l'elemento $x$ è trattato come un unico intero, senza la scomposizione in $r$ cifre.
+La slide presenta questa famiglia come un'altra famiglia universale, senza dimostrarlo. *(extra, non da slide)* Serve una precisazione: la famiglia è universale se si sceglie $a \neq 0$. Con $a = 0$ la funzione è costante, $h_{0,b}(x) = b \bmod m$, e fa collidere tutti gli elementi; ammettendola, il limite $1/m$ si supera di poco. Con $p = 7$ e $m = 3$, contando tutte le coppie $(a,b)$, la probabilità massima di collisione è $17/49 \approx 0{,}35 > 1/3$; con $a \neq 0$ scende a $5/21 \approx 0{,}24$. Qui una funzione è individuata da **due** valori $a, b$ (contro il vettore $a$ della famiglia precedente) e l'elemento $x$ è trattato come un unico intero, senza la scomposizione in $r$ cifre.
 ## Scegliere dinamicamente la dimensione della tabella
 $S$ cambia nel tempo e si vuole usare spazio $O(|S|)$: la tabella deve crescere e restringersi insieme a $S$.
 

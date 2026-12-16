@@ -71,7 +71,7 @@ Palestra della nota [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]: le domande d'e
 >
 > In formule: $E_f=\{e\in E: f(e)<c(e)\}\cup\{e^{\text{rev}}: f(e)>0\}$.
 >
-> **Proprietà chiave.** Un flusso $f'$ è valido in $G_f$ se e solo se $f+f'$ è valido in $G$: ogni cammino aumentante in $G_f$ corrisponde a un miglioramento del flusso in $G$.
+> **Proprietà chiave.** Se $f'$ è un flusso valido in $G_f$, il flusso **aumentato** $f\uparrow f'$, definito da $(f\uparrow f')(e)=f(e)+f'(e)-f'(e^{\text{rev}})$ (il flusso sull'arco inverso viene sottratto, cioè annulla flusso), è valido in $G$ e ha valore $\operatorname{val}(f)+\operatorname{val}(f')$: ogni cammino aumentante in $G_f$ corrisponde a un miglioramento del flusso in $G$.
 >
 > ⏱️ **In 5 righe**: i due casi (arco diretto se non saturo, arco inverso se $f(e)>0$) e la formula compatta di $E_f$; la proprietà chiave si accenna in una riga. **Non omettere mai** la condizione $f(e)>0$ per l'esistenza dell'arco inverso — è il dettaglio che spiega perché il grafo residuo può «annullare» flusso.
 ### Ruolo dell'arco inverso nel grafo residuo
@@ -133,7 +133,7 @@ Palestra della nota [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]: le domande d'e
 > **D:** «2. Si enunci la complessità temporale dell'algoritmo di Ford-Fulkerson, argomentando sulla sua polinomialità o meno. (Max 5 righe.)» *(traccia 13/06/2024 · Es. 2.2)*
 
 > [!info]- Risposta modello
-> **Complessità.** $O(m\cdot\operatorname{val}(f^*))$, dove $m$ è il numero di archi e $\operatorname{val}(f^*)$ è il valore del flusso massimo.
+> **Complessità.** $O(m\cdot\operatorname{val}(f^*))$, dove $m$ è il numero di archi e $\operatorname{val}(f^*)$ è il valore del flusso massimo. Il bound richiede capacità **intere**: solo così ogni aumento vale almeno 1, e gli aumenti sono al più $\operatorname{val}(f^*)$, ciascuno di costo $O(m)$.
 >
 > **Polinomialità.** Non è un algoritmo polinomiale in senso stretto: è **pseudo-polinomiale**. La complessità dipende dal valore numerico delle capacità (tramite $\operatorname{val}(f^*)$), non dalla dimensione dell'input in bit.
 >
@@ -171,9 +171,9 @@ Palestra della nota [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]: le domande d'e
 > [!info]- Risposta modello
 > Vera.
 >
-> **Perché.** Con capacità unitarie il valore del flusso massimo è limitato dal grado uscente di $s$ (al più $n-1$ archi in un grafo semplice), quindi ogni cammino aumentante satura almeno un arco.
+> **Perché.** Con capacità unitarie (quindi intere) ogni aumento vale esattamente 1, perché il collo di bottiglia di un cammino aumentante è almeno 1 e al più 1. Il valore del flusso massimo è limitato dalla capacità del taglio $(\{s\},V\setminus\{s\})$, cioè dal grado uscente di $s$: al più $n-1$ in un grafo semplice.
 >
-> **Conclusione.** Il numero di iterazioni è al più $n-1$, polinomiale (lineare) nel numero di nodi, indipendentemente dall'ordine con cui si scelgono i cammini aumentanti.
+> **Conclusione.** Ogni iterazione aumenta il valore di 1 e il valore non supera $n-1$, quindi il numero di iterazioni è al più $n-1$, polinomiale (lineare) nel numero di nodi, indipendentemente dall'ordine con cui si scelgono i cammini aumentanti.
 >
 > ⏱️ **In 5 righe**: il bound sul grado uscente di $s$ e il fatto che ogni aumento satura almeno un arco bastano; **non omettere mai** la conclusione esplicita sul numero di iterazioni ($\leq n-1$).
 ### Capacità unitarie e complessità di Ford-Fulkerson
@@ -199,6 +199,8 @@ Palestra della nota [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]: le domande d'e
 >
 > **Seconda parte (sbagliata).** Capacità **intere** non bastano a garantire la polinomialità: il controesempio patologico ha proprio capacità intere ($C$, $C$, $1$) eppure richiede $2C$ iterazioni, esponenziale nel numero di bit usati per rappresentare $C$.
 >
+> **Rete.** Nodi $s,a,b,t$; archi $s\to a$ e $s\to b$ di capacità $C$, $a\to t$ e $b\to t$ di capacità $C$, $a\to b$ di capacità $1$. Il flusso massimo vale $2C$. Se i cammini aumentanti scelti sono alternativamente $s,a,b,t$ e $s,b,a,t$ (il secondo usa l'arco inverso $b\to a$ della rete residua), ciascuno ha collo di bottiglia 1: servono $2C$ aumenti da 1 (verificato con un programma per $C=3,10,100$: $6,20,200$ iterazioni). Con $C=2^{30}$ sono più di $2\cdot 10^9$.
+>
 > **Cosa serve davvero.** Un vincolo più forte, come capacità polinomiali in $n$ (es. $C\leq n^2$), oppure una strategia di scelta del cammino con garanzie indipendenti da $C$ (Edmonds-Karp, capacity scaling).
 >
 > **Confronto utile.** Questa è la **gemella a ipotesi indebolita** dell'item «capacità intere non più grandi di $n^2$», che invece è vero: cambia solo il vincolo su $C$, e la risposta si ribalta.
@@ -215,7 +217,9 @@ Palestra della nota [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]: le domande d'e
 >
 > **Complessità totale.** $O(m\cdot\operatorname{val}(f^*))=O(n\sqrt n\cdot n)=O(n^2\sqrt n)$, non $O(n\sqrt n)$.
 >
-> **Errore nella traccia.** Il costo di ogni singola iterazione (che dipende da $m$) è già $\Theta(n\sqrt n)$, e va **moltiplicato** per il numero di iterazioni, non confuso con esso.
+> **Dove si sbaglia.** Il costo di una singola iterazione può essere già $\Theta(n\sqrt n)$, e va **moltiplicato** per il numero di iterazioni, non confuso con esso.
+>
+> **Istanza che lo mostra.** Il bound qui sopra è solo un limite superiore: per dire «falsa» serve un'istanza in cui il tempo lineare si supera davvero. Si prendono $n/4$ cammini separati $s \to a_i \to t$ di capacità 1, e da $s$ un arco verso un gruppo di circa $n/2$ nodi con $\Theta(n\sqrt n)$ archi interni, da cui $t$ non si raggiunge. Gli aumenti necessari sono $n/4$; se ogni visita esplora per primo il gruppo inutile, ciascuna costa $\Theta(n\sqrt n)$. In totale $\Theta(n^2\sqrt n)$.
 ### Un solo nodo con archi entranti di capacità 1
 > [!question] Domanda d'esame — Un solo nodo con archi entranti di capacità 1
 > **D:** *(Vero o Falso)* «Se esiste un nodo v nella rete i cui archi entranti hanno tutti capacità 1, allora l'algoritmo di Ford-Fulkerson è garantito avere complessità polinomiale.» *(traccia 30/06/2026)*
@@ -227,7 +231,7 @@ Palestra della nota [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]: le domande d'e
 >
 > **Controesempio.** Anche se gli archi entranti in $v$ hanno capacità 1, altri archi della rete (ad esempio quelli del caso patologico con l'arco centrale di capacità $C=2^{30}$) possono avere capacità arbitrariamente grandi e continuare a causare un numero esponenziale di iterazioni con scelta sfortunata dei cammini aumentanti.
 >
-> **Confronto utile.** Il vincolo *locale* su un nodo non basta; il vincolo su $\deg^-$ di **ogni** nodo, invece, sì — è l'item «grado entrante limitato e capacità $\leq n^2$».
+> **Confronto utile.** Il vincolo *locale* su un nodo non basta; il solo vincolo su $\deg^-$ di **ogni** nodo non basta nemmeno lui: la rete a farfalla dell'item precedente ($s,a,b,t$ con capacità $C,C,1,C,C$) ha grado entrante al più 2 ed esige $2C$ iterazioni, esponenziali per $C$ grande. A rendere polinomiale Ford-Fulkerson è il vincolo sul grado entrante **insieme** alla capacità $\leq n^2$: è l'item «grado entrante limitato e capacità $\leq n^2$».
 ## Flussi e tagli — lemma del valore e dualità debole
 ### Capacità di un taglio e flusso netto attraverso un taglio
 > [!question] Domanda costruita — Capacità di un taglio e flusso netto attraverso un taglio
@@ -413,6 +417,8 @@ Palestra della nota [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]: le domande d'e
 > Falsa.
 >
 > **Perché.** Aumentando la capacità di **ogni** arco di 1, la capacità di un taglio $(A,B)$ cresce di una quantità pari al numero di archi che lo attraversano da $A$ a $B$: $\operatorname{cap}_{G'}(A,B)=\operatorname{cap}_G(A,B)+|\{e=(u,v): u\in A, v\in B\}|$. Tagli diversi possono avere un numero diverso di archi uscenti da $A$, quindi l'incremento **non è uniforme** tra i tagli: un taglio $(A',B')$ che in $G$ aveva capacità leggermente superiore a $\operatorname{cap}_G(A,B)$ ma è attraversato da meno archi può ricevere un incremento minore e risultare, in $G'$, di capacità inferiore a quella di $(A,B)$. Quindi il taglio minimo può cambiare.
+>
+> **Controesempio numerico.** Rete con $s\to u$ di capacità $4$, $u\to a_i$ di capacità $1$ per $i=1,2,3$, $a_i\to t$ di capacità $10$. Il taglio minimo in $G$ è $A=\{s,u\}$ con capacità $3$ (l'unico, verificato per enumerazione). In $G'$ le capacità diventano $5$, $2$, $11$: $\operatorname{cap}_{G'}(\{s,u\})=6$, mentre $\operatorname{cap}_{G'}(\{s\})=5<6$. Il taglio minimo di $G'$ è $A=\{s\}$ (capacità $5$), non $(A,B)$.
 >
 > **Confronto con MST.** È la gemella della domanda «$+1$ su ogni arco» per l'MST, dove però la risposta è **opposta**: lì tutti gli spanning tree hanno lo stesso numero di archi ($n-1$), quindi l'incremento è uniforme e l'MST non cambia. Qui i tagli hanno cardinalità diversa, e l'uniformità salta. È esattamente il **numero di archi attraversati** a fare la differenza.
 ## Scelta dei cammini aumentanti

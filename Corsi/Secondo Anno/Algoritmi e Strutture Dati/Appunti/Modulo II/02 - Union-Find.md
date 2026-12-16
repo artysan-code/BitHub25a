@@ -386,7 +386,7 @@ Le slide nominano la **union by rank** solo dentro l'enunciato del teorema di Ta
 > [!info] Regola — perché il rank e non la size, quando c'è la compressione
 > Senza compressione dei cammini le due euristiche sono **equivalenti**: entrambe danno altezza $O(\log n)$.
 >
-> Con la compressione la size non diventa *sbagliata* — il numero di elementi resta esatto — ma diventa un **cattivo indicatore dell'altezza**, che è l'uso che se ne fa. La compressione appiattisce l'albero senza togliergli un solo elemento: ci si ritrova un albero da $1000$ nodi ormai piatto e uno da $900$ ancora alto, e la union by size attaccherebbe il piatto sotto l'alto, cioè la mossa sbagliata.
+> Con la compressione la size non diventa *sbagliata* — il numero di elementi resta esatto — ma diventa un **cattivo indicatore dell'altezza**, che è l'uso che se ne fa. La compressione appiattisce l'albero senza togliergli un solo elemento: ci si ritrova un albero da $1000$ nodi ormai piatto e uno da $900$ ancora alto, e la union by size attaccherebbe quello **alto** sotto quello piatto, perché ha meno nodi: l'altezza cresce di uno. La mossa giusta è l'opposta, il piatto sotto l'alto, ed è quella che fa il rank.
 >
 > Il rank regge perché **la compressione può solo ridurre l'altezza vera, mai aumentarla**: un rank che era un limite superiore prima resta un limite superiore dopo, anche se diventa più lasco. Non lo si tiene aggiornato e stretto — serve solo che sia **monotono e valido**, e tanto basta perché l'analisi ammortizzata funzioni.
 >
@@ -410,9 +410,9 @@ Combinando **union by rank (o by size)** e **compressione dei cammini** si ottie
 > [!info] Come si legge — la tabella di $A(i,j)$
 > **Convenzione**, dichiarata dalla slide prima della tabella: $a^{b^c}$ significa $a^{(b^c)}$, non $(a^b)^c$. Senza questa lettura le torri non hanno senso.
 >
-> La riga $i=2$ segue $A(2,j)=A(1,A(2,j-1))=2^{A(2,j-1)}$: ogni valore è $2$ elevato al precedente — $A(2,1)=4$, $A(2,2)=16$, $A(2,3)=65536$, $A(2,4)=2^{65536}$ (circa $2\times 10^{19727}$ cifre). In breve: **$A(2,k)$ è una torre di $k$ due**.
+> La riga $i=2$ segue $A(2,j)=A(1,A(2,j-1))=2^{A(2,j-1)}$: ogni valore è $2$ elevato al precedente — $A(2,1)=4$, $A(2,2)=16$, $A(2,3)=65536$, $A(2,4)=2^{65536}$ (un numero di $19729$ cifre, circa $2\times 10^{19728}$). In breve: **$A(2,k)$ è una torre di $k+1$ due**: $A(2,1)=2^2$ ne ha già due.
 >
-> La riga $i=3$ segue $A(3,j)=A(2,A(3,j-1))$: ogni cella è una **torre di due la cui altezza è la cella precedente**. Da $A(3,1)=16$ segue $A(3,2)=A(2,16)$, una torre di **16** due; poi $A(3,3)=A(2,A(3,2))$, alta quanto quel numero. Non è «più rapida» in senso quantitativo: cambia livello di operazione a ogni riga.
+> La riga $i=3$ segue $A(3,j)=A(2,A(3,j-1))$: ogni cella è una **torre di due la cui altezza è la cella precedente**. Da $A(3,1)=16$ segue $A(3,2)=A(2,16)$, una torre di **17** due (un $2$ con sopra $16$ esponenti $2$, come nella tabella); poi $A(3,3)=A(2,A(3,2))$, alta quanto quel numero. Non è «più rapida» in senso quantitativo: cambia livello di operazione a ogni riga.
 
 La **funzione inversa** $\alpha(m, n)$ è definita come:
 $$\alpha(m, n) = \min\!\left\{i > 0 : A\!\left(i,\, \left\lfloor m/n \right\rfloor\right) > \log_2 n\right\}$$

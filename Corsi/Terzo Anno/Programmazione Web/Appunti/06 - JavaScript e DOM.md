@@ -6,26 +6,26 @@ slide:
   - "javascript_2026.pdf"
 ---
 # JavaScript e DOM
-JavaScript è il linguaggio che rende una pagina web **interattiva**: [[02 - HTML semantico e form|HTML]] struttura i contenuti e [[03 - CSS - selettori, specificità e box model|CSS]] li presenta, ma solo JavaScript permette di reagire alle azioni dell'utente, modificare la pagina dopo che è stata caricata e comunicare con un server senza ricaricarla. Questa nota copre il **linguaggio** (variabili, tipi, funzioni, oggetti, array), il **DOM** (la rappresentazione della pagina che JavaScript può leggere e modificare) e gli **eventi** che collegano l'interazione dell'utente al codice: sono le basi del frontend richieste dal progetto d'esame, dove JavaScript deve stare in un **file separato dall'HTML**. La comunicazione asincrona con un server (timer, Promise, `fetch`, `async`/`await`, CORS) è trattata per esteso in [[07 - JavaScript asincrono, Promise, fetch e CORS]]; l'uso di JavaScript **fuori dal browser** (Node.js) è in [[08 - Node.js e npm]].
+JavaScript è il linguaggio che rende una pagina web **interattiva**: [HTML](02%20-%20HTML%20semantico%20e%20form.md) struttura i contenuti e [CSS](03%20-%20CSS%20-%20selettori,%20specificit%C3%A0%20e%20box%20model.md) li presenta, ma solo JavaScript permette di reagire alle azioni dell'utente, modificare la pagina dopo che è stata caricata e comunicare con un server senza ricaricarla. Questa nota copre il **linguaggio** (variabili, tipi, funzioni, oggetti, array), il **DOM** (la rappresentazione della pagina che JavaScript può leggere e modificare) e gli **eventi** che collegano l'interazione dell'utente al codice: sono le basi del frontend richieste dal progetto d'esame, dove JavaScript deve stare in un **file separato dall'HTML**. La comunicazione asincrona con un server (timer, Promise, `fetch`, `async`/`await`, CORS) è trattata per esteso in [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md); l'uso di JavaScript **fuori dal browser** (Node.js) è in [08 - Node.js e npm](08%20-%20Node.js%20e%20npm.md).
 ## Il linguaggio JavaScript
 Prima di arrivare al DOM serve una base solida del linguaggio stesso: cos'è, come si esegue e i suoi costrutti fondamentali.
 ### Cos'è JavaScript e a cosa serve
 JavaScript è un linguaggio di programmazione creato nel **1995** da **Brendan Eich** (Netscape) in soli 10 giorni, per rendere le pagine web "vive"; si chiamava originariamente "LiveScript"/"Mocha". Il nome **"JavaScript" non ha nulla a che fare con Java**: fu scelto solo per motivi di marketing. Nel 1996 è stato standardizzato dalla **ECMA** (European Computer Manufacturer's Association) col nome **ECMAScript**; la versione attuale dello standard è ECMAScript 2025. Le versioni si indicano anche con una sigla: **ES5** e **ES6** (detta anche ES2015) sono quelle che le slide citano più spesso, perché ES6 ha introdotto molte novità (`let` e `const`, arrow function, template literal, `for...of`) *(extra, non da slide: la denominazione ES2015)*.
 
 > [!quote] Definizione — Ruolo di JavaScript
-> **Lato client**, JavaScript è praticamente monopolista nei browser: nell'insieme di tre livelli Struttura ([[02 - HTML semantico e form|HTML]]) / Presentazione ([[03 - CSS - selettori, specificità e box model|CSS]]) / **Comportamento (JavaScript)**, è lui a gestire il comportamento della pagina. **Lato server**, dal 2009 esiste **Node.js**: nel 2008 il "Chromium Project" ha creato il motore JavaScript open source **V8**, usato l'anno dopo per costruire un runtime JavaScript lato server (dettagli in [[08 - Node.js e npm]]).
+> **Lato client**, JavaScript è praticamente monopolista nei browser: nell'insieme di tre livelli Struttura ([HTML](02%20-%20HTML%20semantico%20e%20form.md)) / Presentazione ([CSS](03%20-%20CSS%20-%20selettori,%20specificit%C3%A0%20e%20box%20model.md)) / **Comportamento (JavaScript)**, è lui a gestire il comportamento della pagina. **Lato server**, dal 2009 esiste **Node.js**: nel 2008 il "Chromium Project" ha creato il motore JavaScript open source **V8**, usato l'anno dopo per costruire un runtime JavaScript lato server (dettagli in [08 - Node.js e npm](08%20-%20Node.js%20e%20npm.md)).
 
 > [!info] Cosa fa (e non fa) JavaScript nel browser
 >
 > | Cosa fa | Cosa non fa (nel browser) |
 > |---|---|
 > | Modifica elementi della pagina (DOM) | Accede ai file locali del computer |
-> | Interagisce con un server remoto | Interagisce con *qualunque* server remoto (vedi *same-origin policy* in [[07 - JavaScript asincrono, Promise, fetch e CORS#CORS]]) |
+> | Interagisce con un server remoto | Interagisce con *qualunque* server remoto (vedi *same-origin policy* in [07 - JavaScript asincrono, Promise, fetch e CORS > CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md#CORS)) |
 > | Reagisce ad azioni dell'utente | — |
 > | Imposta cookie e contenuti locali (*file storage*) | — |
 > | Disegna sulla pagina | — |
 
-Nella slide la colonna «Cosa non fa» ha l'etichetta **JS VM**: i limiti derivano dal fatto che il codice gira dentro la macchina virtuale del browser (vedi [[#Caratteristiche del linguaggio e garbage collector]]). Le slide (p. 11) riassumono ciò che fa JavaScript in tre punti: **cambiare elementi e stili** della pagina (ad es. aggiungere classi CSS in risposta a eventi dell'utente come click o scroll, cioè *DOM manipulation*, vedi [[#Il DOM (Document Object Model)|il DOM]]); la **comunicazione asincrona**, cioè inviare dati senza ricaricare la pagina e senza interazione dell'utente, paradigma spesso chiamato **AJAX** (*Asynchronous JavaScript and XML*; le slide mostrano come esempi la ricerca istantanea e la chat); altro, come testare le capacità del browser e adattarsi (*polyfill*: libreria che rende il codice compatibile con browser vecchi, definita più sotto) o realizzare app mobile (la slide cita Cordova e PhoneGap con un punto interrogativo). Per studiare le slide consigliano il libro di testo, [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript) e **javascript.info** (segnalato come «Raccomandato!»); la slide «Oggi» cita il sondaggio di Stack Overflow, secondo cui JavaScript è il linguaggio più usato da 8 anni.
+Nella slide la colonna «Cosa non fa» ha l'etichetta **JS VM**: i limiti derivano dal fatto che il codice gira dentro la macchina virtuale del browser (vedi [Caratteristiche del linguaggio e garbage collector](#Caratteristiche%20del%20linguaggio%20e%20garbage%20collector)). Le slide (p. 11) riassumono ciò che fa JavaScript in tre punti: **cambiare elementi e stili** della pagina (ad es. aggiungere classi CSS in risposta a eventi dell'utente come click o scroll, cioè *DOM manipulation*, vedi [il DOM](#Il%20DOM%20%28Document%20Object%20Model%29)); la **comunicazione asincrona**, cioè inviare dati senza ricaricare la pagina e senza interazione dell'utente, paradigma spesso chiamato **AJAX** (*Asynchronous JavaScript and XML*; le slide mostrano come esempi la ricerca istantanea e la chat); altro, come testare le capacità del browser e adattarsi (*polyfill*: libreria che rende il codice compatibile con browser vecchi, definita più sotto) o realizzare app mobile (la slide cita Cordova e PhoneGap con un punto interrogativo). Per studiare le slide consigliano il libro di testo, [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript) e **javascript.info** (segnalato come «Raccomandato!»); la slide «Oggi» cita il sondaggio di Stack Overflow, secondo cui JavaScript è il linguaggio più usato da 8 anni.
 
 ### Vanilla JS, framework e transpiler *(cenno)*
 Da JavaScript sono nati nel tempo diversi **framework** lato client (ExtJS 2009, Knockout 2012, Backbone 2013, Angular 2014, React 2015, Vue.js 2017), ma questo corso studia **"vanilla JavaScript"**: JavaScript puro, senza framework. *(extra, non da slide)* Capire il linguaggio puro è ciò che poi permette di usare qualunque framework con cognizione di causa.
@@ -37,7 +37,7 @@ Un **transpiler** (es. BabelJS) è un *source-to-source translator*: traduce lin
 JavaScript è **dynamic**: non viene compilato, gira dentro una macchina virtuale (la *JS VM* del browser o di Node). È **loosely typed** (o *dynamically typed*): non bisogna dichiarare il tipo di una variabile, e una stessa variabile può cambiare tipo nel tempo. È **case-sensitive**: `programmazioneWeb` e `programmazioneweb` sono due variabili diverse.
 
 > [!quote] Definizione — Garbage collector
-> Il **garbage collector** è un algoritmo che rimuove automaticamente dalla memoria le variabili/oggetti che non sono più raggiungibili dal codice (nessun riferimento punta più a loro), senza che il programmatore debba liberare memoria a mano. Si può comunque creare un **memory leak** se, per errore, un riferimento a un oggetto ormai inutile resta vivo (esempio in [[#Riferimenti e garbage collector]]).
+> Il **garbage collector** è un algoritmo che rimuove automaticamente dalla memoria le variabili/oggetti che non sono più raggiungibili dal codice (nessun riferimento punta più a loro), senza che il programmatore debba liberare memoria a mano. Si può comunque creare un **memory leak** se, per errore, un riferimento a un oggetto ormai inutile resta vivo (esempio in [Riferimenti e garbage collector](#Riferimenti%20e%20garbage%20collector)).
 ### Includere ed eseguire JavaScript
 Il codice JavaScript si scrive in due modi: **incorporato** (*embedded*) direttamente in un tag `<script>` dentro l'HTML, oppure in un **file esterno** referenziato con l'attributo `src`. Gli script sono di solito inclusi in `<head>` o alla fine del `<body>`.
 
@@ -49,7 +49,7 @@ Il codice JavaScript si scrive in due modi: **incorporato** (*embedded*) diretta
 ```
 
 > [!warning] Perché il progetto d'esame richiede JS separato dall'HTML
-> Le specifiche del progetto richiedono **JavaScript separato dall'HTML** (file `.js` esterno), per lo stesso motivo per cui CSS non si scrive inline nei tag: separare struttura, presentazione e comportamento rende il codice più leggibile, riusabile e mantenibile. L'esempio del docente `Materiale Didattico/Esempi/01 - kitchen/kitchen-js.html` mostra lo stile tradizionale opposto: script *embedded* nell'`<head>`, libreria **jQuery** (non vanilla) caricata da una **CDN** (*Content Delivery Network*, rete di server che distribuisce file statici e librerie) *(extra, non da slide: definizione di CDN)*, evento associato con l'attributo HTML `onload` invece che con `addEventListener` (vedi [[#Eventi]]). Il codice della pagina: `startMoving(img)` fa scorrere l'immagine `spoon.gif` (`<img class="mover" onload="startMoving(this)">`) a 100 pixel al secondo (`moveRate = 100`, durata `time = amount * 1000 / moveRate`), con `img$.stop(true).animate({left: "+=" + amount}, time, "linear", callback)`; nella callback richiama `startMoving(this)`, quindi l'animazione riparte da capo a ogni passaggio. `$(window).width()` dà la larghezza della finestra e `parseInt(img$.css("left"), 10) || 0` la posizione attuale (0 se non impostata).
+> Le specifiche del progetto richiedono **JavaScript separato dall'HTML** (file `.js` esterno), per lo stesso motivo per cui CSS non si scrive inline nei tag: separare struttura, presentazione e comportamento rende il codice più leggibile, riusabile e mantenibile. L'esempio del docente `Materiale Didattico/Esempi/01 - kitchen/kitchen-js.html` mostra lo stile tradizionale opposto: script *embedded* nell'`<head>`, libreria **jQuery** (non vanilla) caricata da una **CDN** (*Content Delivery Network*, rete di server che distribuisce file statici e librerie) *(extra, non da slide: definizione di CDN)*, evento associato con l'attributo HTML `onload` invece che con `addEventListener` (vedi [Eventi](#Eventi)). Il codice della pagina: `startMoving(img)` fa scorrere l'immagine `spoon.gif` (`<img class="mover" onload="startMoving(this)">`) a 100 pixel al secondo (`moveRate = 100`, durata `time = amount * 1000 / moveRate`), con `img$.stop(true).animate({left: "+=" + amount}, time, "linear", callback)`; nella callback richiama `startMoving(this)`, quindi l'animazione riparte da capo a ogni passaggio. `$(window).width()` dà la larghezza della finestra e `parseInt(img$.css("left"), 10) || 0` la posizione attuale (0 se non impostata).
 
 Quando il browser incontra un `<script>`, interrompe la costruzione della pagina, scarica lo script e lo esegue prima di proseguire. Questo crea un compromesso: mettere gli script in cima alla pagina rischia che non vedano ancora gli elementi HTML (il DOM non è pronto) e rallenta il rendering; metterli in fondo funziona, ma su documenti lunghi si rischia di aspettare troppo prima che lo script parta.
 
@@ -63,14 +63,14 @@ Quando il browser incontra un `<script>`, interrompe la costruzione della pagina
 >
 > *(extra, non da slide)* `defer` è la scelta più sicura per uno script che deve manipolare il DOM: garantisce che gli elementi esistano già quando lo script parte. Gli esempi del docente (`capturediv`, `dynimg`, `dynlist`) usano infatti `<script defer src="...">`.
 ### Console e strumenti interattivi
-Il codice JS si può eseguire in due modi: come **shell interattiva** (lato client, la console del browser; lato server, la console di Node — vedi [[08 - Node.js e npm]]) oppure eseguendo un file `.js` (lato client con il tag `<script>`, lato server lanciandolo con `node`). La **console del browser** si apre dai **DevTools** (gli strumenti per sviluppatori integrati nel browser, vedi [[#Debug e console]]; *extra, non da slide:* tasto F12 o tasto destro → Ispeziona → scheda *Console*) e permette sia di digitare comandi JS direttamente sia di leggere l'output di `console.log(...)`:
+Il codice JS si può eseguire in due modi: come **shell interattiva** (lato client, la console del browser; lato server, la console di Node — vedi [08 - Node.js e npm](08%20-%20Node.js%20e%20npm.md)) oppure eseguendo un file `.js` (lato client con il tag `<script>`, lato server lanciandolo con `node`). La **console del browser** si apre dai **DevTools** (gli strumenti per sviluppatori integrati nel browser, vedi [Debug e console](#Debug%20e%20console); *extra, non da slide:* tasto F12 o tasto destro → Ispeziona → scheda *Console*) e permette sia di digitare comandi JS direttamente sia di leggere l'output di `console.log(...)`:
 
 ```js
 console.log("ciao a tutti gli studenti di programmazione web");
 // > ciao a tutti gli studenti di programmazione web
 ```
 
-Per eseguire un file `.js` in Visual Studio Code le slide indicano di scrivere il file e usare *Run and Debug with Node.js*. Il debug più approfondito con breakpoint e call stack è in [[#Debug e console]].
+Per eseguire un file `.js` in Visual Studio Code le slide indicano di scrivere il file e usare *Run and Debug with Node.js*. Il debug più approfondito con breakpoint e call stack è in [Debug e console](#Debug%20e%20console).
 ### Variabili: var, let, const e scope
 Una variabile si dichiara con `let`, `const` o `var`; il punto e virgola a fine istruzione è tecnicamente opzionale (il motore lo inserisce automaticamente, *Automatic Semicolon Insertion*), e *(extra, non da slide)* è comunque buona pratica scriverlo sempre.
 
@@ -279,7 +279,7 @@ while (i > 0) {
 }
 ```
 
-ES6 (vedi [[#Variabili: var, let, const e scope]]) introduce due modi di iterare: **`for...in`** itera sulle *proprietà* (chiavi) di un oggetto o array, **`for...of`** itera sui *valori* di un iterabile (array, mappa, set).
+ES6 (vedi [Variabili: var, let, const e scope](#Variabili%20var%20let%20const%20e%20scope)) introduce due modi di iterare: **`for...in`** itera sulle *proprietà* (chiavi) di un oggetto o array, **`for...of`** itera sui *valori* di un iterabile (array, mappa, set).
 
 > [!example] for...in vs for...of
 > ```js
@@ -320,7 +320,7 @@ calcolatrice();                                  // invocazione
 
 I parametri mancanti valgono `undefined`: `somma(3)` calcola `3 + undefined`, cioè `NaN`. Si può impostare un **valore di default**: `function somma(a, b = 1) {...}` *(extra, non da slide:* prima di ES6 si simulava con `b = b || 1`*)*.
 
-Come per le variabili, le funzioni definite **dentro** un'altra funzione (*nested*) vedono lo scope della funzione che le contiene, oltre al proprio e al globale; il contrario non vale — la funzione esterna non vede le variabili locali di quella interna (esempio in [[#Closure e IIFE]]).
+Come per le variabili, le funzioni definite **dentro** un'altra funzione (*nested*) vedono lo scope della funzione che le contiene, oltre al proprio e al globale; il contrario non vale — la funzione esterna non vede le variabili locali di quella interna (esempio in [Closure e IIFE](#Closure%20e%20IIFE)).
 
 > [!info] "One function, one action"
 > Una funzione dovrebbe avere un **nome descrittivo** (es. `getName`, `runCalculator`, `checkIsOnline`) e fare **esattamente una cosa**: quella descritta dal suo nome. Se fa più cose, conviene spezzarla in più funzioni.
@@ -383,7 +383,7 @@ ask(
 );
 ```
 
-Le arrow function funzionano bene come callback brevi (vedi ad esempio `dynimg/main.js` più avanti), ma attenzione al comportamento di `this` al loro interno (vedi [[#Metodi e this]]).
+Le arrow function funzionano bene come callback brevi (vedi ad esempio `dynimg/main.js` più avanti), ma attenzione al comportamento di `this` al loro interno (vedi [Metodi e this](#Metodi%20e%20this)).
 ### Closure e IIFE
 Una funzione *nested* può accedere alle variabili delle funzioni che la contengono, "annidate" a più livelli:
 ```js
@@ -476,12 +476,12 @@ Un pattern collegato è la **IIFE** (*Immediately Invoked Function Expression*; 
 > })();
 > console.log(b);
 > ```
-> Risposta: `5`. `a = b = 5` viene valutato da destra a sinistra: prima si esegue `b = 5`, e poiché `b` non è dichiarato con `let`/`var`/`const`, diventa una **variabile globale implicita** (proprietà di `window`, vedi il warning in [[#Variabili: var, let, const e scope]]); solo dopo si assegna `a = b`. `a`, dichiarata con `let`, resta invece locale alla IIFE. Con `"use strict"` questo codice lancerebbe un errore invece di creare `b` globale.
+> Risposta: `5`. `a = b = 5` viene valutato da destra a sinistra: prima si esegue `b = 5`, e poiché `b` non è dichiarato con `let`/`var`/`const`, diventa una **variabile globale implicita** (proprietà di `window`, vedi il warning in [Variabili: var, let, const e scope](#Variabili%20var%20let%20const%20e%20scope)); solo dopo si assegna `a = b`. `a`, dichiarata con `let`, resta invece locale alla IIFE. Con `"use strict"` questo codice lancerebbe un errore invece di creare `b` globale.
 
 > [!question] Domanda tipica d'esame
 > `function creaContatore() { let valore = 0; return { incrementa() { valore++; }, leggi() { return valore; } }; }`: a cosa serve la closure? Risposta: i metodi `incrementa` e `leggi` **conservano lo stato** `valore` anche dopo che `creaContatore` è terminata, senza esporlo nel global scope né renderlo modificabile dall'esterno (`contatore.valore` è `undefined`). Ogni chiamata a `creaContatore()` crea una closure indipendente, con un proprio `valore`.
 ### Oggetti
-Un **oggetto** raggruppa dati correlati come una lista di coppie proprietà–valore, racchiuse tra `{ }` — proprio da questa struttura nasce il formato **JSON** (*JavaScript Object Notation*, vedi [[#Oggetti built-in e gestione degli errori]]). Le proprietà sono stringhe (o simboli); i valori possono essere un tipo primitivo, un altro oggetto o una funzione. Non esistono valori "privati" per costruzione (per simularli si usano le closure viste sopra).
+Un **oggetto** raggruppa dati correlati come una lista di coppie proprietà–valore, racchiuse tra `{ }` — proprio da questa struttura nasce il formato **JSON** (*JavaScript Object Notation*, vedi [Oggetti built-in e gestione degli errori](#Oggetti%20built-in%20e%20gestione%20degli%20errori)). Le proprietà sono stringhe (o simboli); i valori possono essere un tipo primitivo, un altro oggetto o una funzione. Non esistono valori "privati" per costruzione (per simularli si usano le closure viste sopra).
 
 ```js
 let studente = {
@@ -677,7 +677,7 @@ myFunction.call(undefined, "Claude", "mathematician");   // argomenti elencati
 ```
 `apply` permette anche di usare un costruttore senza `new`: `Car.apply(new_car, ["FIAT", "500", 1936])`, con `let new_car = new Object()`, imposta le proprietà `maker`, `model`, `year` su `new_car` come farebbe `new Car("FIAT", "500", 1936)` (ma senza collegare il prototipo di `Car`).
 
-Un **global object** esiste sempre nel global scope: nel browser è `window`, in Node.js è `global` (vedi [[08 - Node.js e npm]]), nei web worker è `WorkerGlobalScope`. Nel browser, una variabile globale dichiarata con `var` (o creata implicitamente dimenticando `let`/`var`, vedi il warning sopra) diventa una proprietà di `window`; la slide precisa che in Node.js non è così:
+Un **global object** esiste sempre nel global scope: nel browser è `window`, in Node.js è `global` (vedi [08 - Node.js e npm](08%20-%20Node.js%20e%20npm.md)), nei web worker è `WorkerGlobalScope`. Nel browser, una variabile globale dichiarata con `var` (o creata implicitamente dimenticando `let`/`var`, vedi il warning sopra) diventa una proprietà di `window`; la slide precisa che in Node.js non è così:
 ```js
 var foo = "foobar";
 foo === window.foo; // true nel browser (not in NodeJS)
@@ -814,7 +814,7 @@ xmas.getTime();     // millisecondi dal 1/1/1970 (epoch)
 
 **`typeof`** distingue i tipi primitivi (`typeof 62` → `"number"`); **`instanceof`** verifica se un oggetto discende da un certo costruttore (`theDay instanceof Date` → `true`; la slide usa `let theDay = new Date(1995, 12, 17);`, dove il mese `12` va oltre dicembre e produce **gennaio 1996**: `theDay.getFullYear()` ritorna `1996`). `typeof true` → `"boolean"`. **`Math`** offre funzioni matematiche: trigonometriche (`sin`, `cos`, `tan`), esponenziali (`pow`, `exp`, `log10`...), `min`/`max`, `random()` (numero casuale tra 0 e 1), la costante `PI`, arrotondamenti (`round`, `trunc`).
 
-**`JSON`** converte oggetti in stringhe e viceversa — fondamentale per scambiare dati con un server (vedi [[07 - JavaScript asincrono, Promise, fetch e CORS]] e [[09 - Express e API REST]]):
+**`JSON`** converte oggetti in stringhe e viceversa — fondamentale per scambiare dati con un server (vedi [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md) e [09 - Express e API REST](09%20-%20Express%20e%20API%20REST.md)):
 ```js
 JSON.stringify(object);     // oggetto → stringa
 JSON.parse(objectString);   // stringa → oggetto
@@ -832,7 +832,7 @@ JSON.parse(objectString);   // stringa → oggetto
 > | `open()` / `close()` | apre/chiude una finestra del browser |
 > | `print()` | stampa la pagina |
 > | `scrollTo()` | scorre la pagina fino a delle coordinate |
-> | `setTimeout(funzione, time)` / `setInterval(funzione, time)`, `clearTimeout`/`clearInterval` | timer: richiamano la funzione dopo `time` millisecondi, una volta o ciclicamente, oppure annullano il timer — vedi [[07 - JavaScript asincrono, Promise, fetch e CORS]] |
+> | `setTimeout(funzione, time)` / `setInterval(funzione, time)`, `clearTimeout`/`clearInterval` | timer: richiamano la funzione dopo `time` millisecondi, una volta o ciclicamente, oppure annullano il timer — vedi [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md) |
 
 Esercizi delle slide (p. 104): stampare «ciao» ogni 5 secondi per un massimo di 4 volte; ricaricare una pagina ogni X secondi (ad es. il sito di un giornale online). Soluzione breve *(extra, non da slide)*:
 ```js
@@ -881,7 +881,7 @@ Esempio delle slide: `let foo = document.getElementById("miodiv").innerHTML;` �
 | `document.querySelector("p .warning")` *(extra, non da slide)* | il **primo** elemento che soddisfa il selettore CSS |
 | `document.querySelectorAll("p .warning")` | una `NodeList` di tutti gli elementi che soddisfano il selettore CSS |
 
-`querySelector`/`querySelectorAll` accettano qualunque selettore CSS valido (vedi [[03 - CSS - selettori, specificità e box model]]), e sono quindi i più flessibili *(extra, non da slide: le slide trattano solo `querySelectorAll`)*.
+`querySelector`/`querySelectorAll` accettano qualunque selettore CSS valido (vedi [03 - CSS - selettori, specificità e box model](03%20-%20CSS%20-%20selettori,%20specificit%C3%A0%20e%20box%20model.md)), e sono quindi i più flessibili *(extra, non da slide: le slide trattano solo `querySelectorAll`)*.
 
 > [!warning] NodeList e HTMLCollection
 > Le slide dicono che anche `getElementsByTagName` e `getElementsByClassName` ritornano una `NodeList`; *(extra, non da slide)* per la precisione ritornano una **`HTMLCollection`**, che si aggiorna da sola quando il DOM cambia, mentre la `NodeList` di `querySelectorAll` è una fotografia statica. Per l'uso di base (indice `[]` e `.length`) si comportano allo stesso modo.
@@ -991,7 +991,7 @@ parentDiv.removeChild(removeMe);        // rimuove removeMe da parentDiv
 >   .getElementById("add-element")
 >   .addEventListener("click", addElementToList);
 > ```
-> L'esempio del docente `js-dom/dynlist/main.js` applica esattamente lo stesso pattern (con `prompt()` al posto della lista casuale), e mostra in un commento l'alternativa più diretta: `newListItem.textContent = newWish;` al posto di `createTextNode` + `appendChild`. L'esempio `js-dom/dynimg/main.js` applica invece `setAttribute` per cambiare un'immagine al click, con un'arrow function come callback diretta di `addEventListener` (vedi [[#Eventi]]):
+> L'esempio del docente `js-dom/dynlist/main.js` applica esattamente lo stesso pattern (con `prompt()` al posto della lista casuale), e mostra in un commento l'alternativa più diretta: `newListItem.textContent = newWish;` al posto di `createTextNode` + `appendChild`. L'esempio `js-dom/dynimg/main.js` applica invece `setAttribute` per cambiare un'immagine al click, con un'arrow function come callback diretta di `addEventListener` (vedi [Eventi](#Eventi)):
 > ```js
 > "use strict";
 > const homerImages = [ /* tre URL di immagini */ ];
@@ -1005,13 +1005,13 @@ parentDiv.removeChild(removeMe);        // rimuove removeMe da parentDiv
 >     imgIdx = (imgIdx + 1) % homerImages.length;         // torna a 0 dopo l'ultima
 > });
 > ```
-> `textContent` e `innerHTML` sono usati allo stesso modo con i dati ricevuti da un server in [[07 - JavaScript asincrono, Promise, fetch e CORS]]: `textContent` per testo semplice, `innerHTML` con un template literal per inserire markup (`<p>${data.address.street}</p>`).
+> `textContent` e `innerHTML` sono usati allo stesso modo con i dati ricevuti da un server in [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md): `textContent` per testo semplice, `innerHTML` con un template literal per inserire markup (`<p>${data.address.street}</p>`).
 ## Eventi
 Gli eventi collegano le azioni dell'utente (click, digitazione, invio di un form...) al codice JavaScript: senza eventi, uno script potrebbe solo eseguire una volta al caricamento della pagina.
 ### Associare un evento a un elemento
 Esistono tre modi per collegare una funzione a un evento:
 
-1. **Con un attributo HTML**: `<body onclick="myFunction();">` — *(extra, non da slide)* mescola HTML e JS, sconsigliato nel progetto d'esame (vedi [[#Includere ed eseguire JavaScript]]).
+1. **Con un attributo HTML**: `<body onclick="myFunction();">` — *(extra, non da slide)* mescola HTML e JS, sconsigliato nel progetto d'esame (vedi [Includere ed eseguire JavaScript](#Includere%20ed%20eseguire%20JavaScript)).
 2. **Con una proprietà**: `window.onclick = myFunction;` oppure `document.getElementById("miodiv").onclick = ...` — *(extra, non da slide)* assegnare una seconda funzione **sovrascrive** la prima.
 3. **Con `addEventListener`**: `window.addEventListener("click", myFunction);` — *(extra, non da slide)* lo standard moderno, permette di registrare **più listener** sullo stesso evento sullo stesso elemento senza che si sovrascrivano.
 
@@ -1044,7 +1044,7 @@ document.getElementById("miodiv").addEventListener("click", function () {
 
 *(extra, non da slide, ma essenziale)* Quando un gestore di evento viene eseguito, riceve come parametro un **oggetto evento** con le informazioni su cosa è successo (es. `event.target`, l'elemento che ha effettivamente generato l'evento).
 ### Click, submit e preventDefault *(extra, non da slide)*
-Un caso speciale è l'evento **`submit`** su un `<form>`: per default, quando scatta, il browser invia il form e **ricarica/naviga** verso l'URL indicato in `action` — comportamento che va quasi sempre disattivato quando si vuole gestire l'invio via JavaScript (es. con `fetch`, vedi [[07 - JavaScript asincrono, Promise, fetch e CORS]]).
+Un caso speciale è l'evento **`submit`** su un `<form>`: per default, quando scatta, il browser invia il form e **ricarica/naviga** verso l'URL indicato in `action` — comportamento che va quasi sempre disattivato quando si vuole gestire l'invio via JavaScript (es. con `fetch`, vedi [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md)).
 
 > [!quote] Definizione — preventDefault
 > `event.preventDefault()` annulla il comportamento **predefinito** del browser per quell'evento (l'invio/reload di un form, la navigazione di un link...), ma non ferma la propagazione dell'evento verso gli antenati (vedi il paragrafo su bubbling e delegazione, più avanti). Si chiama dentro il gestore dell'evento.
@@ -1074,7 +1074,7 @@ Questo rende possibile la **delegazione degli eventi**: invece di registrare un 
 > ```
 > Con la delegazione, anche i `<li>` aggiunti *dopo* la registrazione del listener rispondono correttamente al click, senza bisogno di registrare un listener apposta per ognuno.
 ### Validazione di un form lato client con JavaScript *(extra, non da slide)*
-[[02 - HTML semantico e form#Validazione nativa lato client|La validazione HTML5 nativa]] (attributi `required`, `pattern`, `minlength`...) copre i casi semplici senza scrivere JavaScript. Quando serve una logica più ricca (confrontare due campi, messaggi personalizzati, validare mentre l'utente digita), si intercetta il `submit`, si blocca l'invio di default e si controllano i valori a mano con `element.value`:
+[La validazione HTML5 nativa](02%20-%20HTML%20semantico%20e%20form.md#Validazione%20nativa%20lato%20client) (attributi `required`, `pattern`, `minlength`...) copre i casi semplici senza scrivere JavaScript. Quando serve una logica più ricca (confrontare due campi, messaggi personalizzati, validare mentre l'utente digita), si intercetta il `submit`, si blocca l'invio di default e si controllano i valori a mano con `element.value`:
 
 > [!example] Validazione minimale sul submit
 > ```js
@@ -1090,7 +1090,7 @@ Questo rende possibile la **delegazione degli eventi**: invece di registrare un 
 > ```
 
 > [!warning] La validazione lato client non basta
-> Come già visto per la validazione HTML5 in [[02 - HTML semantico e form#Validazione nativa lato client]], anche la validazione scritta a mano in JavaScript gira nel browser dell'utente e può essere **aggirata** (JavaScript disabilitato, richiesta inviata senza passare dal form). Serve sempre anche una validazione **lato server**, trattata in [[09 - Express e API REST]].
+> Come già visto per la validazione HTML5 in [02 - HTML semantico e form > Validazione nativa lato client](02%20-%20HTML%20semantico%20e%20form.md#Validazione%20nativa%20lato%20client), anche la validazione scritta a mano in JavaScript gira nel browser dell'utente e può essere **aggirata** (JavaScript disabilitato, richiesta inviata senza passare dal form). Serve sempre anche una validazione **lato server**, trattata in [09 - Express e API REST](09%20-%20Express%20e%20API%20REST.md).
 ## Debug e console
 Le slide (p. 56) mostrano il debug con Chrome: impostare un **breakpoint**, ispezionare il **valore delle variabili** e la **pila delle chiamate**. *(extra, non da slide)* Gli strumenti da sviluppatore del browser (**DevTools**, F12 o tasto destro → Ispeziona) sono indispensabili per scrivere e correggere JavaScript.
 
@@ -1098,13 +1098,13 @@ Le slide (p. 56) mostrano il debug con Chrome: impostare un **breakpoint**, ispe
 > - **Console**: mostra l'output di `console.log(...)` e permette di eseguire comandi JS direttamente nella pagina.
 > - **Sources**: permette di impostare **breakpoint** su una riga di codice; quando l'esecuzione arriva lì si ferma, ed è possibile ispezionare il **valore delle variabili** in quel momento e la **pila delle chiamate di funzioni** (*call stack*, chi ha chiamato chi) per capire come si è arrivati a quel punto.
 > - **Elements**: ispeziona e modifica live il DOM della pagina.
-> - **Network**: mostra le richieste HTTP fatte dalla pagina (essenziale per `fetch`, vedi [[07 - JavaScript asincrono, Promise, fetch e CORS]]).
+> - **Network**: mostra le richieste HTTP fatte dalla pagina (essenziale per `fetch`, vedi [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md)).
 
-*(extra, non da slide)* Lo stesso vale, lato server, per il debug di Node.js con `node --inspect` o gli strumenti dell'editor (vedi [[08 - Node.js e npm]]).
+*(extra, non da slide)* Lo stesso vale, lato server, per il debug di Node.js con `node --inspect` o gli strumenti dell'editor (vedi [08 - Node.js e npm](08%20-%20Node.js%20e%20npm.md)).
 ## Verso la comunicazione asincrona
-Le slide finali del corso trattano la comunicazione asincrona: i **timer** dell'oggetto `window` (vedi [[#Oggetti built-in e gestione degli errori]]), **`XMLHttpRequest`** (la prima API per fare richieste HTTP da JavaScript), la **same-origin policy** e il meccanismo **CORS**, oltre a `JSON` come formato per scambiare dati strutturati con un server. *(extra, non da slide)* Il codice moderno usa `fetch` con `Promise` e `async`/`await` al posto di `XMLHttpRequest`: tutti questi argomenti sono trattati per esteso — insieme a `XMLHttpRequest` come predecessore storico e al dettaglio delle richieste CORS *simple* e *preflight* — in [[07 - JavaScript asincrono, Promise, fetch e CORS]].
+Le slide finali del corso trattano la comunicazione asincrona: i **timer** dell'oggetto `window` (vedi [Oggetti built-in e gestione degli errori](#Oggetti%20built-in%20e%20gestione%20degli%20errori)), **`XMLHttpRequest`** (la prima API per fare richieste HTTP da JavaScript), la **same-origin policy** e il meccanismo **CORS**, oltre a `JSON` come formato per scambiare dati strutturati con un server. *(extra, non da slide)* Il codice moderno usa `fetch` con `Promise` e `async`/`await` al posto di `XMLHttpRequest`: tutti questi argomenti sono trattati per esteso — insieme a `XMLHttpRequest` come predecessore storico e al dettaglio delle richieste CORS *simple* e *preflight* — in [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md).
 ## Riferimenti
-- `Materiale Didattico/Slide/javascript_2026.pdf` (170 pagine, contate con `pdfinfo`): pp. 1-22 introduzione, storia, ruolo, Node.js, framework, vanilla JS, compatibilità, transpiler e polyfill, caratteristiche del linguaggio, garbage collector; pp. 23-28 hello world, console e inclusione dello script; pp. 29-42 variabili, tipi, conversioni, strict mode (39), modali (40) ed esercizi; pp. 43-49 operatori, if, ternario, switch, cicli; pp. 50-62 funzioni, scope (53-54), debug (56), callback, arrow function (60), «cattiva programmazione» (61-62); pp. 63-77 oggetti, copia (66), garbage collection (68-70), metodi e `this` (71-74), costruttori (76-77); pp. 78-96 tipi primitivi e metodi, array e stringhe; pp. 97-107 oggetti built-in (Date 98, typeof/instanceof 99, Math 100, JSON 101, window 102-104, eccezioni 105-107); pp. 108-120 funzioni approfondite, `var`/`let` (109), closure (113-116), IIFE (117-119), quiz (120); pp. 121-138 `this` a call-time, prototipi (124-133), bind, apply e call (134-136), copia di oggetti (137), global object (138); pp. 139-156 DOM, eventi (144-146), caricamento degli script (147), nodi (148-153), soluzione della lista (154-156); pp. 157-170 comunicazione asincrona (XMLHttpRequest, JSON, CORS — vedi [[07 - JavaScript asincrono, Promise, fetch e CORS]]).
+- `Materiale Didattico/Slide/javascript_2026.pdf` (170 pagine, contate con `pdfinfo`): pp. 1-22 introduzione, storia, ruolo, Node.js, framework, vanilla JS, compatibilità, transpiler e polyfill, caratteristiche del linguaggio, garbage collector; pp. 23-28 hello world, console e inclusione dello script; pp. 29-42 variabili, tipi, conversioni, strict mode (39), modali (40) ed esercizi; pp. 43-49 operatori, if, ternario, switch, cicli; pp. 50-62 funzioni, scope (53-54), debug (56), callback, arrow function (60), «cattiva programmazione» (61-62); pp. 63-77 oggetti, copia (66), garbage collection (68-70), metodi e `this` (71-74), costruttori (76-77); pp. 78-96 tipi primitivi e metodi, array e stringhe; pp. 97-107 oggetti built-in (Date 98, typeof/instanceof 99, Math 100, JSON 101, window 102-104, eccezioni 105-107); pp. 108-120 funzioni approfondite, `var`/`let` (109), closure (113-116), IIFE (117-119), quiz (120); pp. 121-138 `this` a call-time, prototipi (124-133), bind, apply e call (134-136), copia di oggetti (137), global object (138); pp. 139-156 DOM, eventi (144-146), caricamento degli script (147), nodi (148-153), soluzione della lista (154-156); pp. 157-170 comunicazione asincrona (XMLHttpRequest, JSON, CORS — vedi [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md)).
 - `Materiale Didattico/Esempi/01 - kitchen/kitchen-js.html` (script inline con jQuery, uso di `onload`).
 - `Materiale Didattico/Esempi/js-dom/capturediv/` (selezione, `style`, `addEventListener`, `setInterval`).
 - `Materiale Didattico/Esempi/js-dom/dynimg/` (`setAttribute`, arrow function come callback).

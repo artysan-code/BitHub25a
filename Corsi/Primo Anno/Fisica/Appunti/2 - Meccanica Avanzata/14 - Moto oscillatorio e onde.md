@@ -1,9 +1,10 @@
-[[13 - Moto rotazionale|Lezione Precedente]]
+[Lezione Precedente](13%20-%20Moto%20rotazionale.md)
 # Moto Oscillatorio
 Il moto oscillatorio è il movimento di un corpo sotto l'azione di una forza elastica. 
 Un esempio classico è un punto materiale di massa $m$ collegato a una molla di costante elastica $k$. 
 La forza di richiamo della molla, descritta dalla **Legge di Hooke**, è $F_{e}=-kx$. 
 Applicando la seconda legge della dinamica ($F=ma$), si ottiene l'equazione del moto:
+
 $$\begin{array}{l}
 max​(t)=-kx(t) \\
 x^{''}(t)+ \frac{k}{m}​x(t)=0
@@ -12,7 +13,9 @@ x^{''}(t)+ \frac{k}{m}​x(t)=0
 
 Questa è l'equazione di un **moto armonico semplice**. 
 La soluzione di questa equazione è:  
+
 $$x(t)=A\cos(\omega t+\phi_{0}​)$$
+
 dove:
 - $\displaystyle\omega=\sqrt{ \frac{k}{m} }​​$ è la **pulsazione angolare** (in $rad/s$), una caratteristica intrinseca del sistema.
 - $A$ è l'**ampiezza**, il massimo spostamento dalla posizione di equilibrio.
@@ -66,4 +69,4 @@ La frequenza $f_{1}$​ è la **frequenza fondamentale**, e le altre frequenze $
 I **battimenti** si verificano quando due onde con frequenze leggermente diverse si sovrappongono. L'ampiezza dell'onda risultante varia nel tempo, con una **frequenza di battimento** $f_{b}​=|f_{1}-f_{2}|$.
 
 
-[[20 - Forza elettrica e campo elettrico|Lezione Successiva]]
+[Lezione Successiva](../3%20-%20Elettromagnetismo/20%20-%20Forza%20elettrica%20e%20campo%20elettrico.md)

@@ -46,6 +46,7 @@ $$11 \times 11 \times 2 = 242 \text{ istruzioni}$$
 Indipendentemente da quanto siano grandi i numeri, bastano **sempre 242 istruzioni** (ognuna esegue 3 azioni: scrivi cifra, aggiorna riporto, spostati a sinistra) e si usano **sempre 3 cifre di memoria**. Numero di istruzioni, azioni e memoria sono **costanti**: non dipendono dall'input. Questo è esattamente ciò che Turing intende per "poche" e "limitata".
 
 Ogni istruzione ha la forma:
+
 $$\text{se } \textit{certe condizioni} \text{ allora esegui } \textit{queste azioni}$$
 
 Due proprietà fondamentali del procedimento così costruito:
@@ -78,6 +79,7 @@ $$\langle q_1, (5, \square), 6, q_0, \text{f} \rangle \quad \langle q_1, (\squar
 Quando entrambe le cifre sono finite, si raggiunge lo **stato finale** $q_F$ e si termina:
 
 $$\langle q_1, (\square, \square), 1, q_F, \text{f} \rangle \quad \langle q_0, (\square, \square), \square, q_F, \text{f} \rangle$$
+
 ### Quasi una macchina di Turing
 L'automa che esegue questo procedimento usa **3 nastri** (uno per ogni operando + uno per il risultato), ciascuno suddiviso in celle infinite inizialmente vuote ($\square$), con una testina di lettura/scrittura per nastro. La "testa robotizzata" può trovarsi in uno dei 3 stati: $q_0, q_1, q_F$.
 
@@ -117,11 +119,15 @@ Dopo ogni esecuzione si cerca la quintupla successiva, e così via finché nessu
 > - $Q_F \subseteq Q$ è l'insieme degli **stati finali**
 > - $P \subseteq Q \times (\Sigma \cup \{\square\}) \times (\Sigma \cup \{\square\}) \times Q \times \{s, f, d\}$ è l'insieme delle **quintuple**
 
-Per la proprietà di [[Fondamenti di Informatica#^2c2748|non ambiguità]], $P$ non contiene mai due quintuple con gli stessi primi due elementi: **$P$ è una funzione**:
+Per la proprietà di [non ambiguità](#^2c2748), $P$ non contiene mai due quintuple con gli stessi primi due elementi: **$P$ è una funzione**:
+
 $$P: Q \times (\Sigma \cup \{\square\}) \to (\Sigma \cup \{\square\}) \times Q \times \{s, f, d\}$$
+
 ### Esempio: $T_{\text{parità}}$
 Consideriamo la macchina $T_{\text{parità}} = \langle \Sigma, Q, q_0, Q_F, P \rangle$ che verifica se una sequenza di $0$ e $1$ contiene un numero pari o dispari di $1$:
+
 $$\Sigma = \{0, 1, p, d\} \qquad Q = \{q_0, q_p, q_d, q_F\}$$
+
 con stato iniziale $q_0$ e stato finale $q_F$.
 
 La macchina scandisce la sequenza cancellando i caratteri man mano, tenendo traccia della parità tramite lo stato interno ($q_p$ = pari finora, $q_d$ = dispari finora). Al primo $\square$ incontrato scrive $p$ o $d$ e termina.
@@ -137,16 +143,21 @@ Il risultato è $p$ (pari): "101" contiene due $1$.
 **Osservazione:** se sul nastro si scrivesse "p010", la macchina in stato $q_0$ cercherebbe una quintupla che inizi con la coppia $(q_0, p)$, non la troverebbe in $P$, e la computazione terminerebbe immediatamente senza produrre alcun risultato. Questo comportamento sarà approfondito.
 
 **Programma completo:**
+
 $$T_{\text{parità}} = \langle \{0,1,p,d\},\ \{q_0, q_p, q_d, q_F\},\ q_0,\ \{q_F\},\ P_{\text{parità}} \rangle$$
+
 $$P_{\text{parità}} = \left\{\begin{array}{ll}
 \langle q_0, 0, \square, q_p, d \rangle & \langle q_0, 1, \square, q_d, d \rangle \\
 \langle q_p, 0, \square, q_p, d \rangle & \langle q_d, 0, \square, q_d, d \rangle \\
 \langle q_p, 1, \square, q_d, d \rangle & \langle q_d, 1, \square, q_p, d \rangle \\
 \langle q_p, \square, p, q_F, f \rangle & \langle q_d, \square, d, q_F, f \rangle
 \end{array}\right\}$$
+
 ### Macchine di Turing a $k$ nastri
 La definizione si generalizza a macchine con $k$ nastri. Una macchina a $k$ nastri è ancora una quintupla $\langle \Sigma, Q, q_0, Q_F, P \rangle$, ma le quintuple hanno la forma:
+
 $$\langle\, q_1,\ (a_1, \dots, a_k),\ (b_1, \dots, b_k),\ q_2,\ (m_1, \dots, m_k)\,\rangle$$
+
 dove $(a_1, \dots, a_k)$ sono i caratteri letti sui $k$ nastri, $(b_1, \dots, b_k)$ quelli scritti (sovrascrivendo i precedenti), e $(m_1, \dots, m_k)$ i movimenti delle $k$ testine.
 
 > **Osservazione.** Per capire quanti nastri ha una macchina $\langle \Sigma, Q, q_0, Q_F, P \rangle$, è sufficiente osservare le quintuple in $P$: il numero di componenti del secondo elemento di una quintupla corrisponde al numero di nastri. Se il secondo elemento è un singolo simbolo $\langle q_1, a_1, \dots \rangle$ allora è una macchina ad un nastro; se è una coppia $\langle q_1, (a_1, a_2), \dots \rangle$ allora è a due nastri; e così via.
@@ -154,7 +165,9 @@ dove $(a_1, \dots, a_k)$ sono i caratteri letti sui $k$ nastri, $(b_1, \dots, b_
 Il modello Macchina di Turing richiede che alfabeto, stati e numero di nastri abbiano **cardinalità finita** — e che siano **costanti**, cioè indipendenti dall'input. Il motivo è che una macchina di Turing deve essere **costruibile**.
 
 Se fosse possibile avere un numero infinito di stati, il progetto di $T_{\text{somma}}$ diventerebbe banale: basterebbe porre $\Sigma = \mathbb{N} \cup \{+\}$ e $Q = \{q_x : x \in \mathbb{N}\} \cup \{q_i, q_F\}$ e usare le quintuple
+
 $$\forall n \in \mathbb{N}\ \langle q_i, (n,\square), (n,\square), q_n, (\text{d,f}) \rangle, \quad \forall n \in \mathbb{N}\ \langle q_n, (+,\square), (+,\square), q_n, (\text{d,f}) \rangle$$
+
 $$\forall n, m \in \mathbb{N}\ \langle q_n, (m,\square), (m{+}n,\square), q_F, (\text{d,f}) \rangle$$
 
 Troppo facile — e infatti non funziona. Questa "macchina" richiederebbe tanti stati quanti i naturali, tante quintuple quante le coppie: non si costruirebbe mai. La notazione abbreviata "per ogni $x \in A$" è ammessa solo quando $A$ è **finito**, così da poter elencare esplicitamente tutti gli stati e tutte le quintuple.
@@ -188,7 +201,9 @@ Lo **stato globale iniziale** è quello in cui la macchina si trova nello stato 
 > **Esempio.** Transizione dallo stato globale $=812+\ q_3^0\ 5$ allo stato globale $=812\ q_3^0\ +5$ a seguito dell'esecuzione della quintupla $\langle q_3^0, 5, 5, q_3^0, s \rangle$.
 #### Computazione
 > **Definizione.** Una **computazione** di una macchina di Turing $T(x)$ ($T$ corrisponde all'algoritmo, $x$ all'input) è una sequenza (finita o infinita) di stati globali:
+>
 > $$SG_0 \vdash SG_1 \vdash SG_2 \vdash \dots \vdash SG_h \vdash \dots$$
+>
 > tale che:
 > - $SG_0$ è uno stato globale iniziale (stato $q_0$, testina sul carattere più a sinistra)
 > - per ogni $0 \le i \le h-1$, esiste una transizione da $SG_i$ a $SG_{i+1}$, **oppure** nessuna quintupla è eseguibile in $SG_i$ (e per ogni $h \ge i+1$, $SG_h$ non è definito)
@@ -224,21 +239,29 @@ Due osservazioni preliminari:
 **Idea della soluzione (somma in riga):** si lavora da destra a sinistra, cifra per cifra, ricordando il riporto nello stato interno. Il procedimento è:
 
 1. Da $q_i$, la testina avanza a destra finché incontra "$+$", poi entra in $q_{is}$ e torna indietro di una posizione per posizionarsi sulla cifra più a destra del primo addendo:
+
 $$\forall x \in \{0,\dots,9\}\ \langle q_i, (x,\square), (x,\square), q_i, (d,f) \rangle \qquad \langle q_i, (+,\square), (+,\square), q_{is}, (s,f) \rangle$$
 
 2. In $q_{is}$ si legge la cifra $x$ del primo addendo, la si memorizza nello stato $q_x^0$ (riporto 0) sostituendola con "$+$"; poi si avanza a destra verso la cifra più a destra del secondo addendo (subito a sinistra del $\square$):
+
 $$\forall x \in \{0,\dots,9\}\ \langle q_{is}, (x,\square), (+,\square), q_x^0, (d,f) \rangle$$
+
 $$\forall x \in \{0,\dots,9\}\ \langle q_x^0, (y,\square), (y,\square), q_x^0, (d,f) \rangle \qquad \langle q_x^0, (\square,\square), (\square,\square), q_{xs}^0, (s,f) \rangle$$
 
 3. Si esegue la somma tra la cifra memorizzata nello stato e quella letta: si cancella la cifra letta sul primo nastro ($\square$) e si scrive la cifra risultante sul secondo nastro (testina del secondo nastro si sposta a sinistra). Il nuovo riporto viene memorizzato nello stato ($q^0$ o $q^1$). Le 200 quintuple (10 × 10 × 2) hanno questa forma:
+
 $$\langle q_{0s}^0, (0,\square), (\square,0), q^0, (f,s) \rangle \quad \langle q_{1s}^0, (0,\square), (\square,1), q^0, (f,s) \rangle \quad \dots$$
+
 $$\langle q_{6s}^0, (3,\square), (\square,9), q^0, (f,s) \rangle \quad \langle q_{6s}^1, (3,\square), (\square,0), q^1, (f,s) \rangle \quad \dots$$
 
 4. Si ritorna a sinistra sul primo nastro (attraverso la sequenza di "$+$") per riprendere la cifra successiva del primo addendo, e si ripete dal passo 2. Quando si incontra $\square$ la somma è terminata: se il riporto finale è $1$ si scrive $1$ sul nastro di output, poi si raggiunge $q_F$:
+
 $$\langle q_s^0, (\square,\square), (\square,\square), q_F, (d,f) \rangle \qquad \langle q_s^1, (\square,\square), (\square,1), q_F, (d,f) \rangle$$
 
 **Programma completo (schema per gruppi):**
+
 $$T_{\text{somma}} = \langle \{0,\dots,9,+\},\ Q,\ q_i,\ \{q_F\},\ P_{\text{somma}} \rangle$$
+
 $$P_{\text{somma}} = \left\{\begin{array}{ll}
 \forall x \in \{0,\dots,9\} & \langle q_i,\ (x,\square),\ (x,\square),\ q_i,\ (d,f) \rangle \\
  & \langle q_i,\ (+,\square),\ (+,\square),\ q_{is},\ (s,f) \rangle \\[4pt]
@@ -258,11 +281,12 @@ $$P_{\text{somma}} = \left\{\begin{array}{ll}
 > **Nota:** la macchina funziona **soltanto** se i due addendi hanno lo stesso numero di cifre. La versione per numeri di lunghezza diversa è trattata nel paragrafo 1.6 della dispensa 1 ed è proposta come esercizio (da svolgere senza consultare la soluzione).
 ### Lezione
 Teorema
-$\forall T_{k}=<\Sigma, Q_{k},q_{0},Q_{f},P_{k}>$ una TM a k nastri e testine indipendenti $\exists\ T_{k+1}=<\Sigma\cup[*], Q_{k+1},q_{0},Q_{f},P_{k+1}>$ TM a k+1 nastri e testine solidali tale che $\forall\ x \in \Sigma^*\ [o_{T_{k}}(x)=o_{T_{k+1}}(x)]$, dove $T_{k}$ e $T_{k+1}$ sono [[Fondamenti di Informatica#^d2437d|riconoscitori]].
+$\forall T_{k}=<\Sigma, Q_{k},q_{0},Q_{f},P_{k}>$ una TM a k nastri e testine indipendenti $\exists\ T_{k+1}=<\Sigma\cup[*], Q_{k+1},q_{0},Q_{f},P_{k+1}>$ TM a k+1 nastri e testine solidali tale che $\forall\ x \in \Sigma^*\ [o_{T_{k}}(x)=o_{T_{k+1}}(x)]$, dove $T_{k}$ e $T_{k+1}$ sono [riconoscitori](#^d2437d).
 
 Cerchiamo di dimostrare
 
 Prima immagine
+
 $$\begin{array}{l}
 <q_{1},(o,u),(e,y),q^{'},(m_{1},m_{2})> \\
 \text{Riscritto} \\
@@ -281,6 +305,7 @@ Es. Provate a scrivere le quintuple di questa macchina quando sigma è 0 e 1 o a
 
 Es. Fare quello che sta succedendo sotto della scatola aperta, ma separando i caratteri dei due nastri, nel nastro di output con un *
 #### Simulazioni a scatola aperta
+
 $$\begin{array}{l}
 <q,a,a,q(a),d> \\
 <q(a),u,u,,q(a,u,1),s> \\
@@ -288,8 +313,11 @@ $$\begin{array}{l}
 <q_{scrivi}(a,u,z),u,y,q_{ind}(q^{'},1),s> \\
 <q_{ind}(q^{'},1),a,a,q^{'},f> & \forall\ a \in \Sigma\cup \{\square\}
 \end{array}$$
+
 ### Lezione 3 temp so tante lo so
+
 $$T\implies P$$
+
 - $\text{P totale}:\forall q\in Q\ s\in \Sigma[\exists(q,s,\dots)]$
 - $\text{P deve corrisponde ad una funzione:}$$$\begin{array}[l]
 \delta:Q\ x\ \Sigma \implies \Sigma\ x\ Q\ x\ \{s,f,d\} \\

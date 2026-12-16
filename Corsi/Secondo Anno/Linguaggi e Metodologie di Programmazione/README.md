@@ -24,9 +24,9 @@ Lo scritto comprende entrambe le parti (Java e Prolog), con orale lo stesso gior
 ## Programma e Appunti
 Le note sono in `Appunti/`, una per modulo.
 ### Modulo I — Metodologie di Programmazione e Java
-- [[Java]] — nota ancora da scrivere. Il riferimento tassonomico degli argomenti da conoscere è nella sezione [[#Argomenti del corso (Java — Modulo I)]]; la guida di studio in [[#Come studiare (dal zero al progetto di sintesi)]].
+- [Java](Appunti/Java.md) — nota ancora da scrivere. Il riferimento tassonomico degli argomenti da conoscere è nella sezione [Argomenti del corso (Java — Modulo I)](#Argomenti%20del%20corso%20%28Java%20%E2%80%94%20Modulo%20I%29); la guida di studio in [Come studiare (dal zero al progetto di sintesi)](#Come%20studiare%20%28dal%20zero%20al%20progetto%20di%20sintesi%29).
 ### Modulo II — Programmazione Dichiarativa e Prolog
-- [[Prolog]] — paradigma dichiarativo vs procedurale, variabili e costanti, unificazione, fatti, regole e predicati, variabile anonima, query, esempio del cruciverba.
+- [Prolog](Appunti/Prolog.md) — paradigma dichiarativo vs procedurale, variabili e costanti, unificazione, fatti, regole e predicati, variabile anonima, query, esempio del cruciverba.
 ### Esercizi
 Programmi Prolog in `Esercizi/`: `introduction.pl`, `app-lista.pl`, `grafo.pl`.
 ## Materiale di riferimento

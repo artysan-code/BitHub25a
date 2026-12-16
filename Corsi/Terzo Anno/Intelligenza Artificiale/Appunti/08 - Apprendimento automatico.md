@@ -109,10 +109,14 @@ Un altro studente chiede se $A\land\lnot B$ e $\lnot A\land B$ non finiscano per
 Ci si può chiedere qual è la **probabilità di un documento**, che non è solo la probabilità delle sue parole: un documento è fatto dalla prima parola, poi dalla seconda dopo la prima, poi dalla terza dopo le prime due. Si vuole la rappresentazione probabilistica di *il cane dorme* rispetto al **modello della lingua italiana** (IT), tenendo conto della sequenza: ascoltando, si va da sinistra a destra. Leggere la frase è scoprire un **evento stocastico**: tra tutte le frasi che poteva scrivere, qualcuno ha scelto proprio questa.
 
 1. **Parole indipendenti**: chi scrive sceglie *il* in posizione 1, poi *cane*, poi *dorme*, ognuna con la sua frequenza nella lingua italiana, come estrarre palline da una cesta che contiene tutte le parole dell'italiano:
+
 $$P(\text{il cane dorme}) = P(\mathit{il})\,P(\mathit{cane})\,P(\mathit{dorme})$$
+
 Non va bene, perché *il dorme cane* avrebbe la stessa probabilità: vogliamo che la sequenza rispetti anche la grammatica.
 2. **Probabilità condizionate**: la seconda scelta si condiziona alla prima, perché è solo dopo aver scelto *il* che si sceglie la seconda parola:
+
 $$P(\text{il cane dorme}) = P(\mathit{il})\,P(\mathit{cane}\mid\mathit{il})\,P(\mathit{dorme}\mid\mathit{il\ cane})$$
+
 Questo comincia a dar conto della **sintassi**: dopo *il* la probabilità di *cagna* o *gatta* è zero per l'accordo di genere tra articolo e nome, è alta per nomi maschili singolari (*cane*, *gatto*) ed è bassa per i verbi (non si dice *il mangia*).
 
 Per una frase di 40 parole, la quarantesima richiede la probabilità di una parola date le 39 precedenti: il numero di probabilità che servono è **enorme**, e questo dice quanto sia complesso nel nostro cervello generare le parole. È il fenomeno del **language modeling** di cui si parla oggi nell'IA generativa: il sistema predice stocasticamente la **parola successiva**. Quando scriviamo un **prompt** scriviamo il contesto, le informazioni di input da cui il sistema continua generando le parole successive. Se una parola è un nodo di un grafo, queste probabilità dovrebbero stare da qualche parte nella sua conoscenza (quante volte *il* comincia una frase, che *cane* sta a destra di *il*, ...).
@@ -144,7 +148,7 @@ Lezione 18 (02/12/2026): si entra nell'**apprendimento automatico** (*machine le
 > Per il machine learning non abbiamo slide: la nota è ricavata dalla sola registrazione (whisper, molto rumorosa). Il docente proiettava delle slide (cita "guardate che c'è scritto qua", figure con punti, rette e polinomi, i dataset dell'Università di Torino), che andranno confrontate quando saranno disponibili. I nomi tecnici sono stati controllati su AIMA (4ª ed., cap. 19) e le aggiunte da lì sono segnate "(nostra aggiunta)".
 
 > [!warning] Da verificare: la consegna di stasera
-> All'inizio il docente ricorda che **oggi a mezzanotte** scade una consegna sul canale (Teams) del corso, e raccomanda di consegnare prima possibile. La frase è quasi incomprensibile nella trascrizione: con ogni probabilità si tratta della prova generale svolta in aula (vedi la [[06 - Ontologie e reti semantiche#Prossimi passi|lezione 13]]) o dell'esercizio discusso il 30/11, ma va controllato sul canale.
+> All'inizio il docente ricorda che **oggi a mezzanotte** scade una consegna sul canale (Teams) del corso, e raccomanda di consegnare prima possibile. La frase è quasi incomprensibile nella trascrizione: con ogni probabilità si tratta della prova generale svolta in aula (vedi la [lezione 13](06%20-%20Ontologie%20e%20reti%20semantiche.md#Prossimi%20passi)) o dell'esercizio discusso il 30/11, ma va controllato sul canale.
 ### Piano della parte sull'apprendimento
 L'apprendimento di cui si parla è l'apprendimento **automatico per esempi**, o **induttivo**. Si chiede che tipo di algoritmi coinvolge e dove nasce la sua **complessità**.
 
@@ -215,9 +219,13 @@ Progettare un sistema che apprende (Google, l'auto a guida autonoma, un programm
 > Leggere i post di Instagram e dire se chi scrive è **contro** o **a favore** della persona o della cosa di cui parla: "ho visto un film bellissimo, Biancaneve" contro "l'ultima versione dell'Odissea di Nolan fa schifo". Interessa per scopi commerciali e per profilare le persone (a chi non è piaciuta l'Odissea non mostrerò quella pubblicità). Non è facile: ci sono più lingue e c'è l'**ironia**.
 ### Funzione obiettivo e ipotesi
 Una funzione è un oggetto con un **dominio** e un **codominio**. Se decido che la mia funzione di decisione va dai reali non negativi a due classi,
+
 $$f:\mathbb{R}_{\ge 0}\to\{C_1, C_2\},$$
+
 l'input è uno scalare e l'uscita non è un'ordinata ma una delle due classi. Scegliere che $f$ sia fatta "a tratti" significa dire quali intervalli della retta sono caratteristici di $C_1$ e quali di $C_2$:
+
 $$h(x)=\begin{cases} C_1 & x\in[x_{1,1},x_{1,2}]\\ C_2 & x\in[x_{2,1},x_{2,2}]\end{cases}$$
+
 I quattro numeri $x_{1,1},x_{1,2},x_{2,1},x_{2,2}$ (estremi inferiore e superiore degli intervalli) **non si conoscono**: la funzione è definita a tratti proprio perché non si sa dove stanno le classi ("ho le immagini del radiologo e non so dove stanno i tumori"). L'input scalare in realtà può essere un vettore che descrive un'intera immagine: **ogni punto rappresenta un caso**.
 
 > [!quote] Funzione obiettivo e ipotesi
@@ -249,7 +257,9 @@ Scegliere la rappresentazione significa scegliere **dominio** (la rappresentazio
 > Ci sono due fasi: quella in cui si **apprende** (si calcola $h$, si sbaglia e si aggiusta, come quando si studia a casa) e quella in cui il sistema è **in funzione**. Una rete in produzione non dirà mai di aver sbagliato: per lei quella è la decisione su cui è stata addestrata, il meglio che può dare. O la si riporta in laboratorio e la si riaddestra con più dati, o la si usa così com'è mettendoci intorno una "guardia". A uno studente che propone di registrare gli errori in un database: un log degli errori non cambia il comportamento del sistema (a meno di consultarlo dopo ogni calcolo di $h$); noi cambiamo perché **interiorizziamo** gli errori, cioè si passa da $h_i$ a $h_{i+1}$ durante l'addestramento. Memorizzare gli errori non funziona: con 15 classi dovrei ricordare 14 risposte sbagliate per input, gli input futuri sono solo vicini a quelli visti, e l'ambiente cambia (la stessa query su "Roberto Basili" fra due anni, su un web diverso, avrà un'altra risposta, che non poteva essere registrata in passato). Serve una **legge** che generalizzi.
 #### Parametri ed esempi di addestramento
 La $h$ a intervalli è **parametrica**: dipende dall'input $x$ e da una quaterna di parametri
+
 $$Q=(x_{1,1},x_{1,2},x_{2,1},x_{2,2}).$$
+
 Cambiando $Q$ si spostano gli intervalli e si ottiene una famiglia di funzioni $h_Q, h_{Q'},\dots$
 
 > [!quote] Apprendere
@@ -286,11 +296,15 @@ Come rappresentare dominio e codominio dipende dalla **conoscenza a priori** (*p
 Molti algoritmi procedono così: ogni punto di addestramento $(x, f(x))$ descrive nello spazio l'andamento di $f$, e $h$ cerca di assomigliare a $f$, che c'è ma non si conosce, con un **fitting** di una curva sui punti.
 
 Con $x$ scalare e $f(x)$ scalare si lavora nel piano. Come ipotesi si può prendere una **retta**:
+
 $$h_{m,q}(x) = m\,x + q,$$
+
 con due parametri: il **coefficiente angolare** $m$ (più cresce, più la retta sale ripida) e l'**intercetta** $q$. (La forma $y=mx+q$ non rappresenta le rette verticali; con la forma generale i parametri sono tre.) Siamo nella stessa situazione della quaterna degli intervalli: un problema di regressione con $x\in\mathbb{R}$ e $h$ parametrica significa apprendere $m$ e $q$. Si parte da $h_0$ con valori $m_0, q_0$ e, man mano che arriva l'esperienza, si cambia l'inclinazione in modo da **minimizzare le differenze** tra $h(x)$ e $f(x)$.
 
 Gli errori sono di **sovrastima** ($h(x) > f(x)$) e di **sottostima** ($h(x) < f(x)$); siccome il segno non interessa si usa la **perdita quadratica**, cioè i **minimi quadrati**:
+
 $$\min_{m,q}\ \sum_i \big(f(x_i) - h_{m,q}(x_i)\big)^2.$$
+
 L'algoritmo è deterministico e dà subito la soluzione.
 
 (Nostra aggiunta: è la **regressione lineare univariata** di AIMA, par. 19.6; minimizzando la perdita $L_2$ i pesi ottimi hanno una soluzione in forma chiusa.)
@@ -323,7 +337,9 @@ Per simulare il futuro, l'insieme degli esempi etichettati si divide in due:
 - un sottoinsieme messo da parte, il **test set**, su cui si confronta $h(x)$ con $f(x)$, che è noto perché anche questi dati sono annotati.
 
 > [!quote] Accuratezza sul test set
+>
 > $$\mathit{Acc}(h) = \frac{\big|\{x\in T_{test} : h(x)=f(x)\}\big|}{|T_{test}|}$$
+>
 > È la qualità di $h$ misurata **fuori** dai dati su cui si è addestrata; $h$ va bene se questa percentuale si avvicina a 1, cioè se le decisioni sui dati non usati per l'addestramento riproducono le etichette.
 
 Si possono così confrontare $h_0, h_1, h_2,\dots$ misurandole sul test set: si continua ad addestrare sul training set e si fanno aggiustamenti quando i dati di test dicono che si può fare meglio.

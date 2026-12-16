@@ -191,6 +191,7 @@ $$\begin{array}{rl}
 # Esercizio 6 — Pianificazione multiperiodo
 ## Traccia
 Un'azienda deve pianificare la produzione per le prossime **5 settimane** in modo da evadere senza stockout i seguenti quantitativi di domanda:
+
 $$d_t = \{30, 60, 40, 70, 50\}$$
 
 Costi unitari di produzione: $c_t = \{8, 8, 10, 10, 20\}$.
@@ -207,9 +208,11 @@ Formulare il problema di pianificazione multiperiodo che minimizza la somma dei 
 - $I_t \ge 0$: scorte a fine periodo $t$.
 
 **Funzione obiettivo** (produzione + stoccaggio):
+
 $$\min\; z = \sum_{t=1}^{5} c_t\, x_t + \sum_{t=1}^{5} h_t\, I_t$$
 
 **Vincoli di bilancio inventario** (cuore del modello):
+
 $$I_t = I_{t-1} + x_t - d_t \qquad \forall t = 1,\dots,5$$
 
 con $I_0 = 0$ noto. Esplicitando per ogni $t$:
@@ -223,6 +226,7 @@ I_4 + x_5 - I_5 = 50
 \end{array}$$
 
 **Vincoli di capacità magazzino:**
+
 $$I_t \le 30 \quad \forall t = 1,\dots,5$$
 
 **Domini:** $x_t, I_t \ge 0\ \forall t$.
@@ -256,6 +260,7 @@ Organizzare i tempi di esecuzione (al minuto) per minimizzare la penale totale.
 - $y_j$: minuti di anticipo o ritardo del batch $j$, $\forall j \in \{1,2,3,4,5\}$.
 
 **Idea della linearizzazione.** Se $i_j$ è il minuto di inizio, $p_j$ la durata e $d_j$ il minuto di consegna desiderato, la penale del batch $j$ è $y_j = |i_j + p_j - d_j|$. Per linearizzarla introduco due vincoli per ogni $j$:
+
 $$y_j \ge i_j + p_j - d_j \qquad y_j \ge -(i_j + p_j - d_j) = d_j - p_j - i_j$$
 
 **Modello PLIM** (durate: $p = \{5,7,4,7,10\}$; consegne: $d=\{32,38,42,52,57\}$):
@@ -316,4 +321,4 @@ $$\begin{array}{rl}
 
 ---
 
-[[02 - Esercizi Vertici e Basi|Prossimo Argomento]]
+[Prossimo Argomento](02%20-%20Esercizi%20Vertici%20e%20Basi.md)

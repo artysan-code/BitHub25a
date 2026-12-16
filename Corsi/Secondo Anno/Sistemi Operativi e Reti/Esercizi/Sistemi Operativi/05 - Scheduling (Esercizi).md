@@ -1,5 +1,5 @@
 # Esercizi Svolti — Scheduling
-Esercizi di calcolo sullo scheduling della CPU, svolti passo-passo, a supporto della parte teorica dello scritto del **Modulo 1**. Per la teoria vedi [[05 - Scheduling]].
+Esercizi di calcolo sullo scheduling della CPU, svolti passo-passo, a supporto della parte teorica dello scritto del **Modulo 1**. Per la teoria vedi [05 - Scheduling](../../Appunti/Sistemi%20Operativi/05%20-%20Scheduling.md).
 
 > [!info] Sui numeri di questi esercizi
 > Gli esercizi 1, 2, 5 e 6 riprendono gli esempi delle slide del corso; gli esercizi 3 (SRTN) e 4 (Round-Robin) sono costruiti per illustrare il metodo. Tutti i conti sono stati verificati numericamente.
@@ -127,6 +127,7 @@ P1..P2.P3.P1..P1..P1..P1..P1..
 
 Turnaround medio $= \dfrac{30+7+10}{3} = \dfrac{47}{3} \approx \mathbf{15{,}67}$ · attesa media $= \dfrac{6+4+7}{3} = \dfrac{17}{3} \approx \mathbf{5{,}67}$.
 **Overhead del quanto**: ogni quanto "utile" di $4\,\text{ms}$ è preceduto/seguito da un cambio di contesto di $1\,\text{ms}$. La frazione di tempo sprecata è
+
 $$\frac{t_{\text{switch}}}{t_{\text{switch}} + q} = \frac{1}{1 + 4} = \frac{1}{5} = \mathbf{20\%}.$$
 
 > [!warning] Trade-off del quanto
@@ -138,8 +139,11 @@ $$\frac{t_{\text{switch}}}{t_{\text{switch}} + q} = \frac{1}{1 + 4} = \frac{1}{5
 > (b) periodi $100, 200, 500\,\text{ms}$, tempi richiesti $50, 80, 100\,\text{ms}$.
 
 **(a)**
+
 $$\frac{50}{100} + \frac{30}{200} + \frac{100}{500} = 0{,}5 + 0{,}15 + 0{,}2 = 0{,}85 \le 1 \;\Rightarrow\; \textbf{schedulabile}.$$
+
 **(b)**
+
 $$\frac{50}{100} + \frac{80}{200} + \frac{100}{500} = 0{,}5 + 0{,}4 + 0{,}2 = 1{,}1 > 1 \;\Rightarrow\; \textbf{NON schedulabile}.$$
 
 > [!note] Significato
@@ -159,7 +163,7 @@ Quota dovuta a ciascuno: $100 / 3 \approx 33{,}3$ minuti. Rapporto $= \dfrac{\te
 Si esegue il processo con il **rapporto più basso** (chi è più indietro rispetto alla propria quota): ordine **Luca** $(0{,}3)$ → **Giulia** $(0{,}6)$ → **Matteo** $(1{,}2)$.
 
 > [!note] Collegamento
-> È l'idea alla base del **CFS** (Completely Fair Scheduler) di Linux: tenere tutti il più vicino possibile alla quota equa $1/n$. Vedi [[05 - Scheduling#Guaranteed scheduling]].
+> È l'idea alla base del **CFS** (Completely Fair Scheduler) di Linux: tenere tutti il più vicino possibile alla quota equa $1/n$. Vedi [05 - Scheduling > Guaranteed scheduling](../../Appunti/Sistemi%20Operativi/05%20-%20Scheduling.md#Guaranteed%20scheduling).
 ## Es. 7 — Round-Robin: l'effetto del quanto
 > [!quote] Consegna
 > Quattro processi disponibili a $t = 0$ (ordine di arrivo $A, B, C, D$) con durate $A = 6$, $B = 3$, $C = 1$, $D = 7$. Calcolare turnaround e attesa medi con **quanto $q = 3$** e con **quanto $q = 2$**, e confrontare.
@@ -194,15 +198,15 @@ A. B. C D. A. B D. A. D. D.
 Turnaround medio $= \dfrac{14+10+5+17}{4} = \dfrac{46}{4} = \mathbf{11{,}50}$ · attesa media $= \dfrac{8+7+4+10}{4} = \dfrac{29}{4} = \mathbf{7{,}25}$.
 
 > [!check] Il compromesso del quanto
-> Con $q = 2$ i tempi medi **peggiorano** (turnaround $11{,}50 > 10{,}75$): un quanto più piccolo aumenta i cambi di contesto e spezzetta i job lunghi. In compenso **migliora il tempo di risposta** — ogni processo riceve la CPU prima la prima volta — vantaggio prezioso nei sistemi interattivi. È lo stesso trade-off dell'[[#Es. 4 — Round-Robin e calcolo dell'overhead|overhead del quanto (Es. 4)]]: né troppo grande (RR → FCFS), né troppo piccolo (overhead dominante).
+> Con $q = 2$ i tempi medi **peggiorano** (turnaround $11{,}50 > 10{,}75$): un quanto più piccolo aumenta i cambi di contesto e spezzetta i job lunghi. In compenso **migliora il tempo di risposta** — ogni processo riceve la CPU prima la prima volta — vantaggio prezioso nei sistemi interattivi. È lo stesso trade-off dell'[overhead del quanto (Es. 4)](#Es.%204%20%E2%80%94%20Round-Robin%20e%20calcolo%20dell%27overhead): né troppo grande (RR → FCFS), né troppo piccolo (overhead dominante).
 ## Da svolgere
-Esercizi senza soluzione, per esercitarsi. Per la teoria vedi [[05 - Scheduling]].
+Esercizi senza soluzione, per esercitarsi. Per la teoria vedi [05 - Scheduling](../../Appunti/Sistemi%20Operativi/05%20-%20Scheduling.md).
 
 > [!todo] Da svolgere
-> 1. **SRTN.** Processi con (arrivo, burst): $P_1(0,8)$, $P_2(1,4)$, $P_3(2,2)$, $P_4(3,1)$. Costruisci il diagramma [[#Es. 3 — SRTN (Shortest Remaining Time Next, con prelazione)|SRTN]] e calcola turnaround e attesa medi.
-> 2. **Priorità con prelazione.** Quattro processi con (arrivo, burst, priorità — 1 = più alta): $A(0,4,3)$, $B(1,2,1)$, $C(2,3,2)$, $D(3,1,1)$. Schedula a [[05 - Scheduling#Scheduling a priorità|priorità con prelazione]] (a parità, FCFS) e calcola i tempi medi. Quale processo rischia la *starvation*?
-> 3. **Confronto FCFS/SJF/RR.** Per i processi dell'[[#Es. 1 — FCFS vs SJF (turnaround e attesa medi)|Es. 1]] calcola anche il turnaround medio con **Round-Robin $q = 4$** e confrontalo con FCFS e SJF.
-> 4. **Lottery scheduling.** Tre processi hanno rispettivamente 10, 30 e 60 biglietti. Qual è la probabilità che ciascuno venga scelto a una data estrazione? Su 100 estrazioni, quante volte ci si aspetta venga eseguito il terzo? (vedi [[05 - Scheduling#Lottery scheduling|lottery scheduling]]).
+> 1. **SRTN.** Processi con (arrivo, burst): $P_1(0,8)$, $P_2(1,4)$, $P_3(2,2)$, $P_4(3,1)$. Costruisci il diagramma [SRTN](#Es.%203%20%E2%80%94%20SRTN%20%28Shortest%20Remaining%20Time%20Next%20con%20prelazione%29) e calcola turnaround e attesa medi.
+> 2. **Priorità con prelazione.** Quattro processi con (arrivo, burst, priorità — 1 = più alta): $A(0,4,3)$, $B(1,2,1)$, $C(2,3,2)$, $D(3,1,1)$. Schedula a [priorità con prelazione](../../Appunti/Sistemi%20Operativi/05%20-%20Scheduling.md#Scheduling%20a%20priorit%C3%A0) (a parità, FCFS) e calcola i tempi medi. Quale processo rischia la *starvation*?
+> 3. **Confronto FCFS/SJF/RR.** Per i processi dell'[Es. 1](#Es.%201%20%E2%80%94%20FCFS%20vs%20SJF%20%28turnaround%20e%20attesa%20medi%29) calcola anche il turnaround medio con **Round-Robin $q = 4$** e confrontalo con FCFS e SJF.
+> 4. **Lottery scheduling.** Tre processi hanno rispettivamente 10, 30 e 60 biglietti. Qual è la probabilità che ciascuno venga scelto a una data estrazione? Su 100 estrazioni, quante volte ci si aspetta venga eseguito il terzo? (vedi [lottery scheduling](../../Appunti/Sistemi%20Operativi/05%20-%20Scheduling.md#Lottery%20scheduling)).
 
 ---
-**Teoria di riferimento:** [[05 - Scheduling]] · **Indice di tutti gli esercizi:** [[Indice degli Esercizi]]
+**Teoria di riferimento:** [05 - Scheduling](../../Appunti/Sistemi%20Operativi/05%20-%20Scheduling.md) · **Indice di tutti gli esercizi:** [Indice degli Esercizi](../Indice%20degli%20Esercizi.md)

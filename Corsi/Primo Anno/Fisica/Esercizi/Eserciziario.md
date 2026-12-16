@@ -474,7 +474,9 @@ MV_{b2,x}​+mV_{pf,x}​=mV_{pi,x}
 #### b) Calcolo della frazione di energia cinetica dissipata
 La frazione di energia cinetica iniziale del proiettile che è stata dissipata è data da: $$\frac{|\Delta K_{p}|​}{K_{p,i}}​=\frac{K_{p,i}-K_{p,f}​}{K_{p,i}​}=1-\frac{K_{p,f}​​}{K_{p,i}​}=1-\frac{\frac{1}{2}​mV_{pf,x}^{2}​​}{\frac{1}{2}mV_{pi,x}^{2}2}​​=1-\left( \frac{V_{pf,x}}{V_{pi,x}​​​} \right)^{2} $$
 Sostituendo i valori: 
+
 $$1-\left( \frac{400m/s}{100m/s}​ \right)^{2}=1-\left( \frac{1}{4} \right)^{2}=1-\frac{1}{16}=\frac{15}{16}=0,9375$$ 
+
 L'energia cinetica iniziale del proiettile è $K_{p,i​}=\frac{1}{2}​mV_{pi,x}^{2}​=\frac{1}{2}​(0,005kg)(400m/s)^{2}=400J$
 L'energia cinetica dissipata è $$|\Delta K_{p}​|=0,9375\cdot 400J=375J$$
 ## Esercizio 4

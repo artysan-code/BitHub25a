@@ -7,7 +7,7 @@ slide:
   - "PW04-2-GIT-2.pdf"
 ---
 # Git e GitHub
-**Git** è il sistema di controllo di versione usato per tutto il corso: serve per tenere traccia delle modifiche al codice, collaborare senza sovrascrivere il lavoro altrui e consegnare il progetto d'esame su **GitHub Classroom** (lo strumento con cui il docente assegna un repository a ogni studente: vedi [[#Primi passi: setup e GitHub Classroom]]). Questa nota copre i concetti di base (repository, staging area, commit), la sincronizzazione con un repository remoto (push, fetch, pull: vedi [[#Sincronizzare con il remote: push, fetch e pull]]) e i branch (linee di sviluppo indipendenti: vedi [[#I branch: linee di sviluppo indipendenti]]), e chiude con una sezione pratica su come usare Git nel progetto d'esame.
+**Git** è il sistema di controllo di versione usato per tutto il corso: serve per tenere traccia delle modifiche al codice, collaborare senza sovrascrivere il lavoro altrui e consegnare il progetto d'esame su **GitHub Classroom** (lo strumento con cui il docente assegna un repository a ogni studente: vedi [Primi passi: setup e GitHub Classroom](#Primi%20passi%20setup%20e%20GitHub%20Classroom)). Questa nota copre i concetti di base (repository, staging area, commit), la sincronizzazione con un repository remoto (push, fetch, pull: vedi [Sincronizzare con il remote: push, fetch e pull](#Sincronizzare%20con%20il%20remote%20push%20fetch%20e%20pull)) e i branch (linee di sviluppo indipendenti: vedi [I branch: linee di sviluppo indipendenti](#I%20branch%20linee%20di%20sviluppo%20indipendenti)), e chiude con una sezione pratica su come usare Git nel progetto d'esame.
 ## Perché serve un sistema di controllo di versione
 Senza uno strumento dedicato, il modo "naturale" di tenere versioni diverse di un documento è duplicare i file a mano, magari mettendo la data nel nome: `120525_document_updated.txt`, `120605_document_amended.txt`, `120605_document_latest.txt`, `120605_document_latestcopy.txt`... (l'elenco della slide, introdotto dalla didascalia «Se non usate GIT!!!», comprende anche `120604_document.txt`, `120605_document_John.txt`, `120605_document.txt`, `1200602_document.txt` e `document_meeting.txt`). Il risultato è una cartella illeggibile in cui non si capisce più qual è la versione corretta, e il problema peggiora ulteriormente quando più persone lavorano sugli stessi file in una cartella condivisa: due persone modificano lo stesso `index.txt` in parallelo e, quando i file tornano nella cartella condivisa, una delle due versioni sovrascrive l'altra e il lavoro va perso. Questo è il **problema dell'overwriting**.
 
@@ -67,7 +67,7 @@ Il flusso di lavoro base (**Basic Workflow**) con Git è sempre composto da tre 
 > [!warning] Errori frequenti
 > - Fare `git commit` senza aver prima fatto `git add`: se un file modificato non è stato messo in staging, quella modifica **non** entra nel commit.
 > - Confondere lo staging con il salvataggio del file: `git add` non modifica il file, prepara solo cosa finirà nel prossimo commit.
-> - Fare un unico commit enorme a fine progetto invece di tanti commit piccoli e frequenti: rende la cronologia illeggibile (vedi [[#Git e GitHub nel progetto d'esame]]).
+> - Fare un unico commit enorme a fine progetto invece di tanti commit piccoli e frequenti: rende la cronologia illeggibile (vedi [Git e GitHub nel progetto d'esame](#Git%20e%20GitHub%20nel%20progetto%20d%27esame)).
 
 > [!question] Domanda tipica d'esame
 > Che cosa succede se si modifica un file e si esegue `git commit` senza aver eseguito `git add`?
@@ -79,7 +79,7 @@ Il flusso di lavoro base (**Basic Workflow**) con Git è sempre composto da tre 
 > Risposta: **d**. I tre passi sono modifica, staging e commit; il push riguarda la sincronizzazione con il repository remoto.
 ## Il commit e i messaggi chiari
 Ogni commit è uno **snapshot** dello stato dei file al momento in cui viene creato, con un timestamp e un messaggio associato. I commit successivi si susseguono nel **Local Repository** formando una linea temporale (la slide «Commit» mostra quattro commit lungo un asse del tempo, ciascuno con data e ora, per esempio 08/01/2022 12:06 e 08/04/2022 11:52, associati ai file html, css e js): ogni commit "ricorda" quello precedente, ed è per questo che la cronologia di un progetto Git è ricostruibile commit per commit.
-*(extra, non da slide: le slide non spiegano come scrivere un buon messaggio, ma è un requisito valutato esplicitamente nel progetto d'esame — vedi [[#Git e GitHub nel progetto d'esame]].)* Un messaggio di commit chiaro deve spiegare **cosa cambia** e, quando non è ovvio, **perché**. Messaggi generici come `fix`, `update`, `wip` o `cose varie` rendono la cronologia inutile per chi (compreso il docente, o te stesso fra un mese) deve capire come si è evoluto il progetto.
+*(extra, non da slide: le slide non spiegano come scrivere un buon messaggio, ma è un requisito valutato esplicitamente nel progetto d'esame — vedi [Git e GitHub nel progetto d'esame](#Git%20e%20GitHub%20nel%20progetto%20d%27esame).)* Un messaggio di commit chiaro deve spiegare **cosa cambia** e, quando non è ovvio, **perché**. Messaggi generici come `fix`, `update`, `wip` o `cose varie` rendono la cronologia inutile per chi (compreso il docente, o te stesso fra un mese) deve capire come si è evoluto il progetto.
 
 > [!example] Messaggi di commit *(extra, non da slide)*
 > ```bash
@@ -109,7 +109,7 @@ Finora si è parlato del **repository locale**: quello sulla propria macchina, c
 Nel corso il repository remoto è ospitato su **GitHub** (la slide «Repository remoti» mostra un unico Remote Repository collegato a due Local Repository, ciascuno con i propri file html e css). *(extra, non da slide: GitHub è una piattaforma che fornisce hosting per repository Git, gestione degli accessi e strumenti collaborativi come issue e pull request.)* GitHub Classroom serve per la consegna dei progetti. Un repository locale può essere collegato a uno o più repository remoti; per convenzione il primo remoto collegato si chiama **`origin`** *(extra: "origin" è solo un nome convenzionale, non una parola riservata di Git — si potrebbe chiamare diversamente, ma quasi tutti gli strumenti lo usano come default)*.
 
 > [!info] Creare un repository locale da zero
-> *(extra, non da slide)* Se non si parte da GitHub Classroom, un repository locale nuovo si crea con `git init` nella cartella del progetto. Nel corso, invece, il repository viene creato automaticamente da GitHub Classroom e poi **clonato** in locale (vedi [[#Primi passi: setup e GitHub Classroom]]).
+> *(extra, non da slide)* Se non si parte da GitHub Classroom, un repository locale nuovo si crea con `git init` nella cartella del progetto. Nel corso, invece, il repository viene creato automaticamente da GitHub Classroom e poi **clonato** in locale (vedi [Primi passi: setup e GitHub Classroom](#Primi%20passi%20setup%20e%20GitHub%20Classroom)).
 ## Sincronizzare con il remote: push, fetch e pull
 Una volta che repository locale e remoto sono collegati, bisogna tenerli allineati nelle due direzioni: mandare le proprie modifiche verso il remoto, e ricevere le modifiche altrui dal remoto.
 **Push** invia i commit locali al repository remoto: è, di fatto, un **upload** della propria cronologia.
@@ -118,11 +118,11 @@ Una volta che repository locale e remoto sono collegati, bisogna tenerli allinea
 > ```bash
 > git push origin main
 > ```
-> Manda i commit del branch locale `main` (il branch principale, vedi [[#I branch: linee di sviluppo indipendenti]]) al branch `main` del remoto `origin`.
+> Manda i commit del branch locale `main` (il branch principale, vedi [I branch: linee di sviluppo indipendenti](#I%20branch%20linee%20di%20sviluppo%20indipendenti)) al branch `main` del remoto `origin`.
 
 Per la direzione opposta, **Pull** è il processo che integra i cambiamenti del remoto nel locale, e in realtà è composto da due passi distinti:
 - **Fetch**: recupera le ultime modifiche dal repository remoto, ma **non** le applica immediatamente alla working directory locale.
-- **Merge**: integra le modifiche recuperate nella working directory, combinandole con le modifiche esistenti (vedi [[#Unire i branch: git merge]]).
+- **Merge**: integra le modifiche recuperate nella working directory, combinandole con le modifiche esistenti (vedi [Unire i branch: git merge](#Unire%20i%20branch%20git%20merge)).
 
 `git pull` esegue fetch e merge in un solo comando; è, di fatto, un **download** che aggiorna subito i file locali.
 
@@ -134,7 +134,7 @@ Per la direzione opposta, **Pull** è il processo che integra i cambiamenti del 
 > # equivalente in un solo comando:
 > git pull origin main
 > ```
-> *(extra, non da slide, provato con git 2.56.1)* Se `main` locale e `origin/main` sono **divergenti** (ciascuno ha commit che l'altro non ha), `git pull` senza opzioni si interrompe con l'errore `Need to specify how to reconcile divergent branches`: va indicato come procedere, per esempio con `git pull --no-rebase origin main`, che esegue il merge e crea il merge commit (vedi [[#Branch remoti e origin/main]]).
+> *(extra, non da slide, provato con git 2.56.1)* Se `main` locale e `origin/main` sono **divergenti** (ciascuno ha commit che l'altro non ha), `git pull` senza opzioni si interrompe con l'errore `Need to specify how to reconcile divergent branches`: va indicato come procedere, per esempio con `git pull --no-rebase origin main`, che esegue il merge e crea il merge commit (vedi [Branch remoti e origin/main](#Branch%20remoti%20e%20origin%20main)).
 
 > [!question] Domanda tipica d'esame
 > Qual è la differenza tra `git fetch` e `git pull`?
@@ -174,7 +174,7 @@ Il progetto d'esame viene assegnato tramite **GitHub Classroom**: si accetta l'a
 > ```
 > Da quel momento il repository locale è collegato al remoto `origin`, e si può lavorare con il normale ciclo add → commit → push.
 ## Escludere file dal versionamento: .gitignore
-*(extra, non da slide)* Non tutti i file di un progetto vanno versionati: dipendenze installate automaticamente (`node_modules/`, vedi [[08 - Node.js e npm]]), file generati, credenziali o configurazioni locali dell'editor non devono finire nel repository, sia perché sono pesanti e ricostruibili sia perché possono contenere informazioni sensibili. Il file **`.gitignore`**, alla radice del repository, elenca i pattern di file e cartelle che Git deve ignorare: non compariranno né in `git status` né potranno essere aggiunti per errore con `git add`.
+*(extra, non da slide)* Non tutti i file di un progetto vanno versionati: dipendenze installate automaticamente (`node_modules/`, vedi [08 - Node.js e npm](08%20-%20Node.js%20e%20npm.md)), file generati, credenziali o configurazioni locali dell'editor non devono finire nel repository, sia perché sono pesanti e ricostruibili sia perché possono contenere informazioni sensibili. Il file **`.gitignore`**, alla radice del repository, elenca i pattern di file e cartelle che Git deve ignorare: non compariranno né in `git status` né potranno essere aggiunti per errore con `git add`.
 
 > [!example] .gitignore per un progetto Node.js/Express
 > ```gitignore
@@ -223,7 +223,7 @@ Secondo la slide, per cambiare branch le modifiche correnti devono essere state 
 > ```
 
 > [!info] Gitflow Workflow
-> La slide mostra un diagramma con cinque corsie di branch: `main`, `hotfix`, `release`, `develop` e `feature`; i commit di `main` sono marcati con i tag di versione `version0.1`, `version1.0` e `version1.1`. *(extra, non da slide: in questo schema `main` contiene le versioni rilasciate, `hotfix` le correzioni urgenti, `release` la preparazione di una nuova versione, `develop` è la linea di integrazione e `feature` ospita le singole funzionalità in sviluppo.)* *(extra, non da slide)* Per il progetto d'esame questo schema è più complesso del necessario: basta `main` più un branch per ogni funzionalità (vedi [[#Git e GitHub nel progetto d'esame]]).
+> La slide mostra un diagramma con cinque corsie di branch: `main`, `hotfix`, `release`, `develop` e `feature`; i commit di `main` sono marcati con i tag di versione `version0.1`, `version1.0` e `version1.1`. *(extra, non da slide: in questo schema `main` contiene le versioni rilasciate, `hotfix` le correzioni urgenti, `release` la preparazione di una nuova versione, `develop` è la linea di integrazione e `feature` ospita le singole funzionalità in sviluppo.)* *(extra, non da slide)* Per il progetto d'esame questo schema è più complesso del necessario: basta `main` più un branch per ogni funzionalità (vedi [Git e GitHub nel progetto d'esame](#Git%20e%20GitHub%20nel%20progetto%20d%27esame)).
 
 > [!question] Domanda tipica d'esame
 > A che cosa serve un branch e come si crea e ci si sposta su un nuovo branch?

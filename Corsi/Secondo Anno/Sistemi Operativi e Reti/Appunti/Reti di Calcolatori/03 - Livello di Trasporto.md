@@ -1,7 +1,7 @@
 # Livello di Trasporto
-Il livello di trasporto fornisce una **comunicazione logica tra processi** di host differenti: dal punto di vista dell'applicazione, tutto avviene come se i due processi fossero direttamente collegati, indipendentemente dalla complessità fisica della rete sottostante. I protocolli di trasporto operano esclusivamente nei **sistemi periferici (end systems)**; i router intermedi vedono solo l'intestazione del datagramma IP e ignorano il segmento incapsulato. Questa nota copre i due protocolli Internet — **TCP** e **UDP** — i principi del trasferimento affidabile, il controllo di flusso, la gestione della connessione, il controllo della congestione e il protocollo QUIC. Per il contesto architetturale si veda [[01 - Introduzione]]; per le applicazioni che usano questi servizi, [[02 - Livello di Applicazione]].
+Il livello di trasporto fornisce una **comunicazione logica tra processi** di host differenti: dal punto di vista dell'applicazione, tutto avviene come se i due processi fossero direttamente collegati, indipendentemente dalla complessità fisica della rete sottostante. I protocolli di trasporto operano esclusivamente nei **sistemi periferici (end systems)**; i router intermedi vedono solo l'intestazione del datagramma IP e ignorano il segmento incapsulato. Questa nota copre i due protocolli Internet — **TCP** e **UDP** — i principi del trasferimento affidabile, il controllo di flusso, la gestione della connessione, il controllo della congestione e il protocollo QUIC. Per il contesto architetturale si veda [01 - Introduzione](01%20-%20Introduzione.md); per le applicazioni che usano questi servizi, [02 - Livello di Applicazione](02%20-%20Livello%20di%20Applicazione.md).
 ## Servizi del livello di trasporto
-Il livello di rete (vedi [[04 - Livello di Rete]]) offre comunicazione logica tra **host**; il livello di trasporto la estende tra **processi**. L'analogia del libro di testo: Ann e Bill smistano lettere tra i loro 12 ragazzi ciascuno — i ragazzi sono i processi, il servizio postale che trasporta le buste tra le case è IP.
+Il livello di rete (vedi [04 - Livello di Rete](04%20-%20Livello%20di%20Rete.md)) offre comunicazione logica tra **host**; il livello di trasporto la estende tra **processi**. L'analogia del libro di testo: Ann e Bill smistano lettere tra i loro 12 ragazzi ciascuno — i ragazzi sono i processi, il servizio postale che trasporta le buste tra le case è IP.
 I due protocolli Internet di trasporto sono:
 - **TCP (Transmission Control Protocol)**: affidabile, orientato alla connessione, con controllo di flusso e della congestione.
 - **UDP (User Datagram Protocol)**: non affidabile, senza connessione, minimo overhead.
@@ -20,7 +20,7 @@ Una socket UDP è identificata dalla coppia **(indirizzo IP di destinazione, num
 Una socket TCP è identificata da una **quadrupla**: (IP sorgente, porta sorgente, IP destinazione, porta destinazione). Il server mantiene una **socket passiva** (di ascolto) su una porta; per ogni connessione accettata crea una nuova **socket connessa**. Tre segmenti tutti diretti a IP:B porta:80 ma provenienti da client diversi vengono demultiplexati su socket distinte.
 
 > [!info] Multiplexing a tutti i livelli
-> Il multiplexing/demultiplexing non è esclusivo del livello di trasporto: avviene a ogni livello della pila protocollare (vedi [[01 - Introduzione]], sezione incapsulamento).
+> Il multiplexing/demultiplexing non è esclusivo del livello di trasporto: avviene a ogni livello della pila protocollare (vedi [01 - Introduzione](01%20-%20Introduzione.md), sezione incapsulamento).
 ## Trasporto senza connessione: UDP
 UDP [RFC 768] è la versione "senza fronzoli" del trasporto: estende IP al minimo indispensabile aggiungendo solo multiplexing/demultiplexing e controllo degli errori.
 
@@ -70,12 +70,17 @@ Il canale può **perdere pacchetti** (dati o ACK). Soluzione: **timer con countd
 ### Prestazioni di rdt3.0 (stop-and-wait)
 > [!example] Esempio numerico
 > Collegamento da 1 Gbps, RTT = 30 ms, pacchetti da 1000 byte (8000 bit):
+>
 > $$D_{trasm} = \frac{L}{R} = \frac{8000}{10^9} = 8 \; \mu s$$
+>
 > $$U_{mittente} = \frac{L/R}{RTT + L/R} = \frac{0{,}008}{30{,}008} \approx 0{,}000267$$
+>
 > Throughput effettivo: circa **267 kbps** su un collegamento da 1 Gbps. Prestazioni pessime.
 ## Protocolli con Pipelining
 **Pipelining**: il mittente ammette **più pacchetti in transito** non ancora riscontrati. Richiede un range di numeri di sequenza più ampio e buffering al mittente e/o al ricevente. Con una pipeline di 3 pacchetti, l'utilizzo triplica:
+
 $$U_{mittente} = \frac{3L/R}{RTT + L/R} \approx 0{,}00081$$
+
 Due famiglie di soluzioni agli errori con pipeline: **Go-Back-N** e **Ripetizione Selettiva**.
 ### Go-Back-N (GBN)
 Il mittente può avere fino a $N$ pacchetti trasmessi ma non riscontrati nella pipeline (**finestra scorrevole** di ampiezza $N$). I numeri di sequenza sono a $k$ bit.
@@ -102,7 +107,9 @@ Il mittente ritrasmette **solo i pacchetti sospettati di errore**, non l'intera 
 > pkt2 perso → pkt3, pkt4, pkt5 bufferizzati (non scartati) → timeout pkt2 → ritrasmissione solo pkt2 → consegna in ordine pkt2, pkt3, pkt4, pkt5.
 ### Dilemma SR e dimensione della finestra
 Con numeri di sequenza ciclici (aritmetica modulare), se la finestra è troppo grande il ricevente non distingue un nuovo pacchetto da uno ritrasmesso. La relazione necessaria (valida sia per SR sia per GBN), con $w$ dimensione finestra e $m = 2^k$ dimensione dello spazio dei numeri di sequenza:
+
 $$2w \le m \quad \Longleftrightarrow \quad w \le 2^{k-1}$$
+
 ## TCP — Trasporto orientato alla connessione
 ### Panoramica
 TCP [RFC 793, 1122, 5681] fornisce:
@@ -146,13 +153,17 @@ Il **numero di sequenza** conteggia i byte (non i segmenti). Il **numero di ackn
 **SampleRTT**: tempo dalla trasmissione del segmento alla ricezione dell'ACK (esclude le ritrasmissioni).
 
 **EstimatedRTT** — media mobile esponenziale pesata (EWMA), con $\alpha = 0{,}125$:
+
 $$\text{EstimatedRTT} = (1-\alpha) \cdot \text{EstimatedRTT} + \alpha \cdot \text{SampleRTT}$$
 
 **DevRTT** — deviazione stimata, con $\beta = 0{,}25$:
+
 $$\text{DevRTT} = (1-\beta) \cdot \text{DevRTT} + \beta \cdot |\text{SampleRTT} - \text{EstimatedRTT}|$$
 
 **Intervallo di timeout**:
+
 $$\text{TimeoutInterval} = \text{EstimatedRTT} + 4 \cdot \text{DevRTT}$$
+
 Dopo ogni timeout la durata viene **raddoppiata** (backoff esponenziale); torna alla formula standard alla ricezione del primo ACK per un nuovo segmento.
 ### Mittente TCP (semplificato)
 Tre eventi guidano il mittente:
@@ -170,9 +181,13 @@ Tre eventi guidano il mittente:
 Se il mittente riceve **3 ACK duplicati**: ritrasmette immediatamente il segmento non riscontrato con il numero di sequenza più basso **senza attendere il timeout**. Tre ACK duplicati indicano che almeno tre segmenti successivi sono arrivati correttamente: è probabile che il segmento mancante sia perso, non semplicemente in ritardo.
 ### Controllo di flusso
 Il destinatario comunica lo spazio libero nel proprio buffer tramite il campo **rwnd** nell'intestazione TCP:
+
 $$\text{rwnd} = \text{RcvBuffer} - (\text{LastByteRcvd} - \text{LastByteRead})$$
+
 Il mittente garantisce:
+
 $$\text{LastByteSent} - \text{LastByteAcked} \le \text{rwnd}$$
+
 Se `rwnd = 0` il mittente invia segmenti da **1 byte** per sondare se il buffer si è svuotato. Il valore predefinito di RcvBuffer è tipicamente 4096 byte; molti sistemi operativi lo regolano automaticamente.
 ### Gestione della connessione — Three-Way Handshake
 Un handshake a due vie non basta per via di ritardi variabili, messaggi ritrasmessi e riordino: si andrebbero a creare connessioni mezze aperte o dati duplicati accettati.
@@ -190,7 +205,9 @@ I **numeri di sequenza iniziali (ISN) sono casuali** per evitare interferenze co
 > [!warning] Attacco SYN Flood e contromisura SYN cookie
 > L'attaccante invia SYN con IP fasullo: il server alloca risorse ma non riceve mai il terzo passo → connessioni mezze aperte per oltre un minuto → DoS.
 > Contromisura **SYN cookie**: il server calcola
+>
 > $$\text{cookie} = \text{hash}(\text{IP}_{src}, \text{IP}_{dst}, \text{porta}_{src}, \text{porta}_{dst}, \text{chiave segreta})$$
+>
 > e lo usa come ISN nel SYNACK senza allocare risorse. Solo all'arrivo di un ACK legittimo (`ACKnum = cookie+1`) la connessione viene ricostruita. Per resistere ai replay è necessario includere una marca temporale o ruotare la chiave segreta periodicamente.
 ### Chiusura della connessione TCP
 Client e server chiudono ciascuno il proprio lato con `FIN=1`; il ricevente risponde con ACK.
@@ -221,9 +238,13 @@ Lo stato **TIME_WAIT** ha due scopi: (1) ritrasmettere l'ACK finale se arriva un
 ## Controllo della congestione TCP
 ### Variabile cwnd
 Il mittente limita i dati non riscontrati:
+
 $$\text{LastByteSent} - \text{LastByteAcked} \le \min\{\text{rwnd}, \text{cwnd}\}$$
+
 Il tasso di invio approssimato è:
+
 $$\text{tasso di invio} \approx \frac{\text{cwnd}}{\text{RTT}} \; \text{byte/s}$$
+
 ### Le tre fasi — TCP Reno
 #### Slow Start (partenza lenta)
 All'avvio: `cwnd = 1 MSS`, `ssthresh = 64 KB`. Per ogni ACK ricevuto: `cwnd += 1 MSS` → la finestra **raddoppia ogni RTT** (crescita esponenziale). Continua finché `cwnd < ssthresh` o evento di perdita.
@@ -250,9 +271,13 @@ Per ogni ACK duplicato: `cwnd += 1 MSS` (per consentire l'invio di nuovi segment
 Il comportamento di TCP Reno in congestion avoidance è descritto da **AIMD**: incremento additivo (+1 MSS per RTT), decremento moltiplicativo (÷2 a ogni perdita da 3 ACK duplicati). Il risultato è l'andamento a **dente di sega** della finestra. AIMD è un algoritmo asincrono distribuito con proprietà di stabilità dimostrabili.
 
 **Throughput medio** (TCP Reno, ignorando slow start):
+
 $$\text{throughput TCP medio} = \frac{3}{4} \cdot \frac{W}{\text{RTT}} \; \text{byte/s}$$
+
 In termini di probabilità di perdita $L$ [Mathis 1997]:
+
 $$\text{TCP throughput} = \frac{1{,}22 \cdot \text{MSS}}{\text{RTT} \cdot \sqrt{L}}$$
+
 ### TCP CUBIC
 Alternativa ad AIMD ottimizzata per sondare la larghezza di banda: dopo un dimezzamento, la finestra sale verso $W_{max}$ (valore al momento della perdita) con una **funzione cubica** della distanza dall'istante $K$ in cui verrà raggiunto $W_{max}$. Gli aumenti sono rapidi quando si è lontani da $K$ e cauti quando ci si avvicina. Modifica solo la fase di congestion avoidance. **TCP CUBIC è il predefinito in Linux** ed è il TCP più diffuso per i server web.
 ### Controllo della congestione basato sul ritardo (TCP Vegas / BBR)
@@ -292,4 +317,4 @@ TCP+TLS richiede due handshake in successione; QUIC combina setup della connessi
 
 ---
 
-**Prossimo argomento:** [[04 - Livello di Rete]] — indirizzamento IP, instradamento, algoritmi di routing e protocolli come OSPF e BGP.
+**Prossimo argomento:** [04 - Livello di Rete](04%20-%20Livello%20di%20Rete.md) — indirizzamento IP, instradamento, algoritmi di routing e protocolli come OSPF e BGP.

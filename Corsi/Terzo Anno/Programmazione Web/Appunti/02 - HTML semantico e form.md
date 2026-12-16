@@ -11,7 +11,7 @@ slide:
   - "PW47-Forms-2.pdf"
 ---
 # HTML semantico e form
-**HTML** (HyperText Markup Language) è il linguaggio che struttura i contenuti di una pagina web: definisce cosa sono le cose (un titolo, una lista, un'immagine, un form), non come devono apparire — quello è compito del **CSS** (vedi [[03 - CSS - selettori, specificità e box model]]). Questa nota copre la sintassi di base del markup, la struttura di un documento, i tag semantici introdotti con HTML5 e gli elementi per costruire form, cioè il modo standard con cui una pagina raccoglie dati dall'utente e li invia a un server.
+**HTML** (HyperText Markup Language) è il linguaggio che struttura i contenuti di una pagina web: definisce cosa sono le cose (un titolo, una lista, un'immagine, un form), non come devono apparire — quello è compito del **CSS** (vedi [03 - CSS - selettori, specificità e box model](03%20-%20CSS%20-%20selettori,%20specificit%C3%A0%20e%20box%20model.md)). Questa nota copre la sintassi di base del markup, la struttura di un documento, i tag semantici introdotti con HTML5 e gli elementi per costruire form, cioè il modo standard con cui una pagina raccoglie dati dall'utente e li invia a un server.
 ## La struttura di un documento HTML
 Un documento HTML è un file di testo che il browser interpreta e trasforma (*renderizza*) in una pagina visibile. La sua struttura minima è fissa:
 ```html
@@ -35,9 +35,9 @@ La dichiarazione **`<!DOCTYPE html>`** dice al browser quale tipo e versione di 
 
 L'elemento **`<html>`** è la radice dell'albero e contiene tutto il resto; l'attributo `lang` dichiara la lingua del documento (es. `lang="it"` in `Esempi/live/es1/test.html`; il `kitchen.html` storico lo omette). Al suo interno ci sono esattamente due sezioni *(extra, non da slide: «esattamente due» è la precisazione dello standard)*:
 - **`<head>`**: contiene i **metadati** della pagina (titolo, descrizione, charset, autore...). Il suo contenuto non viene mostrato nella pagina. L'unico elemento obbligatorio al suo interno è **`<title>`**: definisce il testo mostrato nella scheda del browser, usato per i preferiti e dai motori di ricerca; senza `<title>` il documento non è HTML valido, e ce ne può essere uno solo.
-- **`<body>`**: contiene la parte **visibile** della pagina, normalmente organizzata in sezioni (vedi [[#Tag semantici di HTML5]]).
+- **`<body>`**: contiene la parte **visibile** della pagina, normalmente organizzata in sezioni (vedi [Tag semantici di HTML5](#Tag%20semantici%20di%20HTML5)).
 
-Un esempio tipico di `<head>` include anche `<meta charset="utf-8">`, che dichiara la codifica dei caratteri del documento. Negli esempi `Esempi/live/es1/test.html` e `Esempi/live/es2/test.html` il docente aggiunge anche `<meta name="viewport" content="width=device-width, initial-scale=1.0">`, che dice al browser mobile di non simulare uno schermo desktop *(extra, non da slide: la spiegazione)*, fondamentale per il responsive design (vedi [[04 - CSS - layout, Flexbox, Grid e responsive]]).
+Un esempio tipico di `<head>` include anche `<meta charset="utf-8">`, che dichiara la codifica dei caratteri del documento. Negli esempi `Esempi/live/es1/test.html` e `Esempi/live/es2/test.html` il docente aggiunge anche `<meta name="viewport" content="width=device-width, initial-scale=1.0">`, che dice al browser mobile di non simulare uno schermo desktop *(extra, non da slide: la spiegazione)*, fondamentale per il responsive design (vedi [04 - CSS - layout, Flexbox, Grid e responsive](04%20-%20CSS%20-%20layout,%20Flexbox,%20Grid%20e%20responsive.md)).
 
 > [!info] Validare un documento HTML
 > Il servizio [validator.w3.org](https://validator.w3.org) controlla la sintassi di un documento HTML e segnala gli errori rispetto allo standard: il browser, per tolleranza, "maschera" molti errori e mostra comunque la pagina, quindi un documento che sembra funzionare non è detto che sia HTML valido.
@@ -75,7 +75,7 @@ Alcuni elementi hanno **attributi**: coppie chiave-valore definite nel tag di ap
 > - Se il valore contiene virgolette doppie, usare quelle singole per l'attributo (`title='John "ShotGun" Nelson'`) e viceversa.
 > - Il carattere può essere invertito: `title="John 'ShotGun' Nelson"`.
 
-Un documento HTML, con i suoi elementi annidati, forma un **albero degli elementi** (*extra, non da slide:* è la struttura che il browser usa per costruire il DOM, vedi [[06 - JavaScript e DOM]]):
+Un documento HTML, con i suoi elementi annidati, forma un **albero degli elementi** (*extra, non da slide:* è la struttura che il browser usa per costruire il DOM, vedi [06 - JavaScript e DOM](06%20-%20JavaScript%20e%20DOM.md)):
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -105,7 +105,7 @@ I **commenti** `<!-- ... -->` sono testo non mostrato all'utente e non interpret
 Esempi d'uso reali: `&lt;` in un paragrafo (`Esempi/live/es2/test.html`) e `&rsquo;` (apostrofo tipografico) in `Jen&rsquo;s Kitchen` (`Esempi/01 - kitchen/kitchen.html`). Per imporre uno spazio che il browser non collassa si usa `&nbsp;` *(extra, non da slide)*.
 
 > [!warning] Spazi e a-capo non contano
-> Il browser collassa qualunque sequenza di spazi o a-capo in un unico spazio: non si può controllare la spaziatura aggiungendo spazi o righe vuote nel sorgente HTML. Per un a-capo esplicito si usa `<br>` (non più di due consecutivi); per mantenere spaziatura e a-capo esatti si usa `<pre>` (vedi [[#Titoli, paragrafi e testo]]).
+> Il browser collassa qualunque sequenza di spazi o a-capo in un unico spazio: non si può controllare la spaziatura aggiungendo spazi o righe vuote nel sorgente HTML. Per un a-capo esplicito si usa `<br>` (non più di due consecutivi); per mantenere spaziatura e a-capo esatti si usa `<pre>` (vedi [Titoli, paragrafi e testo](#Titoli%20paragrafi%20e%20testo)).
 
 > [!question] Domanda tipica d'esame
 > Nel codice `<ul><li><a href="/home">Home</li></a></ul>` qual è l'errore?
@@ -128,7 +128,7 @@ HTML definisce sei livelli di intestazione, **`<h1>`** (il più importante) fino
 
 > [!info] head vs header vs h1...h6 — non confonderli
 > - **`<head>`**: sezione di metadati, dentro `<html>`, non mostrata dal browser.
-> - **`<header>`**: elemento strutturale (semantico) che identifica un segmento introduttivo di pagina o di sezione, dentro `<body>` (vedi [[#Tag semantici di HTML5]]).
+> - **`<header>`**: elemento strutturale (semantico) che identifica un segmento introduttivo di pagina o di sezione, dentro `<body>` (vedi [Tag semantici di HTML5](#Tag%20semantici%20di%20HTML5)).
 > - **`<h1>`...`<h6>`**: identificano i titoli testuali veri e propri, dentro il contenuto.
 
 > [!question] Domanda tipica d'esame
@@ -174,7 +174,7 @@ Le slide PW03 (pp. 29-30, «Elenco A-Z») elencano tutti gli elementi di testo; 
 | `<wbr>` | possibile punto di interruzione di parola (*word break*) |
 ## Liste
 HTML definisce tre tipi di lista, tutte mostrate di default come **block element**:
-- **Non ordinate** (`<ul>`): l'ordine degli elementi non è rilevante; ogni voce è un `<li>`, con un pallino aggiunto automaticamente (spesso rimosso via CSS per costruire menu, vedi [[04 - CSS - layout, Flexbox, Grid e responsive]]).
+- **Non ordinate** (`<ul>`): l'ordine degli elementi non è rilevante; ogni voce è un `<li>`, con un pallino aggiunto automaticamente (spesso rimosso via CSS per costruire menu, vedi [04 - CSS - layout, Flexbox, Grid e responsive](04%20-%20CSS%20-%20layout,%20Flexbox,%20Grid%20e%20responsive.md)).
 - **Ordinate** (`<ol>`): l'ordine è intenzionale; il browser numera automaticamente le voci `<li>`; si può cambiare il tipo di numerazione (lettere maiuscole o minuscole, numeri romani; *extra, non da slide:* con l'attributo `type`, es. `<ol type="A">`, `"a"`, `"I"`, `"i"`) o specificare il numero iniziale con `<ol start="50">`.
 - **Descrittive** (`<dl>`): coppie termine-descrizione. `<dl>` (*association list*: zero o più gruppi nome-valore) può contenere solo `<dt>` (termine) e `<dd>` (descrizione); dentro `<dt>` non possono esserci elementi di raggruppamento (`<h1>`, `<p>`...), mentre dentro `<dd>` può esserci qualunque cosa.
 
@@ -192,7 +192,7 @@ Le liste possono essere **annidate**: all'interno di un `<li>` si può inserire 
 ## Link e percorsi
 L'elemento **`<a href="...">...</a>`** (*ancora*) crea un collegamento ipertestuale: il contenuto diventa cliccabile e il browser naviga verso la risorsa indicata dall'attributo **`href`**, che va sempre scritto fra virgolette. Il contenuto dell'elemento diventa attivo: il browser cambia il cursore; un tempo veniva colorato di blu e sottolineato, le immagini avevano un bordo blu e i link già visitati erano porpora. Esempio dalle slide: `<a href="https://www.w3schools.com">Visit W3Schools.com!</a>`.
 ### URL assolute e relative
-- **URL assolute**: iniziano con il protocollo (`http://`, `https://`), es. `href="https://www.esempio.it/pagina.html"`. Sono necessarie per **link esterni**, verso un server diverso da quello della pagina corrente (vedi [[01 - Internet, Web e HTTP#URI e URL: anatomia di un indirizzo]]: le URL sono fatte di tre parti, il protocollo, il nome del server e il path della risorsa).
+- **URL assolute**: iniziano con il protocollo (`http://`, `https://`), es. `href="https://www.esempio.it/pagina.html"`. Sono necessarie per **link esterni**, verso un server diverso da quello della pagina corrente (vedi [01 - Internet, Web e HTTP > URI e URL: anatomia di un indirizzo](01%20-%20Internet,%20Web%20e%20HTTP.md#URI%20e%20URL%20anatomia%20di%20un%20indirizzo): le URL sono fatte di tre parti, il protocollo, il nome del server e il path della risorsa).
 - **URL relative**: relative al path del documento corrente, es. `href="recipes/index.html"` o `href="spoon.gif"`. Si usano per **link interni** allo stesso sito/server: si può omettere protocollo e nome del server, indicando solo il path.
 
 > [!warning] "Stesso sito" non basta a evitare l'URL assoluta
@@ -231,7 +231,7 @@ Oltre alle pagine web, `href` può indicare altri schemi di URL:
 ## Immagini e figure
 L'elemento **`<img>`** inserisce un'immagine; è un elemento vuoto con due attributi principali:
 - **`src`**: la URL dell'immagine (assoluta o relativa).
-- **`alt`**: testo alternativo *(extra, non da slide: viene mostrato se l'immagine non può essere caricata ed è letto dalle tecnologie assistive)* — fondamentale per l'accessibilità (vedi [[#Accessibilità di base]]).
+- **`alt`**: testo alternativo *(extra, non da slide: viene mostrato se l'immagine non può essere caricata ed è letto dalle tecnologie assistive)* — fondamentale per l'accessibilità (vedi [Accessibilità di base](#Accessibilit%C3%A0%20di%20base)).
 ```html
 <img src="foods.gif" alt="food illustration">
 ```
@@ -366,8 +366,8 @@ Una struttura completa minima, con `<header>`, `<nav>`, `<main>` e `<footer>`, �
 - Usare i **tag semantici** giusti (`<nav>`, `<main>`, `<article>`...) invece di `<div>` generici: uno screen reader può saltare direttamente alla navigazione o al contenuto principale solo se sono marcati come tali.
 - **`alt`** su ogni `<img>` che porta informazione (stringa vuota `alt=""` per immagini puramente decorative *(extra, non da slide)*).
 - **Gerarchia di heading** logica e senza salti (non usare `<h3>` solo perché visivamente più piccolo di `<h2>`, se semanticamente è un titolo di secondo livello).
-- **`<label for="...">`** associato esplicitamente a ogni campo di form tramite `id` (vedi [[#label]]): senza label, uno screen reader non sa descrivere il campo.
-- **`<fieldset>`** e **`<legend>`** per raggruppare campi correlati in un form con una descrizione (vedi [[#fieldset e legend]]).
+- **`<label for="...">`** associato esplicitamente a ogni campo di form tramite `id` (vedi [label](#label)): senza label, uno screen reader non sa descrivere il campo.
+- **`<fieldset>`** e **`<legend>`** per raggruppare campi correlati in un form con una descrizione (vedi [fieldset e legend](#fieldset%20e%20legend)).
 ## Tabelle HTML
 Le tabelle rappresentano dati organizzati in righe e colonne. I tag principali (elenco di PW11, p. 28):
 
@@ -409,7 +409,7 @@ L'esempio di codice e l'avvertenza che seguono sono un'elaborazione *(extra, non
 ```
 
 > [!warning] Le tabelle sono per i dati, non per il layout
-> Le tabelle HTML servono a marcare dati tabellari, non a impaginare una pagina (pratica comune in passato). Per il layout si usano Flexbox e Grid (vedi [[04 - CSS - layout, Flexbox, Grid e responsive]]).
+> Le tabelle HTML servono a marcare dati tabellari, non a impaginare una pagina (pratica comune in passato). Per il layout si usano Flexbox e Grid (vedi [04 - CSS - layout, Flexbox, Grid e responsive](04%20-%20CSS%20-%20layout,%20Flexbox,%20Grid%20e%20responsive.md)).
 ## Form: struttura, invio e attributi
 Un **form** è un insieme di elementi con cui l'utente interagisce per inviare informazioni a uno script che le elabora (login, registrazione, ricerca, contatti, ordini: qualunque interazione che richiede input). L'elemento contenitore è **`<form>...</form>`**, che racchiude sia elementi "attivi" (campi di testo, bottoni, menu) sia altri elementi descrittivi (tutti gli elementi tranne `<form>`, cioè i form non si annidano).
 ```html
@@ -424,11 +424,11 @@ Un **form** è un insieme di elementi con cui l'utente interagisce per inviare i
 ### Attributi di form
 - **`action`**: la URL dello script che riceverà ed elaborerà i dati. Se assente, i dati vengono inviati alla **pagina corrente**.
 - **`method`**: come i dati vengono inviati, `GET` (default) o `POST`.
-- **`name`**: identifica il form, utile per accedervi via DOM (`document.forms.nome`, vedi [[06 - JavaScript e DOM]]).
+- **`name`**: identifica il form, utile per accedervi via DOM (`document.forms.nome`, vedi [06 - JavaScript e DOM](06%20-%20JavaScript%20e%20DOM.md)).
 - **`enctype`**: codifica dei dati inviati (default: *url-encoded*, cioè i caratteri speciali sono sostituiti da `%` seguito dal codice esadecimale, es. `@` → `%40`, spazio → `%20` *(extra, non da slide)*); va impostata a `multipart/form-data` quando il form contiene un `<input type="file">`.
 - **`accept-charset`**: charset usato per i dati inviati (default: quello della pagina).
 - **`autocomplete`**: se il browser deve suggerire valori già inseriti in precedenza (default: `on`).
-- **`novalidate`**: disabilita la validazione nativa del browser (vedi [[#Validazione nativa lato client]]).
+- **`novalidate`**: disabilita la validazione nativa del browser (vedi [Validazione nativa lato client](#Validazione%20nativa%20lato%20client)).
 - **`target`**: dove aprire la risposta (default `_self`, la finestra corrente).
 
 > [!info] GET vs POST
@@ -438,7 +438,7 @@ Un **form** è un insieme di elementi con cui l'utente interagisce per inviare i
 > | Visibilità | visibile, salvabile nei preferiti (*bookmarkable*), cacheable | non visibile; più sicuro per dati sensibili; non cacheable *(extra, non da slide: solo «non cacheable»)* |
 > | Quando usarlo | ricerche, filtri, navigazione | login, registrazione, form di contatto, upload di file, dati sensibili *(extra, non da slide: «dati sensibili»)* |
 >
-> Esempio GET dalle slide (dati `username = Sally Strongarm`, `email = strongarm@example.com`): `http://www.example.com/mailinglist.php?name=Sally%20Strongarm&email=strongarm%40example.com`; si usa `?` all'inizio e `&` fra i dati. Altri esempi: `/search?q=hello&lang=it` (PW47) e `http://pw.netgroup.uniroma2.it/esf/mailinglist.php?username=Pierpaolo&email=pierpaolo.loreti%40uniroma2.it` (PW11); le pagine `http://pw.netgroup.uniroma2.it/esf/exf.html` (GET) e `exf2.html` (POST) sono gli esempi online del docente. Il ciclo richiesta/risposta HTTP e i metodi sono trattati in dettaglio in [[01 - Internet, Web e HTTP]].
+> Esempio GET dalle slide (dati `username = Sally Strongarm`, `email = strongarm@example.com`): `http://www.example.com/mailinglist.php?name=Sally%20Strongarm&email=strongarm%40example.com`; si usa `?` all'inizio e `&` fra i dati. Altri esempi: `/search?q=hello&lang=it` (PW47) e `http://pw.netgroup.uniroma2.it/esf/mailinglist.php?username=Pierpaolo&email=pierpaolo.loreti%40uniroma2.it` (PW11); le pagine `http://pw.netgroup.uniroma2.it/esf/exf.html` (GET) e `exf2.html` (POST) sono gli esempi online del docente. Il ciclo richiesta/risposta HTTP e i metodi sono trattati in dettaglio in [01 - Internet, Web e HTTP](01%20-%20Internet,%20Web%20e%20HTTP.md).
 
 > [!question] Domanda tipica d'esame
 > Se un form non specifica l'attributo `method`, quale metodo HTTP viene usato per inviare i dati?
@@ -456,7 +456,7 @@ L'elemento **`<label>`** definisce un'etichetta testuale per un campo di form: c
   ```
 
 > [!warning] name vs id
-> Sono due attributi diversi con scopi diversi: **`name`** è la chiave con cui il valore del campo viene inviato al server (`req.body.nome`, vedi [[09 - Express e API REST]]); **`id`** identifica univocamente l'elemento nella pagina ed è quello richiamato da `<label for="...">` e da CSS/JavaScript. Un campo dovrebbe avere entrambi, non uno al posto dell'altro.
+> Sono due attributi diversi con scopi diversi: **`name`** è la chiave con cui il valore del campo viene inviato al server (`req.body.nome`, vedi [09 - Express e API REST](09%20-%20Express%20e%20API%20REST.md)); **`id`** identifica univocamente l'elemento nella pagina ed è quello richiamato da `<label for="...">` e da CSS/JavaScript. Un campo dovrebbe avere entrambi, non uno al posto dell'altro.
 
 > [!question] Domanda tipica d'esame
 > Come si associa esplicitamente un `<label>` a un campo di form, e che differenza c'è fra `name` e `id` del campo?
@@ -506,7 +506,7 @@ Altri elementi di input:
 - **`<input type="file">`**: per funzionare richiede sul `<form>` `method="post"` **e** `enctype="multipart/form-data"`, altrimenti il file non viene trasmesso correttamente.
 - **`<input type="hidden">`**: serve a inviare informazioni che non provengono dall'utente (PW11, p. 22): dati di una query precedente, *referral*, *nonce* (le slide non li definiscono; *extra:* il *nonce* è un valore casuale usato una sola volta, es. un token; un id di sessione è un altro esempio tipico).
 ### fieldset e legend
-**`<fieldset>`** raggruppa logicamente più campi correlati di un form, e **`<legend>`** ne fornisce la descrizione (utile anche per l'accessibilità, vedi [[#Accessibilità di base]]).
+**`<fieldset>`** raggruppa logicamente più campi correlati di un form, e **`<legend>`** ne fornisce la descrizione (utile anche per l'accessibilità, vedi [Accessibilità di base](#Accessibilit%C3%A0%20di%20base)).
 ```html
 <fieldset>
   <legend>Dati di contatto</legend>
@@ -521,7 +521,7 @@ Altri elementi di input:
 > - Scegliere il tipo di `input` più specifico possibile (es. `email` invece di `text` generico).
 > - Raggruppare gli input correlati (con `<fieldset>`).
 > - Evidenziare visivamente l'azione principale (il bottone di invio).
-> - Usare il **CSS** per posizionare e gestire lo stile del form (vedi [[03 - CSS - selettori, specificità e box model]]).
+> - Usare il **CSS** per posizionare e gestire lo stile del form (vedi [03 - CSS - selettori, specificità e box model](03%20-%20CSS%20-%20selettori,%20specificit%C3%A0%20e%20box%20model.md)).
 
 > [!question] Domanda tipica d'esame
 > Quali elementi o attributi servono per caricare un file con un form?
@@ -556,7 +556,7 @@ HTML5 offre una **validazione lato client** integrata nel browser, senza bisogno
 Se il `<form>` ha l'attributo `novalidate`, il browser **non** esegue questa validazione, ed è cura dello script ricevente controllare i dati.
 
 > [!warning] La validazione lato client non basta
-> La validazione HTML5 gira nel browser dell'utente e può essere **aggirata facilmente** (JavaScript disabilitato, richiesta inviata direttamente senza passare dal form, uso di strumenti come `curl`). Serve sempre anche una **validazione lato server**, che è l'unica su cui si può davvero fare affidamento: va eseguita nello script che riceve i dati (`req.body`), restituendo un errore **400** in caso di dati mancanti o non validi. Questa parte — ricevere il form con Express, leggere `req.body`, validare e rispondere — è trattata in [[09 - Express e API REST]].
+> La validazione HTML5 gira nel browser dell'utente e può essere **aggirata facilmente** (JavaScript disabilitato, richiesta inviata direttamente senza passare dal form, uso di strumenti come `curl`). Serve sempre anche una **validazione lato server**, che è l'unica su cui si può davvero fare affidamento: va eseguita nello script che riceve i dati (`req.body`), restituendo un errore **400** in caso di dati mancanti o non validi. Questa parte — ricevere il form con Express, leggere `req.body`, validare e rispondere — è trattata in [09 - Express e API REST](09%20-%20Express%20e%20API%20REST.md).
 
 > [!question] Domanda tipica d'esame
 > La validazione lato client (HTML5, attributo `required`) sostituisce la validazione lato server?

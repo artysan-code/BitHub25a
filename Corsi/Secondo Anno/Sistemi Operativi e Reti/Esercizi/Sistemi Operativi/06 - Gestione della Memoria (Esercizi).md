@@ -1,5 +1,5 @@
 # Esercizi Svolti — Gestione della Memoria
-Esercizi di calcolo su paginazione e memoria virtuale, svolti passo-passo, per lo scritto del **Modulo 1**. Teoria di riferimento: [[06 - Gestione della Memoria]].
+Esercizi di calcolo su paginazione e memoria virtuale, svolti passo-passo, per lo scritto del **Modulo 1**. Teoria di riferimento: [06 - Gestione della Memoria](../../Appunti/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria.md).
 
 > [!info] Verifica
 > Tutti i conti e le simulazioni di page fault sono stati verificati numericamente. Le equivalenze in base 2 più usate: $4\,\text{KB} = 2^{12}$, $1\,\text{MB} = 2^{20}$, $1\,\text{GB} = 2^{30}$, $1\,\text{TB} = 2^{40}$.
@@ -13,7 +13,9 @@ Esercizi di calcolo su paginazione e memoria virtuale, svolti passo-passo, per l
 > | 8 | **no** (su disco) | — |
 
 **Metodo**: con pagine da $4\,\text{KB}$ l'offset occupa i **12 bit bassi**; il numero di pagina sono i **4 bit alti**.
+
 $$\text{n. pagina} = \left\lfloor \frac{\text{VA}}{4096} \right\rfloor, \qquad \text{offset} = \text{VA} \bmod 4096, \qquad \text{PA} = \text{frame} \times 4096 + \text{offset}.$$
+
 **VA = 8196** → $8196 = 0010\,\underbrace{000000000100}_{\text{offset}}$:
 - pagina $= \lfloor 8196 / 4096 \rfloor = 2$, offset $= 8196 - 2\cdot4096 = 4$.
 - pagina 2 → frame 6. $\text{PA} = 6 \times 4096 + 4 = 24576 + 4 = \mathbf{24580}$.
@@ -30,7 +32,9 @@ $$\text{n. pagina} = \left\lfloor \frac{\text{VA}}{4096} \right\rfloor, \qquad \
 
 **Offset**: pagine da $4\,\text{KB} = 2^{12}$ → **12 bit** di offset.
 **32 bit**: i bit per il numero di pagina sono $32 - 12 = 20$ → la tabella ha $2^{20} = 1\,048\,576$ voci. Con voci da 4 byte:
+
 $$2^{20} \times 4\,\text{byte} = 2^{22}\,\text{byte} = \mathbf{4\,MB} \text{ per processo}.$$
+
 È **fattibile** anche con pochi GB di RAM, ma va moltiplicato per ogni processo.
 **64 bit**: servirebbero $2^{64-12} = 2^{52}$ voci ($\approx 4{,}5 \times 10^{15}$) → **impraticabile**. Soluzioni: in pratica i sistemi a 64 bit indirizzano solo **48 bit** ($2^{48} = 256\,\text{TB}$, sufficienti) e usano **page table multi-livello** (gerarchia walkata dalla MMU), così si allocano solo i livelli effettivamente usati.
 
@@ -44,9 +48,12 @@ $$2^{20} \times 4\,\text{byte} = 2^{22}\,\text{byte} = \mathbf{4\,MB} \text{ per
 **Page table a 1 livello**:
 - TLB hit: $1 + 100 = 101\,\text{ns}$.
 - TLB miss: $1 + \underbrace{100}_{\text{voce PT}} + \underbrace{100}_{\text{dato}} = 201\,\text{ns}$.
+
 $$\text{EAT} = 0{,}9 \times 101 + 0{,}1 \times 201 = 90{,}9 + 20{,}1 = \mathbf{111\,ns}.$$
+
 **Page table a 2 livelli** (due accessi RAM per il walk):
 - TLB miss: $1 + 100 + 100 + 100 = 301\,\text{ns}$.
+
 $$\text{EAT} = 0{,}9 \times 101 + 0{,}1 \times 301 = 90{,}9 + 30{,}1 = \mathbf{121\,ns}.$$
 
 > [!note] Perché il TLB è decisivo
@@ -152,29 +159,31 @@ Ogni richiesta è arrotondata alla **potenza di 2** ≥ richiesta; un blocco si 
 | **libera A** | A e il blocco da 8 adiacente sono **buddy entrambi liberi** → fusione in `[16]`: `[16][C:4][4][D:16][16]` |
 
 > [!note] Frammentazione interna del buddy
-> Una richiesta di 5 KB occuperebbe un blocco da **8 KB** (potenza di 2 successiva), sprecando 3 KB: è la **frammentazione interna**. È il motivo per cui Linux mette lo **SLAB allocator** sopra il buddy, per ritagliare oggetti piccoli dentro i blocchi. Vedi [[06 - Gestione della Memoria#Buddy allocation (Linux)]].
+> Una richiesta di 5 KB occuperebbe un blocco da **8 KB** (potenza di 2 successiva), sprecando 3 KB: è la **frammentazione interna**. È il motivo per cui Linux mette lo **SLAB allocator** sopra il buddy, per ritagliare oggetti piccoli dentro i blocchi. Vedi [06 - Gestione della Memoria > Buddy allocation (Linux)](../../Appunti/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria.md#Buddy%20allocation%20%28Linux%29).
 ## Es. 9 — Page table a due livelli: scomposizione dell'indirizzo
 > [!quote] Consegna
 > Sistema a **32 bit**, pagine da **4 KB**, page table a **due livelli** con $10 + 10 + 12$ bit (`PT1` | `PT2` | offset). Scomporre l'indirizzo virtuale $\text{VA} = \mathtt{0x00403004}$ in indice di primo livello, indice di secondo livello e offset, e descrivere il *page table walk*.
 
 **Maschere dei campi** (dai 32 bit, dall'alto): `PT1` = bit 31–22 (10 bit), `PT2` = bit 21–12 (10 bit), offset = bit 11–0 (12 bit). In binario $\mathtt{0x00403004} = \mathtt{0000000001\,0000000011\,000000000100}$:
+
 $$\text{offset} = \text{VA} \bmod 2^{12} = \mathtt{0x004} = 4; \quad \text{PT2} = \left\lfloor \frac{\text{VA}}{2^{12}} \right\rfloor \bmod 2^{10} = 3; \quad \text{PT1} = \left\lfloor \frac{\text{VA}}{2^{22}} \right\rfloor = 1.$$
-**Page table walk** della [[06 - Gestione della Memoria#La MMU e la page table|MMU]]:
+
+**Page table walk** della [MMU](../../Appunti/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria.md#La%20MMU%20e%20la%20page%20table):
 1. legge la voce **1** della directory di primo livello → ottiene l'indirizzo della tabella di secondo livello;
 2. in quella tabella legge la voce **3** → ottiene il numero di frame fisico;
-3. concatena `frame × 4096 + offset` (l'**offset 4** resta invariato, come nell'[[#Es. 1 — Traduzione indirizzo virtuale → fisico|Es. 1]]).
+3. concatena `frame × 4096 + offset` (l'**offset 4** resta invariato, come nell'[Es. 1](#Es.%201%20%E2%80%94%20Traduzione%20indirizzo%20virtuale%20%E2%86%92%20fisico)).
 
 > [!check] Verifica e vantaggio
-> Ricomponendo: $(1 \ll 22) \,|\, (3 \ll 12) \,|\, 4 = \mathtt{0x00403004}$ ✓. Con due livelli si caricano **solo** le tabelle di secondo livello effettivamente usate: se un processo usa poca memoria, la gran parte delle $2^{10}$ tabelle di 2° livello non viene mai allocata (vedi [[#Es. 2 — Dimensione della page table|Es. 2]]).
+> Ricomponendo: $(1 \ll 22) \,|\, (3 \ll 12) \,|\, 4 = \mathtt{0x00403004}$ ✓. Con due livelli si caricano **solo** le tabelle di secondo livello effettivamente usate: se un processo usa poca memoria, la gran parte delle $2^{10}$ tabelle di 2° livello non viene mai allocata (vedi [Es. 2](#Es.%202%20%E2%80%94%20Dimensione%20della%20page%20table)).
 ## Da svolgere
-Esercizi senza soluzione. Equivalenze: $4\,\text{KB} = 2^{12}$, $1\,\text{GB} = 2^{30}$, $1\,\text{TB} = 2^{40}$. Teoria in [[06 - Gestione della Memoria]].
+Esercizi senza soluzione. Equivalenze: $4\,\text{KB} = 2^{12}$, $1\,\text{GB} = 2^{30}$, $1\,\text{TB} = 2^{40}$. Teoria in [06 - Gestione della Memoria](../../Appunti/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria.md).
 
 > [!todo] Da svolgere
 > 1. **Traduzione con page fault.** Spazio virtuale a **16 bit**, pagine da **2 KB**. Page table: pagina 0→frame 4, pagina 1→frame 7, pagina 3→frame 2, pagina 5→assente. Traduci gli indirizzi virtuali $100$, $2148$, $7000$, $10300$; segnala i page fault.
-> 2. **EAT con TLB a 3 livelli.** TLB $1\,\text{ns}$, RAM $80\,\text{ns}$, hit ratio $95\%$, page table a **3 livelli**. Calcola l'[[#Es. 3 — Tempo di accesso effettivo (EAT) con TLB|EAT]].
-> 3. **LRU vs Ottimale.** Stringa `1 2 3 4 1 2 5 1 2 3 4 5` con **4 frame**: conta i page fault con **LRU** e con **Ottimale** e confronta (riusa la tecnica dell'[[#Es. 4 — Simulazione algoritmi di sostituzione (FIFO, LRU, Ottimale)|Es. 4]]).
+> 2. **EAT con TLB a 3 livelli.** TLB $1\,\text{ns}$, RAM $80\,\text{ns}$, hit ratio $95\%$, page table a **3 livelli**. Calcola l'[EAT](#Es.%203%20%E2%80%94%20Tempo%20di%20accesso%20effettivo%20%28EAT%29%20con%20TLB).
+> 3. **LRU vs Ottimale.** Stringa `1 2 3 4 1 2 5 1 2 3 4 5` con **4 frame**: conta i page fault con **LRU** e con **Ottimale** e confronta (riusa la tecnica dell'[Es. 4](#Es.%204%20%E2%80%94%20Simulazione%20algoritmi%20di%20sostituzione%20%28FIFO%20LRU%20Ottimale%29)).
 > 4. **Working set / thrashing.** Spiega cosa accade quando la somma dei working set dei processi supera i frame disponibili. Cos'è il *thrashing* e come lo si mitiga?
-> 5. **Buddy.** Memoria da **128 KB**: servi A = 10 KB, B = 30 KB, C = 12 KB, poi libera A; mostra divisioni, taglie arrotondate e frammentazione interna (riusa l'[[#Es. 8 — Buddy allocation|Es. 8]]).
+> 5. **Buddy.** Memoria da **128 KB**: servi A = 10 KB, B = 30 KB, C = 12 KB, poi libera A; mostra divisioni, taglie arrotondate e frammentazione interna (riusa l'[Es. 8](#Es.%208%20%E2%80%94%20Buddy%20allocation)).
 
 ---
-**Teoria di riferimento:** [[06 - Gestione della Memoria]] · **Indice di tutti gli esercizi:** [[Indice degli Esercizi]]
+**Teoria di riferimento:** [06 - Gestione della Memoria](../../Appunti/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria.md) · **Indice di tutti gli esercizi:** [Indice degli Esercizi](../Indice%20degli%20Esercizi.md)

@@ -14,7 +14,9 @@ Per costruire un'euristica, o un qualunque modello di un problema, bisogna legge
 > [!example] «Tutti i libri sono di storia»
 > - **Con gli insiemi**: dire che l'insieme dei libri $L$ e quello delle cose di storia $S$ coincidono è troppo. Lo schema linguistico "tutti gli X sono Y" (come "tutti i gatti sono mammiferi") indica un'**inclusione**: $L \subseteq S$. Poiché "di storia" sta per "libri di storia", e i libri di storia sono libri, vale anche $S \subseteq L$, quindi in questo caso gli insiemi coincidono.
 > - **Con i quantificatori**: $\forall x\; x \in L \Rightarrow x \in S$, oppure, trasformando gli insiemi in **predicati**,
+>
 > $$\forall x\; \mathit{Libro}(x) \Rightarrow \mathit{LibroDiStoria}(x)$$
+>
 > e, aggiungendo il verso opposto, $\forall x\; \mathit{Libro}(x) \Leftrightarrow \mathit{LibroDiStoria}(x)$.
 
 > [!example] «I libri nuovi e i libri rari sono molto costosi»
@@ -26,7 +28,9 @@ Per costruire un'euristica, o un qualunque modello di un problema, bisogna legge
 > - $\mathit{Raro}(x)$: una proprietà vera o falsa.
 >
 > La traduzione corretta è
+>
 > $$\forall x\; \mathit{Libro}(x) \land \big(\mathit{Nuovo}(x) \lor \mathit{Raro}(x)\big) \Rightarrow \mathit{Costoso}(x)$$
+>
 > La "e" della frase è un **inganno linguistico**: non si parla dei libri che sono insieme nuovi e rari, ma di quelli nuovi **e anche** di quelli rari. Basta una delle due proprietà, quindi in logica diventa una **disgiunzione**.
 
 Lo stesso tipo di ambiguità rende vaghi i prompt: se non si specifica se due condizioni valgono insieme o in alternativa, un LLM può interpretare in modo diverso, e a volte bisogna chiederglielo esplicitamente. In IA la scelta dei predicati è la scelta delle proprietà degli stati che si contano per stimare le distanze. Il **modello relazionale** del problema serve anche a estrarre le feature per un sistema di machine learning: logica e machine learning non sono in contrapposizione, perché ogni problema di ML parte da una rappresentazione logica dell'informazione.
@@ -39,7 +43,7 @@ Lo stesso tipo di ambiguità rende vaghi i prompt: se non si specifica se due co
 ## Rappresentazione della conoscenza e agenti basati sulla conoscenza
 Lezione 8 (28/10/2026): si introduce la **rappresentazione della conoscenza**. La ricerca soffre di problemi di complessità e ha bisogno di euristiche sofisticate, e per costruirle l'agente deve avere un **modello del mondo** esplicito, scritto in un linguaggio logico, da cui **dedurre** nuove credenze. Si vedono il mondo del Wumpus, l'agente basato sulla conoscenza con le operazioni TELL e ASK, la conseguenza logica, il confronto con le basi di dati e con il machine learning, e il valore di una conoscenza **dichiarativa** e trasparente. Slide 004_Knowldege_and_Logic, pp. 1-35.
 ### Perché rappresentare la conoscenza
-Un'euristica è una funzione $h(x)$ che, per ogni $x$ (osservazioni più informazioni di stato), stima il costo della soluzione da lì in poi ([[03 - Risoluzione di problemi mediante ricerca#Ricerca euristica]]). Le funzioni numeriche funzionano bene quando le $x$ sono organizzate in modo **regolare** (continuità, derivabilità, una distanza tra $x_1$ e $x_2$ che permette di usare l'informazione locale di $x_1$ per prevedere $x_2$). Nei problemi reali, spesso discreti, questa regolarità manca: senza una struttura bisognerebbe **enumerare** ogni situazione una per una.
+Un'euristica è una funzione $h(x)$ che, per ogni $x$ (osservazioni più informazioni di stato), stima il costo della soluzione da lì in poi ([03 - Risoluzione di problemi mediante ricerca > Ricerca euristica](03%20-%20Risoluzione%20di%20problemi%20mediante%20ricerca.md#Ricerca%20euristica)). Le funzioni numeriche funzionano bene quando le $x$ sono organizzate in modo **regolare** (continuità, derivabilità, una distanza tra $x_1$ e $x_2$ che permette di usare l'informazione locale di $x_1$ per prevedere $x_2$). Nei problemi reali, spesso discreti, questa regolarità manca: senza una struttura bisognerebbe **enumerare** ogni situazione una per una.
 
 Per questo l'agente si costruisce un'immagine interna del mondo, la **rappresentazione della conoscenza**: non solo l'enumerazione dei valori, ma **strutture** che dicono che certe $x$ appartengono a insiemi con certe proprietà. Si descrivono non le singole istanze ma **forme strutturate** di istanze con proprietà, e la soluzione si cerca sfruttando le proprietà del mondo. Le domande che interessano a un informatico:
 1. come si **memorizza** la conoscenza;
@@ -60,11 +64,15 @@ Gli **agenti basati sulla conoscenza** non hanno la conoscenza "cablata" nel cod
 - in ogni cella adiacente al Wumpus si sente una **puzza**.
 
 L'agente non ha la mappa: usa le percezioni e la conoscenza di come le percezioni sono legate al mondo, cioè che la brezza indica una possibile buca e la puzza un possibile Wumpus. Questa conoscenza si scrive come regole del tipo $A\Rightarrow B$. Indicando con $B_{i,j}$ "c'è brezza nella cella $(i,j)$" e con $P_{i,j}$ "c'è una buca in $(i,j)$":
+
 $$B_{i,j}\Rightarrow P_{i+1,j}\lor P_{i-1,j}\lor P_{i,j+1}\lor P_{i,j-1}$$
-Le formule le scrive il progettista e rappresentano ciò che sa del mondo (un'altra parte dell'IA studia come **apprenderle**). Arrivato in $(i,j)$ e percepita la brezza, l'agente aggiunge il fatto $B_{i,j}$ e con il **modus ponens** ([[03 - Risoluzione di problemi mediante ricerca#Dimostrazione di teoremi]]) da $A\Rightarrow B$ e $A$ ricava la disgiunzione delle buche possibili. Non sa quale sia vera, ma ora sa che una lo è.
+
+Le formule le scrive il progettista e rappresentano ciò che sa del mondo (un'altra parte dell'IA studia come **apprenderle**). Arrivato in $(i,j)$ e percepita la brezza, l'agente aggiunge il fatto $B_{i,j}$ e con il **modus ponens** ([03 - Risoluzione di problemi mediante ricerca > Dimostrazione di teoremi](03%20-%20Risoluzione%20di%20problemi%20mediante%20ricerca.md#Dimostrazione%20di%20teoremi)) da $A\Rightarrow B$ e $A$ ricava la disgiunzione delle buche possibili. Non sa quale sia vera, ma ora sa che una lo è.
 
 Allo stesso modo si definisce cosa è **sicuro**: una cella è $\mathit{OK}$ se non c'è una buca e non c'è il Wumpus,
+
 $$\mathit{OK}_{i,j}\Leftrightarrow\lnot P_{i,j}\land\lnot W_{i,j}$$
+
 Se in una cella non si sente né brezza né puzza, le celle adiacenti sono sicure. L'euristica di esplorazione diventa: vai nelle celle sicure, e se non ce ne sono torna indietro. Una cella che **potrebbe** contenere una buca non è necessariamente pericolosa, ma non ha più la proprietà di essere sicura: è la differenza tra lo **stato del mondo** e le **credenze** dell'agente. Le credenze si combinano: percezioni (cosa è successo, celle già visitate, che restano vere se il mondo non cambia) e regole (come immaginare il mondo dove si sta per andare).
 
 > [!info] Il mondo del Wumpus nelle slide (pp. 5-9, dalle slide)
@@ -76,7 +84,9 @@ Se in una cella non si sente né brezza né puzza, le celle adiacenti sono sicur
 > Scenario delle slide: né brezza né puzzo in $[1,1]$, quindi $[1,2]$ e $[2,1]$ sono sicure; l'agente va in $[2,1]$ e percepisce una brezza, quindi c'è una buca in $[2,2]$ o in $[3,1]$; torna in $[1,1]$ e va in $[1,2]$, dove sente puzzo ma non brezza: il Wumpus non può essere in $[1,1]$ né in $[2,2]$ (altrimenti si sentirebbe puzzo in $[2,1]$), quindi è in $[1,3]$, e la buca è in $[3,1]$. Allora $[2,2]$ è sicura; l'agente vi si sposta, poi va in $[2,3]$, dove percepisce un luccichio, afferra l'oro e torna indietro percorrendo caselle sicure. Le coordinate delle slide sono $[colonna,riga]$.
 ### Un esempio diagnostico
 A lezione si è chiesto a ChatGPT come la logica proposizionale entra in un problema di diagnosi medica. I **fatti osservati** (la percezione del medico: la febbre misurata, la tosse riferita dal paziente) sono simboli proposizionali veri o falsi per quel paziente. Le **regole** sono implicazioni come
+
 $$\mathit{Febbre}\land\mathit{Tosse}\Rightarrow\mathit{Influenza}$$
+
 e altre regole possono escludere una diagnosi quando i fatti la contraddicono. Nella slide (p. 10, dalle slide) le regole sono tre: $(\mathit{Febbre}\land\mathit{Tosse})\Rightarrow\mathit{Influenza}$, $(\mathit{MalDiGola}\land\mathit{NasoCheCola})\Rightarrow\mathit{Raffreddore}$ e $\mathit{Influenza}\Rightarrow\lnot\mathit{Raffreddore}$; il sistema conclude che il paziente ha l'influenza e non il raffreddore. È un esempio di **IA simbolica**: la macchina ragiona con regole logiche esplicite invece di basarsi solo su dati e correlazioni, come il machine learning puro. Nella competenza reale serve anche "potrebbe": non solo vero o falso, ma una **probabilità** che una proposizione sia vera.
 
 La logica serve a:
@@ -100,7 +110,7 @@ Un agente basato sulla conoscenza ha una **base di conoscenza** (KB), un insieme
 
 Le risposte di ASK devono essere tali che $\alpha$ sia una conseguenza logica della base (slide pp. 12-13).
 
-In Prolog, TELL corrisponde a `assert` e ASK a una query. Il programma agente, che dall'ambiente riceve una percezione e restituisce un'azione ([[02 - Agenti intelligenti#Il programma agente]]), diventa:
+In Prolog, TELL corrisponde a `assert` e ASK a una query. Il programma agente, che dall'ambiente riceve una percezione e restituisce un'azione ([02 - Agenti intelligenti > Il programma agente](02%20-%20Agenti%20intelligenti.md#Il%20programma%20agente)), diventa:
 
 ```pseudo
 \begin{algorithm}
@@ -123,8 +133,10 @@ In Prolog, TELL corrisponde a `assert` e ASK a una query. Il programma agente, c
 Il lavoro sta nell'inventare un linguaggio per le percezioni e un algoritmo logico che risponda alle richieste.
 #### Conseguenza logica
 Rispondere a ASK significa calcolare la **conseguenza logica**:
+
 $$KB\models\alpha$$
-$\alpha$ è conseguenza logica di $KB$ se $\alpha$ è vera in **tutti i mondi** in cui sono vere tutte le formule di $KB$. Non vuol dire che $\alpha$ sia vera sempre, ma che lo è in tutti gli stati del mondo compatibili con ciò che l'agente crede: sono gli **stati credenza** visti nella ricerca, tutti gli stati possibili che non si possono distinguere osservando. Il simbolo $\models$ va tenuto distinto dall'implicazione $\Rightarrow$, che è un simbolo del linguaggio. Più l'agente sa, più mondi esclude e più precise sono le risposte. Le risposte di ASK devono essere conseguenze logiche della base (slide pp. 12-13): un processo di risposta che dà solo conseguenze logiche **preserva la verità** e si dice **corretto** (*sound*; definizione, insieme alla completezza, in [[07 - Calcolo proposizionale#Inferenza come deduzione]]). Non va confuso con la **consistenza** di una base, cioè con l'assenza di contraddizioni (vedi la verifica di coerenza sopra).
+
+$\alpha$ è conseguenza logica di $KB$ se $\alpha$ è vera in **tutti i mondi** in cui sono vere tutte le formule di $KB$. Non vuol dire che $\alpha$ sia vera sempre, ma che lo è in tutti gli stati del mondo compatibili con ciò che l'agente crede: sono gli **stati credenza** visti nella ricerca, tutti gli stati possibili che non si possono distinguere osservando. Il simbolo $\models$ va tenuto distinto dall'implicazione $\Rightarrow$, che è un simbolo del linguaggio. Più l'agente sa, più mondi esclude e più precise sono le risposte. Le risposte di ASK devono essere conseguenze logiche della base (slide pp. 12-13): un processo di risposta che dà solo conseguenze logiche **preserva la verità** e si dice **corretto** (*sound*; definizione, insieme alla completezza, in [07 - Calcolo proposizionale > Inferenza come deduzione](07%20-%20Calcolo%20proposizionale.md#Inferenza%20come%20deduzione)). Non va confuso con la **consistenza** di una base, cioè con l'assenza di contraddizioni (vedi la verifica di coerenza sopra).
 
 > [!example] Tutti gli uomini sono mortali
 > $\forall x\ \mathit{Uomo}(x)\Rightarrow\mathit{Mortale}(x)$ restringe i mondi a quelli in cui gli uomini muoiono. In un romanzo di fantascienza con un immortale la formula è falsa: con una teoria si sceglie di ragionare solo sui mondi che rappresentano la verità che interessa, qui quella biologica.
@@ -180,7 +192,7 @@ Il secondo programma è **trasparente epistemologicamente**. L'epistemologia è 
 #### L'atteggiamento intenzionale
 Il filosofo Daniel Dennett chiama **atteggiamento intenzionale** (*intentional stance*) il descrivere un sistema separando ciò che sa da ciò che fa: "stampo il colore perché conosco il colore", cioè l'azione è giustificata dalla conoscenza. Uno dei motivi per cui agli LLM si contesta di essere davvero intelligenti è che le loro spiegazioni non corrispondono a una catena deduttiva: il modo in cui decidono e la storia che raccontano sul perché non coincidono. In un sistema logico con le regole in chiaro coincidono, e per questo questi sistemi venivano considerati **agenti intenzionali**. Una parte della storia dell'IA ha perseguito questa strada: agenti che decidono come i matematici, per deduzione rigorosa. Nelle slide (pp. 23 e 26, dalle slide) il riferimento è a Dennett (1991, *Intentional Systems*) e i sistemi basati sulla conoscenza sono quelli per cui le posizioni intenzionali sono giustificate dalla rappresentazione in simboli sin dal progetto; la logica ne è una possibile implementazione, con la **rappresentazione** (enunciati di logica proposizionale o del primo ordine) e il **ragionamento** (dedurre le conseguenze logiche dei fatti e degli assiomi).
 
-Rispetto ai [[02 - Agenti intelligenti#Tipi di agente|tipi di agente]] (reattivi, basati su modello, con utilità, che apprendono), l'idea è che il **modello** dell'agente, per prevedere bene le credenze, va espresso in una rappresentazione logica della conoscenza.
+Rispetto ai [tipi di agente](02%20-%20Agenti%20intelligenti.md#Tipi%20di%20agente) (reattivi, basati su modello, con utilità, che apprendono), l'idea è che il **modello** dell'agente, per prevedere bene le credenze, va espresso in una rappresentazione logica della conoscenza.
 ### Interpretazione e significato
 Ci sono due mondi: quello della **rappresentazione**, nella memoria dell'agente, e il **mondo reale**, l'ambiente. Una formula come $\mathit{Color}(\mathit{snow},\mathit{white})$ parla di un aspetto del mondo. Dare significato a una formula non vuol dire dichiararla vera o falsa, ma avere un modo di leggerla (ad esempio fissare il significato di variabili e quantificatori) e di confrontarla con il mondo: è l'**interpretazione**. A seconda di come è fatto il mondo la formula è vera o falsa: $\mathit{Color}(\mathit{sky},\mathit{yellow})$ è falsa, $\mathit{Color}(\mathit{sky},\mathit{blue})$ è vera, salvo nuvole.
 
@@ -199,7 +211,7 @@ Sezione integrata dalle slide (pp. 29-35), in parte già toccata sopra con l'ese
 ### Prossimi passi
 Venerdì c'è un'esercitazione in aula, di nuovo in Python. La lezione riprende lunedì da qui: come combinare le formule della base di conoscenza per calcolare la conseguenza logica.
 ## Logiche, ontologie e logica proposizionale
-Lezione 9 (02/11/2026): la conoscenza permette di calcolare gli stati possibili del mondo e le loro proprietà **prima** dell'esperienza, cioè di ragionare non sul mondo che si vede ma su come sarà dopo le proprie azioni, riducendo i tentativi: è di nuovo un'**euristica fondata sulla conoscenza**. Si fa una panoramica delle logiche e dei problemi che pongono (incertezza, credenze, non monotonia), si introduce il concetto di **ontologia**, si scrive in Prolog il mondo dei blocchi e si ripassano sintassi e semantica della **logica proposizionale**, fino a conseguenza logica, model checking e regola di **risoluzione** (AIMA cap. 7). Slide 004_Knowldege_and_Logic, pp. 36-48 e 53-54 (blocchi in Prolog), saltando gli esercizi alle pp. 51-52 e 55. La parte su sintassi, semantica, model checking e risoluzione della logica proposizionale **non è in questo PDF**: dopo «Che cosa vedremo» (p. 48) ci sono solo due pagine di riepilogo (pp. 49-50). Quegli argomenti sono nelle slide `0041_Logic_CalProposizionale_26_27_v1.4.pdf`, riassunte in [[07 - Calcolo proposizionale]] (che nell'ordine del corso viene dopo questa nota); le sezioni qui sotto conservano ciò che è stato detto a lezione e rimandano alla nota 07 per le definizioni.
+Lezione 9 (02/11/2026): la conoscenza permette di calcolare gli stati possibili del mondo e le loro proprietà **prima** dell'esperienza, cioè di ragionare non sul mondo che si vede ma su come sarà dopo le proprie azioni, riducendo i tentativi: è di nuovo un'**euristica fondata sulla conoscenza**. Si fa una panoramica delle logiche e dei problemi che pongono (incertezza, credenze, non monotonia), si introduce il concetto di **ontologia**, si scrive in Prolog il mondo dei blocchi e si ripassano sintassi e semantica della **logica proposizionale**, fino a conseguenza logica, model checking e regola di **risoluzione** (AIMA cap. 7). Slide 004_Knowldege_and_Logic, pp. 36-48 e 53-54 (blocchi in Prolog), saltando gli esercizi alle pp. 51-52 e 55. La parte su sintassi, semantica, model checking e risoluzione della logica proposizionale **non è in questo PDF**: dopo «Che cosa vedremo» (p. 48) ci sono solo due pagine di riepilogo (pp. 49-50). Quegli argomenti sono nelle slide `0041_Logic_CalProposizionale_26_27_v1.4.pdf`, riassunte in [07 - Calcolo proposizionale](07%20-%20Calcolo%20proposizionale.md) (che nell'ordine del corso viene dopo questa nota); le sezioni qui sotto conservano ciò che è stato detto a lezione e rimandano alla nota 07 per le definizioni.
 ### Due linguaggi
 - **Logica proposizionale**: i simboli (lettere maiuscole) sono **proposizioni** vere o false, e i connettivi costruiscono formule di complessità arbitraria. Il calcolo della conseguenza logica è **decidibile**, e se ne vedranno gli algoritmi (dalle slide, p. 39: il problema è decidibile ma **intrattabile**, NP).
 - **Logica del primo ordine** (*first order logic*): descrive le **relazioni** tra gli individui $x,y$ di un dominio, che possono o no avere certe proprietà; si predica sul singolo individuo, con variabili e quantificatori. Una procedura che sia veloce, efficiente e completa e dia sempre una risposta **non esiste**.
@@ -234,8 +246,10 @@ Lo schema logico di una base di dati è un **modello del mondo**: dire che uno s
 
 In filosofia l'**ontologia** studia i caratteri universali dell'essere in quanto tale, a prescindere da come appare (Kant e le sue categorie). La filosofia analitica, da Leibniz con la sua *characteristica universalis*, ha cercato un linguaggio formale in cui scrivere il pensiero per calcolarne automaticamente la verità. In informatica un'ontologia è la **rappresentazione formale** di un dominio (la medicina, una partita di scacchi): un insieme di concetti e di relazioni possibili tra concetti, che costituisce l'unico perimetro del mondo in cui l'agente può muoversi. Logiche più ricche hanno ontologie più complesse: per tutti i mondi possibili (logiche modali), o temporali (formule vere in certi istanti e non in altri).
 
-Ad esempio la regola Prolog del colore vista nella [[04 - Agenti basati sulla conoscenza#Due programmi che fanno la stessa cosa|lezione precedente]] in logica dei predicati diventa
+Ad esempio la regola Prolog del colore vista nella [lezione precedente](#Due%20programmi%20che%20fanno%20la%20stessa%20cosa) in logica dei predicati diventa
+
 $$\forall x\,\forall y\ \big(\exists z\ \mathit{MadeOf}(x,z)\land\mathit{Color}(z,y)\big)\Rightarrow\mathit{Color}(x,y)$$
+
 È una **regola ontologica**: dice che un oggetto ha un colore o direttamente o dal materiale di cui è fatto (con un default: a meno di conoscerne già il colore). E dice anche che cosa **esiste**: le costanti `snow`, `sky`, `grass`, `vegetation`, `green`, a cui si è dato un nome. In un programma logico esiste ciò che è citato come costante.
 
 Dalle slide (pp. 45-47, dalle slide):
@@ -265,12 +279,12 @@ Se si cambia la disposizione dei blocchi cambiano solo i **fatti** (`on`, `clear
 #### Grounding
 Dalle slide (pp. 36 e 38, dalle slide, non visto a lezione): come sappiamo che la base è vera nel mondo reale e come l'agente forma le credenze? Attraverso i **sensori** si crea la connessione con il mondo, e le credenze sono il risultato di percezioni: nel mondo dei blocchi si accettano fatti come $\mathit{Clear}(a)$, $\mathit{On}(d,e)$, $\mathit{Table}(c)$ ma non $\mathit{Clear}(c)$, $\mathit{On}(c,a)$, $\mathit{Table}(b)$. Le regole sono invece il risultato di un processo di **apprendimento** (ad esempio il ricordo di osservazioni precedenti, come in LRTA\*), che può essere fallibile: il ragionamento induttivo per esempi può portare a generalizzazioni sbagliate o a inferenze inconsistenti, e le osservazioni possono avere rumore.
 ### Sintassi della logica proposizionale
-La grammatica delle formule (atomiche e complesse) e la precedenza degli operatori sono nelle slide `0041`: [[07 - Calcolo proposizionale#Panoramica e sintassi]]. Dalla lezione si aggiunge soltanto che:
+La grammatica delle formule (atomiche e complesse) e la precedenza degli operatori sono nelle slide `0041`: [07 - Calcolo proposizionale > Panoramica e sintassi](07%20-%20Calcolo%20proposizionale.md#Panoramica%20e%20sintassi). Dalla lezione si aggiunge soltanto che:
 - le costanti $\mathit{True}$ e $\mathit{False}$ sono vere o false in qualunque stato del mondo, a differenza di un simbolo come $T$ che può essere vero o falso;
 - in $\varphi\Rightarrow\psi$ si parla di antecedente e conseguente (*left hand side* e *right hand side*), e $\varphi\Leftrightarrow\psi$ è vera nelle stesse condizioni per $\varphi$ e $\psi$;
 - una formula si legge come un albero con le proposizioni nelle foglie e i connettivi nei nodi interni (ad esempio $\lnot P\lor Q\land R\Rightarrow S$ è $\big((\lnot P)\lor(Q\land R)\big)\Rightarrow S$).
 ### Semantica, modelli e conseguenza logica
-Le definizioni di interpretazione, modello, semantica composizionale e conseguenza logica ($KB\models\alpha$ sse $M(KB)\subseteq M(\alpha)$) sono nelle slide `0041`: [[07 - Calcolo proposizionale#Semantica e mondi possibili (modelli)]] e [[07 - Calcolo proposizionale#Conseguenza logica]]. Quello che si è aggiunto a lezione:
+Le definizioni di interpretazione, modello, semantica composizionale e conseguenza logica ($KB\models\alpha$ sse $M(KB)\subseteq M(\alpha)$) sono nelle slide `0041`: [07 - Calcolo proposizionale > Semantica e mondi possibili (modelli)](07%20-%20Calcolo%20proposizionale.md#Semantica%20e%20mondi%20possibili%20%28modelli%29) e [07 - Calcolo proposizionale > Conseguenza logica](07%20-%20Calcolo%20proposizionale.md#Conseguenza%20logica). Quello che si è aggiunto a lezione:
 
 Dare un valore di verità a una formula non è "far girare il programma": il progettista della base di conoscenza deve sapere cosa significa ogni simbolo nel mondo (se $P$ è "la temperatura è alta"). Il valore di una formula complessa si calcola da quello delle componenti, risalendo l'albero come con le tabelle di verità.
 
@@ -278,7 +292,7 @@ Nel mondo del Wumpus $P_{3,1}$ significa "c'è un pozzo nella cella $(3,1)$", $W
 
 Restringendosi ai modelli della base di conoscenza (gli assiomi in cui si crede), $\alpha$ resta vera. Come in analisi: un teorema vale per le funzioni continue su un intervallo chiuso e limitato, e fuori dalle ipotesi può succedere di tutto. Se $KB$ è inconsistente (contiene ad esempio $P\land\lnot P$) non ha modelli.
 
-> [!example] Pozzi nel mondo del Wumpus (a lezione; la slide `0041` lo ha come [[07 - Calcolo proposizionale#Conseguenza logica]], con le figure degli otto mondi)
+> [!example] Pozzi nel mondo del Wumpus (a lezione; la slide `0041` lo ha come [07 - Calcolo proposizionale > Conseguenza logica](07%20-%20Calcolo%20proposizionale.md#Conseguenza%20logica), con le figure degli otto mondi)
 > La base di conoscenza contiene le regole del Wumpus e le percezioni: nessuna brezza in $(1,1)$, brezza in $(2,1)$. Le celle incerte sono $(1,2)$, $(2,2)$ e $(3,1)$, quindi i mondi possibili sono $2^3=8$, e la base di conoscenza è vera in 3 di essi.
 > - $\alpha_1=\lnot P_{1,2}$ (nessun pozzo in $(1,2)$, cioè la cella è sicura) è vera in tutti e 3: $KB\models\alpha_1$.
 > - $\alpha_2=\lnot P_{2,2}$ è falsa in 2 dei 3 modelli della base: $KB\not\models\alpha_2$, e non si può dedurre.
@@ -287,11 +301,11 @@ Restringendosi ai modelli della base di conoscenza (gli assiomi in cui si crede)
 
 Il problema computazionale è che per decidere se $KB\models\alpha$ enumerando i mondi bisogna considerarne un numero **esponenziale**: servono algoritmi migliori.
 ### Equivalenze, validità e soddisfacibilità
-Definizioni ed elenco delle equivalenze notevoli (commutatività, associatività, doppia negazione, contrapposizione, eliminazione dell'implicazione e della doppia implicazione, De Morgan, distributività) sono nelle slide `0041`: [[07 - Calcolo proposizionale#Equivalenza logica]] e [[07 - Calcolo proposizionale#Validità e soddisfacibilità]]. Dalla lezione: le leggi di De Morgan sono le stesse del complemento di intersezione e unione di insiemi; le equivalenze si danno per note dal corso di logica, e dimostrarle significa calcolare esplicitamente la semantica.
+Definizioni ed elenco delle equivalenze notevoli (commutatività, associatività, doppia negazione, contrapposizione, eliminazione dell'implicazione e della doppia implicazione, De Morgan, distributività) sono nelle slide `0041`: [07 - Calcolo proposizionale > Equivalenza logica](07%20-%20Calcolo%20proposizionale.md#Equivalenza%20logica) e [07 - Calcolo proposizionale > Validità e soddisfacibilità](07%20-%20Calcolo%20proposizionale.md#Validit%C3%A0%20e%20soddisfacibilit%C3%A0). Dalla lezione: le leggi di De Morgan sono le stesse del complemento di intersezione e unione di insiemi; le equivalenze si danno per note dal corso di logica, e dimostrarle significa calcolare esplicitamente la semantica.
 
 Una base di conoscenza è un insieme di assiomi $A_1,\dots,A_n$, ma equivale a una sola formula, la congiunzione $A_1\land\dots\land A_n$. Una formula è soddisfacibile se almeno una situazione del Wumpus la rende vera; è insoddisfacibile se tutte le interpretazioni la rendono falsa. Valida e insoddisfacibile sono due modi di guardare la stessa proprietà: $\alpha$ è valida se e solo se $\lnot\alpha$ è insoddisfacibile.
 ### Model checking
-L'algoritmo (enumerazione dei modelli con la tabella di verità, `TT-Entails?`, $2^k$ interpretazioni per $k$ simboli) è nelle slide `0041`: [[07 - Calcolo proposizionale#Tabella di verità e TT-Entails]]. A lezione: si tengono solo le righe in cui la base di conoscenza (la congiunzione delle sue formule) è vera e si controlla che in tutte sia vera anche $\alpha$.
+L'algoritmo (enumerazione dei modelli con la tabella di verità, `TT-Entails?`, $2^k$ interpretazioni per $k$ simboli) è nelle slide `0041`: [07 - Calcolo proposizionale > Tabella di verità e TT-Entails](07%20-%20Calcolo%20proposizionale.md#Tabella%20di%20verit%C3%A0%20e%20TT-Entails). A lezione: si tengono solo le righe in cui la base di conoscenza (la congiunzione delle sue formule) è vera e si controlla che in tutte sia vera anche $\alpha$.
 
 > [!example] Esempio alla lavagna
 > Con $KB=(A\lor C)\land(B\lor\lnot C)$ e $\alpha=A\lor B$: tre simboli, 8 interpretazioni. La base di conoscenza è vera in 4 righe, e in tutte e 4 è vera anche $A\lor B$, quindi $KB\models\alpha$.
@@ -301,11 +315,11 @@ L'algoritmo (enumerazione dei modelli con la tabella di verità, `TT-Entails?`, 
 
 È l'algoritmo più costoso possibile, $2^n$ interpretazioni: sostanzialmente forza bruta, non applicabile su basi di conoscenza grandi.
 ### Deduzione e risoluzione
-L'alternativa è il **metodo deduttivo**: si applicano regole di inferenza alle formule della base di conoscenza, riscrivendole, finché si ottiene $\alpha$. È di nuovo un processo di ricerca, che enumera teoremi finché incontra $\alpha$. La derivabilità $KB\vdash\alpha$, distinta da $KB\models\alpha$ (semantico), e le proprietà di **correttezza** e **completezza** sono definite nelle slide `0041`: [[07 - Calcolo proposizionale#Inferenza come deduzione]].
+L'alternativa è il **metodo deduttivo**: si applicano regole di inferenza alle formule della base di conoscenza, riscrivendole, finché si ottiene $\alpha$. È di nuovo un processo di ricerca, che enumera teoremi finché incontra $\alpha$. La derivabilità $KB\vdash\alpha$, distinta da $KB\models\alpha$ (semantico), e le proprietà di **correttezza** e **completezza** sono definite nelle slide `0041`: [07 - Calcolo proposizionale > Inferenza come deduzione](07%20-%20Calcolo%20proposizionale.md#Inferenza%20come%20deduzione).
 
 I metodi visti nel corso di logica (tabelle di verità, deduzione naturale, tableaux) hanno molte regole, e scegliere quale applicare lascia troppo non determinismo. In IA si vuole **una sola regola**, da applicare sempre, concentrando il non determinismo nella scelta di dove applicarla: la **risoluzione**.
 
-La regola, con la sua forma generale, il caso della clausola vuota, la confutazione e il teorema di risoluzione sono nelle slide `0041`: [[07 - Calcolo proposizionale#Risoluzione]]. Quello che si è detto a lezione:
+La regola, con la sua forma generale, il caso della clausola vuota, la confutazione e il teorema di risoluzione sono nelle slide `0041`: [07 - Calcolo proposizionale > Risoluzione](07%20-%20Calcolo%20proposizionale.md#Risoluzione). Quello che si è detto a lezione:
 
 Il modus ponens è un caso particolare: $P\Rightarrow R$ equivale a $\lnot P\lor R$, e da $P$ e $\lnot P\lor R$ si ottiene $R$, perché $P$ e $\lnot P$ non possono essere veri insieme. A ogni passo un letterale sparisce; dato che i letterali sono finiti, o non si può più andare avanti, o si arriva alla **clausola vuota**, una disgiunzione senza letterali, sempre falsa: una **contraddizione**. La risoluzione si usa per **confutazione**, come fa Prolog: per dimostrare $\alpha$ si cerca una contraddizione in $KB\land\lnot\alpha$. Il metodo riduce rapidamente i simboli in gioco, e con la gestione delle variabili sarà il meccanismo usato per la logica del primo ordine. È corretto (non cambia i modelli); regalato a un agente, gli permette di ragionare in modo efficiente.
 

@@ -138,12 +138,14 @@ Le seguenti regole si dimostrano a partire dagli assiomi e sono utili nella prat
 ### Chiusura di $F$
 > [!quote] Definizione — Chiusura di $F$
 > Dato un insieme $F$ di dipendenze funzionali, la **chiusura** $F^+$ è l'insieme di tutte le FD che possono essere derivate da $F$ applicando ripetutamente gli assiomi di Armstrong:
+>
 > $$F^+ = \{ X \to Y \mid F \text{ implica } X \to Y \}$$
 
 Un insieme $F$ di FD **implica** un'altra FD $f$ se ogni relazione che soddisfa tutte le FD in $F$ soddisfa anche $f$.
 ### Chiusura di un insieme di attributi ($X^+$)
 > [!quote] Definizione — Chiusura di $X$ rispetto a $F$
 > Dati uno schema $R(U)$, un insieme $F$ di FD su $U$ e un insieme di attributi $X \subseteq U$, la **chiusura** di $X$ rispetto a $F$, indicata con $X^+_F$ (o semplicemente $X^+$), è l'insieme degli attributi che dipendono funzionalmente da $X$ rispetto a $F$:
+>
 > $$X^+_F = \{ A \mid A \in U \text{ e } F \text{ implica } X \to A \}$$
 >
 > Se $A \in X^+_F$, allora $F$ implica $X \to A$.
@@ -392,6 +394,7 @@ Una decomposizione dovrebbe sempre soddisfare due proprietà fondamentali:
 
 > [!quote] Definizione — Decomposizione senza perdita (Lossless Join)
 > Una relazione $r$ si **decompone senza perdita** su $X_1$ e $X_2$ se il join naturale delle proiezioni di $r$ su $X_1$ e $X_2$ è uguale a $r$ stessa (cioè non contiene tuple spurie):
+>
 > $$\pi_{X_1}(r) \bowtie \pi_{X_2}(r) = r$$
 >
 > La decomposizione senza perdita è garantita se gli attributi comuni $X_1 \cap X_2$ contengono una **chiave** per almeno una delle relazioni decomposte.

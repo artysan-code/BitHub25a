@@ -1,4 +1,4 @@
-[[10 - Quantità di moto e sistemi|Lezione Precedente]]
+[Lezione Precedente](10%20-%20Quantit%C3%A0%20di%20moto%20e%20sistemi.md)
 # Corpo Rigido e Moto Angolare
 Un **corpo rigido** è un sistema di punti materiali in cui le distanze relative tra i punti rimangono fisse. 
 A differenza di un punto materiale, i diversi punti di un corpo rigido in rotazione hanno velocità vettoriali diverse. 
@@ -33,4 +33,4 @@ Il **Teorema di Huygens-Steiner** (o degli assi paralleli) permette di calcolare
 
 dove $I_{z,CM}$​ è il momento d'inerzia rispetto all'asse passante per il centro di massa, $M_{Tot}$​ è la massa totale del corpo e $d$ è la distanza tra i due assi paralleli.
 
-[[12 - Moto rotazionale|Lezione Successiva]]
+[Lezione Successiva](12%20-%20Moto%20rotazionale.md)

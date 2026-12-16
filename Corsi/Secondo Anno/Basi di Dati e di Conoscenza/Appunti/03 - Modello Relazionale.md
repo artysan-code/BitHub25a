@@ -30,7 +30,7 @@ La struttura che si forma è **posizionale**: i ruoli di domini uguali sono dist
 >
 > Ciascuno dei domini (string per le squadre, int per i gol) ha due **ruoli** diversi, distinguibili solo attraverso la posizione.
 
-![[Secondo Anno/Basi di Dati e di Conoscenza/Appunti/assets/l31.png]]
+![l31](assets/l31.png)
 ### Struttura non posizionale
 Se a ciascun dominio si associa un nome (**attributo**), che ne descrive il "ruolo", la struttura diventa **non posizionale**:
 
@@ -41,7 +41,7 @@ Se a ciascun dominio si associa un nome (**attributo**), che ne descrive il "ruo
 | Juve | Roma | 0 | 2 |
 | Roma | Milan | 0 | 2 |
 
-![[Secondo Anno/Basi di Dati e di Conoscenza/Appunti/assets/l32.png]]
+![l32](assets/l32.png)
 ### Relazione come collezione di funzioni
 Dato un insieme $X=\{A_{1},\dots,A_{n}\}$ un insieme **non ordinato** di attributi, definiamo $\text{DOM}:X\to D$ la funzione che associa ad ogni attributo il suo dominio:
 - Una **ennupla** o **tupla** è una funzione $t$ che associa per ogni attributo $A\in X$ un valore del **dominio** $\text{DOM}(A)$.
@@ -53,7 +53,7 @@ Dato un insieme $X=\{A_{1},\dots,A_{n}\}$ un insieme **non ordinato** di attribu
 > [!quote] Definizione — Relazione
 > Una **relazione** è una **collezione di ennuple**.
 
-![[Secondo Anno/Basi di Dati e di Conoscenza/Appunti/assets/l33.png]]
+![l33](assets/l33.png)
 ### Tabelle e Relazioni
 Una tabella può rappresentare una **relazione** se:
 - I valori di ogni **colonna** sono fra loro **omogenei**.
@@ -68,7 +68,7 @@ In una tabella che rappresenta una relazione:
 ## Modelli basati sui valori
 I riferimenti fra dati in relazioni diverse sono rappresentati per mezzo di **valori dei domini** che compaiono nelle ennuple (non tramite puntatori fisici).
 
-![[Secondo Anno/Basi di Dati e di Conoscenza/Appunti/assets/l34.png]]
+![l34](assets/l34.png)
 
 > [!example] Database universitario — riferimenti tramite valori
 > Un database universitario con tre relazioni collegate tramite valori condivisi (Matricola, Codice corso):

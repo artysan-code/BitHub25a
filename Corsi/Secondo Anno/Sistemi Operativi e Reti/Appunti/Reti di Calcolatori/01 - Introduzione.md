@@ -85,7 +85,7 @@ Per i **satelliti**, due categorie principali:
 ## Il nucleo della rete (core)
 Il **nucleo** di Internet è una **maglia (mesh)** di commutatori di pacchetto e collegamenti che interconnettono i sistemi periferici. Le due funzioni fondamentali nei router sono:
 - **Inoltro (forwarding / switching):** azione *locale* — sposta il pacchetto dal collegamento di ingresso al collegamento di uscita appropriato, consultando la **tabella di inoltro locale**.
-- **Instradamento (routing):** azione *globale* — determina il percorso end-to-end tramite **algoritmi di instradamento** (vedi [[04 - Livello di Rete]]).
+- **Instradamento (routing):** azione *globale* — determina il percorso end-to-end tramite **algoritmi di instradamento** (vedi [04 - Livello di Rete](04%20-%20Livello%20di%20Rete.md)).
 ### Commutazione di pacchetto
 Nella **commutazione di pacchetto**, i messaggi sono suddivisi in pacchetti inoltrati **indipendentemente** da router a router lungo il percorso, senza prenotazione di risorse.
 #### Store-and-forward
@@ -97,6 +97,7 @@ $$d_{end-to-end} = (N + P - 1) \cdot \frac{L}{R} \quad \text{(P pacchetti)}$$
 
 > [!example] Esempio numerico
 > $L = 10$ kbit, $R = 100$ Mbps, percorso one-hop:
+>
 > $$d_{trasm} = \frac{10 \times 10^3}{100 \times 10^6} = 0{,}1 \text{ ms}$$
 #### Accodamento e perdita
 Se il tasso di arrivo supera il tasso di trasmissione sul collegamento in uscita, i pacchetti si **accodano** nel buffer del router (**queuing**). Se il buffer si riempie, i pacchetti in eccesso vengono **scartati (persi)** — il fenomeno è detto perdita di pacchetti.
@@ -163,7 +164,7 @@ $$\frac{L \cdot a}{R}$$
 - $La/R \to 1$: ritardo di accodamento crescente, con picchi elevati.
 - $La/R > 1$: il carico supera la capacità → il ritardo tende all'**infinito**.
 ### Perdita di pacchetti
-Il buffer del router ha capacità finita. Quando il buffer è pieno, i pacchetti in arrivo sono **scartati (persi)**. Il pacchetto perso può essere ritrasmesso dal nodo precedente, dal sistema terminale, o non ritrasmesso affatto (a seconda del protocollo — vedi [[03 - Livello di Trasporto]]).
+Il buffer del router ha capacità finita. Quando il buffer è pieno, i pacchetti in arrivo sono **scartati (persi)**. Il pacchetto perso può essere ritrasmesso dal nodo precedente, dal sistema terminale, o non ritrasmesso affatto (a seconda del protocollo — vedi [03 - Livello di Trasporto](03%20-%20Livello%20di%20Trasporto.md)).
 ### Throughput
 Il **throughput** è la frequenza (bit/s) alla quale i bit sono effettivamente trasferiti tra mittente e ricevente:
 - **Istantaneo:** misurato in un preciso istante.
@@ -192,7 +193,7 @@ Internet adotta una **pila a cinque livelli (protocol stack)**:
 | 2 | **Collegamento (link)** | Trasferimento dati tra nodi adiacenti | Ethernet, 802.11 WiFi, PPP | **Frame** |
 | 1 | **Fisico** | Bit "sul filo" | — | bit |
 
-Gli host e i router implementano tutti e cinque i livelli; gli **switch** implementano solo i livelli 1 e 2. Per i dettagli di ciascun livello vedi [[02 - Livello di Applicazione]], [[03 - Livello di Trasporto]], [[04 - Livello di Rete]], [[05 - Livello di Collegamento]].
+Gli host e i router implementano tutti e cinque i livelli; gli **switch** implementano solo i livelli 1 e 2. Per i dettagli di ciascun livello vedi [02 - Livello di Applicazione](02%20-%20Livello%20di%20Applicazione.md), [03 - Livello di Trasporto](03%20-%20Livello%20di%20Trasporto.md), [04 - Livello di Rete](04%20-%20Livello%20di%20Rete.md), [05 - Livello di Collegamento](05%20-%20Livello%20di%20Collegamento.md).
 ### Incapsulamento
 Ogni livello **incapsula** la PDU del livello superiore aggiungendo il proprio **header** ($H$):
 - Applicazione genera il **messaggio** $M$.
@@ -252,4 +253,4 @@ La storia di Internet ripercorre quasi sessant'anni di innovazione, dall'idea te
 
 ---
 
-**Prossimo argomento:** [[02 - Livello di Applicazione]] — HTTP, DNS, posta elettronica, architetture P2P e CDN.
+**Prossimo argomento:** [02 - Livello di Applicazione](02%20-%20Livello%20di%20Applicazione.md) — HTTP, DNS, posta elettronica, architetture P2P e CDN.

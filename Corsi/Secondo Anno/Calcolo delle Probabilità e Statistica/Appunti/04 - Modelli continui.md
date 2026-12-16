@@ -1,31 +1,31 @@
 # Modelli continui
 Appunti sui **modelli continui** del corso (lezioni 15-21, più gli esercizi di riepilogo della lezione 24), organizzati nelle seguenti sezioni:
-1. [[04 - Modelli continui#Variabili aleatorie continue|Variabili aleatorie continue]] — definizione di v.a. continua, densità continua, $F_{X}'=f_{X}$ quasi ovunque, analogie e differenze con il caso discreto.
-2. [[04 - Modelli continui#Distribuzione uniforme continua|Distribuzione uniforme continua]] — $X\sim U(a,b)$, funzione di distribuzione e densità, calcolo di probabilità con il metodo delle lunghezze.
-3. [[04 - Modelli continui#Distribuzione esponenziale|Distribuzione esponenziale]] — $X\sim Exp(\lambda)$, mancanza di memoria e legame con la geometrica.
-4. [[04 - Modelli continui#Esercizi su densità continue|Esercizi su densità continue]] — determinazione della costante di normalizzazione e calcolo di probabilità.
-5. [[04 - Modelli continui#Quantili di una variabile aleatoria continua|Quantili di una variabile aleatoria continua]] — quantile di ordine $\alpha$ e mediana, con esempi per uniforme ed esponenziale.
-6. [[04 - Modelli continui#Trasformazioni di variabili aleatorie continue|Trasformazioni di variabili aleatorie continue]] — densità di $Y=f(X)$ nel caso di $f$ affine non costante.
-7. [[04 - Modelli continui#Trasformazioni monotone di variabili aleatorie continue|Trasformazioni monotone di variabili aleatorie continue]] — procedimento caso per caso per $f$ monotona, con esercizi.
-8. [[04 - Modelli continui#Altri esercizi sulle trasformazioni monotone|Altri esercizi sulle trasformazioni monotone]] — $Y=\log X$ (con una probabilità in quattro modi), $Y=e^{X}$, $Y=\log(1+X)$ e la distribuzione di Cauchy.
-9. [[04 - Modelli continui#Trasformazioni non monotone di variabili aleatorie continue|Trasformazioni non monotone di variabili aleatorie continue]] — metodo della controimmagine per $f$ non monotona, con esercizi e la distribuzione di Laplace.
-10. [[04 - Modelli continui#Massimi e minimi di variabili aleatorie continue|Massimi e minimi di variabili aleatorie continue]] — indipendenza continua, distribuzione di $\max$ e $\min$, sistemi in serie/parallelo.
-11. [[04 - Modelli continui#Distribuzione normale|Distribuzione normale]] — $N(0,1)$ e $N(\mu,\sigma^{2})$, standardizzazione, funzione $\Phi$ e half-normal (materia degli esercizi: [[06 - Normale e teorema del limite centrale]]).
-12. [[04 - Modelli continui#Distribuzione Gamma|Distribuzione Gamma]] — $Gamma(\alpha,\beta)$, funzione $\Gamma$, somma di esponenziali e processo di Poisson.
-13. [[04 - Modelli continui#Speranza matematica per variabili aleatorie continue|Speranza matematica per variabili aleatorie continue]] — $\mathbb{E}[X]$, momenti e varianza, media/varianza delle notevoli e la formula $\mathbb{E}[g(X)]$ (materia degli esercizi: [[05 - Speranza di variabile continua]]).
-14. [[04 - Modelli continui#Combinazioni lineari di normali indipendenti|Combinazioni lineari di normali indipendenti]] — ogni combinazione lineare di Normali indipendenti è Normale (materia degli esercizi: [[06 - Normale e teorema del limite centrale]]).
-15. [[04 - Modelli continui#Esercizi di riepilogo (lezione 24)|Esercizi di riepilogo (lezione 24)]] — densità continue, metodo della funzione di distribuzione per $Y=g(X)$, parte intera, $|X|$ con $X\sim N(0,\sigma^{2})$, standardizzazione con $\Phi$.
+1. [Variabili aleatorie continue](#Variabili%20aleatorie%20continue) — definizione di v.a. continua, densità continua, $F_{X}'=f_{X}$ quasi ovunque, analogie e differenze con il caso discreto.
+2. [Distribuzione uniforme continua](#Distribuzione%20uniforme%20continua) — $X\sim U(a,b)$, funzione di distribuzione e densità, calcolo di probabilità con il metodo delle lunghezze.
+3. [Distribuzione esponenziale](#Distribuzione%20esponenziale) — $X\sim Exp(\lambda)$, mancanza di memoria e legame con la geometrica.
+4. [Esercizi su densità continue](#Esercizi%20su%20densit%C3%A0%20continue) — determinazione della costante di normalizzazione e calcolo di probabilità.
+5. [Quantili di una variabile aleatoria continua](#Quantili%20di%20una%20variabile%20aleatoria%20continua) — quantile di ordine $\alpha$ e mediana, con esempi per uniforme ed esponenziale.
+6. [Trasformazioni di variabili aleatorie continue](#Trasformazioni%20di%20variabili%20aleatorie%20continue) — densità di $Y=f(X)$ nel caso di $f$ affine non costante.
+7. [Trasformazioni monotone di variabili aleatorie continue](#Trasformazioni%20monotone%20di%20variabili%20aleatorie%20continue) — procedimento caso per caso per $f$ monotona, con esercizi.
+8. [Altri esercizi sulle trasformazioni monotone](#Altri%20esercizi%20sulle%20trasformazioni%20monotone) — $Y=\log X$ (con una probabilità in quattro modi), $Y=e^{X}$, $Y=\log(1+X)$ e la distribuzione di Cauchy.
+9. [Trasformazioni non monotone di variabili aleatorie continue](#Trasformazioni%20non%20monotone%20di%20variabili%20aleatorie%20continue) — metodo della controimmagine per $f$ non monotona, con esercizi e la distribuzione di Laplace.
+10. [Massimi e minimi di variabili aleatorie continue](#Massimi%20e%20minimi%20di%20variabili%20aleatorie%20continue) — indipendenza continua, distribuzione di $\max$ e $\min$, sistemi in serie/parallelo.
+11. [Distribuzione normale](#Distribuzione%20normale) — $N(0,1)$ e $N(\mu,\sigma^{2})$, standardizzazione, funzione $\Phi$ e half-normal (materia degli esercizi: [06 - Normale e teorema del limite centrale](../Esercizi/06%20-%20Normale%20e%20teorema%20del%20limite%20centrale.md)).
+12. [Distribuzione Gamma](#Distribuzione%20Gamma) — $Gamma(\alpha,\beta)$, funzione $\Gamma$, somma di esponenziali e processo di Poisson.
+13. [Speranza matematica per variabili aleatorie continue](#Speranza%20matematica%20per%20variabili%20aleatorie%20continue) — $\mathbb{E}[X]$, momenti e varianza, media/varianza delle notevoli e la formula $\mathbb{E}[g(X)]$ (materia degli esercizi: [05 - Speranza di variabile continua](../Esercizi/05%20-%20Speranza%20di%20variabile%20continua.md)).
+14. [Combinazioni lineari di normali indipendenti](#Combinazioni%20lineari%20di%20normali%20indipendenti) — ogni combinazione lineare di Normali indipendenti è Normale (materia degli esercizi: [06 - Normale e teorema del limite centrale](../Esercizi/06%20-%20Normale%20e%20teorema%20del%20limite%20centrale.md)).
+15. [Esercizi di riepilogo (lezione 24)](#Esercizi%20di%20riepilogo%20%28lezione%2024%29) — densità continue, metodo della funzione di distribuzione per $Y=g(X)$, parte intera, $|X|$ con $X\sim N(0,\sigma^{2})$, standardizzazione con $\Phi$.
 ## Nota sulla struttura
 **Notazione del professore:** $p_{X}$ (minuscola) è la densità discreta, $S_{X}$ l'insieme dei valori di $X$, $f_{X}$ la densità continua, $F_{X}$ la funzione di distribuzione; $\mathcal{A}$ è la famiglia degli eventi e $P$ la probabilità.
-Il prof tratta questi argomenti come un unico capitolo (Capitolo 4, lezioni 15-21). I marcatori `--- Fine lezione NN ---` all'interno delle sezioni conservano la corrispondenza con i PDF delle lezioni in `Materiale Didattico/Slide/6 CFU/`. Blocco successivo a [[02 - Modelli discreti]] e a [[03 - Speranza matematica e momenti]]; prosegue in [[05 - Convergenze e approssimazioni]] (legge dei grandi numeri e teorema del limite centrale).
+Il prof tratta questi argomenti come un unico capitolo (Capitolo 4, lezioni 15-21). I marcatori `--- Fine lezione NN ---` all'interno delle sezioni conservano la corrispondenza con i PDF delle lezioni in `Materiale Didattico/Slide/6 CFU/`. Blocco successivo a [02 - Modelli discreti](02%20-%20Modelli%20discreti.md) e a [03 - Speranza matematica e momenti](03%20-%20Speranza%20matematica%20e%20momenti.md); prosegue in [05 - Convergenze e approssimazioni](05%20-%20Convergenze%20e%20approssimazioni.md) (legge dei grandi numeri e teorema del limite centrale).
 ## Variabili aleatorie continue
 Definizione di v.a. continua tramite la densità, relazione $F_{X}'=f_{X}$ quasi ovunque e confronto sistematico con il caso discreto.
 ### Definizione
 Una v.a. $X$ è una **v.a. continua** se esiste una funzione $f_{X}$ tale che $$\begin{bmatrix}
 F_{X}(t)=\int_{-\infty}^{t}f_{X}(x)\,dx\qquad\forall\ t\in \mathbb{R}
-\end{bmatrix}\qquad(\square)$$dove $F_{X}$ è la [[02 - Modelli discreti#Funzione di distribuzione di una v.a. reale|funzione di distribuzione]]. In tal caso la funzione $f_{X}$ (lettera minuscola) è detta **densità continua**.
+\end{bmatrix}\qquad(\square)$$dove $F_{X}$ è la [funzione di distribuzione](02%20-%20Modelli%20discreti.md#Funzione%20di%20distribuzione%20di%20una%20v.a.%20reale). In tal caso la funzione $f_{X}$ (lettera minuscola) è detta **densità continua**.
 ### Osservazioni su $f_{X}$ e $F_{X}$
-- In generale $f_{X}$ **non è unica**: possiamo avere un'altra $g_{X}$ che realizza la condizione $(\square)$ in maniera un po' diversa da $f_{X}$ (si veda [[#Non unicità della densità (esempio)|l'esempio più avanti]]).
+- In generale $f_{X}$ **non è unica**: possiamo avere un'altra $g_{X}$ che realizza la condizione $(\square)$ in maniera un po' diversa da $f_{X}$ (si veda [l'esempio più avanti](#Non%20unicit%C3%A0%20della%20densit%C3%A0%20%28esempio%29)).
 - In generale $f_{X}$ **non è continua** (vedremo esempi specifici). Però, se vale $(\square)$, allora $F_{X}$ è continua.
 - È possibile costruire casi per cui $F_{X}$ è continua ma la condizione $(\square)$ non è verificata; la costruzione va oltre gli scopi del corso.
 ### $F_{X}'=f_{X}$ quasi ovunque
@@ -33,6 +33,7 @@ In generale $F_{X}$ è derivabile in "quasi tutti i punti", perché $F_{X}$ è u
 ### Analogie e differenze tra densità discrete e continue
 Il punto di partenza comune è $F_{X}(t)=P(X\leq t)$, che si scrive $$F_{X}(t)=P(X\leq t)=\underset{x_{k}\leq t}{\sum_{x_{k}\in S_{X}}}p_{X}(x_{k})\quad(\text{caso discreto})\qquad\qquad F_{X}(t)=\int_{-\infty}^{t}f_{X}(x)\,dx\quad(\text{caso continuo})$$
 #### Analogie
+
 $$\begin{array}{ll}
 \text{caso discreto} & \text{caso continuo} \\
 \hline
@@ -40,6 +41,7 @@ p_{X}(x)\geq 0 & f_{X}(x)\geq 0 \\
 \displaystyle\sum_{x_{k}\in S_{X}}p_{X}(x_{k})=1 & \displaystyle\int_{-\infty}^{\infty}f_{X}(x)\,dx=1 \\
 \displaystyle P(X\in A)=\underset{x_{k}\in A}{\sum_{x_{k}\in S_{X}}}p_{X}(x_{k})\ (\forall A\subseteq \mathbb{R}) & \displaystyle P(X\in A)=\int_{A}f_{X}(x)\,dx\ (\forall A\subseteq \mathbb{R}\text{ per cui ha senso l'integrale})
 \end{array}$$
+
 #### Differenze
 $$\begin{array}{ll}
 \text{caso discreto} & \text{caso continuo} \\
@@ -50,12 +52,12 @@ P(a\leq X\leq b),\ P(a\leq X<b),\dots\text{ possono differire} & P(a\leq X\leq b
 p_{X}\text{ definita in maniera univoca} & f_{X}\ \mathbf{non}\text{ definita in maniera univoca}
 \end{array}$$La differenza sulle probabilità degli intervalli segue dal fatto che nel continuo $P(X=a)=P(X=b)=0$: aggiungere o togliere gli estremi non cambia la probabilità. *(extra, non da slide)*
 ### Non unicità della densità (esempio)
-In generale, se $f_{X}$ è una densità continua, lo è anche una qualsiasi altra funzione $g_{X}$ per cui $\{x\in \mathbb{R}:f_{X}(x)\neq g_{X}(x)\}$ è finito o numerabile. Consideriamo $$f_{X}(x)=1_{[0,1]}(x)=\begin{cases}1 & x\in[0,1] \\ 0 & \text{altrimenti}\end{cases}\qquad g_{X}(x)=1_{(0,1)}(x)=\begin{cases}1 & x\in(0,1) \\ 0 & \text{altrimenti}\end{cases}$$Quindi $\{x:g_{X}(x)\neq f_{X}(x)\}=\{0,1\}$. In corrispondenza si vede che $$F_{X}(t)=\int_{-\infty}^{t}f_{X}(x)\,dx=\int_{-\infty}^{t}g_{X}(x)\,dx=\begin{cases}0 & t<0 \\ t & 0\leq t\leq 1 \\ 1 & t>1\end{cases}$$In entrambi i casi si ottiene la stessa $F_{X}$, perché contano le **aree** disegnate e non i valori di $f_{X}$ e $g_{X}$ nei punti $x=0$ e $x=1$. In effetti $F_{X}$ è una [[02 - Modelli discreti#Proprietà della funzione di distribuzione $F_{X}$|funzione di distribuzione]]: è non decrescente, $F_{X}(x)\to 1$ per $x\to+\infty$, $F_{X}(x)\to 0$ per $x\to-\infty$, ed è continua (quindi anche continua a destra).
+In generale, se $f_{X}$ è una densità continua, lo è anche una qualsiasi altra funzione $g_{X}$ per cui $\{x\in \mathbb{R}:f_{X}(x)\neq g_{X}(x)\}$ è finito o numerabile. Consideriamo $$f_{X}(x)=1_{[0,1]}(x)=\begin{cases}1 & x\in[0,1] \\ 0 & \text{altrimenti}\end{cases}\qquad g_{X}(x)=1_{(0,1)}(x)=\begin{cases}1 & x\in(0,1) \\ 0 & \text{altrimenti}\end{cases}$$Quindi $\{x:g_{X}(x)\neq f_{X}(x)\}=\{0,1\}$. In corrispondenza si vede che $$F_{X}(t)=\int_{-\infty}^{t}f_{X}(x)\,dx=\int_{-\infty}^{t}g_{X}(x)\,dx=\begin{cases}0 & t<0 \\ t & 0\leq t\leq 1 \\ 1 & t>1\end{cases}$$In entrambi i casi si ottiene la stessa $F_{X}$, perché contano le **aree** disegnate e non i valori di $f_{X}$ e $g_{X}$ nei punti $x=0$ e $x=1$. In effetti $F_{X}$ è una [funzione di distribuzione](02%20-%20Modelli%20discreti.md#Propriet%C3%A0%20della%20funzione%20di%20distribuzione%20F_%7BX%7D): è non decrescente, $F_{X}(x)\to 1$ per $x\to+\infty$, $F_{X}(x)\to 0$ per $x\to-\infty$, ed è continua (quindi anche continua a destra).
 
 > [!info] Abuso di linguaggio
 > Si parla di "densità continua $f_{X}(x)$ di una v.a. $X$ continua" per abuso di linguaggio: in realtà ci sono **infinite versioni** della densità continua (che differiscono in insiemi trascurabili di punti) e definiscono la stessa $F_{X}$. In questo esempio $f_{X}$ non è continua (discontinuità in $x=0$ e $x=1$); lo stesso vale per $g_{X}$.
 ### Verso le distribuzioni notevoli continue
-Introdurremo i primi esempi di distribuzioni notevoli continue: la [[04 - Modelli continui#Distribuzione uniforme continua|distribuzione uniforme]] e la [[04 - Modelli continui#Distribuzione esponenziale|distribuzione esponenziale]]; più avanti la [[04 - Modelli continui#Distribuzione Gamma|distribuzione Gamma]] e la [[04 - Modelli continui#Distribuzione normale|distribuzione Normale]] (o Gaussiana).
+Introdurremo i primi esempi di distribuzioni notevoli continue: la [distribuzione uniforme](#Distribuzione%20uniforme%20continua) e la [distribuzione esponenziale](#Distribuzione%20esponenziale); più avanti la [distribuzione Gamma](#Distribuzione%20Gamma) e la [distribuzione Normale](#Distribuzione%20normale) (o Gaussiana).
 
 > [!info] Differenza con il caso discreto
 > Le distribuzioni notevoli continue vengono definite **a partire dalle espressioni di $F_{X}$ e $f_{X}$**; questo è un po' diverso dal caso discreto, dove si traeva ispirazione da qualche "caso pratico".
@@ -83,13 +85,13 @@ La funzione $F_{X}$ non è derivabile per $t=a$ e $t=b$. Negli altri punti lo è
 \end{cases}=\begin{bmatrix}\dfrac{1}{b-a}1_{(a,b)}(t)\end{bmatrix}$$dove $1_{A}(x)=\begin{cases}1 & x\in A \\ 0 & x\notin A\end{cases}$ (per $A\subseteq \mathbb{R}$).
 
 > [!info] Estremi irrilevanti
-> Per la [[04 - Modelli continui#Non unicità della densità (esempio)|non unicità della densità]], al posto di $(a,b)$ si poteva mettere $[a,b]$, $[a,b)$ oppure $(a,b]$: i valori negli estremi non cambiano $F_{X}$.
+> Per la [non unicità della densità](#Non%20unicit%C3%A0%20della%20densit%C3%A0%20%28esempio%29), al posto di $(a,b)$ si poteva mettere $[a,b]$, $[a,b)$ oppure $(a,b]$: i valori negli estremi non cambiano $F_{X}$.
 #### Verifica della normalizzazione
 Verifichiamo che $\int_{-\infty}^{\infty}f_{X}(x)\,dx=1$ (quindi $\frac{1}{b-a}$ può essere vista come una costante di normalizzazione): $$\int_{-\infty}^{\infty}f_{X}(x)\,dx=\underset{=0}{\underbrace{\int_{-\infty}^{a}f_{X}(x)\,dx}}+\int_{a}^{b}f_{X}(x)\,dx+\underset{=0}{\underbrace{\int_{b}^{\infty}f_{X}(x)\,dx}}=\int_{a}^{b}\frac{1}{b-a}\,dx=\left[ \frac{x}{b-a} \right]_{x=a}^{x=b}=\frac{b-a}{b-a}=1$$In accordo con il fatto che l'area del rettangolo di base $(a,b)$ e altezza $\frac{1}{b-a}$ è uguale a 1.
 ### Esercizio ($U(0,5)$)
 Sia $X\sim U(0,5)$. Calcolare $P(4\leq X\leq 6)$ e $P(2\leq X\leq 4\mid 1\leq X\leq 3)$.
 **Prima probabilità (due modi).** $$P(4\leq X\leq 6)=\int_{4}^{6}f_{X}(x)\,dx=\int_{4}^{6}\frac{1}{5-0}1_{(0,5)}(x)\,dx=\int_{4}^{5}\frac{1}{5}\,dx=\frac{1}{5}[x]_{x=4}^{x=5}=\frac{5-4}{5}=\frac{1}{5}$$oppure, con la funzione di distribuzione, $$P(4\leq X\leq 6)=F_{X}(6)-F_{X}(4)=1-\frac{4-0}{5-0}=1-\frac{4}{5}=\frac{1}{5}$$
-**[[01 - Introduzione alla probabilità#Motivazione|Probabilità condizionata]].** $$P(2\leq X\leq 4\mid 1\leq X\leq 3)=\frac{P(\{2\leq X\leq 4\}\cap\{1\leq X\leq 3\})}{P(\{1\leq X\leq 3\})}=\frac{P(2\leq X\leq 3)}{P(1\leq X\leq 3)}=\frac{\int_{2}^{3}\frac{1}{5}\,dx}{\int_{1}^{3}\frac{1}{5}\,dx}=\frac{[x]_{2}^{3}}{[x]_{1}^{3}}=\frac{3-2}{3-1}=\frac{1}{2}$$
+**[Probabilità condizionata](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Motivazione).** $$P(2\leq X\leq 4\mid 1\leq X\leq 3)=\frac{P(\{2\leq X\leq 4\}\cap\{1\leq X\leq 3\})}{P(\{1\leq X\leq 3\})}=\frac{P(2\leq X\leq 3)}{P(1\leq X\leq 3)}=\frac{\int_{2}^{3}\frac{1}{5}\,dx}{\int_{1}^{3}\frac{1}{5}\,dx}=\frac{[x]_{2}^{3}}{[x]_{1}^{3}}=\frac{3-2}{3-1}=\frac{1}{2}$$
 ### Metodo delle lunghezze
 I risultati precedenti possono essere ottenuti senza fare troppi calcoli, con un procedimento adattabile a tutti i casi con distribuzione uniforme: per $X\sim U(a,b)$ la probabilità di un intervallo è il rapporto tra la sua lunghezza (intersecata con $(a,b)$) e la lunghezza di $(a,b)$. Infatti, per $X\sim U(0,5)$, $$P(4\leq X\leq 6)=\frac{\text{lunghezza}((4,6)\cap(0,5))}{\text{lunghezza}(0,5)}=\frac{\text{lunghezza}(4,5)}{5}=\frac{1}{5}$$ $$P(2\leq X\leq 4\mid 1\leq X\leq 3)=\frac{\text{lunghezza}((2,4)\cap(1,3)\cap(0,5))}{\text{lunghezza}((1,3)\cap(0,5))}=\frac{\text{lunghezza}(2,3)}{\text{lunghezza}(1,3)}=\frac{3-2}{3-1}=\frac{1}{2}$$(le divisioni per $\text{lunghezza}(0,5)$ a numeratore e denominatore si semplificano).
 #### Un altro esempio ($U(3,10)$)
@@ -114,7 +116,7 @@ La funzione $F_{X}$ non è derivabile per $t=0$. Negli altri punti lo è e si ha
 \end{cases}$$Quindi possiamo dire ad esempio che $$f_{X}(t)=\begin{cases}
 \lambda e^{-\lambda t} & t>0 \\
 0 & \text{altrimenti}
-\end{cases}=\begin{bmatrix}\lambda e^{-\lambda t}1_{(0,\infty)}(t)\end{bmatrix}$$(per la [[04 - Modelli continui#Non unicità della densità (esempio)|non unicità della densità]] si poteva anche usare $t\geq 0$ e $1_{[0,\infty)}$).
+\end{cases}=\begin{bmatrix}\lambda e^{-\lambda t}1_{(0,\infty)}(t)\end{bmatrix}$$(per la [non unicità della densità](#Non%20unicit%C3%A0%20della%20densit%C3%A0%20%28esempio%29) si poteva anche usare $t\geq 0$ e $1_{[0,\infty)}$).
 #### Verifica della normalizzazione
 Verifichiamo che $\int_{-\infty}^{\infty}f_{X}(x)\,dx=1$ (quindi $\lambda$ può essere vista come una costante di normalizzazione): $$\int_{-\infty}^{\infty}f_{X}(x)\,dx=\underset{=0}{\underbrace{\int_{-\infty}^{0}f_{X}(x)\,dx}}+\int_{0}^{\infty}\lambda e^{-\lambda x}\,dx=[-e^{-\lambda x}]_{x=0}^{x=\infty}=-\underset{=0}{\underbrace{e^{-\infty}}}-(-\underset{=1}{\underbrace{e^{0}}})=0+1=1$$(con abuso di notazione per $x=\infty$).
 ### Proprietà di mancanza di memoria
@@ -139,7 +141,7 @@ Per ogni $k\in \mathbb{Z}$ si ha $\{Y=k\}=\{k\leq X<k+1\}$ (vale anche se $X$ av
 > [!quote] $Y=[X]$ è geometrica
 > Se poniamo $p=1-e^{-\lambda}$, si ha $1-p=e^{-\lambda}$; quindi $$p_{Y}(k)=e^{-\lambda k}(1-e^{-\lambda})=(1-p)^{k}p\qquad\forall\ k\geq 0$$cioè $Y\sim Geo(p=1-e^{-\lambda})$. In altri termini $$X\sim Exp(\lambda)\ (\text{mancanza di memoria})\implies [X]\sim Geo(p=1-e^{-\lambda})\ (\text{mancanza di memoria})$$
 
-Il legame conserva la [[02 - Modelli discreti#Distribuzione geometrica|mancanza di memoria]]: la geometrica è la controparte discreta dell'esponenziale.
+Il legame conserva la [mancanza di memoria](02%20-%20Modelli%20discreti.md#Distribuzione%20geometrica): la geometrica è la controparte discreta dell'esponenziale.
 
 > [!question] Domanda tipica d'esame
 > Enunciare e dimostrare la proprietà di mancanza di memoria dell'esponenziale.
@@ -180,7 +182,7 @@ Essendo $a=1$ si ha $b=\frac{1}{a^{2}}=\frac{1}{1^{2}}=1$ (i due triangoli sono 
 ## Quantili di una variabile aleatoria continua
 Valore che lascia alla propria sinistra una frazione $\alpha$ assegnata della probabilità; il caso $\alpha=\frac{1}{2}$ è la mediana.
 ### Definizione
-Sia $X$ una v.a. continua con [[02 - Modelli discreti#Funzione di distribuzione di una v.a. reale|funzione di distribuzione]] $F_{X}$. Supponiamo che esista un intervallo $(m,M)$ dove $F_{X}$ è **strettamente crescente**; inoltre supponiamo che, se $t\notin(m,M)$, allora $F_{X}(t)=0$ oppure $F_{X}(t)=1$.
+Sia $X$ una v.a. continua con [funzione di distribuzione](02%20-%20Modelli%20discreti.md#Funzione%20di%20distribuzione%20di%20una%20v.a.%20reale) $F_{X}$. Supponiamo che esista un intervallo $(m,M)$ dove $F_{X}$ è **strettamente crescente**; inoltre supponiamo che, se $t\notin(m,M)$, allora $F_{X}(t)=0$ oppure $F_{X}(t)=1$.
 
 > [!info] Estremi infiniti ammessi
 > Si ammette di poter avere $m=-\infty$ (allora non si avrà mai $F_{X}(t)=0$) e/o $M=+\infty$ (allora non si avrà mai $F_{X}(t)=1$).
@@ -206,16 +208,16 @@ Si fa riferimento al caso in cui si hanno v.a. $Y$ del tipo $Y=f(X)$, dove
 - $X$ è una v.a. continua;
 - $f:D\subseteq \mathbb{R}\to \mathbb{R}$ per qualche insieme $D$ (dominio della funzione).
 
-In generale, a differenza di quel che accade quando $X$ è discreta, la $Y$ è una v.a. (cioè $\{\omega\in\Omega:Y(\omega)\leq t\}\in\mathcal{A}$ per ogni $t\in \mathbb{R}$, dove $\mathcal{A}$ è la famiglia degli eventi, vedi [[01 - Introduzione alla probabilità#Definizione ($\sigma$-algebra)|$\sigma$-algebra]]) solo se $f$ soddisfa certe proprietà. Questo aspetto va oltre gli scopi del corso; nei casi che tratteremo la funzione $f$ avrà sempre le proprietà richieste affinché $Y$ sia una v.a.
+In generale, a differenza di quel che accade quando $X$ è discreta, la $Y$ è una v.a. (cioè $\{\omega\in\Omega:Y(\omega)\leq t\}\in\mathcal{A}$ per ogni $t\in \mathbb{R}$, dove $\mathcal{A}$ è la famiglia degli eventi, vedi [$\sigma$-algebra](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Definizione%20%28%20%5Csigma%20-algebra%29)) solo se $f$ soddisfa certe proprietà. Questo aspetto va oltre gli scopi del corso; nei casi che tratteremo la funzione $f$ avrà sempre le proprietà richieste affinché $Y$ sia una v.a.
 
 > [!warning] $Y=f(X)$ può non essere continua
 > **Esempio 1** ($f$ costante): $f(x)=c$ per ogni $x$. Allora $Y=c$ è una v.a. **discreta** ($S_{Y}=\{c\}$, $p_{Y}(y)=1$ se $y=c$, $0$ altrimenti).
-> **Esempio 2** ($f$ [[04 - Modelli continui#Legame con la geometrica (parte intera)|parte intera]]): $f(x)=[x]$. Allora $Y=[X]$ è **discreta** ($S_{Y}\subseteq \mathbb{Z}$, $p_{Y}(y)=P(y\leq X<y+1)$ se $y\in \mathbb{Z}$).
+> **Esempio 2** ($f$ [parte intera](#Legame%20con%20la%20geometrica%20%28parte%20intera%29)): $f(x)=[x]$. Allora $Y=[X]$ è **discreta** ($S_{Y}\subseteq \mathbb{Z}$, $p_{Y}(y)=P(y\leq X<y+1)$ se $y\in \mathbb{Z}$).
 
 Una casistica degli esercizi proposti farà riferimento al caso in cui $Y$ è **continua** e si deve trovare la densità $f_{Y}$ (che dipenderà da $f$ e da $f_{X}$).
 
 > [!info] Nessuna formula generale
-> Non presenteremo una [[02 - Modelli discreti#Proposizione (densità di una trasformazione)|formula generale]] per ottenere $f_{Y}$ da $f$ e $f_{X}$. L'unico caso che tratteremo in generale è quello di $f$ **affine** ($f(x)=ax+b$), escludendo $a=0$ (altrimenti $f$ sarebbe costante). Per evitare esercizi troppo complicati, in generale $f$ sarà **monotona** su un sottoinsieme $S$ di $D$ con $P(X\in S)=1$, oppure avrà proprietà di simmetria (si veda [[04 - Modelli continui#Trasformazioni monotone di variabili aleatorie continue|il procedimento caso per caso]]).
+> Non presenteremo una [formula generale](02%20-%20Modelli%20discreti.md#Proposizione%20%28densit%C3%A0%20di%20una%20trasformazione%29) per ottenere $f_{Y}$ da $f$ e $f_{X}$. L'unico caso che tratteremo in generale è quello di $f$ **affine** ($f(x)=ax+b$), escludendo $a=0$ (altrimenti $f$ sarebbe costante). Per evitare esercizi troppo complicati, in generale $f$ sarà **monotona** su un sottoinsieme $S$ di $D$ con $P(X\in S)=1$, oppure avrà proprietà di simmetria (si veda [il procedimento caso per caso](#Trasformazioni%20monotone%20di%20variabili%20aleatorie%20continue)).
 ### Il caso di funzione affine non costante
 Sia $f(x)=ax+b$ con $a,b\in \mathbb{R}$ tale che $a\neq 0$. Studiamo la funzione di distribuzione di $Y=f(X)$: $$F_{Y}(y)=P(Y\leq y)=P(aX+b\leq y)=P(aX\leq y-b)=\begin{cases}
 P\left( X\leq \dfrac{y-b}{a} \right)=F_{X}\left( \dfrac{y-b}{a} \right) & \text{se }a>0 \\[3mm]
@@ -227,7 +229,7 @@ f_{X}\left( \dfrac{y-b}{a} \right)\cdot \dfrac{1}{a} & \text{se }a>0 \\[3mm]
 \end{cases}=\begin{bmatrix}\dfrac{1}{|a|}f_{X}\left( \dfrac{y-b}{a} \right)\end{bmatrix}$$
 ### Esercizio (una trasformazione affine di un'uniforme resta uniforme)
 Sia $X\sim U(0,1)$ e sia $Y=aX+b$ con $a\neq 0$. Verificare che $Y\sim U(b,a+b)$ se $a>0$, e $Y\sim U(a+b,b)$ se $a<0$.
-Si ha $f_{X}(x)=\frac{1}{1-0}1_{(0,1)}(x)=1_{(0,1)}(x)$. Con la [[04 - Modelli continui#Il caso di funzione affine non costante|formula precedente]] $$f_{Y}(y)=\frac{1}{|a|}f_{X}\left( \frac{y-b}{a} \right)=\frac{1}{|a|}1_{(0,1)}\left( \frac{y-b}{a} \right)$$Dobbiamo studiare la condizione $\frac{y-b}{a}\in(0,1)$ per capire com'è fatta $1_{(0,1)}\left( \frac{y-b}{a} \right)$:
+Si ha $f_{X}(x)=\frac{1}{1-0}1_{(0,1)}(x)=1_{(0,1)}(x)$. Con la [formula precedente](#Il%20caso%20di%20funzione%20affine%20non%20costante) $$f_{Y}(y)=\frac{1}{|a|}f_{X}\left( \frac{y-b}{a} \right)=\frac{1}{|a|}1_{(0,1)}\left( \frac{y-b}{a} \right)$$Dobbiamo studiare la condizione $\frac{y-b}{a}\in(0,1)$ per capire com'è fatta $1_{(0,1)}\left( \frac{y-b}{a} \right)$:
 - **se $a>0$**: $0<\frac{y-b}{a}<1\iff 0<y-b<a\iff b<y<a+b$, quindi $$f_{Y}(y)=\frac{1}{a}1_{(b,a+b)}(y)=\frac{1}{(a+b)-b}1_{(b,a+b)}(y)\implies Y\sim U(b,a+b)$$
 - **se $a<0$**: $0<\frac{y-b}{a}<1\iff 0>y-b>a\iff b>y>a+b$, quindi $$f_{Y}(y)=\frac{1}{-a}1_{(a+b,b)}(y)=\frac{1}{b-(a+b)}1_{(a+b,b)}(y)\implies Y\sim U(a+b,b)$$
 ### Esercizio ($Y=\frac{\pi}{2}-X$)
@@ -242,7 +244,7 @@ Sia $X$ una v.a. con densità continua $f_{X}(x)=\sin x\cdot 1_{(0,\pi/2)}(x)$. 
 ## Trasformazioni monotone di variabili aleatorie continue
 Procedimento caso per caso per la densità di $Y=f(X)$ quando $f$ è monotona ma non affine: si studia il codominio, si scrive $F_{Y}$ e si deriva.
 ### Il procedimento
-Quando $f$ non è [[04 - Modelli continui#Il caso di funzione affine non costante|affine]] non c'è una formula generale. Se $f$ è **monotona** (su un sottoinsieme $S$ del dominio con $P(X\in S)=1$) si procede così:
+Quando $f$ non è [affine](#Il%20caso%20di%20funzione%20affine%20non%20costante) non c'è una formula generale. Se $f$ è **monotona** (su un sottoinsieme $S$ del dominio con $P(X\in S)=1$) si procede così:
 1. **Codominio di $Y$**: usando la monotonia di $f$, si determina l'intervallo dei valori assunti da $Y=f(X)$. Se $f$ è crescente su $(m,M)$ con $P(X\in(m,M))=1$, allora $Y$ assume valori in $(f(m),f(M))$ (per $f$ decrescente in $(f(M),f(m))$).
 2. **Funzione di distribuzione**: si scrive $F_{Y}(y)=P(f(X)\leq y)$, si "inverte" $f$ per ricondursi a una probabilità su $X$ e la si esprime tramite $F_{X}$ o un integrale di $f_{X}$.
 3. **Derivazione**: si deriva $F_{Y}$ nei punti dove è derivabile per ottenere $f_{Y}$.
@@ -255,7 +257,7 @@ Su $(4,9)$ la funzione $\sqrt{\cdot}$ è crescente, quindi $Y$ assume valori in 
 ### Esercizio ($X\sim U(0,1)$: due trasformazioni)
 Sia $X\sim U(0,1)$, con $\alpha,\lambda>0$. Trovare la densità continua di $Y=-\frac{1}{\lambda}\log(1-X^{\alpha})$ e di $Z=e^{-\alpha X}$.
 #### 1) $Y=-\frac{1}{\lambda}\log(1-X^{\alpha})$
-Vediamo $f$ come [[04 - Modelli continui#Il procedimento|composizione]]: $x\mapsto y_{1}=x^{\alpha}$ (crescente, $\alpha>0$); $y_{1}\mapsto y_{2}=1-y_{1}$ (decrescente); $y_{2}\mapsto y_{3}=\log y_{2}$ (crescente); $y_{3}\mapsto y_{4}=-\frac{1}{\lambda}y_{3}$ (decrescente, $\lambda>0$). Ci sono **due inversioni** (due funzioni decrescenti), quindi $f$ è crescente e $Y$ assume valori in $$(f(0),f(1))=\left( -\tfrac{1}{\lambda}\log(1-0),\ -\tfrac{1}{\lambda}\log(1-1) \right)=(0,+\infty)$$Allora $F_{Y}(y)=0$ per $y\leq 0$, e per $y>0$ $$F_{Y}(y)=P\left( -\tfrac{1}{\lambda}\log(1-X^{\alpha})\leq y \right)=P\left( \log(1-X^{\alpha})\geq -\lambda y \right)=P\left( 1-X^{\alpha}\geq e^{-\lambda y} \right)=P\left( X\leq(1-e^{-\lambda y})^{1/\alpha} \right)=\int_{0}^{(1-e^{-\lambda y})^{1/\alpha}}1\,dx=(1-e^{-\lambda y})^{1/\alpha}$$(l'argomento $(1-e^{-\lambda y})^{1/\alpha}\in(0,1)$). Derivando ($F_{Y}$ non derivabile in $y=0$): $$f_{Y}(y)=\frac{1}{\alpha}(1-e^{-\lambda y})^{\frac{1}{\alpha}-1}(-e^{-\lambda y})(-\lambda)1_{(0,\infty)}(y)=\begin{bmatrix}\frac{\lambda}{\alpha}e^{-\lambda y}(1-e^{-\lambda y})^{\frac{1}{\alpha}-1}1_{(0,\infty)}(y)\end{bmatrix}$$
+Vediamo $f$ come [composizione](#Il%20procedimento): $x\mapsto y_{1}=x^{\alpha}$ (crescente, $\alpha>0$); $y_{1}\mapsto y_{2}=1-y_{1}$ (decrescente); $y_{2}\mapsto y_{3}=\log y_{2}$ (crescente); $y_{3}\mapsto y_{4}=-\frac{1}{\lambda}y_{3}$ (decrescente, $\lambda>0$). Ci sono **due inversioni** (due funzioni decrescenti), quindi $f$ è crescente e $Y$ assume valori in $$(f(0),f(1))=\left( -\tfrac{1}{\lambda}\log(1-0),\ -\tfrac{1}{\lambda}\log(1-1) \right)=(0,+\infty)$$Allora $F_{Y}(y)=0$ per $y\leq 0$, e per $y>0$ $$F_{Y}(y)=P\left( -\tfrac{1}{\lambda}\log(1-X^{\alpha})\leq y \right)=P\left( \log(1-X^{\alpha})\geq -\lambda y \right)=P\left( 1-X^{\alpha}\geq e^{-\lambda y} \right)=P\left( X\leq(1-e^{-\lambda y})^{1/\alpha} \right)=\int_{0}^{(1-e^{-\lambda y})^{1/\alpha}}1\,dx=(1-e^{-\lambda y})^{1/\alpha}$$(l'argomento $(1-e^{-\lambda y})^{1/\alpha}\in(0,1)$). Derivando ($F_{Y}$ non derivabile in $y=0$): $$f_{Y}(y)=\frac{1}{\alpha}(1-e^{-\lambda y})^{\frac{1}{\alpha}-1}(-e^{-\lambda y})(-\lambda)1_{(0,\infty)}(y)=\begin{bmatrix}\frac{\lambda}{\alpha}e^{-\lambda y}(1-e^{-\lambda y})^{\frac{1}{\alpha}-1}1_{(0,\infty)}(y)\end{bmatrix}$$
 
 > [!info] Caso particolare
 > Per $\alpha=1$ si ha $f_{Y}(y)=\lambda e^{-\lambda y}1_{(0,\infty)}(y)$, cioè $Y\sim Exp(\lambda)$.
@@ -283,7 +285,7 @@ $g(x)=x^{-\beta}$ è decrescente su $(0,1)$, quindi $Z$ assume valori in $(g(1),
 
 --- Fine lezione 16 ---
 ## Altri esercizi sulle trasformazioni monotone
-Quattro esercizi che consolidano il [[04 - Modelli continui#Trasformazioni monotone di variabili aleatorie continue|procedimento caso per caso]] per $f$ monotona (o monotona su un sottoinsieme $S$ con $P(X\in S)=1$), inclusi due casi che portano a distribuzioni notevoli.
+Quattro esercizi che consolidano il [procedimento caso per caso](#Trasformazioni%20monotone%20di%20variabili%20aleatorie%20continue) per $f$ monotona (o monotona su un sottoinsieme $S$ con $P(X\in S)=1$), inclusi due casi che portano a distribuzioni notevoli.
 ### Esercizio ($Y=\log X$, con una probabilità in quattro modi)
 Sia $X$ con densità continua $f_{X}(x)=c\,x^{-2}1_{(1,e^{2})}(x)$, $c>0$. Trovare $c$, la densità di $Y=\log X$ e $P(1\leq Y\leq 3)$.
 **Costante.** Da $\int f_{X}=1$: $$1=c\int_{1}^{e^{2}}x^{-2}\,dx=c\left[ -\frac{1}{x} \right]_{1}^{e^{2}}=c\left( -\frac{1}{e^{2}}+1 \right)=c\frac{e^{2}-1}{e^{2}}\implies c=\frac{e^{2}}{e^{2}-1}$$
@@ -324,11 +326,13 @@ Sia $X\sim U\left( -\frac{\pi}{2},\frac{\pi}{2} \right)$. Trovare la densità di
 $f(x)=\tan x$ **non** è monotona globalmente, ma è crescente su $S=\left( -\frac{\pi}{2},\frac{\pi}{2} \right)$, con $P(X\in S)=1$; la sua funzione inversa su tale intervallo è $g(x)=\arctan x$ (il professore scrive $\mathrm{tg}$ e $\mathrm{arctg}$). Allora $Y$ assume valori in $\left( f\left( -\frac{\pi}{2} \right),f\left( \frac{\pi}{2} \right) \right)=(-\infty,\infty)$: in questo caso **non** c'è un sottointervallo fuori dal quale $F_{Y}=0$ oppure $F_{Y}=1$. Per ogni $y\in \mathbb{R}$ (quindi $\arctan y\in\left( -\frac{\pi}{2},\frac{\pi}{2} \right)$) $$F_{Y}(y)=P(\tan X\leq y)=P(X\leq \arctan y)=\int_{-\pi/2}^{\arctan y}\frac{1}{\frac{\pi}{2}-\left( -\frac{\pi}{2} \right)}\,dx=\frac{1}{\pi}\left( \arctan y+\frac{\pi}{2} \right)$$($F_{Y}$ è continua, $F_{Y}(y)\to 0$ per $y\to-\infty$ e $\to 1$ per $y\to+\infty$, ok). Derivando: $$\begin{bmatrix}f_{Y}(y)=\frac{1}{\pi}\cdot\frac{1}{1+y^{2}}\end{bmatrix}$$
 
 > [!quote] Distribuzione di Cauchy
-> La distribuzione di $Y$ è detta **distribuzione di Cauchy**: è un esempio di v.a. continua che **non ha media finita** (cosa significhi nel continuo si vedrà nella sezione [[04 - Modelli continui#Speranza matematica per variabili aleatorie continue|speranza matematica continua]]). Dall'espressione analitica si vede che $f_{Y}$ è una funzione **pari** ($f_{Y}(y)=f_{Y}(-y)$).
+> La distribuzione di $Y$ è detta **distribuzione di Cauchy**: è un esempio di v.a. continua che **non ha media finita** (cosa significhi nel continuo si vedrà nella sezione [speranza matematica continua](#Speranza%20matematica%20per%20variabili%20aleatorie%20continue)). Dall'espressione analitica si vede che $f_{Y}$ è una funzione **pari** ($f_{Y}(y)=f_{Y}(-y)$).
 > $F_{Y}$ è il grafico dell'arcotangente "schiacciato" in modo che gli asintoti siano $0$ e $1$ (come deve essere per una funzione di distribuzione); $F_{Y}(0)=\frac{1}{2}$ e $\max f_{Y}=f_{Y}(0)=\frac{1}{\pi}$. *(lezione 17, pp. 13-14)*
 ### Esercizio ($Y=e^{-X}$ con $f_{X}(x)=6x(1-x)1_{(0,1)}(x)$, lezione 18, pp. 20-22)
 $g(x)=e^{-x}$ è decrescente, quindi $Y$ assume valori in $(g(1),g(0))=(e^{-1},1)$ e $$F_{Y}(y)=\begin{cases}0&y\leq e^{-1}\\(\ast)&y\in(e^{-1},1)\\1&y\geq1\end{cases}$$
+
 $$(\ast)=P(e^{-X}\leq y)=P(-X\leq\log y)=P(X\geq-\log y)=\int_{-\log y}^{1}6x(1-x)\,dx=6\left[\frac{x^{2}}{2}-\frac{x^{3}}{3}\right]_{x=-\log y}^{x=1}=6\left[\frac16-\frac{(-\log y)^{2}}{2}+\frac{(-\log y)^{3}}{3}\right]=1-3(\log y)^{2}-2(\log y)^{3}$$
+
 (controllo: per $y=1$ vale $1$; per $y=e^{-1}$ vale $1-3+2=0$). Derivando, per $y\in(e^{-1},1)$: $$f_{Y}(y)=-\frac{6\log y}{y}-\frac{6(\log y)^{2}}{y}=\frac{6\log y}{y}(-1-\log y)\,1_{(e^{-1},1)}(y)$$
 *Verifica (non necessaria):* $\frac{6}{y}\log y(-1-\log y)\geq0\iff\log y(\log y+1)\leq0\iff-1\leq\log y\leq0\iff e^{-1}\leq y\leq1$ (parabola verso l'alto in $\log y$). Con $y=e^{r}$: $\int_{e^{-1}}^{1}f_{Y}=\int_{-1}^{0}6r(-1-r)\,dr=-6\left[\frac{r^{3}}{3}+\frac{r^{2}}{2}\right]_{-1}^{0}=-6\cdot\left(-\frac16\right)=1$ (area sotto un arco di parabola verso il basso).
 
@@ -338,7 +342,7 @@ $$(\ast)=P(e^{-X}\leq y)=P(-X\leq\log y)=P(X\geq-\log y)=\int_{-\log y}^{1}6x(1-
 
 --- Fine parte sulle trasformazioni monotone (lezione 17) ---
 ## Trasformazioni non monotone di variabili aleatorie continue
-Quando $f$ **non** è monotona nemmeno su un sottoinsieme $S$ con $P(X\in S)=1$ (ad esempio $f(x)=x^{2}$, $|x|$), non ci si può ricondurre all'inversa come nel [[04 - Modelli continui#Trasformazioni monotone di variabili aleatorie continue|caso monotono]]. Si procede così:
+Quando $f$ **non** è monotona nemmeno su un sottoinsieme $S$ con $P(X\in S)=1$ (ad esempio $f(x)=x^{2}$, $|x|$), non ci si può ricondurre all'inversa come nel [caso monotono](#Trasformazioni%20monotone%20di%20variabili%20aleatorie%20continue). Si procede così:
 1. si individua un insieme $U$ con $P(Y\in U)=1$ (usando come cambia il codominio, tipicamente una "proiezione");
 2. per $y\in U$ si calcola direttamente $F_{Y}(y)=P(f(X)\leq y)$ riscrivendo l'evento $\{f(X)\leq y\}$ come un evento su $X$ (spesso un intervallo o un'unione **simmetrica**) e integrando $f_{X}$ su di esso *(extra, non da slide)*;
 3. si deriva per ottenere $f_{Y}$ *(extra, non da slide)*.
@@ -371,7 +375,9 @@ $f(x)=|x|$ non è monotona su $S=\mathbb{R}$ (qui $P(X\in S)=1$ con $S=\mathbb{R
 Sia $X\sim U(-1,2)$, quindi $f_{X}(x)=\frac{1}{2-(-1)}1_{(-1,2)}(x)=\frac{1}{3}1_{(-1,2)}(x)$. Trovare la densità continua di $Y=|X|$.
 
 $Y=f(X)$ con $f(x)=|x|$ **non** è monotona, nemmeno su un insieme $S$ con $P(X\in S)=1$. Dal grafico si vede che $P(Y\in U)=1$ con $U=(0,2)$. Quindi
+
 $$F_{Y}(y)=\begin{cases}0 & y\leq 0\\ (\ast) & y\in(0,2)\\ 1 & y\geq 2\end{cases}$$
+
 Per $y\geq 0$ si ha $\{|X|\leq y\}=\{-y\leq X\leq y\}$, quindi $$(\ast)=P(Y\leq y)=P(|X|\leq y)=P(-y\leq X\leq y)=\int_{-y}^{y}\frac{1}{3}1_{(-1,2)}(x)\,dx$$
 Ci sono **due sotto-casi**:
 1. $y\in(0,1]$: $(-y,y)\subseteq(-1,2)$, quindi $(\ast)=\int_{-y}^{y}\frac{1}{3}dx=\left[\frac{x}{3}\right]_{x=-y}^{x=y}=\frac{y-(-y)}{3}=\frac{2y}{3}$.
@@ -396,7 +402,7 @@ $X_{1},\dots,X_{m}$ si dicono **indipendenti** se $$\forall A_{1},\dots,A_{m}\su
 > [!warning] Differenza con il caso discreto
 > Se $X_{1},\dots,X_{m}$ sono **discrete**, allora $\underline{X}=(X_{1},\dots,X_{m})$ è discreta $m$-dimensionale. Se invece sono **continue**, in generale ciò **non** implica che $\underline{X}$ sia continua $m$-dimensionale.
 ### Distribuzione di $\max$ e $\min$
-Siano $X_{1},X_{2}$ **indipendenti**, $Z=\max\{X_{1},X_{2}\}$, $W=\min\{X_{1},X_{2}\}$. Adattando il [[02 - Modelli discreti|caso discreto]]: $$\{Z\leq z\}=\{X_{1}\leq z\}\cap\{X_{2}\leq z\}\ \overset{\text{indip.}}{\implies}\ \begin{bmatrix}F_{Z}(z)=F_{X_{1}}(z)\,F_{X_{2}}(z)\end{bmatrix}$$ $$\{W>w\}=\{X_{1}>w\}\cap\{X_{2}>w\}\ \overset{\text{indip.}}{\implies}\ \begin{bmatrix}F_{W}(w)=F_{X_{1}}(w)+F_{X_{2}}(w)-F_{X_{1}}(w)F_{X_{2}}(w)\end{bmatrix}$$(la formula per $W$ segue da $1-F_{W}=(1-F_{X_{1}})(1-F_{X_{2}})$). Derivando: $$f_{Z}(z)=F_{X_{2}}(z)f_{X_{1}}(z)+F_{X_{1}}(z)f_{X_{2}}(z)\qquad f_{W}(w)=(1-F_{X_{2}}(w))f_{X_{1}}(w)+(1-F_{X_{1}}(w))f_{X_{2}}(w)$$
+Siano $X_{1},X_{2}$ **indipendenti**, $Z=\max\{X_{1},X_{2}\}$, $W=\min\{X_{1},X_{2}\}$. Adattando il [caso discreto](02%20-%20Modelli%20discreti.md): $$\{Z\leq z\}=\{X_{1}\leq z\}\cap\{X_{2}\leq z\}\ \overset{\text{indip.}}{\implies}\ \begin{bmatrix}F_{Z}(z)=F_{X_{1}}(z)\,F_{X_{2}}(z)\end{bmatrix}$$ $$\{W>w\}=\{X_{1}>w\}\cap\{X_{2}>w\}\ \overset{\text{indip.}}{\implies}\ \begin{bmatrix}F_{W}(w)=F_{X_{1}}(w)+F_{X_{2}}(w)-F_{X_{1}}(w)F_{X_{2}}(w)\end{bmatrix}$$(la formula per $W$ segue da $1-F_{W}=(1-F_{X_{1}})(1-F_{X_{2}})$). Derivando: $$f_{Z}(z)=F_{X_{2}}(z)f_{X_{1}}(z)+F_{X_{1}}(z)f_{X_{2}}(z)\qquad f_{W}(w)=(1-F_{X_{2}}(w))f_{X_{1}}(w)+(1-F_{X_{1}}(w))f_{X_{2}}(w)$$
 
 > [!info] Sistemi in serie e in parallelo
 > Se $X_{1},X_{2}$ sono i **tempi di funzionamento** di due dispositivi indipendenti: $Z=\max$ è il tempo del sistema in **parallelo** (funziona finché almeno uno funziona); $W=\min$ è il tempo del sistema in **serie** (funziona finché entrambi funzionano).
@@ -411,12 +417,12 @@ Esplicitamente, per $z>0$: $f_{Z}(z)=(1-e^{-\lambda_{2}z})\lambda_{1}e^{-\lambda
 
 --- Fine lezione 18 (indipendenza, massimi e minimi continui) ---
 ## Distribuzione normale
-Distribuzione Normale (o Gaussiana): caso standard $N(0,1)$ e caso generale $N(\mu,\sigma^{2})$, standardizzazione e la funzione $\Phi$ (materia degli esercizi: [[06 - Normale e teorema del limite centrale]]).
+Distribuzione Normale (o Gaussiana): caso standard $N(0,1)$ e caso generale $N(\mu,\sigma^{2})$, standardizzazione e la funzione $\Phi$ (materia degli esercizi: [06 - Normale e teorema del limite centrale](../Esercizi/06%20-%20Normale%20e%20teorema%20del%20limite%20centrale.md)).
 ### Normale standard e Normale generale
-Una v.a. $X$ ha **distribuzione Normale standard** ($X\sim N(0,1)$) se ha densità $$f_{X}(x)=\frac{1}{\sqrt{2\pi}}e^{-\frac{x^{2}}{2}}$$Data $X\sim N(0,1)$, con $\sigma>0$ e $\mu\in \mathbb{R}$, la v.a. $Y=\sigma X+\mu$ ha **distribuzione Normale di parametri $\mu,\sigma^{2}$** ($Y\sim N(\mu,\sigma^{2})$). Per la [[04 - Modelli continui#Il caso di funzione affine non costante|formula affine]] (con $a=\sigma$, $b=\mu$): $$f_{Y}(y)=\frac{1}{\sigma}f_{X}\left( \frac{y-\mu}{\sigma} \right)=\begin{bmatrix}\frac{1}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{(y-\mu)^{2}}{2\sigma^{2}}}\end{bmatrix}$$($\frac{1}{\sqrt{2\pi\sigma^{2}}}$ è la costante di normalizzazione; per $\mu=0,\sigma=1$ si ritrova il caso standard).
+Una v.a. $X$ ha **distribuzione Normale standard** ($X\sim N(0,1)$) se ha densità $$f_{X}(x)=\frac{1}{\sqrt{2\pi}}e^{-\frac{x^{2}}{2}}$$Data $X\sim N(0,1)$, con $\sigma>0$ e $\mu\in \mathbb{R}$, la v.a. $Y=\sigma X+\mu$ ha **distribuzione Normale di parametri $\mu,\sigma^{2}$** ($Y\sim N(\mu,\sigma^{2})$). Per la [formula affine](#Il%20caso%20di%20funzione%20affine%20non%20costante) (con $a=\sigma$, $b=\mu$): $$f_{Y}(y)=\frac{1}{\sigma}f_{X}\left( \frac{y-\mu}{\sigma} \right)=\begin{bmatrix}\frac{1}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{(y-\mu)^{2}}{2\sigma^{2}}}\end{bmatrix}$$($\frac{1}{\sqrt{2\pi\sigma^{2}}}$ è la costante di normalizzazione; per $\mu=0,\sigma=1$ si ritrova il caso standard).
 
 > [!info] Grafico "a campana"
-> $f_{Y}$ è **simmetrica rispetto a $y=\mu$**, con area totale 1; al diminuire di $\sigma$ la curva si concentra attorno a $\mu$. Si vedrà che $\mu$ e $\sigma^{2}$ sono **media e varianza** di $Y$ (vedi [[04 - Modelli continui#Media e varianza delle distribuzioni notevoli continue|media e varianza delle notevoli]]).
+> $f_{Y}$ è **simmetrica rispetto a $y=\mu$**, con area totale 1; al diminuire di $\sigma$ la curva si concentra attorno a $\mu$. Si vedrà che $\mu$ e $\sigma^{2}$ sono **media e varianza** di $Y$ (vedi [media e varianza delle notevoli](#Media%20e%20varianza%20delle%20distribuzioni%20notevoli%20continue)).
 > Confrontando due densità con lo stesso $\mu$ e $\sigma_{1}<\sigma_{2}$ (entrambe con area $1$), quella con $\sigma_{1}$ è più stretta e più alta. *(lezione 18, pp. 11-12)*
 ### Standardizzazione
 
@@ -441,14 +447,16 @@ Si indica con $\Phi$ la funzione di distribuzione di $X\sim N(0,1)$: $$\Phi(t)=P
 ### Calcolo di probabilità con $\Phi$
 
 > [!example] $X\sim N(0,1)$: $P(|X|>2)$
+>
 > $$P(|X|>2)=(1-\Phi(2))+\underset{=1-\Phi(2)}{\underbrace{\Phi(-2)}}=2(1-\Phi(2))$$
+>
 > Oppure: $P(|X|>2)=1-P(-2\leq X\leq 2)=1-(\Phi(2)-\Phi(-2))=2(1-\Phi(2))$. *(lezione 18, p. 19)*
 
 > [!example] $Y\sim N(\mu=3,\sigma^{2}=25)$: $P(1\leq Y\leq 4)$
 > Standardizzando ($\sigma=5$): $$P(1\leq Y\leq 4)=\Phi\left( \tfrac{1}{5} \right)-\Phi\left( -\tfrac{2}{5} \right)=\Phi\left( \tfrac{1}{5} \right)+\Phi\left( \tfrac{2}{5} \right)-1$$
 
 > [!example] $X\sim N(\mu=2,\sigma^{2}=4)$: $P(X\geq 3)$ e ricerca di $z$ con $P(X\leq z)=P(X\geq 3)$
-> $P(X\geq 3)=P\left( X^{*}\geq \tfrac{3-2}{2} \right)=1-\Phi\left( \tfrac{1}{2} \right)$. Cercando $z$: $P(X\leq z)=\Phi\left( \tfrac{z-2}{2} \right)$; imponendo $\Phi\left( \tfrac{z-2}{2} \right)=1-\Phi\left( \tfrac{1}{2} \right)=\Phi\left( -\tfrac{1}{2} \right)$ e usando l'iniettività di $\Phi$: $\frac{z-2}{2}=-\frac{1}{2}$, cioè $\begin{bmatrix}z=1\end{bmatrix}$ (stesso esercizio della lezione 24, p. 17: vedi gli [[04 - Modelli continui#Esercizi di riepilogo (lezione 24)|esercizi di riepilogo]]).
+> $P(X\geq 3)=P\left( X^{*}\geq \tfrac{3-2}{2} \right)=1-\Phi\left( \tfrac{1}{2} \right)$. Cercando $z$: $P(X\leq z)=\Phi\left( \tfrac{z-2}{2} \right)$; imponendo $\Phi\left( \tfrac{z-2}{2} \right)=1-\Phi\left( \tfrac{1}{2} \right)=\Phi\left( -\tfrac{1}{2} \right)$ e usando l'iniettività di $\Phi$: $\frac{z-2}{2}=-\frac{1}{2}$, cioè $\begin{bmatrix}z=1\end{bmatrix}$ (stesso esercizio della lezione 24, p. 17: vedi gli [esercizi di riepilogo](#Esercizi%20di%20riepilogo%20%28lezione%2024%29)).
 
 > [!example] $X\sim N(\mu=2,\sigma^{2}=9)$: quattro domande
 > 1. $P(X\leq1)$ con $\Phi$ ad argomento positivo: $P(X\leq1)=\Phi\!\left(\frac{1-2}{\sqrt9}\right)=\Phi\!\left(-\tfrac13\right)=1-\Phi\!\left(\tfrac13\right)$.
@@ -470,7 +478,7 @@ Si indica con $\Phi$ la funzione di distribuzione di $X\sim N(0,1)$: $$\Phi(t)=P
 > [!example] Ricerca di $z$ con $X\sim N(0,1)$
 > Trovare $z\in(-1,1)$ tale che $P(X>z\mid-1<X<1)=\frac12$. $\frac12=\dfrac{P(z<X<1)}{P(-1<X<1)}=\dfrac{\Phi(1)-\Phi(z)}{\Phi(1)-\Phi(-1)}=\dfrac{\Phi(1)-\Phi(z)}{2(\Phi(1)-0{,}5)}\Rightarrow\Phi(z)=0{,}5\Rightarrow z=0$ (interpretazione grafica analoga ai precedenti: $z$ divide a metà l'area tra $-1$ e $1$). *(lezione 19, p. 9)*
 ### Esercizio ($Y=|X|$ con $X\sim N(0,\sigma^{2})$: la "half-normal")
-$\{|X|\leq y\}=\{-y\leq X\leq y\}$; $Y$ assume valori in $(0,\infty)$. Per $y>0$, standardizzando: $$F_{Y}(y)=\Phi\left( \tfrac{y}{\sigma} \right)-\Phi\left( -\tfrac{y}{\sigma} \right)=2\Phi\left( \tfrac{y}{\sigma} \right)-1$$Derivando: $$f_{Y}(y)=\begin{bmatrix}\frac{2}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{y^{2}}{2\sigma^{2}}}1_{(0,\infty)}(y)\end{bmatrix}$$cioè la densità di $N(0,\sigma^{2})$ **raddoppiata e troncata su $(0,\infty)$** (il nome *half-normal* è extra, non da slide); la sua media è $\mathbb{E}[|X|]=\sigma\sqrt{\frac{2}{\pi}}$ (vedi [[04 - Modelli continui#Speranza matematica per variabili aleatorie continue|speranza continua]]). L'esercizio è svolto per intero nella lezione 24, pp. 13-16: vedi gli [[04 - Modelli continui#Esercizi di riepilogo (lezione 24)|esercizi di riepilogo]].
+$\{|X|\leq y\}=\{-y\leq X\leq y\}$; $Y$ assume valori in $(0,\infty)$. Per $y>0$, standardizzando: $$F_{Y}(y)=\Phi\left( \tfrac{y}{\sigma} \right)-\Phi\left( -\tfrac{y}{\sigma} \right)=2\Phi\left( \tfrac{y}{\sigma} \right)-1$$Derivando: $$f_{Y}(y)=\begin{bmatrix}\frac{2}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{y^{2}}{2\sigma^{2}}}1_{(0,\infty)}(y)\end{bmatrix}$$cioè la densità di $N(0,\sigma^{2})$ **raddoppiata e troncata su $(0,\infty)$** (il nome *half-normal* è extra, non da slide); la sua media è $\mathbb{E}[|X|]=\sigma\sqrt{\frac{2}{\pi}}$ (vedi [speranza continua](#Speranza%20matematica%20per%20variabili%20aleatorie%20continue)). L'esercizio è svolto per intero nella lezione 24, pp. 13-16: vedi gli [esercizi di riepilogo](#Esercizi%20di%20riepilogo%20%28lezione%2024%29).
 
 > [!question] Domanda tipica d'esame
 > $X\sim N(\mu,\sigma^{2})$: esprimere $P(a\leq X\leq b)$ con $\Phi$ ad argomento positivo.
@@ -534,7 +542,7 @@ Sia $\{S_{m}:m\geq 1\}$ una successione di v.a. indipendenti tutte $\sim Exp(\la
 
 --- Fine lezione 19 (Gamma e processo di Poisson) ---
 ## Speranza matematica per variabili aleatorie continue
-Speranza, momenti e varianza nel continuo, media e varianza delle distribuzioni notevoli e la formula per $\mathbb{E}[g(X)]$ (materia degli esercizi: [[05 - Speranza di variabile continua]]).
+Speranza, momenti e varianza nel continuo, media e varianza delle distribuzioni notevoli e la formula per $\mathbb{E}[g(X)]$ (materia degli esercizi: [05 - Speranza di variabile continua](../Esercizi/05%20-%20Speranza%20di%20variabile%20continua.md)).
 ### Definizione
 Una v.a. $X$ con densità continua $f_{X}$ ha **speranza matematica finita** se $\int_{-\infty}^{+\infty}|x|f_{X}(x)\,dx<\infty\ (*)$. In tal caso $$\begin{bmatrix}\mathbb{E}[X]=\int_{-\infty}^{+\infty}x\,f_{X}(x)\,dx\end{bmatrix}$$(sinonimi: media, valore atteso). Analogia col discreto: integrali al posto delle somme, $x\,f_{X}(x)$ al posto di $x_{k}p_{X}(x_{k})$. La $(*)$ è verificata se $f_{X}$ è positiva solo su un insieme **limitato**.
 
@@ -574,7 +582,7 @@ Come nel discreto, quando le grandezze esistono finite: **momento $k$-simo** $\m
 > - $Y=X^{\beta}$ con $f_{X}=\alpha x^{\alpha-1}1_{(0,1)}$: $\mathbb{E}[Y]=\frac{\alpha}{\alpha+\beta}$.
 > - $Y=e^{X}$ con $X\sim Exp(1)$: $\mathbb{E}[Y]=\int_{0}^{\infty}1\,dx=+\infty$ (caso con media infinita). Controllo senza la formula: $F_{Y}(y)=1-\frac{1}{y}$ per $y>1$, $f_{Y}(y)=\frac{1}{y^{2}}1_{(1,\infty)}(y)$, $\mathbb{E}[Y]=\int_{1}^{\infty}\frac{1}{y}\,dy=+\infty$ *(lezione 20, p. 22)*.
 > - $X\sim U(a,b)$ con $0<a<b$ e $Y=X^{r}$ ($r>0$): $\mathbb{E}[Y]=\frac{1}{b-a}\int_{a}^{b}x^{r}dx=\frac{b^{r+1}-a^{r+1}}{(b-a)(r+1)}$. (Senza la formula: $P(a^{r}\le Y\le b^{r})=1$, $F_{Y}(y)=P(X\leq y^{1/r})=\frac{y^{1/r}-a}{b-a}$ per $a^{r}<y<b^{r}$, $f_{Y}(y)=\frac{1}{r}\frac{y^{\frac1r-1}}{b-a}1_{(a^{r},b^{r})}(y)$ e $\mathbb{E}[Y]=\int_{a^{r}}^{b^{r}}y\,f_{Y}(y)dy$ dà lo stesso risultato.) *(lezione 20, p. 21)*
-> - $\mathbb{E}[|X|]$ con $X\sim N(0,\sigma^{2})$: $\frac{2}{\sqrt{2\pi\sigma^{2}}}\int_{0}^{\infty}x\,e^{-x^{2}/2\sigma^{2}}dx=\sigma\sqrt{\frac{2}{\pi}}$ (lezione 24, p. 16: media della *half-normal*, vedi [[04 - Modelli continui#Distribuzione normale|Normale]] e gli [[04 - Modelli continui#Esercizi di riepilogo (lezione 24)|esercizi di riepilogo]]). Analogamente, se $Z=\sqrt{X}$ allora $Z^{2}=X$ e $\mathbb{E}[e^{-Z^{2}}]=\mathbb{E}[e^{-X}]$, che si calcola senza conoscere $f_{Z}$ (lezione 24, p. 12).
+> - $\mathbb{E}[|X|]$ con $X\sim N(0,\sigma^{2})$: $\frac{2}{\sqrt{2\pi\sigma^{2}}}\int_{0}^{\infty}x\,e^{-x^{2}/2\sigma^{2}}dx=\sigma\sqrt{\frac{2}{\pi}}$ (lezione 24, p. 16: media della *half-normal*, vedi [Normale](#Distribuzione%20normale) e gli [esercizi di riepilogo](#Esercizi%20di%20riepilogo%20%28lezione%2024%29)). Analogamente, se $Z=\sqrt{X}$ allora $Z^{2}=X$ e $\mathbb{E}[e^{-Z^{2}}]=\mathbb{E}[e^{-X}]$, che si calcola senza conoscere $f_{Z}$ (lezione 24, p. 12).
 
 > [!question] Domanda tipica d'esame
 > Quando una v.a. continua $X$ ha speranza finita e come si calcola $\mathbb{E}[g(X)]$?
@@ -582,7 +590,7 @@ Come nel discreto, quando le grandezze esistono finite: **momento $k$-simo** $\m
 
 --- Fine lezione 20 (speranza e momenti nel continuo) ---
 ## Combinazioni lineari di normali indipendenti
-Ogni combinazione lineare di v.a. Normali **indipendenti** è ancora Normale (ricorrente negli esercizi: [[06 - Normale e teorema del limite centrale]]).
+Ogni combinazione lineare di v.a. Normali **indipendenti** è ancora Normale (ricorrente negli esercizi: [06 - Normale e teorema del limite centrale](../Esercizi/06%20-%20Normale%20e%20teorema%20del%20limite%20centrale.md)).
 ### Premessa
 In generale la somma di due Normali **non** è Normale; se però sono **indipendenti**, ogni combinazione lineare è Normale. Per contemplare coefficienti nulli si vede una costante come Normale degenere: $P(X=c)=1\Rightarrow X\sim N(c,0)$.
 ### La proposizione
@@ -706,7 +714,7 @@ Si considera la standardizzata $X^{*}=\frac{X-\mu}{\sigma}=\frac{X-2}{\sqrt4}=\f
 ### Esercizio (combinazioni lineari di Normali indipendenti)
 Siano $X_{1}\sim N(\mu_{1}=1,\sigma_{1}^{2}=4)$ e $X_{2}\sim N(\mu_{2}=3,\sigma_{2}^{2}=12)$ indipendenti. 1) Trovare la distribuzione di $3X_{1}-X_{2}$. 2) Calcolare $P(X_{1}+X_{2}\leq3)$. *(lezione 24, p. 19)*
 
-**Svolgimento.** In entrambi i casi si hanno [[04 - Modelli continui#Combinazioni lineari di normali indipendenti|combinazioni lineari di v.a. Normali indipendenti]], quindi v.a. Normali con medie e varianze opportune.
+**Svolgimento.** In entrambi i casi si hanno [combinazioni lineari di v.a. Normali indipendenti](#Combinazioni%20lineari%20di%20normali%20indipendenti), quindi v.a. Normali con medie e varianze opportune.
 1) $3X_{1}-X_{2}\sim N(3\mu_{1}-\mu_{2},\,3^{2}\sigma_{1}^{2}+(-1)^{2}\sigma_{2}^{2})=N(3\cdot1-3,\,9\cdot4+12)=N(0,48)$.
 2) $X_{1}+X_{2}\sim N(\mu_{1}+\mu_{2},\,\sigma_{1}^{2}+\sigma_{2}^{2})=N(4,16)$, quindi $$P(X_{1}+X_{2}\leq3)=P\left(\frac{X_{1}+X_{2}-4}{\sqrt{16}}\leq\frac{3-4}{\sqrt{16}}\right)=\Phi\left(-\frac{1}{4}\right)=1-\Phi\left(\frac{1}{4}\right)$$ dove $\frac{X_{1}+X_{2}-4}{\sqrt{16}}\sim N(0,1)$; l'ultima uguaglianza serve ad avere un argomento positivo.
 

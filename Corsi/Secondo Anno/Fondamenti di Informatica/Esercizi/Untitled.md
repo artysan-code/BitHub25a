@@ -1,6 +1,7 @@
 $L=\{x\in\{0,1\}^*:\text{x contiene più 1 che 0}\}$
 
 Questo primo credo sia sbagliato non dovevo scriverlo, il secondo è corretto
+
 $$\begin{array}{l}
 <q_{0},0,0,q_{0},d> \\
 <q_{0},1,1,q_{1},d> \\

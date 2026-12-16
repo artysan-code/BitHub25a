@@ -16,15 +16,15 @@ slide:
 ---
 # Data stream
 ## Il modello stream, pattern matching e campionamento
-Lezione 11 (10/11/2026), slide ch04-streams1_Andy_14-11-23 (adattamento di A. Clementi delle slide di Leskovec, Rajaraman e Ullman, mmds.org), pp. 3-21 e 34-38 (saltate le pp. 22-33 sul campione di proporzione fissa); i numeri di pagina sono quelli del PDF, che dalla p. 6 in poi differiscono di uno o due da quelli stampati in fondo alle slide. Riferimento principale: la **sezione 4 delle note di Prezza** (*Algorithms for Massive Data*), che il docente consiglia di riscaricare ogni tanto da arXiv perché vengono aggiornate. Chiuso il problema degli [[03 - Ricerca di oggetti simili|oggetti simili]], comincia un argomento caratterizzato non da un problema specifico ma dal **modello di input**: i dati non sono fermi in memoria, arrivano di continuo. Si vedono il modello stream e le query tipiche, gli **sketch** dei dati, l'algoritmo di **Karp-Rabin** per il pattern matching (prima statico, poi sullo stream) e l'inizio del **reservoir sampling**.
+Lezione 11 (10/11/2026), slide ch04-streams1_Andy_14-11-23 (adattamento di A. Clementi delle slide di Leskovec, Rajaraman e Ullman, mmds.org), pp. 3-21 e 34-38 (saltate le pp. 22-33 sul campione di proporzione fissa); i numeri di pagina sono quelli del PDF, che dalla p. 6 in poi differiscono di uno o due da quelli stampati in fondo alle slide. Riferimento principale: la **sezione 4 delle note di Prezza** (*Algorithms for Massive Data*), che il docente consiglia di riscaricare ogni tanto da arXiv perché vengono aggiornate. Chiuso il problema degli [oggetti simili](03%20-%20Ricerca%20di%20oggetti%20simili.md), comincia un argomento caratterizzato non da un problema specifico ma dal **modello di input**: i dati non sono fermi in memoria, arrivano di continuo. Si vedono il modello stream e le query tipiche, gli **sketch** dei dati, l'algoritmo di **Karp-Rabin** per il pattern matching (prima statico, poi sullo stream) e l'inizio del **reservoir sampling**.
 ### Il modello stream
-Come detto all'inizio del corso ([[01 - Introduzione al corso e al data mining#Data stream]]), una parte importante del corso è la **modellazione**. In molte applicazioni non è realistico assumere che l'input sia tutto in memoria e resti fermo mentre l'algoritmo lavora (una "foto" al tempo $t$): la borsa e i titoli, le decisioni dentro un dispositivo mobile, un robot o un drone, un server che fa data mining sui pacchetti che arrivano da tutto il mondo. L'input cambia più rapidamente di quanto si possa ricaricarlo e rieseguire l'algoritmo.
+Come detto all'inizio del corso ([01 - Introduzione al corso e al data mining > Data stream](01%20-%20Introduzione%20al%20corso%20e%20al%20data%20mining.md#Data%20stream)), una parte importante del corso è la **modellazione**. In molte applicazioni non è realistico assumere che l'input sia tutto in memoria e resti fermo mentre l'algoritmo lavora (una "foto" al tempo $t$): la borsa e i titoli, le decisioni dentro un dispositivo mobile, un robot o un drone, un server che fa data mining sui pacchetti che arrivano da tutto il mondo. L'input cambia più rapidamente di quanto si possa ricaricarlo e rieseguire l'algoritmo.
 
 Le slide (p. 3) precisano che il flusso è controllato dall'esterno (le interrogazioni a un motore di ricerca, gli aggiornamenti di stato su Twitter o Facebook), che l'intero insieme di dati non è noto in anticipo e che lo stream va pensato come **infinito** e **non stazionario**: la distribuzione dei dati cambia nel tempo.
 
 Il modello **stream** (*data streaming*) descrive queste situazioni:
 - l'input è una sequenza **discreta** di dati $x_1,x_2,\dots$: al tempo $t$ arriva un nuovo dato (un bit, un intero, un simbolo, o un vettore quando il dato è composito);
-- lo stream **non** si può memorizzare per intero: si tiene solo uno **sketch** (una firma, come nel [[03 - Ricerca di oggetti simili#Shingling e min-hashing|min-hashing]]), e su quello si risponde alle query dell'utente;
+- lo stream **non** si può memorizzare per intero: si tiene solo uno **sketch** (una firma, come nel [min-hashing](03%20-%20Ricerca%20di%20oggetti%20simili.md#Shingling%20e%20min-hashing)), e su quello si risponde alle query dell'utente;
 - gli elementi (le **tuple**) entrano a ritmo elevato da una o più **porte d'ingresso**, ciascuna delle quali è uno stream (slide p. 4).
 
 La domanda delle slide (p. 4) è: come si fanno calcoli critici sullo stream con una quantità limitata di memoria (secondaria)?
@@ -43,7 +43,9 @@ La memoria è a due livelli (slide p. 5): una memoria di lavoro **piccola e velo
 > Nella mappa dei temi del corso (p. 2) si passa dai dati ad alta dimensionalità (LSH) ai dati "**infiniti**", e in particolare alle *queries on streams*. Tipi di query: costruire un **campione casuale** dello stream; query su **finestre scorrevoli** (*sliding windows*), come il **pattern matching** o il numero di elementi di tipo $x$ negli ultimi $k$; **filtrare** lo stream (elementi con una proprietà $x$); contare gli elementi **distinti** negli ultimi $k$; stimare i **momenti** (media e deviazione standard degli ultimi $k$); trovare gli elementi **frequenti**. Applicazioni: le query più frequenti oggi rispetto a ieri (Google), le pagine con un numero insolito di visite nell'ultima ora (Yahoo), i *trending topic* sui social, le reti di sensori, i tabulati telefonici, i pacchetti IP monitorati da uno switch.
 ### Data sketch
 Un **data sketch** generalizza la firma del min-hashing. È una funzione, in generale **randomizzata**,
+
 $$f:\Sigma^*\to\{0,1\}^k$$
+
 che a una stringa qualunque su un alfabeto $\Sigma$ associa una parola di codice, con tre proprietà (slide p. 11):
 1. **Dimensione**: $k\ll|x|$, lo sketch deve essere una versione compressa e approssimata del dato (nel min-hashing si passava dalla grande matrice a un indice logaritmico).
 2. **Facile da aggiornare e da combinare**: se a $x$ si toglie il dato più vecchio e si aggiunge il più nuovo, ottenendo $x'$, non si deve ricalcolare tutto da zero, ma ottenere $f(x')$ dal solo sketch vecchio e dal nuovo simbolo: $f(xa)=F\big(f(x),f(a)\big)$. Così non si va nella memoria grande a recuperare lo stream: se $x$ è 50 MB e $f(x)$ 6 MB, basta rileggere i 6 MB.
@@ -56,23 +58,26 @@ che a una stringa qualunque su un alfabeto $\Sigma$ associa una parola di codice
 > Cos'è un data sketch e quali proprietà deve avere? Perché per il pattern matching serve preservare l'identità e non la similarità?
 ### Il pattern matching
 Il **pattern matching** su uno stream: data una stringa fissata (una parola chiave, una proteina, un indirizzo IP), contare quante volte compare nello stream, aggiornando il conteggio man mano che arrivano i caratteri. Si parte dalla versione **statica** del problema: date $x,y\in\Sigma^n$ con
+
 $$\Sigma=[s]=\{0,1,\dots,s-1\}$$
+
 (alfabeto finito e fissato), decidere se $x=y$. Le due stringhe sono vettori di $n$ componenti, ciascuna tra $0$ e $s-1$. L'algoritmo banale confronta carattere per carattere: tempo lineare, ma anche **spazio** lineare, perché servono entrambi i vettori. Si vuole invece uno sketch che, una volta costruito (anche in tempo $n$), occupi molto meno di $n$.
 
 > [!warning] L'idea sbagliata (slide p. 12)
-> Si potrebbe vedere $x$ come un numero di $n$ cifre (con $s=2$, la sua codifica binaria) e usare una [[04 - Funzioni hash universali#Seconda costruzione: una retta casuale|funzione hash universale]] $f(x)=\big((ax+b)\bmod M\big)\bmod d$, con $M$ primo, $a,b$ scelti a caso e $d$ la dimensione della tabella hash. Ma per rilevare l'identità bisogna mandare con alta probabilità numeri distinti in slot distinti, e serve $M>x$ come **valore**, non come lunghezza: l'aritmetica modulare lavora su numeri di $n$ cifre e lo sketch occupa spazio $\Theta(n)$. Non si è compresso nulla.
+> Si potrebbe vedere $x$ come un numero di $n$ cifre (con $s=2$, la sua codifica binaria) e usare una [funzione hash universale](04%20-%20Funzioni%20hash%20universali.md#Seconda%20costruzione%20una%20retta%20casuale) $f(x)=\big((ax+b)\bmod M\big)\bmod d$, con $M$ primo, $a,b$ scelti a caso e $d$ la dimensione della tabella hash. Ma per rilevare l'identità bisogna mandare con alta probabilità numeri distinti in slot distinti, e serve $M>x$ come **valore**, non come lunghezza: l'aritmetica modulare lavora su numeri di $n$ cifre e lo sketch occupa spazio $\Theta(n)$. Non si è compresso nulla.
 ### L'impronta di Karp-Rabin
 L'idea di **Rabin** (con Richard Karp, tra i padri dell'informatica teorica) è usare non le codifiche numeriche ma i **polinomi** su un campo finito.
 
 > [!quote] Definizione (impronta di Rabin, slide p. 13)
 > Si fissa un **primo** $q>s$ (più grande dell'**alfabeto**, non della stringa) e si sceglie $z$ uniformemente a caso in $\mathbb{Z}_q=[q]$. Per $x=\langle x[0],\dots,x[n-1]\rangle\in[s]^n$:
+>
 > $$K_{q,z}(x)=\left(\sum_{i=0}^{n-1}x[n-1-i]\,z^i\right)\bmod q=\big(x[0]\,z^{n-1}+x[1]\,z^{n-2}+\dots+x[n-1]\big)\bmod q$$
 >
 > Nelle slide (pp. 13 e 15) la sommatoria è scritta con $x[n-1]$ al posto di $x[n-1-i]$ e l'ultima componente con indice $s-1$ invece di $n-1$: sono refusi, qui si usa la forma corretta. Le slide la chiamano *Rabin hash function*.
 
 *(extra, non da slide)* Basterebbe anche $q=s$ quando $s$ è primo, perché le differenze tra simboli stanno in $1,\dots,s-1$ e restano non nulle modulo $q$.
 
-Le componenti del vettore sono i **coefficienti** di un polinomio di grado al più $n-1$ in $\mathbb{Z}_q$, leggendo da sinistra a destra: $x[0]$ è il coefficiente più significativo, di $z^{n-1}$, e $x[n-1]$ il termine noto. Fissate le coordinate, il polinomio in forma canonica è unico. Con $q$ primo $\mathbb{Z}_q$ è un **campo** ([[04 - Funzioni hash universali#Rappresentare l'universo]]): somme, differenze e prodotti di polinomi sono polinomi, e un polinomio non nullo di grado $d$ ha al più $d$ **radici** (proprietà dei polinomi su un campo). È lo stesso fatto già usato nel test di [[02 - Algoritmi randomizzati e probabilità#Identity testing tra polinomi|identità tra polinomi]], il primo algoritmo randomizzato del corso.
+Le componenti del vettore sono i **coefficienti** di un polinomio di grado al più $n-1$ in $\mathbb{Z}_q$, leggendo da sinistra a destra: $x[0]$ è il coefficiente più significativo, di $z^{n-1}$, e $x[n-1]$ il termine noto. Fissate le coordinate, il polinomio in forma canonica è unico. Con $q$ primo $\mathbb{Z}_q$ è un **campo** ([04 - Funzioni hash universali > Rappresentare l'universo](04%20-%20Funzioni%20hash%20universali.md#Rappresentare%20l%27universo)): somme, differenze e prodotti di polinomi sono polinomi, e un polinomio non nullo di grado $d$ ha al più $d$ **radici** (proprietà dei polinomi su un campo). È lo stesso fatto già usato nel test di [identità tra polinomi](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Identity%20testing%20tra%20polinomi), il primo algoritmo randomizzato del corso.
 
 > [!example] Un esempio (nostro)
 > Con $q=3$ e $x=\langle1,0,2,2,1\rangle$ ($n=5$) il polinomio è $z^4+2z^2+2z+1$ in $\mathbb{Z}_3$. Con $z=2$: $16+8+4+1=29\equiv2\pmod3$, e lo sketch è il solo numero $2$. A lezione l'esempio alla lavagna conteneva una cifra 3, non ammessa in $\mathbb{Z}_3$ (le cifre vanno da $0$ a $q-1$), come ha fatto notare uno studente.
@@ -87,6 +92,7 @@ Restano da verificare le altre due proprietà: l'aggiornamento facile e la prese
 #### Aggiornamento e concatenazione
 > [!quote] Lemma 3.2 (facile da aggiornare)
 > Per ogni carattere $c\in[s]$:
+>
 > $$K_{q,z}(x\,c)=\big(K_{q,z}(x)\cdot z+c\big)\bmod q$$
 
 **Dimostrazione.** Il polinomio di $x\,c$ è $x[0]z^n+x[1]z^{n-1}+\dots+x[n-1]z+c$: tutti i coefficienti di $x$ salgono di un grado, cioè il polinomio di $x$ è moltiplicato per $z$, e $c$ diventa il nuovo termine noto. $\blacksquare$
@@ -110,19 +116,26 @@ Il docente insiste a leggere gli enunciati "da informatici": cosa serve per calc
 Se arriva un nuovo carattere non si rifà il ciclo: si fa un passo in più.
 
 **Concatenazione di due stringhe** (l'esercizio per casa della slide p. 13, risolto a lezione). Noti $K_{q,z}(x)$ e $K_{q,z}(y)$, con lo **stesso** $z$, nel polinomio di $x\,y$ i coefficienti di $x$ diventano i più significativi, spostati di $|y|$ posizioni, cioè moltiplicati per $z^{|y|}$:
+
 $$K_{q,z}(x\,y)=\big(K_{q,z}(x)\cdot z^{|y|}+K_{q,z}(y)\big)\bmod q$$
+
 L'unica quantità che manca è $z^{|y|}$. Calcolarla con $|y|$ moltiplicazioni costerebbe $O(|y|)$, cioè quanto ricalcolare lo sketch di $y$. Si usa l'**esponenziazione veloce** (vista ad Algoritmi):
+
 $$z^k=\begin{cases}z^{k/2}\cdot z^{k/2}&k\text{ pari}\\ z\cdot z^{\lfloor k/2\rfloor}\cdot z^{\lfloor k/2\rfloor}&k\text{ dispari}\end{cases}$$
+
 con una sola chiamata ricorsiva per livello (il valore di $z^{k/2}$ si calcola una volta e si usa due volte): $O(\log k)$ chiamate con 2 o 3 operazioni ciascuna, quindi $O(\log|y|)$ operazioni in $\mathbb{Z}_q$. Le slide (p. 15) danno lo spazio $O(\log q)$ per lo sketch e $O(\log q+\log|y|\log q)$ per la concatenazione, e osservano che $z^{|y|}$ si può **precalcolare**.
 #### Lo sketch preserva l'identità
 > [!quote] Lemma 3.4 (buono sketch per l'identità, slide p. 16)
 > Per ogni $x\neq y$ in $[s]^n$:
+>
 > $$\Pr_z\big[K_{q,z}(x)\equiv K_{q,z}(y)\pmod q\big]\leq\frac nq$$
 
 Se $x=y$ i polinomi coincidono coefficiente per coefficiente, e comunque si scelga $z$ gli sketch sono uguali: probabilità 1. Non ci sono falsi negativi. Se le lunghezze sono diverse ci si accorge subito che le stringhe sono diverse, quindi si assume $|x|=|y|=n$.
 
 **Dimostrazione.** $K_{q,z}(x)\equiv K_{q,z}(y)$ se e solo se $K_{q,z}(x)-K_{q,z}(y)\equiv0$. Raggruppando i termini dello stesso grado,
+
 $$K_{q,z}(x)-K_{q,z}(y)=\big(x[0]-y[0]\big)z^{n-1}+\dots+\big(x[n-1]-y[n-1]\big)\equiv K_{q,z}(x-y)\pmod q$$
+
 dove $x-y$ è la differenza componente per componente in $\mathbb{Z}_q$: fare la differenza dei polinomi o il polinomio della differenza dà lo stesso risultato. Poiché $x\neq y$, almeno una componente di $x-y$ è non nulla, quindi $K_{q,z}(x-y)$ è un polinomio **non nullo** di grado al più $n-1$. L'evento "sketch uguali" accade solo se il punto casuale $z$ è una sua **radice**, e le radici sono al più $n$ (meglio, $n-1$). Con $z$ uniforme sui $q$ valori di $\mathbb{Z}_q$, casi favorevoli su casi possibili: probabilità al più $\frac nq$. $\blacksquare$
 
 > [!info] Come scegliere $q$
@@ -130,7 +143,9 @@ dove $x-y$ è la differenza componente per componente in $\mathbb{Z}_q$: fare la
 
 > [!quote] Corollario 3.4.1 (slide p. 17)
 > Se $q$ è un primo con $n^{b+1}\leq q\leq2n^{b+1}$ per una costante $b>0$, allora per ogni $x\neq y$
+>
 > $$\Pr\big[K_{q,z}(x)\equiv K_{q,z}(y)\big]\leq\frac1{n^b}$$
+>
 > e lo sketch occupa $O(\log n)$ bit: si comprime da $n$ a $\log n$.
 
 Nella slide il secondo estremo è stampato $n^{b+1}$ e il fattore $2$ è aggiunto a penna dal docente: $n^{b+1}\leq q\leq2n^{b+1}$ (per il postulato di Bertrand tra $N$ e $2N$ esiste sempre un primo). Sempre a penna la slide annota $\log q=\Theta(\log n)$, che giustifica lo spazio $O(\log n)$. Nella versione statica $n$ è noto, e si sceglie $q$ in funzione di $n$.
@@ -146,7 +161,9 @@ Il caso realistico: un **pattern** fissato $y\in[s]^n$ (una proteina, un indiriz
 - **Passo induttivo** (slide p. 19): elaborati $x[1],\dots,x[i]$ con $i\geq n$, si conoscono $K_{q,z}(\langle x[i-n+1],\dots,x[i]\rangle)$, lo sketch della finestra degli ultimi $n$ caratteri, e $K_{q,z}(y)$.
 	1. Si confrontano; se coincidono si incrementa il contatore delle occorrenze.
 	2. Arrivato $x[i+1]$, si fa **scorrere** la finestra: si toglie il carattere più vecchio, che era il coefficiente di grado massimo $z^{n-1}$, e si aggiunge il nuovo come termine noto:
+
 	$$K_{q,z}(\langle x[i-n+2],\dots,x[i+1]\rangle)=\Big(\big(K_{q,z}(\langle x[i-n+1],\dots,x[i]\rangle)-x[i-n+1]\,z^{n-1}\big)\cdot z+x[i+1]\Big)\bmod q$$
+
 	3. Si torna al passo 1.
 
 Se invece si tenesse uno sketch di tutto lo stream senza togliere nulla, il suo valore resterebbe in $\mathbb{Z}_q$, ma non descriverebbe più la finestra da confrontare con il pattern.
@@ -165,7 +182,9 @@ Lo spazio non dipende dalla lunghezza dello stream, ma è lineare nel pattern. N
 > Descrivi l'algoritmo di Karp-Rabin su uno stream e analizzane spazio e tempo: perché servono gli ultimi $n$ caratteri e perché l'aggiornamento costa $O(1)$?
 ### Campionare uno stream
 Il problema centrale del data mining su stream: mantenere un **campione rappresentativo** di tutti i dati visti finora. Se la memoria contiene $s$ elementi (ad esempio 100 numeri), si vuole un campione di dimensione **fissa** $s$ tale che, dopo $n$ elementi, **ogni** elemento visto stia nel campione con la stessa probabilità
+
 $$\Pr[\text{elemento nel campione}]=\frac sn$$
+
 La probabilità cresce con la dimensione del campione e tende a zero al crescere dello stream, ma conta l'**uniformità**: nessun elemento è privilegiato. Quando si passa da $n$ a $n+1$ elementi, la probabilità di ciascuno deve diventare $\frac s{n+1}$. La soluzione banale, tenere tutti gli $n$ elementi e sceglierne $s$ a caso, è impraticabile (slide p. 35).
 
 > [!info] Campione di proporzione fissa (slide pp. 22-33, saltate)
@@ -181,7 +200,9 @@ La probabilità cresce con la dimensione del campione e tende a zero al crescere
 > Per ogni $s\geq1$ e ogni tempo $n\geq s$, il campione $S$ contiene ciascuno degli $n$ elementi visti finora con probabilità esattamente $\frac sn$.
 
 Come sempre l'algoritmo è semplice e l'analisi più impegnativa: la dimostrazione, per **induzione** su $n$, è rimandata alla lezione successiva. Le slide (pp. 37-38) la impostano così: la base è $n=s$ (ogni elemento è nel campione con probabilità $\frac ss=1$); per il passo, l'elemento $n+1$ entra con probabilità $\frac s{n+1}$, e un elemento vecchio già nel campione ci resta se il nuovo viene scartato oppure se viene preso ma sostituisce un altro elemento:
+
 $$\left(1-\frac s{n+1}\right)+\frac s{n+1}\cdot\frac{s-1}s=\frac n{n+1}$$
+
 quindi è nel campione al tempo $n+1$ con probabilità $\frac sn\cdot\frac n{n+1}=\frac s{n+1}$.
 
 > [!question] Domanda tipica d'esame
@@ -192,10 +213,10 @@ Giovedì si fa l'analisi del reservoir sampling. Le slide proseguono (pp. 40-48)
 Lezione 12 (12/11/2026), slide ch04-streams1_Andy_11_26, pp. 36-38, e slides_PER_RND_SAMPLING_11_2026 (*Notes for Distributed Random Sampling*, A. Clementi), pp. 12-21 (numeri di pagina del PDF): la dimostrazione per induzione che il **reservoir sampling** tiene ogni elemento con probabilità $\frac sn$, poi la versione più forte (Vitter, 1985) in cui l'intero campione è un sottoinsieme **uniforme** fra tutti quelli di dimensione $s$.
 
 > [!warning] Ricostruita dalle sole slide
-> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (ch04-streams1_Andy_11_26 pp. 36-38 e slides_PER_RND_SAMPLING_11_2026 pp. 12-21). Manca tutto ciò che il docente ha detto a voce, e l'assegnazione di questi argomenti a questa data è una deduzione: alla fine della lezione 11 il docente dice "l'analisi la facciamo giovedì", e nella lezione 15 ricorda di aver fatto "delle dimostrazioni molto rigorose che questo campione è distribuito uniformemente". Il deck PER_RND_SAMPLING è stato creato il 9/11, e nelle slide sui triangoli (vedi [[05 - Data stream#Conteggio dei triangoli in uno stream di archi (TRIÈST-BASE)]]) la prova dell'uniformità del reservoir è barrata a mano con la nota "vedi lezioni precedenti". Non si sa se siano state fatte entrambe le dimostrazioni né in che ordine.
+> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (ch04-streams1_Andy_11_26 pp. 36-38 e slides_PER_RND_SAMPLING_11_2026 pp. 12-21). Manca tutto ciò che il docente ha detto a voce, e l'assegnazione di questi argomenti a questa data è una deduzione: alla fine della lezione 11 il docente dice "l'analisi la facciamo giovedì", e nella lezione 15 ricorda di aver fatto "delle dimostrazioni molto rigorose che questo campione è distribuito uniformemente". Il deck PER_RND_SAMPLING è stato creato il 9/11, e nelle slide sui triangoli (vedi [05 - Data stream > Conteggio dei triangoli in uno stream di archi (TRIÈST-BASE)](#Conteggio%20dei%20triangoli%20in%20uno%20stream%20di%20archi%20%28TRI%C3%88ST-BASE%29)) la prova dell'uniformità del reservoir è barrata a mano con la nota "vedi lezioni precedenti". Non si sa se siano state fatte entrambe le dimostrazioni né in che ordine.
 
 ### Il problema e l'algoritmo
-Il problema è quello introdotto alla fine della lezione 11 ([[05 - Data stream#Campionare uno stream]]): mantenere un campione $S$ di dimensione **fissa** $s$ di uno stream di lunghezza ignota, tale che dopo $n$ elementi ciascuno stia in $S$ con probabilità $\frac sn$ (slide ch04 p. 35). L'algoritmo $RS(s)$ è quello di [[05 - Data stream#Reservoir sampling]] (slide ch04 p. 36).
+Il problema è quello introdotto alla fine della lezione 11 ([05 - Data stream > Campionare uno stream](#Campionare%20uno%20stream)): mantenere un campione $S$ di dimensione **fissa** $s$ di uno stream di lunghezza ignota, tale che dopo $n$ elementi ciascuno stia in $S$ con probabilità $\frac sn$ (slide ch04 p. 35). L'algoritmo $RS(s)$ è quello di [05 - Data stream > Reservoir sampling](#Reservoir%20sampling) (slide ch04 p. 36).
 
 ### Prima dimostrazione: la probabilità marginale $\frac sn$
 > [!quote] Teorema (slide ch04 p. 36)
@@ -206,8 +227,11 @@ Il problema è quello introdotto alla fine della lezione 11 ([[05 - Data stream#
 2. **Ipotesi induttiva**: dopo $n$ passi ogni elemento visto è in $S$ con probabilità $\frac sn$.
 3. **Il nuovo elemento** $n+1$ entra in $S$ con probabilità $\frac s{n+1}$ per costruzione.
 4. **Un elemento vecchio** $x$ già in $S$ ci resta se il nuovo viene scartato, oppure se viene preso ma il posto da liberare (scelto con probabilità $\frac1s$ fra gli $s$) non è quello di $x$:
+
 $$\underbrace{\left(1-\frac s{n+1}\right)}_{\text{$n+1$ scartato}}+\underbrace{\frac s{n+1}}_{\text{$n+1$ preso}}\cdot\underbrace{\frac{s-1}s}_{\text{$x$ non rimosso}}=\frac{n+1-s+s-1}{n+1}=\frac n{n+1}$$
+
 5. La scelta al passo $n+1$ è indipendente da quanto accaduto prima (nostra aggiunta: è questo che permette di moltiplicare), quindi
+
 $$\Pr[x\in S\text{ al tempo }n+1]=\frac sn\cdot\frac n{n+1}=\frac s{n+1}.\qquad\blacksquare$$
 
 ### Seconda dimostrazione: il campione è un sottoinsieme uniforme
@@ -215,6 +239,7 @@ Il deck PER_RND_SAMPLING formula il problema in modo più forte (slide pp. 12-15
 
 > [!quote] Problema P2 e obiettivo di uniformità (slide pp. 14-15)
 > Mantenere, a ogni round $k\geq s$, un sottoinsieme casuale $\mathcal S(s,k)$ di esattamente $s$ elementi di $\{a_1,\dots,a_k\}$ tale che
+>
 > $$\forall S'\in\binom{\{a_1,\dots,a_k\}}{s}:\qquad\Pr[\mathcal S(s,k)=S']=\frac1{\binom ks}=\frac{s!\,(k-s)!}{k!}$$
 
 L'algoritmo è lo stesso reservoir sampling, scritto con un solo indice casuale (slide p. 16):
@@ -251,13 +276,18 @@ Con un solo lancio si ottengono entrambe le scelte di $RS(s)$ (nostra aggiunta):
 2. **Ipotesi induttiva**: dopo $k$ elementi ogni sottoinsieme di dimensione $s$ di $\{a_1,\dots,a_k\}$ è $\mathcal S(s,k)$ con probabilità $1/\binom ks$.
 3. Arriva $a_{k+1}$, si sceglie $j$ uniforme in $[k+1]$: se $j>s$ l'elemento è scartato, se $j\leq s$ sostituisce l'elemento in posizione $j$. Si fissa un generico $S'\subseteq\{a_1,\dots,a_{k+1}\}$ con $|S'|=s$ e si distinguono due casi.
 4. **Caso (a): $a_{k+1}\notin S'$** (slide p. 18). Serve la congiunzione di due eventi indipendenti: $a_{k+1}$ scartato ($j>s$, probabilità $\frac{k+1-s}{k+1}$) e $S'$ già scelto al round precedente (probabilità $1/\binom ks$ per ipotesi induttiva):
+
 $$\Pr[\mathcal S(s,k+1)=S']=\frac{k+1-s}{k+1}\cdot\frac{s!\,(k-s)!}{k!}=\frac{s!\,(k+1-s)!}{(k+1)!}=\frac1{\binom{k+1}s}$$
+
 5. **Caso (b): $a_{k+1}\in S'$** (slide p. 19). Sia $S_{\text{fixed}}=S'\setminus\{a_{k+1}\}$, di $s-1$ elementi. Il campione precedente doveva essere $S_k=S_{\text{fixed}}\cup\{X\}$ con $X$ un qualunque elemento di $\{a_1,\dots,a_k\}\setminus S_{\text{fixed}}$, e $a_{k+1}$ deve aver sostituito proprio $X$. Le scelte di $X$ sono $k-(s-1)=k-s+1$.
 6. Le configurazioni sono mutuamente esclusive, quindi si sommano (slide p. 20); per ciascuna: probabilità $1/\binom ks$ (ipotesi induttiva), $a_{k+1}$ entra con probabilità $\frac s{k+1}$, sostituisce proprio $X$ con probabilità $\frac1s$:
+
 $$\Pr[\mathcal S(s,k+1)=S']=(k-s+1)\left[\frac1{\binom ks}\cdot\frac s{k+1}\cdot\frac1s\right]=(k-s+1)\cdot\frac{s!\,(k-s)!}{k!}\cdot\frac1{k+1}=\frac{s!\,(k-s+1)!}{(k+1)!}=\frac1{\binom{k+1}s}.\qquad\blacksquare$$
 
 Dal Teorema 1 si ritrova la prima dimostrazione (nostra aggiunta): i sottoinsiemi di dimensione $s$ che contengono un elemento fissato sono $\binom{k-1}{s-1}$, quindi
+
 $$\Pr[a_i\in\mathcal S(s,k)]=\frac{\binom{k-1}{s-1}}{\binom ks}=\frac sk.$$
+
 Il viceversa non vale in generale: probabilità marginali uguali non implicano che tutti i sottoinsiemi siano equiprobabili.
 
 Riferimento principale (slide p. 21): J. S. Vitter, *Random Sampling with a Reservoir* (1985).
@@ -335,8 +365,11 @@ Quando un arco $e=\{u,v\}$ entra o esce da $S$, cambiano solo i triangoli che lo
 ### Le stime restituite
 > [!quote] Definizione (slide p. 9)
 > Per $1\leq a\leq\min\{M,b\}$:
+>
 > $$\xi_{a,b}=\begin{cases}1 & b\leq M\\[2pt] \dfrac{\binom ba}{\binom Ma}=\displaystyle\prod_{i=0}^{a-1}\frac{b-i}{M-i} & b>M\end{cases}$$
+>
 > Per i triangoli si usa $\xi^{(t)}:=\xi_{3,t}$ e si restituisce
+>
 > $$\widehat T^{(t)}=\xi^{(t)}\tau^{(t)},\qquad\widehat T^{(t)}_v=\xi^{(t)}\tau^{(t)}_v.$$
 
 Se $t\leq M$, $\xi^{(t)}=1$ e le risposte sono esatte; se $t>M$, $\xi^{(t)}=\frac{t(t-1)(t-2)}{M(M-1)(M-2)}$.
@@ -351,27 +384,35 @@ Piano delle prove (slide p. 10), con due ingredienti indipendenti: correttezza *
 > [!quote] Lemma A.1 (Vitter 1985, slide p. 11)
 > Per $t>M$ e ogni $A\subseteq E^{(t)}$ con $|A|=M$: $\Pr[S=A]=1/\binom tM$.
 
-È il Teorema 1 della sezione precedente con $M$ al posto di $s$ e $t$ al posto di $k$ ([[05 - Data stream#Seconda dimostrazione: il campione è un sottoinsieme uniforme]]). Nelle slide la prova (pp. 11-13) è barrata a mano con il rimando "vedi lezioni precedenti": per completezza, i due passi di induzione su $t$ (base $t=M$: $S=E^{(M)}$ con probabilità 1).
+È il Teorema 1 della sezione precedente con $M$ al posto di $s$ e $t$ al posto di $k$ ([05 - Data stream > Seconda dimostrazione: il campione è un sottoinsieme uniforme](#Seconda%20dimostrazione%20il%20campione%20%C3%A8%20un%20sottoinsieme%20uniforme)). Nelle slide la prova (pp. 11-13) è barrata a mano con il rimando "vedi lezioni precedenti": per completezza, i due passi di induzione su $t$ (base $t=M$: $S=E^{(M)}$ con probabilità 1).
 - **Caso $e_t\notin A$** (p. 12): il reservoir precedente deve essere $A$ e il nuovo arco non va accettato:
+
 $$\Pr[S_t=A]=\Pr[S_{t-1}=A]\left(1-\frac Mt\right)=\frac1{\binom{t-1}M}\cdot\frac{t-M}t=\frac1{\binom tM},$$
+
 usando $\binom tM=\frac t{t-M}\binom{t-1}M$.
 - **Caso $e_t\in A$** (p. 13): con $B=A\setminus\{e_t\}$ ($M-1$ archi), il campione precedente deve essere $B\cup\{f\}$ per uno dei $t-M$ archi $f\in E^{(t-1)}\setminus B$:
+
 $$\Pr[S_t=A]=\sum_{f\in E^{(t-1)}\setminus B}\Pr[S_{t-1}=B\cup\{f\}]\cdot\frac Mt\cdot\frac1M=(t-M)\frac1{\binom{t-1}M}\frac1t=\frac1{\binom tM}.\qquad\blacksquare$$
 
 ### Lemma 4.1: probabilità di inclusione
 > [!quote] Lemma 4.1 (slide p. 14)
 > Sia $B\subseteq E^{(t)}$ un insieme fissato di $k\leq t$ archi. Allora
+>
 > $$\Pr[B\subseteq S]=\begin{cases}0 & k>M\\ \xi^{-1}_{k,t} & k\leq M\end{cases}$$
 
 **Dimostrazione** (slide pp. 14-16).
 1. Casi immediati: $k>M$ è impossibile perché $|S|\leq M$; se $t\leq M$ tutti gli archi sono presenti e la probabilità è $1=\xi^{-1}_{k,t}$. Resta $t>M$, $k\leq M$.
 2. Sia $\mathcal B=\{C\subseteq E^{(t)}:|C|=M,\ B\subseteq C\}$, i reservoir possibili che contengono $B$. Sono $|\mathcal B|=\binom{t-k}{M-k}$: gli altri $M-k$ archi si scelgono fra i $t-k$ restanti.
 3. Per il Lemma A.1 ciascun $C\in\mathcal B$ ha probabilità $1/\binom tM$, e gli eventi $\{S=C\}$ sono disgiunti:
+
 $$\Pr[B\subseteq S]=\frac{\binom{t-k}{M-k}}{\binom tM}.$$
+
 4. Semplificando:
+
 $$\frac{\binom{t-k}{M-k}}{\binom tM}=\frac{(t-k)!}{(M-k)!\,(t-M)!}\cdot\frac{M!\,(t-M)!}{t!}=\frac{M(M-1)\cdots(M-k+1)}{t(t-1)\cdots(t-k+1)}=\prod_{i=0}^{k-1}\frac{M-i}{t-i}=\frac1{\xi_{k,t}}.\qquad\blacksquare$$
 
 Ecco perché $\xi_{k,t}$ è definito così. Il **caso chiave** è $k=3$, i tre archi di un triangolo fissato:
+
 $$\Pr[\text{un triangolo fissato è tutto in }S]=\frac{M(M-1)(M-2)}{t(t-1)(t-2)}=\frac1{\xi^{(t)}}.$$
 
 ### Lemma 4.3: i contatori sono esatti nel campione
@@ -381,7 +422,9 @@ $$\Pr[\text{un triangolo fissato è tutto in }S]=\frac{M(M-1)(M-2)}{t(t-1)(t-2)}
 **Dimostrazione** (per induzione sul numero di aggiornamenti; un arco inserito o rimosso può modificare solo i triangoli che lo contengono; slide pp. 18-20).
 1. **Base**: all'inizio $S=\emptyset$, $\tau=0$, $\tau_v=0$; dopo il primo arco non ci può essere alcun triangolo.
 2. **Inserzione, contatore globale** (p. 18). Sia $e=\{u,v\}$ inserito e $S^-=S\setminus\{e\}$ il campione prima; $C=N^{S^-}_u\cap N^{S^-}_v$. I triangoli nuovi sono esattamente quelli che contengono $e$:
+
 $$\Delta_S=\Delta_{S^-}\,\dot\cup\,\{\{u,v,w\}:w\in C\},\qquad|\Delta_S|=|\Delta_{S^-}|+|C|.$$
+
 Per ipotesi induttiva $\tau^-=|\Delta_{S^-}|$, e la procedura aggiunge 1 a $\tau$ per ogni $w\in C$: $\tau^+=\tau^-+|C|=|\Delta_S|$.
 3. **Inserzione, contatori locali** (p. 19). Fissato un vertice arbitrario $x$, i triangoli nuovi che contengono $x$ sono $A_x=\{\{u,v,w\}:w\in C,\ x\in\{u,v,w\}\}$, quindi $|\Delta_{S,x}|=|\Delta_{S^-,x}|+|A_x|$. UpdateCounters incrementa $\tau_u,\tau_v,\tau_w$ per ciascun $w\in C$, cioè incrementa $\tau_x$ una volta per ogni triangolo nuovo che contiene $x$: $\tau^+_x=\tau^-_x+|A_x|=|\Delta_{S,x}|$. Vale anche se $|A_x|=0$ e per contatori creati al momento.
 4. **Rimozione** (p. 20). Sia $e=\{u,v\}$ rimosso e $S^-=S\cup\{e\}$ il campione prima. I triangoli distrutti sono $D_e=\{\{u,v,w\}:w\in N^S_u\cap N^S_v\}$, quindi $\Delta_{S^-}=\Delta_S\,\dot\cup\,D_e$ e $|\Delta_S|=|\Delta_{S^-}|-|D_e|$. La procedura decrementa $\tau$ di $|D_e|$, quindi $\tau^+=|\Delta_S|$; e per ogni vertice $x$, con $D_{e,x}=\{\lambda\in D_e:x\in\lambda\}$, decrementa $\tau_x$ esattamente di $|D_{e,x}|$: $\tau^+_x=\tau^-_x-|D_{e,x}|=|\Delta_{S,x}|$.
@@ -391,21 +434,29 @@ Gli invarianti globali e locali resistono a ogni chiamata. $\blacksquare$
 ### Teorema 4.2: gli stimatori non sono distorti
 > [!quote] Teorema 4.2 (slide p. 21)
 > Per ogni $t$:
+>
 > $$\begin{cases}\widehat T^{(t)}=|\Delta^{(t)}| & t\leq M\quad\text{(esattezza)}\\ \mathbb E[\widehat T^{(t)}]=|\Delta^{(t)}| & t>M\quad\text{(unbiasedness)}\end{cases}$$
+>
 > e lo stesso vale per $\widehat T^{(t)}_v$ rispetto a $|\Delta^{(t)}_v|$.
 
 **Dimostrazione, caso globale** (slide pp. 21-23).
 1. **$t\leq M$**: $S=E^{(t)}$ e $\xi^{(t)}=1$, e il Lemma 4.3 dà $\widehat T^{(t)}=\tau^{(t)}=|\Delta^{(t)}|$.
 2. **$t>M$**. Se $|\Delta^{(t)}|=0$ la stima è 0 con certezza; altrimenti, per ogni triangolo $\lambda\in\Delta^{(t)}$ con archi $E(\lambda)$, si definiscono l'indicatore e il suo contributo pesato:
+
 $$I_\lambda=\mathbf 1\{E(\lambda)\subseteq S\},\qquad\delta_\lambda=\xi^{(t)}I_\lambda.$$
+
 3. Per il Lemma 4.1 con $k=3$: $\Pr[I_\lambda=1]=\mathbb E[I_\lambda]=\frac1{\xi^{(t)}}$, quindi $\mathbb E[\delta_\lambda]=1$. È l'osservazione decisiva: ogni triangolo reale contribuisce **in media esattamente 1** alla stima, anche se quasi sempre non compare nel campione.
 4. Per il Lemma 4.3, $\tau^{(t)}=|\Delta_S|=\sum_{\lambda\in\Delta^{(t)}}I_\lambda$ (un triangolo di $G_S$ è un triangolo di $G^{(t)}$ con i tre archi in $S$); moltiplicando per $\xi^{(t)}$, $\widehat T^{(t)}=\sum_{\lambda\in\Delta^{(t)}}\delta_\lambda$.
-5. Per [[02 - Algoritmi randomizzati e probabilità#Linearità del valore atteso|linearità del valore atteso]]:
+5. Per [linearità del valore atteso](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Linearit%C3%A0%20del%20valore%20atteso):
+
 $$\mathbb E[\widehat T^{(t)}]=\sum_{\lambda\in\Delta^{(t)}}\mathbb E[\delta_\lambda]=\sum_{\lambda\in\Delta^{(t)}}1=|\Delta^{(t)}|.$$
+
 Non serve alcuna indipendenza fra gli indicatori. $\blacksquare$
 
 **Dimostrazione, caso locale** (slide p. 24). Fissato $v$, per il Lemma 4.3 $\tau^{(t)}_v=|\Delta_{S,v}|=\sum_{\lambda\in\Delta^{(t)}_v}I_\lambda$, e la correzione è la **stessa** per ogni triangolo. Se $t>M$:
+
 $$\mathbb E[\widehat T^{(t)}_v]=\mathbb E\Big[\sum_{\lambda\in\Delta^{(t)}_v}\xi^{(t)}I_\lambda\Big]=\sum_{\lambda\in\Delta^{(t)}_v}\xi^{(t)}\Pr[E(\lambda)\subseteq S]=\sum_{\lambda\in\Delta^{(t)}_v}\xi^{(t)}\frac1{\xi^{(t)}}=|\Delta^{(t)}_v|.$$
+
 Se $t\leq M$, $S=E^{(t)}$ e $\widehat T^{(t)}_v=\tau^{(t)}_v=|\Delta^{(t)}_v|$ esattamente; se $\Delta^{(t)}_v=\emptyset$ entrambi i lati valgono 0. $\blacksquare$
 
 > [!example] Esempio numerico (slide p. 25)
@@ -477,7 +528,7 @@ Il deck si apre (pp. 3-5) con tre compiti:
 > [!quote] Problema P3 (slide p. 22)
 > Dato lo stream $a_1,\dots,a_k,\dots$, generare e mantenere a ogni round $k\geq1$ un campione ordinato $\vec{\mathcal S}(s,k)$ di dimensione $s$ tale che (a) sia scelto u.a.r. fra tutti i sottoinsiemi di dimensione $s$ di $\{a_1,\dots,a_k\}$; (b) i suoi elementi siano ordinati u.a.r.
 
-Si combinano RSA ([[05 - Data stream#Seconda dimostrazione: il campione è un sottoinsieme uniforme]]) e FYA:
+Si combinano RSA ([05 - Data stream > Seconda dimostrazione: il campione è un sottoinsieme uniforme](#Seconda%20dimostrazione%20il%20campione%20%C3%A8%20un%20sottoinsieme%20uniforme)) e FYA:
 
 ```pseudo
 \begin{algorithm}
@@ -524,12 +575,14 @@ Si combinano RSA ([[05 - Data stream#Seconda dimostrazione: il campione è un so
 #### La distribuzione ipergeometrica
 > [!quote] Definizione (slide p. 28)
 > Dato un dataset di $n$ elementi, di cui $m$ "successi" (tipo 1) e $n-m$ "insuccessi" (tipo 2), il numero $X$ di successi in un campione u.a.r. **senza rimpiazzo** di dimensione $s$ ha distribuzione $X\sim\text{Hypergeometric}(n,m,s)$:
+>
 > $$\Pr[X=k]=\frac{\binom mk\binom{n-m}{s-k}}{\binom ns},\qquad k\in\{\max(0,s-(n-m)),\dots,\min(s,m)\}.$$
 
 > [!quote] Fatti (slide pp. 29-30)
 > - $\mathbb E[X]=s\cdot\frac mn$ e $\mathrm{Var}(X)=s\cdot\frac mn\cdot\frac{n-m}n\cdot\frac{n-s}{n-1}$; il termine $\frac{n-s}{n-1}$ è il **fattore di correzione per popolazione finita**.
 > - **Urna**: se $Y_1,\dots,Y_s$ sono le variabili binarie delle estrazioni ($Y_i=1$ se l'$i$-esima è un successo), $\Pr[Y_1=1]=\frac mn$, $\Pr[Y_2=1\mid Y_1=1]=\frac{m-1}{n-1}$, $\Pr[Y_2=1\mid Y_1=0]=\frac m{n-1}$.
 > - **Scambiabilità**: la sequenza è scambiabile, la probabilità di una sequenza dipende solo dal numero totale $k$ di successi:
+>
 > $$\Pr[Y_1=y_1\wedge\dots\wedge Y_s=y_s]=\frac{m!\,(n-m)!\,(n-s)!}{n!\,(m-k)!\,(n-m-(s-k))!}.$$
 
 Per $h\geq3$ (caso multivariato) la logica è simile ma i calcoli più complessi: le slide si limitano a $h=2$.
@@ -558,22 +611,38 @@ Per $h\geq3$ (caso multivariato) la logica è simile ma i calcoli più complessi
 
 **Dimostrazione** (slide pp. 33-38). Sia $X$ con $k$ elementi in $D_1$ e $s-k$ in $D_2$. $\Pr[\mathcal S=X]$ è il prodotto delle probabilità di tre eventi (indipendenti perché $C$, $P_1$, $P_2$ usano casualità separate, *nostra aggiunta*):
 1. $E_1$: la variabile ipergeometrica $K$ vale $k$:
+
 $$\Pr[E_1]=\frac{\binom{n_1}k\binom{n_2}{s-k}}{\binom ns}.$$
+
 2. $E_2$: $\mathcal S_1$ contiene $X\cap D_1$ e questi sono scelti come $\mathcal R_1$. La probabilità che un insieme fissato di $k$ elementi sia in un campione uniforme di dimensione $s$ fra $n_1$ è $\binom{n_1-k}{s-k}/\binom{n_1}s$ (si scelgono gli altri $s-k$); quella di sceglierli dal campione è $1/\binom sk$:
+
 $$\Pr[E_2]=\frac{\binom{n_1-k}{s-k}}{\binom{n_1}s}\cdot\frac1{\binom sk}.$$
+
 3. $E_3$: $\mathcal S_2$ contiene $X_2=X\cap D_2$ ($|X_2|=s-k$) e questi sono scelti come $\mathcal R_2$ (p. 35). **Inclusione**: i modi di formare $\mathcal S_2$ contenente $X_2$ sono $\binom{n_2-|X_2|}{s-|X_2|}$, quindi
+
 $$\Pr[X_2\subset\mathcal S_2]=\frac{\binom{n_2-(s-k)}{s-(s-k)}}{\binom{n_2}s}=\frac{\binom{n_2-s+k}k}{\binom{n_2}s}.$$
+
 **Selezione**: $\Pr[\text{scegliere }X_2\mid X_2\subset\mathcal S_2]=1/\binom s{s-k}$. Quindi
+
 $$\Pr[E_3]=\frac{\binom{n_2-s+k}k}{\binom{n_2}s\binom s{s-k}}.$$
+
 4. **Identità del comitato** (p. 36): $\binom NK\binom Kr=\binom Nr\binom{N-r}{K-r}$. Con $N=n_2$, $K=s$, $r=s-k$:
+
 $$\binom{n_2}s\binom s{s-k}=\binom{n_2}{s-k}\binom{n_2-(s-k)}{s-(s-k)}=\binom{n_2}{s-k}\binom{n_2-s+k}k,$$
+
 e sostituendo
+
 $$\Pr[E_3]=\frac{\binom{n_2-s+k}k}{\binom{n_2}{s-k}\binom{n_2-s+k}k}=\frac1{\binom{n_2}{s-k}}.$$
+
 5. Nel prodotto, il $\binom{n_2}{s-k}$ al numeratore di $\Pr[E_1]$ si cancella con il denominatore di $\Pr[E_3]$ (p. 37): il binomiale $\binom{n_2-s+k}k$ dell'inclusione locale è proprio ciò che serve a trasformare la scelta locale $\binom{n_2}s$ nella componente ipergeometrica $\binom{n_2}{s-k}$.
 6. Totale (p. 38):
+
 $$\Pr[\mathcal S=X]=\left[\frac{\binom{n_1}k\binom{n_2}{s-k}}{\binom ns}\right]\cdot\left[\frac{\binom{n_1-k}{s-k}}{\binom{n_1}s\binom sk}\right]\cdot\left[\frac1{\binom{n_2}{s-k}}\right]=\frac{\binom{n_1}k\binom{n_1-k}{s-k}}{\binom ns\binom{n_1}s\binom sk}.$$
+
 Per la stessa identità, $\binom{n_1}k\binom{n_1-k}{s-k}=\binom{n_1}s\binom sk$, e tutto si cancella:
+
 $$\Pr[\mathcal S=X]=\frac1{\binom ns}.$$
+
 Il campione è un campione casuale semplice (SRS). $\blacksquare$
 
 > [!question] Domanda tipica d'esame
@@ -589,7 +658,7 @@ Lezione 14 (19/11/2026, data incerta: potrebbe essere la 13 del 17/11), slide ch
 > Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (ch04-streams1_Andy_11_26, pp. 39-64). Manca tutto ciò che il docente ha detto a voce, e l'assegnazione di questi argomenti a questa data è una deduzione: le finestre scorrevoli e DGIM sono annunciate alla fine della lezione 11 come seguito del reservoir sampling e chiudono il deck ch04-streams1, che nel corso è seguito dal deck ch04_2 sul filtraggio; il filtraggio è stato introdotto "la volta scorsa" secondo la registrazione della lezione 15, cioè nella lezione 14. Nelle registrazioni 15-17 però DGIM non è mai citato: non è certo che sia stato fatto, né se nella lezione 13 o nella 14. Le annotazioni a mano presenti nel PDF (pp. 38 e 52) ci sono già nella versione dell'anno scorso, quindi non provano nulla.
 
 ### Query su una finestra scorrevole
-Un modello utile: le query riguardano una **finestra** di lunghezza $N$, cioè gli $N$ elementi più recenti (slide p. 40). Il caso interessante per i big data è quando $N$ è così grande che la finestra non sta in memoria né su disco, oppure ci sono così tanti stream che non si possono tenere le finestre di tutti. Con $N=6$ la finestra scorre di un carattere a ogni arrivo (p. 41), come in [[05 - Data stream#Karp-Rabin sullo stream]].
+Un modello utile: le query riguardano una **finestra** di lunghezza $N$, cioè gli $N$ elementi più recenti (slide p. 40). Il caso interessante per i big data è quando $N$ è così grande che la finestra non sta in memoria né su disco, oppure ci sono così tanti stream che non si possono tenere le finestre di tutti. Con $N=6$ la finestra scorre di un carattere a ogni arrivo (p. 41), come in [05 - Data stream > Karp-Rabin sullo stream](#Karp-Rabin%20sullo%20stream).
 
 > [!example] Applicazione (slide p. 40)
 > Ogni elemento dello stream è una transazione di una grande azienda. Per ogni prodotto $x$ si tiene uno stream 0/1 che dice se $x$ è stato venduto nella $j$-esima transazione ($j=1,\dots,N$). Query tipica: dato $k\leq N$, quante volte si è venduto $x$ nelle ultime $k$ transazioni?
@@ -608,14 +677,18 @@ La soluzione banale tiene gli $N$ bit più recenti e, quando arriva un bit nuovo
 1. Si supponga di poter usare uno schema di rappresentazione $R(N,k)$ con $|R(N,k)|\leq N-1$ bit.
 2. Le finestre di $N$ bit sono $2^N$, le rappresentazioni al più $2^{N-1}$ (nostra aggiunta: è il principio della piccionaia), quindi esistono due finestre diverse $x\neq z$ con la stessa rappresentazione $R$.
 3. Senza perdita di generalità differiscono nella posizione $k$ (contando dal bit più recente), e coincidono nei $k-1$ bit più recenti (nostra aggiunta: si prende come $k$ la prima posizione, dalla più recente, in cui differiscono):
+
 $$x=\dots1\,x_{k-1}x_{k-2}\dots x_1,\qquad z=\dots0\,x_{k-1}x_{k-2}\dots x_1.$$
+
 4. Allora $\#1(I,N,k)$ vale per $x$ uno in più che per $z$, ma un algoritmo che ha accesso solo a $R$ non può distinguere $x$ da $z$: su uno dei due sbaglia. $\blacksquare$
 
 Nello scenario big data (p. 44), ad esempio un miliardo di stream con $N$ pari a un miliardo, non ci si può permettere $N$ bit per stream: ci si accontenta di una risposta **approssimata**.
 
 ### Una soluzione che non funziona: l'ipotesi di uniformità
 Se si assume che lo stream sia uniforme (p. 45), bastano due contatori: $S$, il numero di 1 nella finestra di $N$ bit (spazio $\Theta(\log N)$), e $Z$, il numero di 0 (gratis: $S+Z=N$). Si risponde
+
 $$\#1(I,N,k)\approx k\cdot\frac S{S+Z}.$$
+
 Ma se la distribuzione non è uniforme, o cambia nel tempo, la stima non vale.
 
 DGIM invece (p. 46) funziona per **qualunque** distribuzione dell'input, usa $O(\log^2N)$ bit per stream e dà una risposta approssimata che nel caso peggiore non sbaglia di più del **50%**; l'errore si può ridurre a qualunque costante $>0$ con algoritmi più complicati e proporzionalmente più bit.
@@ -681,11 +754,15 @@ La slide p. 56 chiede quanti passi di fusione servono per bit nel caso peggiore:
 
 **Dimostrazione** (slide p. 60). Si assume che (i) il bucket più vecchio abbia dimensione $2^r$ e (ii) $\#1(I,N,k)<Y$.
 1. DGIM assume che metà dei suoi 1, cioè $2^{r-1}$, cadano nella sotto-finestra, quindi
+
 $$Y=\sum_{j=0}^{r-1}a_j2^j+\frac12\cdot2^r=\Sigma+2^{r-1},\qquad a_j\in\{1,2\},$$
+
 dove $\Sigma=\sum_{j=0}^{r-1}a_j2^j$ è la somma dei bucket più recenti.
 2. Nel caso peggiore $\#1(I,N,k)\geq\Sigma+1$: del bucket più vecchio è nella sotto-finestra almeno l'ultimo bit, che è un 1 (nostra aggiunta: la fine di un bucket è sempre un 1).
 3. Quindi
+
 $$\frac Y{\#1(I,N,k)}\leq\frac{\Sigma+2^{r-1}}{\Sigma+1}.\qquad(*)$$
+
 4. C'è almeno un bucket di ciascuna dimensione minore di $2^r$, quindi $\Sigma\geq1+2+\dots+2^{r-1}=2^r-1$.
 5. Da $(*)$: $\frac{\Sigma+2^{r-1}}{\Sigma+1}\leq1+\frac{2^{r-1}}{\Sigma+1}\leq1+\frac{2^{r-1}}{2^r}=1+0{,}5$ (la slide scrive $\frac\Sigma\Sigma+\frac{2^{r-1}}{2^r-1}\approx1+0{,}5$; il passaggio con $\Sigma+1\geq2^r$ è *nostra aggiunta*).
 6. Il caso $\#1(I,N,k)>Y$ è simile. $\blacksquare$
@@ -703,17 +780,17 @@ Riepilogo del deck (p. 64): campione di proporzione fissa (cresce con lo stream)
 > Dimostra che contare esattamente gli 1 negli ultimi $k$ bit di una finestra di $N$ richiede $N$ bit. Descrivi DGIM (bucket, regole, aggiornamento, output) e dimostra che l'errore relativo è al più del 50% con spazio $O(\log^2N)$.
 
 ### Il problema del filtraggio
-Secondo la registrazione della lezione 15, la lezione 14 si è chiusa con l'introduzione del **filtraggio** di uno stream (slide ch04_2_ABD_Andy_SLIDES, pp. 2-7: il programma del nuovo deck, cioè Bloom filter, Flajolet-Martin e AMS, il problema, gli esempi e la prima soluzione con un vettore di bit e una funzione hash). L'argomento è stato ripreso da capo nella lezione 15: vedi [[05 - Data stream#Il problema del filtraggio]].
+Secondo la registrazione della lezione 15, la lezione 14 si è chiusa con l'introduzione del **filtraggio** di uno stream (slide ch04_2_ABD_Andy_SLIDES, pp. 2-7: il programma del nuovo deck, cioè Bloom filter, Flajolet-Martin e AMS, il problema, gli esempi e la prima soluzione con un vettore di bit e una funzione hash). L'argomento è stato ripreso da capo nella lezione 15: vedi [05 - Data stream > Il problema del filtraggio](#Il%20problema%20del%20filtraggio).
 
 ### Prossimi passi
-Nella lezione 15 si completa il filtraggio con il **Bloom filter** e si passa alla stima della frequenza di un elemento: [[05 - Data stream#Bloom filter e stima delle frequenze]].
+Nella lezione 15 si completa il filtraggio con il **Bloom filter** e si passa alla stima della frequenza di un elemento: [05 - Data stream > Bloom filter e stima delle frequenze](#Bloom%20filter%20e%20stima%20delle%20frequenze).
 ## Bloom filter e stima delle frequenze
 Lezione 15 (24/11/2026), slide ch04-streams2_Andy_8_12_25 ("Further Tasks on Data Streams", adattamento di A. Clementi delle slide di mmds.org), pp. 12-24 (Bloom filter) e poi, "tornando indietro" al task 1, pp. 3-9 (campionamento e definizione del Count-Min), e note di Prezza (PREZZA_NOTES_V14_2025), sezione 5.3, pp. 90-92 (numeri di pagina del PDF; nelle slide ch04-streams2 il numero stampato coincide con quello del PDF fino alla p. 33, nelle note di Prezza è di uno più basso). Le stesse slide sul Bloom filter sono nel vecchio deck ch04_2_ABD_Andy_SLIDES alle pp. 3-15 (p. $k$ del vecchio deck = p. $k+9$ del nuovo), che però non contiene la parte sulle frequenze: dopo una digressione sulle dimostrazioni verificabili e l'uso dell'IA nella ricerca, si completa il **filtraggio** di uno stream con il **Bloom filter** (una funzione hash, poi $k$ funzioni hash in AND, scelta ottima di $k$), poi si passa alla **stima della frequenza** di un elemento: lo stimatore basato sul **campionamento** con rimpiazzo (non distorto, concentrazione con Chernoff additivo, dimensionamento $q=\Theta(\varepsilon^{-2}\log(1/\delta))$) e la definizione del **Count-Min sketch**, la cui analisi è rimandata a giovedì.
 
 > [!warning] Lezioni 12-14 mancanti
 > Questa lezione si appoggia alle lezioni 12 (12/11), 13 (17/11) e 14 (19/11), di cui non c'è registrazione. In particolare:
 > - il **problema del filtraggio** è stato introdotto "la volta scorsa" (lezione 14): impostazione e prima soluzione nelle slide ch04-streams2, pp. 12-16 (ch04_2_ABD_Andy_SLIDES, pp. 3-7); a lezione è stato comunque ripreso da capo (vedi sotto);
-> - la **dimostrazione del reservoir sampling** ("abbiamo fatto delle dimostrazioni molto rigorose"), che qui viene solo richiamata: slide ch04-streams1_Andy_11_26, pp. 36-38, e la traccia in [[05 - Data stream#Reservoir sampling]];
+> - la **dimostrazione del reservoir sampling** ("abbiamo fatto delle dimostrazioni molto rigorose"), che qui viene solo richiamata: slide ch04-streams1_Andy_11_26, pp. 36-38, e la traccia in [05 - Data stream > Reservoir sampling](#Reservoir%20sampling);
 > - la **stima del numero di triangoli** su uno stream di archi (TRIÈST-BASE, con reservoir di archi e stimatore reso non distorto), citata come esempio di stima per campionamento: slide count-triangles-slides-andy-11-11-26, pp. 1-28;
 > - probabilmente le **finestre scorrevoli** e l'algoritmo **DGIM**, annunciati alla fine della lezione 11: slide ch04-streams1_Andy_11_26, pp. 39-64.
 >
@@ -744,7 +821,7 @@ L'idea: la tabella non contiene liste di trabocco con gli elementi di $S$, ma è
 > [!quote] Algoritmo (filtro con una funzione hash, slide p. 15)
 > **Fase 1, preprocessing** (prima di leggere lo stream, conoscendo solo l'insieme statico $S$):
 > - si crea un array $B[1..n]$ di $n$ bit, tutti a 0;
-> - si sceglie una funzione hash $h:U\to[n]$ da una [[04 - Funzioni hash universali#Famiglie universali|famiglia universale]];
+> - si sceglie una funzione hash $h:U\to[n]$ da una [famiglia universale](04%20-%20Funzioni%20hash%20universali.md#Famiglie%20universali);
 > - per ogni $s\in S$ si pone $B[h(s)]=1$.
 >
 > **Fase 2, online**: arriva $x=\langle x_1,\dots,x_k\rangle$; si calcola $h(x_1)$ e si accetta $x$ se e solo se $B[h(x_1)]=1$.
@@ -785,7 +862,7 @@ Il docente sottolinea che è una proprietà importante: in molte applicazioni no
 Siano $|S|=m$ e $|B|=n$ (slide p. 17: ad esempio $m=10^9$ indirizzi e $n=8\cdot10^9$ bit, cioè 1 GB). Prima stima grossolana: per la proprietà di universalità, per ogni $x\neq y$, $\Pr_h[h(x)=h(y)]\leq\frac1n$; il carico atteso di ogni bit è $\frac mn$, e circa una frazione $\frac mn=\frac18$ dei bit è a 1. Un elemento fuori da $S$ finisce su un bit a 1 con probabilità circa $\frac mn$: questa è la probabilità di falso positivo. In realtà è **meno** di $\frac18$, perché più indirizzi possono finire sullo stesso bit.
 
 > [!warning] "Carico massimo"
-> A lezione si è parlato di "valore atteso del carico massimo" pari a $\frac mn$: quello che vale è che il carico atteso di **ciascun** bit è $\frac mn$. Il carico massimo è un'altra cosa (vedi [[02 - Algoritmi randomizzati e probabilità#Bilanciamento del carico]]). Per la stima dei falsi positivi serve solo il primo.
+> A lezione si è parlato di "valore atteso del carico massimo" pari a $\frac mn$: quello che vale è che il carico atteso di **ciascun** bit è $\frac mn$. Il carico massimo è un'altra cosa (vedi [02 - Algoritmi randomizzati e probabilità > Bilanciamento del carico](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Bilanciamento%20del%20carico)). Per la stima dei falsi positivi serve solo il primo.
 
 Analisi più accurata (slide pp. 18-20), con il modello **palline nei contenitori**:
 - **Osservazione**: per un elemento $u\notin S$, la probabilità di colpire un bit a 1 è esattamente la **frazione di bit a 1** in $B$. Basta quindi contare quanti bit sono a 1.
@@ -794,7 +871,9 @@ Analisi più accurata (slide pp. 18-20), con il modello **palline nei contenitor
 1. Fissato un bit, un lancio **non** lo colpisce con probabilità $1-\frac1n$.
 2. Con $m$ lanci indipendenti, il bit resta a 0 con probabilità $\left(1-\frac1n\right)^m$.
 3. L'evento complementare, almeno una pallina sul bit, ha probabilità
+
 $$\Pr[\mathrm{Err}]=1-\left(1-\frac1n\right)^m\simeq1-e^{-m/n}$$
+
 usando l'approssimazione $(1-x)\simeq e^{-x}$ per $x$ piccolo.
 4. Se $m\ll n$, dallo sviluppo di Taylor $e^{-x}\simeq1-x$ si ha $1-e^{-m/n}\simeq\frac mn$, che ritrova la stima grossolana.
 
@@ -804,7 +883,7 @@ usando l'approssimazione $(1-x)\simeq e^{-x}$ per $x$ piccolo.
 Il limite di questa struttura: la probabilità di falso positivo si può ridurre solo **aumentando linearmente** la dimensione $n$ della tabella.
 
 ### Bloom filter con $k$ funzioni hash
-L'idea è **parallelizzare**: usare più funzioni hash indipendenti e combinarle con un **AND** logico, come nella [[03 - Ricerca di oggetti simili#La tecnica delle bande|struttura AND/OR del locality-sensitive hashing]].
+L'idea è **parallelizzare**: usare più funzioni hash indipendenti e combinarle con un **AND** logico, come nella [struttura AND/OR del locality-sensitive hashing](03%20-%20Ricerca%20di%20oggetti%20simili.md#La%20tecnica%20delle%20bande).
 
 > [!quote] Algoritmo (Bloom filter, slide p. 21)
 > Siano $|S|=m$, $|B|=n$, e $h_1,\dots,h_k$ funzioni hash scelte **indipendentemente** dalla stessa famiglia universale ($\Pr[h_i(x)=h_i(y)]\leq\frac1n$ per $x\neq y$). Si usa **un solo** array $B$.
@@ -845,11 +924,15 @@ Due effetti opposti:
 #### Probabilità di falso positivo
 Oltre a $m$ e $n$ c'è un parametro in più, $k$ (slide p. 22).
 1. Per ogni elemento di $S$ si lanciano $k$ palline: in tutto $k\cdot m$ palline su $n$ contenitori. Ripetendo il conto di prima con $km$ al posto di $m$, la frazione di bit a 1 è
+
 $$1-e^{-km/n}\simeq\frac{km}n$$
+
 2. Un elemento $x\notin S$ passa il test se **tutti** i suoi $k$ lanci, che sono **indipendenti** (le $h_i$ sono mutuamente indipendenti), trovano un 1. Quindi
+
 $$\Pr[\text{falso positivo}]=\left(1-e^{-km/n}\right)^k$$
 
 Il docente evidenzia i due ruoli di $k$: quello nell'esponente interno (più palline) fa **crescere** la probabilità, quello nell'esponente esterno (l'AND su $k$ prove indipendenti) la fa **diminuire**. Con $m$ e $n$ fissati (pensati come costanti), $k$ è la "manopola": la funzione non è monotona in $k$, quindi non basta prendere $k$ il più grande possibile né $k=1$. Ha un **minimo**, che si trova studiando la derivata:
+
 $$k^*=\frac nm\ln2$$
 
 *(Nostra aggiunta: un modo rapido di vederlo.)* Posto $p=e^{-km/n}$, cioè $k=-\frac nm\ln p$, si ha $\ln\left(1-e^{-km/n}\right)^k=-\frac nm\ln p\,\ln(1-p)$: l'espressione è simmetrica in $p\leftrightarrow1-p$ ed è minima per $p=\frac12$, cioè $e^{-km/n}=\frac12$, $k=\frac nm\ln2$. In quel punto metà dei bit è a 1 e la probabilità di falso positivo vale $\left(\frac12\right)^{k^*}$.
@@ -896,7 +979,9 @@ Due query tipiche:
 
 > [!quote] Problema (stima della frequenza, slide p. 4, Prezza p. 91)
 > Stream $x_1,\dots,x_m$ con $x_i\in[1,n]$. Per $y\in[1,n]$ la **frequenza** di $y$ è
+>
 > $$f_y=\big|\{i:x_i=y\}\big|$$
+>
 > Data una query $y$, stimare $f_y$ con memoria molto più piccola di $n$ e di $m$.
 
 L'**algoritmo banale** mantiene un contatore per ogni possibile valore e fa $+1$ a ogni arrivo: risponde esattamente, ma serve un vettore proporzionale a tutto l'universo.
@@ -911,7 +996,9 @@ Il docente richiama il principio già usato per la stima del numero di triangoli
 > - Si scelgono $q$ posizioni $j_1,\dots,j_q$ **indipendenti e uniformi** in $[1,m]$, **con rimpiazzo**.
 > - Lo **sketch** sono i valori $x_{j_1},\dots,x_{j_q}$.
 > - Alla query $y$ si risponde
+>
 > $$\tilde f_y=\frac mq\sum_{k=1}^q\mathbb 1[x_{j_k}=y]$$
+>
 > cioè il numero di occorrenze di $y$ nel campione, moltiplicato per il fattore di normalizzazione $\frac mq$.
 
 > [!info] Dalle slide (p. 4)
@@ -940,6 +1027,7 @@ I $j_k$ sono variabili aleatorie, quindi anche $x_{j_k}$, l'indicatrice $\mathbb
 #### Lo stimatore non è distorto
 > [!quote] Lemma (Lemma 1, slide p. 5)
 > Per ogni $y$ fissato e ogni $k=1,\dots,q$:
+>
 > $$\mathbb E\big[\mathbb 1[x_{j_k}=y]\big]=\frac{f_y}m$$
 
 **Dimostrazione.**
@@ -950,37 +1038,50 @@ I $j_k$ sono variabili aleatorie, quindi anche $x_{j_k}$, l'indicatrice $\mathbb
 (Ad esempio, se $y$ compare in 3 posizioni, la probabilità è $\frac3m$.)
 
 > [!quote] Teorema (stimatore non distorto, Lemma 2, slide p. 5)
+>
 > $$\mathbb E\big[\tilde f_y\big]=f_y$$
 
 **Dimostrazione.**
 1. Per la linearità del valore atteso e il lemma, poiché le $j_k$ sono identicamente distribuite:
+
 $$\mathbb E\left[\sum_{k=1}^q\mathbb 1[x_{j_k}=y]\right]=\sum_{k=1}^q\frac{f_y}m=\frac qm\,f_y$$
+
 2. Lo stimatore è questa somma moltiplicata per la costante $\frac mq$:
+
 $$\mathbb E\big[\tilde f_y\big]=\frac mq\cdot\frac qm\,f_y=f_y\qquad\blacksquare$$
 
-Come per il [[03 - Ricerca di oggetti simili#Uno stimatore non distorto|min-hashing]], essere non distorto **non basta**: il teorema vale per ogni $q$, anche $q=1$. Con una sola posizione la stima è $m$ oppure 0: in media è corretta, ma come stima è terribile, con varianza enorme. Il ruolo di $q$ è **ridurre la varianza**, cioè aumentare la confidenza nella stima; poiché gli indici sono indipendenti, ci si aspetta una concentrazione molto alta, data da **Chernoff**.
+Come per il [min-hashing](03%20-%20Ricerca%20di%20oggetti%20simili.md#Uno%20stimatore%20non%20distorto), essere non distorto **non basta**: il teorema vale per ogni $q$, anche $q=1$. Con una sola posizione la stima è $m$ oppure 0: in media è corretta, ma come stima è terribile, con varianza enorme. Il ruolo di $q$ è **ridurre la varianza**, cioè aumentare la confidenza nella stima; poiché gli indici sono indipendenti, ci si aspetta una concentrazione molto alta, data da **Chernoff**.
 
 #### Concentrazione con Chernoff
 Si vuole limitare la probabilità che la stima si discosti dal vero valore di più di $\varepsilon m$ (slide p. 6): $\varepsilon$ è il parametro di qualità, e l'errore è **additivo** rispetto alla lunghezza dello stream.
 
 > [!quote] Lemma 2.2.4 (Chernoff-Hoeffding, forma additiva, dalle note di Prezza p. 43)
 > Siano $Y_1,\dots,Y_q$ variabili di Bernoulli $\mathrm{Be}(p)$ completamente indipendenti e $Y=\sum_iY_i$. Per ogni $t\geq0$:
+>
 > $$\Pr\big[|Y-\mathbb E[Y]|\geq t\big]\leq2e^{-t^2/(2q)}$$
+>
 > (le versioni a una coda sono senza il fattore 2).
 
-È una forma diversa da quella moltiplicativa vista in [[02 - Algoritmi randomizzati e probabilità#I bound di Chernoff]]. Il docente fa notare che $t$ compare **al quadrato** nell'esponente e al denominatore c'è il numero di variabili.
+È una forma diversa da quella moltiplicativa vista in [02 - Algoritmi randomizzati e probabilità > I bound di Chernoff](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#I%20bound%20di%20Chernoff). Il docente fa notare che $t$ compare **al quadrato** nell'esponente e al denominatore c'è il numero di variabili.
 
 > [!quote] Teorema 5.3.2 (Prezza p. 92)
 > Campionando $q=\left\lceil\frac2{\varepsilon^2}\ln\frac2\delta\right\rceil=\Theta\!\left(\frac1{\varepsilon^2}\log\frac1\delta\right)$ posizioni uniformi con rimpiazzo, per ogni $y\in[1,n]$:
+>
 > $$\Pr\big[|\tilde f_y-f_y|\geq\varepsilon m\big]\leq\delta$$
 
 **Dimostrazione.**
 1. Si moltiplicano entrambi i membri della disuguaglianza dentro la probabilità per $\frac qm$:
+
 $$\Pr\big[|\tilde f_y-f_y|\geq\varepsilon m\big]=\Pr\left[\frac qm\big|\tilde f_y-f_y\big|\geq\varepsilon q\right]$$
+
 2. Per definizione $\frac qm\tilde f_y=\sum_k\mathbb 1[x_{j_k}=y]$. Per il teorema precedente $f_y=\mathbb E[\tilde f_y]$, quindi $\frac qm f_y=\mathbb E\left[\sum_k\mathbb 1[x_{j_k}=y]\right]$. I fattori $\frac mq$ e $\frac qm$ si semplificano e la probabilità diventa
+
 $$\Pr\left[\left|\sum_{k=1}^q\mathbb 1[x_{j_k}=y]-\mathbb E\left[\sum_{k=1}^q\mathbb 1[x_{j_k}=y]\right]\right|\geq\varepsilon q\right]$$
+
 3. È la probabilità che una somma di $q$ variabili **binarie** e **indipendenti** (perché il campionamento è con rimpiazzo), identicamente distribuite, si allontani dal suo valore atteso: si applica Chernoff additivo con $t=\varepsilon q$:
+
 $$\leq2e^{-(\varepsilon q)^2/(2q)}=2e^{-\varepsilon^2q/2}$$
+
 ($q^2$ al numeratore si semplifica con $q$ al denominatore).
 4. Il "cliente" chiede che la probabilità di errore sia al più $\delta$: si impone $2e^{-\varepsilon^2q/2}\leq\delta$ e passando ai logaritmi si ottiene $q\geq\frac2{\varepsilon^2}\ln\frac2\delta$. $\blacksquare$
 
@@ -999,7 +1100,7 @@ In sintesi: una stima molto vicina al valore esatto costa moltissimo, una confid
 > La stima per campionamento può essere sia in **eccesso** sia in **difetto**: non distorta significa che "in media azzecca", ma il singolo valore può essere più alto o più basso di $f_y$ (Prezza p. 92: *double-sided error*; slide p. 7: il "(Reservoir) Sampling Algorithm" è uno stimatore con errore a due lati, *double-size error* nella slide, per *double-sided*: la stima può essere più piccola, uguale o più grande di $f(y)$).
 
 #### Il caso streaming: reservoir sampling
-Finora si è assunto di conoscere $m$ e di campionare alla fine: non è un algoritmo online, perché in streaming $m$ non è noto e cresce indefinitamente. Per mantenere a ogni istante un campione uniforme di tutti gli elementi visti si usa il [[05 - Data stream#Reservoir sampling|reservoir sampling]], richiamato velocemente: con un campione di dimensione $q$, i primi $q$ elementi entrano tutti; all'arrivo dell'$m$-esimo elemento lo si **tiene** con probabilità $\frac qm$ (altrimenti lo si scarta) e, se lo si tiene, sostituisce un elemento del campione scelto uniformemente. Il campione è uniforme sugli elementi visti, e l'analisi precedente si ripete sul campione mantenuto dal reservoir.
+Finora si è assunto di conoscere $m$ e di campionare alla fine: non è un algoritmo online, perché in streaming $m$ non è noto e cresce indefinitamente. Per mantenere a ogni istante un campione uniforme di tutti gli elementi visti si usa il [reservoir sampling](#Reservoir%20sampling), richiamato velocemente: con un campione di dimensione $q$, i primi $q$ elementi entrano tutti; all'arrivo dell'$m$-esimo elemento lo si **tiene** con probabilità $\frac qm$ (altrimenti lo si scarta) e, se lo si tiene, sostituisce un elemento del campione scelto uniformemente. Il campione è uniforme sugli elementi visti, e l'analisi precedente si ripete sul campione mantenuto dal reservoir.
 
 > [!warning] Da verificare
 > - A lezione è stato detto "con probabilità $q/m$ lo buttate via": è un lapsus, con probabilità $\frac qm$ il nuovo elemento si **tiene** (slide ch04-streams1_Andy_11_26, p. 36).
@@ -1023,12 +1124,17 @@ Un'altra struttura per lo **stesso problema**, basata sulle funzioni hash univer
 
 > [!quote] Definizione (Count-Min sketch, slide p. 8, Prezza p. 92)
 > Due parametri $t$ e $s$. Si scelgono $t$ funzioni hash **indipendenti** da una famiglia universale
+>
 > $$h_j:[1,n]\to[1,s],\qquad j=1,\dots,t$$
+>
 > e si mantengono $t$ tabelle di $s$ contatori, cioè una matrice $CM\in\mathbb N^{t\times s}$, inizialmente tutta a 0. $s$ è la dimensione del codominio di tutte le funzioni hash, $n$ l'universo delle chiavi, $t$ il numero di funzioni.
 > - **Inserimento** di un elemento $x$ dello stream: per ogni $j=1,\dots,t$
+>
 > $$CM[j,h_j(x)]\gets CM[j,h_j(x)]+1$$
+>
 > cioè $t$ valutazioni di funzioni hash e $t$ incrementi.
 > - **Query** $y$: si calcolano $h_1(y),\dots,h_t(y)$, si leggono i contatori e si restituisce il **minimo**:
+>
 > $$\tilde f_y=\min_{j=1,\dots,t}CM[j,h_j(y)]$$
 
 ```pseudo
@@ -1079,32 +1185,36 @@ Giovedì si stimerà la probabilità di collisione su tutte le $t$ tabelle e si 
 > Descrivi il Count-Min sketch (inserimento e query). Perché si prende il minimo? Perché la stima non è mai in difetto, e quando è esatta? Confrontalo con la stima per campionamento.
 
 ### Prossimi passi
-Giovedì (26/11) l'analisi rigorosa del Count-Min sketch. *(Dalle note di Prezza, p. 93, per orientarsi.)* Fissata una riga, per l'universalità $\mathbb E\big[CM[j,h_j(y)]-f_y\big]\leq\frac ms$; con [[02 - Algoritmi randomizzati e probabilità#Disuguaglianza di Markov|Markov]] e $s=\lceil2/\varepsilon\rceil$ la riga sbaglia di più di $\varepsilon m$ con probabilità al più $\frac12$; per l'indipendenza delle righe il minimo sbaglia con probabilità al più $\left(\frac12\right)^t$, quindi $t=\lceil\log_2(1/\delta)\rceil$ (Teorema 5.3.4: spazio $O(\varepsilon^{-1}\log(1/\delta))$ parole, contro $\varepsilon^{-2}$ del campionamento). La stessa analisi è nelle slide ch04-streams2, pp. 10-11. Più avanti il conteggio degli elementi distinti con **Flajolet-Martin** (slide ch04-streams2, pp. 25-35; ch04_2_ABD_Andy_SLIDES, pp. 16-26) e la stima dei momenti (slide ch04-streams2, pp. 36-47, e AMS_F2_estimator_slides_11_2026).
+Giovedì (26/11) l'analisi rigorosa del Count-Min sketch. *(Dalle note di Prezza, p. 93, per orientarsi.)* Fissata una riga, per l'universalità $\mathbb E\big[CM[j,h_j(y)]-f_y\big]\leq\frac ms$; con [Markov](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Disuguaglianza%20di%20Markov) e $s=\lceil2/\varepsilon\rceil$ la riga sbaglia di più di $\varepsilon m$ con probabilità al più $\frac12$; per l'indipendenza delle righe il minimo sbaglia con probabilità al più $\left(\frac12\right)^t$, quindi $t=\lceil\log_2(1/\delta)\rceil$ (Teorema 5.3.4: spazio $O(\varepsilon^{-1}\log(1/\delta))$ parole, contro $\varepsilon^{-2}$ del campionamento). La stessa analisi è nelle slide ch04-streams2, pp. 10-11. Più avanti il conteggio degli elementi distinti con **Flajolet-Martin** (slide ch04-streams2, pp. 25-35; ch04_2_ABD_Andy_SLIDES, pp. 16-26) e la stima dei momenti (slide ch04-streams2, pp. 36-47, e AMS_F2_estimator_slides_11_2026).
 ## Count-Min sketch, elementi distinti e momenti di frequenza
 Lezione 16 (26/11/2026), slide ch04-streams2_Andy_8_12_25 ("Further Tasks on Data Streams", adattamento di A. Clementi delle slide di Leskovec, Rajaraman e Ullman), pp. 4-11 (ripresa del campionamento e analisi del Count-Min), 25-35 (Flajolet-Martin) e 36-41 (momenti e algoritmo AMS), più le **note di Prezza** (PREZZA_NOTES_V14_2025), §5.3.1-5.3.2, pp. 91-93 del PDF, per la stima delle frequenze; i numeri di pagina sono quelli del PDF, che nelle slide ch04-streams2 coincidono con quelli stampati in basso a destra fino alla p. 33 e poi sono di tre più bassi (la p. 34 è stampata 37, la p. 41 è stampata 44). Le stesse slide su Flajolet-Martin e AMS sono nel vecchio deck ch04_2_ABD_Andy_SLIDES alle pp. 16-32 (p. $k$ del vecchio = p. $k+9$ del nuovo), che non contiene invece la parte sulle frequenze. Le slide ch04-streams1_Andy_11_26 non contengono questi argomenti. Si chiude la **stima delle frequenze** iniziata nella lezione precedente: un riepilogo del campionamento e l'analisi completa del **Count-Min sketch**. Poi un nuovo problema, il conteggio degli **elementi distinti**, con l'algoritmo di **Flajolet-Martin** e la sua analisi; infine i **momenti di frequenza**, il **surprise number** e la definizione dell'algoritmo **AMS** (Alon-Matias-Szegedy) per stimarlo.
 ### Ripresa: la stima delle frequenze
 Il problema (*frequency estimation*): lo stream è $x_1,x_2,\dots,x_m$, con ogni $x_j$ in un universo $[1,n]$ di valori possibili. Per ogni valore $y$ la **frequenza** è il numero di volte che $y$ compare nello stream:
+
 $$f_y=|\{j:x_j=y\}|$$
+
 (se il valore 5 compare 5 volte, $f_5=5$). Si vuole mantenere una struttura dati che, dato un qualunque $y$, **stimi** $f_y$, con spazio molto minore di quello necessario a tenere tutti i contatori.
 #### Il campionamento
-Il primo algoritmo visto (note di Prezza, §5.3.1, p. 91) si basa sul campionamento, cioè sul [[#Reservoir sampling|reservoir sampling]] (nella versione **con reimmissione**, osserva Prezza nel Remark 5.3.1): si scelgono $q$ posizioni $j_1,\dots,j_q$ indipendenti e uniformi tra le $m$ posizioni dello stream e si memorizzano solo i valori $x'_1=x_{j_1},\dots,x'_q=x_{j_q}$. Questo campione è lo sketch, di dimensione $q$. Alla query $y$ si restituisce il numero di occorrenze di $y$ nel campione, **normalizzato** per $\frac mq$:
+Il primo algoritmo visto (note di Prezza, §5.3.1, p. 91) si basa sul campionamento, cioè sul [reservoir sampling](#Reservoir%20sampling) (nella versione **con reimmissione**, osserva Prezza nel Remark 5.3.1): si scelgono $q$ posizioni $j_1,\dots,j_q$ indipendenti e uniformi tra le $m$ posizioni dello stream e si memorizzano solo i valori $x'_1=x_{j_1},\dots,x'_q=x_{j_q}$. Questo campione è lo sketch, di dimensione $q$. Alla query $y$ si restituisce il numero di occorrenze di $y$ nel campione, **normalizzato** per $\frac mq$:
+
 $$\tilde f_y=\frac mq\sum_{i=1}^q\mathbf{1}_{x'_i=y}$$
 
 Riassunto dei risultati della volta scorsa:
 - è uno stimatore **non distorto** (*unbiased*): ogni $\mathbf{1}_{x'_i=y}$ è una Bernoulliana con $\mathbb{E}[\mathbf{1}_{x'_i=y}]=\frac{f_y}m$, quindi $\mathbb{E}[\tilde f_y]=f_y$;
-- le $q$ indicatrici sono **indipendenti**, quindi si applica il [[02 - Algoritmi randomizzati e probabilità#I bound di Chernoff|bound di Chernoff]] e si ottiene una confidenza arbitrariamente alta.
+- le $q$ indicatrici sono **indipendenti**, quindi si applica il [bound di Chernoff](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#I%20bound%20di%20Chernoff) e si ottiene una confidenza arbitrariamente alta.
 
 I parametri sono due. $\varepsilon$ misura la **qualità** dell'approssimazione: si vuole $|\tilde f_y-f_y|<\varepsilon m$ (moltiplicando per $\frac qm$, la somma delle indicatrici si discosta dal suo valore atteso meno di $\varepsilon q$). $\delta$ è la **confidenza**: la probabilità di non avere quella qualità deve essere al più $\delta$.
 
 > [!quote] Teorema 5.3.2 (campionamento, note di Prezza p. 92)
 > Campionando $q=\left\lceil\frac2{\varepsilon^2}\ln\frac2\delta\right\rceil\in\Theta\!\left(\frac1{\varepsilon^2}\log\frac1\delta\right)$ valori uniformi dello stream, con reimmissione, per ogni $y\in[1,n]$:
+>
 > $$\Pr\big[|\tilde f_y-f_y|\geq\varepsilon m\big]\leq\delta$$
 
 Infatti (dalle note, p. 92) Chernoff-Hoeffding nella forma additiva a due code dà $\Pr[|\tilde f_y-f_y|\geq\varepsilon m]\leq2e^{-\varepsilon^2q/2}$, e si impone $2e^{-\varepsilon^2q/2}=\delta$. A lezione il docente ha detto "$q\geq\frac1{\varepsilon^2}\log\frac2\delta$", senza il fattore 2 delle note: è quanto scritto nella slide ch04-streams2 p. 6 ($q>\varepsilon^{-2}\log(2/\delta)$), che però parte dallo stesso bound $2\exp(-\varepsilon^2q/2)$, da cui segue $q>\frac2{\varepsilon^2}\ln\frac2\delta$: la costante giusta è quella delle note *(nostro calcolo)*. In sostanza $q$ cresce come $\frac1{\varepsilon^2}$ rispetto alla qualità e come $\log\frac1\delta$ rispetto alla confidenza.
 
 L'osservazione con cui si era chiusa la lezione precedente: l'errore di questo stimatore è **a due code**, si può sbagliare sia per difetto sia per eccesso (slide p. 7).
 ### Il Count-Min sketch
-Un metodo più articolato, che usa (guarda caso) le [[04 - Funzioni hash universali#Famiglie universali|funzioni hash universali]].
+Un metodo più articolato, che usa (guarda caso) le [funzioni hash universali](04%20-%20Funzioni%20hash%20universali.md#Famiglie%20universali).
 
 > [!quote] Count-Min sketch (slide p. 8, note di Prezza, §5.3.2, p. 92)
 > È una matrice di contatori $CM\in\mathbb{N}^{t\times s}$, inizialmente tutti a zero, con due parametri:
@@ -1113,6 +1223,7 @@ Un metodo più articolato, che usa (guarda caso) le [[04 - Funzioni hash univers
 >
 > **Aggiornamento**: quando arriva l'elemento $x$, per ogni riga $j=1,\dots,t$ si incrementa il contatore $CM[j,h_j(x)]$.
 > **Query**: per stimare $f_y$ si calcolano $h_1(y),\dots,h_t(y)$, si leggono i $t$ contatori corrispondenti e si restituisce il **minimo**:
+>
 > $$\tilde f_y=\min_{j=1,\dots,t}CM[j,h_j(y)]$$
 
 ```pseudo
@@ -1142,35 +1253,49 @@ L'errore per eccesso viene dalle **collisioni**. Fissata una riga $j$, se un alt
 Il piano: stimare l'errore atteso su una singola funzione hash, e poi sfruttare il fatto che si restituisce il **minimo** su $t$ funzioni indipendenti (da cui il nome *Count-Min*).
 #### Analisi su una riga
 (Slide p. 10.) Si fissa una riga $j$. L'evento cattivo è la collisione: si definisce l'indicatrice
+
 $$\mathbf{1}^j_{x,y}=1\iff h_j(x)=h_j(y)$$
+
 e si indica con $S$ l'insieme degli elementi **distinti** che compaiono effettivamente nello stream (la slide: $1(j;x,y)$ e "$S=\{x$ appearing in $I\}$").
 
 > [!quote] Lemma (errore atteso su una riga, slide p. 10, (3)-(4), note di Prezza p. 93)
 > Per ogni $y$ e ogni riga $j$:
+>
 > $$\mathbb{E}\big[CM[j,h_j(y)]\big]\leq f_y+\frac ms$$
 
 **Dimostrazione.**
 1. Il contatore contiene le frequenze di tutti gli elementi che finiscono nello slot di $y$: $CM[j,h_j(y)]=\sum_{x\in S}f_x\cdot\mathbf{1}^j_{x,y}$.
 2. Per $x=y$ l'indicatrice vale sempre 1. Il termine $f_y$ è **deterministico**: $y$ non è aleatorio, è la query, e le sue occorrenze sono sempre tutte lì. Quindi
+
 $$\mathbb{E}\big[CM[j,h_j(y)]\big]=f_y+\mathbb{E}\Big[\sum_{x\in S,\,x\neq y}f_x\cdot\mathbf{1}^j_{x,y}\Big]$$
+
 3. La sommatoria è una variabile aleatoria perché $h_j$ è aleatoria (lo stream no). Per la linearità del valore atteso, e perché le $f_x$ sono deterministiche:
+
 $$=f_y+\sum_{x\in S,\,x\neq y}f_x\cdot\mathbb{E}\big[\mathbf{1}^j_{x,y}\big]$$
+
 4. Il valore atteso di un'indicatrice è la probabilità che valga 1, cioè che $x$ e $y$ collidano. Per l'universalità di $h_j$, $\Pr[h_j(x)=h_j(y)]\leq\frac1s$ per $x\neq y$:
+
 $$\leq f_y+\frac1s\sum_{x\in S,\,x\neq y}f_x\leq f_y+\frac ms$$
+
 perché la somma delle frequenze degli altri elementi è al più la lunghezza $m$ dello stream. $\blacksquare$
 
-Il termine $\frac ms$ è l'errore atteso. Per passare a una probabilità si usa la [[02 - Algoritmi randomizzati e probabilità#Disuguaglianza di Markov|disuguaglianza di Markov]] sulla variabile $CM[j,h_j(y)]-f_y$, che è **non negativa** proprio per il fatto deterministico di prima (nostra aggiunta: è questo che rende lecito Markov) e ha valore atteso al più $\frac ms$:
+Il termine $\frac ms$ è l'errore atteso. Per passare a una probabilità si usa la [disuguaglianza di Markov](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Disuguaglianza%20di%20Markov) sulla variabile $CM[j,h_j(y)]-f_y$, che è **non negativa** proprio per il fatto deterministico di prima (nostra aggiunta: è questo che rende lecito Markov) e ha valore atteso al più $\frac ms$:
+
 $$\Pr\Big[CM[j,h_j(y)]-f_y\geq\frac{2m}s\Big]\leq\frac{m/s}{2m/s}=\frac12$$
+
 "Applicazione banale di Markov". Ora $s$ è la nostra **manopola**: si sceglie in funzione della qualità $\varepsilon$ desiderata, ponendo $\frac{2m}s=\varepsilon m$.
 
 > [!quote] Lemma 5.3.3 (note di Prezza p. 93; Lemma 1 della slide p. 11, e (6) della p. 10)
 > Con $s=\left\lceil\frac2\varepsilon\right\rceil$ colonne, per ogni riga $j\in[1,t]$:
+>
 > $$\Pr\big[CM[j,h_j(y)]\geq f_y+\varepsilon m\big]\leq\frac12$$
 
 Con una sola funzione hash la confidenza non è granché (probabilità $\frac12$ di superare l'errore $\varepsilon m$), ma la qualità $\varepsilon m$ è quella che di solito si chiede a questo livello.
 #### Il minimo su $t$ righe
 Si vuole una probabilità di fallimento $\delta>0$ molto più piccola di $\frac12$. Il minimo $\tilde f_y$ supera $f_y+\varepsilon m$ **solo se** tutti i $t$ contatori di $y$ lo superano; le funzioni hash sono indipendenti, quindi questi $t$ eventi cattivi sono indipendenti e, per il lemma:
+
 $$\Pr\big[\tilde f_y\geq f_y+\varepsilon m\big]\leq\left(\frac12\right)^t$$
+
 Basta porre $\left(\frac12\right)^t\leq\delta$, cioè $t\geq\log_2\frac1\delta$.
 
 > [!quote] Teorema 5.3.4 (Count-Min sketch, note di Prezza p. 93; Theorem della slide p. 11)
@@ -1237,7 +1362,7 @@ Si fissa una funzione hash $h:[N]\to\{0,1\}^s$ con $s\geq\log_2N$ bit, il minimo
 #### Spazio
 Si mantiene solo $R$. Il rank è al più il numero di bit della sequenza, $s=O(\log N)$, quindi $R$ è un indice su un vettore lungo $\log N$ e si rappresenta con $O(\log\log N)$ bit. In letteratura questi contatori si chiamano anche ***log-log counters***. Le slide (p. 33) precisano che, con alta probabilità, $R\leq\log d+c$ (dall'analisi più sotto), quindi lo spazio è $O(\log\log d)$ con alta probabilità.
 #### Perché funziona: l'intuizione
-Si ragiona come negli esperimenti "quanti tentativi servono prima che esca un certo evento" (la [[02 - Algoritmi randomizzati e probabilità#Distribuzione geometrica|distribuzione geometrica]]). Siccome $h$ è uniforme, ogni nuovo elemento distinto è come il lancio di una sequenza casuale di $\log N$ bit.
+Si ragiona come negli esperimenti "quanti tentativi servono prima che esca un certo evento" (la [distribuzione geometrica](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Distribuzione%20geometrica)). Siccome $h$ è uniforme, ogni nuovo elemento distinto è come il lancio di una sequenza casuale di $\log N$ bit.
 - Rank almeno 1 significa ultimo bit a 0: metà delle sequenze, probabilità $\frac12$, come avere testa lanciando una moneta. In media servono **2 lanci**.
 - Rank almeno 2: su $2^k$ sequenze di $k$ bit, quelle con gli ultimi 2 bit a 0 sono $2^{k-2}$, quindi la probabilità è $\frac{2^{k-2}}{2^k}=\frac1{2^2}$ e servono in media **4 lanci**.
 - In generale per vedere una coda di $r$ zeri servono in media $2^r$ lanci. Se il rank massimo osservato è $R$, si sono "lanciati" in media circa $2^R$ elementi.
@@ -1248,10 +1373,12 @@ Si ragiona come negli esperimenti "quanti tentativi servono prima che esca un ce
 Le slide (p. 31) danno la stessa intuizione "molto molto grezza ed euristica": circa il 50% degli elementi ha hash che finisce con 0, circa il 25% con 00; se la coda più lunga è $R=2$ (hash che finisce in $100$) probabilmente si sono visti circa 4 elementi distinti. $2^R$ è il numero atteso di tentativi necessari e sufficienti per vedere una coda di $R$ zeri.
 
 > [!info] Domanda: e se non si conosce $N$?
-> Uno studente chiede se bisogna conoscere la dimensione $N$ dell'universo (non dello stream). Si può usare la tecnica del **raddoppio** (e del dimezzamento, se gli elementi vengono cancellati), come per le [[04 - Funzioni hash universali#Insiemi dinamici: raddoppio e dimezzamento|tabelle hash dinamiche]]: si assume un universo piccolo e, quando non basta più, lo si raddoppia e si costruisce una nuova funzione hash. Ma è ragionevole assumere di conoscere l'alfabeto, e comunque lo sketch è il $\log\log$ di $N$: anche con $N$ di 20 miliardi è piccolissimo.
+> Uno studente chiede se bisogna conoscere la dimensione $N$ dell'universo (non dello stream). Si può usare la tecnica del **raddoppio** (e del dimezzamento, se gli elementi vengono cancellati), come per le [tabelle hash dinamiche](04%20-%20Funzioni%20hash%20universali.md#Insiemi%20dinamici%20raddoppio%20e%20dimezzamento): si assume un universo piccolo e, quando non basta più, lo si raddoppia e si costruisce una nuova funzione hash. Ma è ragionevole assumere di conoscere l'alfabeto, e comunque lo sketch è il $\log\log$ di $N$: anche con $N$ di 20 miliardi è piccolissimo.
 #### Combinare gli sketch
 Il contatore è molto *friendly* (slide p. 30): oltre ad aggiornarsi facilmente, si **combina**. Se si hanno più stream sullo stesso universo, ciascuno con il suo sketch $R_1,R_2,\dots,R_k$, il numero di elementi distinti dello stream complessivo si stima con
+
 $$\max\{R_1,R_2,\dots,R_k\}$$
+
 senza tornare agli stream singoli. Secondo il docente non serve nemmeno usare la stessa funzione hash, purché tutte siano uniformi, e gli stream possono avere lunghezze diverse (20 elementi sul primo, 3 sul secondo): l'analisi dipende solo dal numero di elementi distinti, cioè dal numero di tentativi, e non dalla lunghezza.
 
 > [!warning] Da verificare: funzioni hash diverse
@@ -1265,10 +1392,13 @@ senza tornare agli stream singoli. Secondo il docente non serve nemmeno usare la
 Le sequenze favorevoli sono quelle con gli ultimi $r$ bit a 0: $\frac{2^{s-r}}{2^s}=\frac1{2^r}$.
 
 Si definisce la variabile binaria
+
 $$X_r=1\iff\text{esiste un elemento }a\text{ dello stream con }r(a)\geq r$$
+
 cioè, dopo aver elaborato tutti gli elementi visti, se il rank massimo $R$ è almeno $r$.
 
 > [!quote] Fatto 2
+>
 > $$\Pr[X_r=0]=\left(1-2^{-r}\right)^d\qquad\Pr[X_r=1]=1-\left(1-2^{-r}\right)^d$$
 
 **Dimostrazione.** Un singolo elemento **non** ha rank almeno $r$ con probabilità $1-2^{-r}$ (Fatto 1). $X_r=0$ se questo accade per tutti gli elementi; gli esperimenti che contano non sono tanti quanto lo stream, perché le ripetizioni danno lo stesso rank, ma tanti quanti gli elementi **distinti**, cioè $d$, e sono indipendenti. Quindi $\Pr[X_r=0]=(1-2^{-r})^d$, e $\Pr[X_r=1]$ è il complemento. $\blacksquare$
@@ -1277,6 +1407,7 @@ Ora si stima la probabilità che l'output $m=2^R$ sbagli di un fattore $2^c$, pe
 
 > [!quote] Teorema (errore di Flajolet-Martin, slide p. 32)
 > Per ogni $c>0$:
+>
 > $$\Pr\big[m>2^c\,d\big]\leq2^{-c}\qquad\Pr\big[m<2^{-c}\,d\big]\leq e^{-2^{c-1}}$$
 
 **Dimostrazione (sovrastima).**
@@ -1284,19 +1415,23 @@ Ora si stima la probabilità che l'output $m=2^R$ sbagli di un fattore $2^c$, pe
 2. Se il rank massimo supera $\log d+c$, almeno un elemento ha rank almeno $\log d+c$: l'evento implica $X_{\log d+c}=1$.
 3. Per il Fatto 2, $\Pr[X_{\log d+c}=1]=1-(1-2^{-(\log d+c)})^d$.
 4. Si usa la disuguaglianza $(1-x)^d\geq1-xd$ (nota dall'analisi, per $|xd|<1$): $(1-2^{-(\log d+c)})^d\geq1-\frac d{2^{\log d+c}}$, quindi sottraendo da 1 gli 1 se ne vanno e resta
+
 $$\Pr[m>2^cd]\leq\frac d{2^{\log d+c}}=\frac d{d\cdot2^c}=2^{-c}\qquad\blacksquare$$
 
 **Dimostrazione (sottostima).** L'errore può essere anche per difetto: qual è la probabilità che $m<2^{-c}d$? Nella slide (p. 32, uguale nel vecchio deck) è stampato $2^c$ e $X_{\log d+c}$: il docente corregge a voce, deve essere un valore in difetto, quindi $2^{-c}$.
 1. $m<2^{-c}d$ significa $R<\log d-c$: nessun elemento ha rank almeno $\log d-c$, cioè $X_{\log d-c}=0$.
 2. Per il Fatto 2, $\Pr[X_{\log d-c}=0]=(1-2^{-(\log d-c)})^d=\left(1-\frac{2^c}d\right)^d$.
 3. Si usa l'altra disuguaglianza, $1-x\leq e^{-x}$:
+
 $$\left(1-\frac{2^c}d\right)^d\leq e^{-\frac{2^c}d\cdot d}=e^{-2^c}\leq e^{-2^{c-1}}\qquad\blacksquare$$
 
 Il passaggio intermedio $e^{-2^c}$ è una nostra aggiunta: la slide e la fonte riportano direttamente $e^{-2^{c-1}}$, perché la fonte lavora con $\lceil\lg d\rceil$ al posto di $\log d$ e perde un fattore 2.
 
 > [!example] $c=2$ (slide p. 32)
 > $\Pr[m>4d]\leq\frac14$ e $\Pr[m<\frac d4]\leq e^{-2}$. Quindi con probabilità almeno $\frac23$ (slide) la stima cade nell'intervallo
+>
 > $$\frac d4\leq m\leq4d$$
+>
 > La slide parla di **8-approssimazione**.
 
 > [!warning] Da verificare: 8 o 4?
@@ -1323,9 +1458,10 @@ Finora: dato un elemento, stimarne la frequenza; contare gli elementi distinti. 
 
 > [!quote] Definizione (momento $k$-esimo, slide p. 37)
 > Se $m_i$ è il numero di occorrenze del valore $i$ nello stream, il **momento $k$-esimo** è
+>
 > $$F_k=\sum_{i\in A}(m_i)^k$$
 
-- $k=0$, con la convenzione $0^0=0$ ("non state in analisi"): un valore mai visto contribuisce $0$, uno visto almeno una volta contribuisce $1$. $F_0$ è il **numero di elementi distinti**, il problema di [[#L'algoritmo di Flajolet-Martin|Flajolet-Martin]].
+- $k=0$, con la convenzione $0^0=0$ ("non state in analisi"): un valore mai visto contribuisce $0$, uno visto almeno una volta contribuisce $1$. $F_0$ è il **numero di elementi distinti**, il problema di [Flajolet-Martin](#L%27algoritmo%20di%20Flajolet-Martin).
 - $k=1$: $F_1=m$, la lunghezza dello stream contando le ripetizioni. Banale.
 - $k=2$: il **surprise number** $S=\sum_im_i^2$ (slide p. 38), una misura di quanto la distribuzione è **sbilanciata**.
 
@@ -1341,7 +1477,7 @@ Il surprise number è basso quando la distribuzione è vicina a quella **uniform
 **A cosa serve.** Lo stream delle operazioni che arrivano a un insieme di server o processori: non interessa sapere le singole frequenze, né quale processore è sovraccarico (è una seconda domanda), ma capire rapidamente **se il carico è distribuito bene**, cioè se la distribuzione delle frequenze è vicina a quella uniforme. Uno sketch che stimi il surprise number risponde. Calcolarlo esattamente richiede tutto il vettore delle frequenze; la sfida, come sempre, è uno sketch di dimensione logaritmica, o comunque polilogaritmica, con una buona approssimazione.
 
 > [!info] Domanda: che differenza c'è con la varianza?
-> Il secondo momento non si chiama così per caso: è strettamente legato alla **varianza** (il capitolo di Mitzenmacher-Upfal sulla varianza si chiama analisi del secondo momento; vedi [[02 - Algoritmi randomizzati e probabilità#Varianza]]). Non sono però la stessa cosa: la varianza è lo scostamento quadratico dal valore **medio**, qui invece si elevano al quadrato le frequenze senza togliere la media, quindi i valori numerici sono diversi. Ma se cresce uno cresce anche l'altro. (Nostra aggiunta: con $N$ valori e lunghezza $m$ fissati, la varianza delle frequenze è $\frac SN-\left(\frac mN\right)^2$.)
+> Il secondo momento non si chiama così per caso: è strettamente legato alla **varianza** (il capitolo di Mitzenmacher-Upfal sulla varianza si chiama analisi del secondo momento; vedi [02 - Algoritmi randomizzati e probabilità > Varianza](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Varianza)). Non sono però la stessa cosa: la varianza è lo scostamento quadratico dal valore **medio**, qui invece si elevano al quadrato le frequenze senza togliere la media, quindi i valori numerici sono diversi. Ma se cresce uno cresce anche l'altro. (Nostra aggiunta: con $N$ valori e lunghezza $m$ fissati, la varianza delle frequenze è $\frac SN-\left(\frac mN\right)^2$.)
 ### L'algoritmo AMS
 L'algoritmo è dovuto ad **Alon, Matias e Szegedy** (AMS; slide p. 40). Secondo le slide funziona per tutti i momenti e dà una stima **non distorta**; oggi si stima il secondo momento $S$. L'idea è simile al campionamento: si scelgono $k$ posizioni dello stream indipendenti e uniformi, e per ognuna si mantiene una variabile $X$ con due campi:
 - $X.el$: il **valore** osservato in quella posizione;
@@ -1359,8 +1495,11 @@ Per ora l'algoritmo è pensato come se l'intero stream di lunghezza $L$ fosse gi
 > 3. $X.val\gets c$, il numero di occorrenze di $i$ nel sotto-stream $I[t,\dots,L]$.
 >
 > **Output**: la stima di $S=\sum_im_i^2$ data da una variabile è
+>
 > $$f(X)=L\cdot(2c-1)$$
+>
 > Si calcolano $k$ variabili indipendenti $X_1,\dots,X_k$ e la stima finale è la media
+>
 > $$\tilde S=\frac1k\sum_{j=1}^kf(X_j)$$
 
 ```pseudo
@@ -1386,12 +1525,14 @@ Il docente avverte: per ora non bisogna capire **perché** funziona, che non è 
 >
 > *Traccia.* $F_k=\sum_im_i^k$; $F_0$ è il numero di distinti (con $0^0=0$), $F_1$ la lunghezza, $F_2$ misura lo sbilanciamento (910 contro 8110 nell'esempio). AMS: $k$ posizioni uniformi $t$, per ognuna valore $I[t]$ e numero $c$ di occorrenze da $t$ in poi, stima $L(2c-1)$, media sulle $k$ variabili.
 ### Prossimi passi
-La prossima volta si dimostra con calma che ogni $f(X)=L(2c-1)$ è uno stimatore **non distorto** del surprise number, $\mathbb{E}[f(X)]=\sum_im_i^2$ (slide pp. 42-44: raggruppando le posizioni per valore, i contatori di un valore $a$ assumono i valori $m_a,m_a-1,\dots,1$ e $\sum_{c=1}^{m_a}(2c-1)=m_a^2$). Le slide proseguono con la generalizzazione ai momenti di ordine $k$ (p. 45, stima $L(c^k-(c-1)^k)$), la combinazione pratica delle stime (p. 46: medie a gruppi, poi mediana delle medie) e il caso di stream senza fine, in cui $L$ non è noto e le posizioni si scelgono con il [[#Reservoir sampling|reservoir sampling]] (p. 47). Tra le slide di quest'anno c'è anche AMS_F2_estimator_slides_11_2026, sullo sketch AMS nella versione *tug of war*.
+La prossima volta si dimostra con calma che ogni $f(X)=L(2c-1)$ è uno stimatore **non distorto** del surprise number, $\mathbb{E}[f(X)]=\sum_im_i^2$ (slide pp. 42-44: raggruppando le posizioni per valore, i contatori di un valore $a$ assumono i valori $m_a,m_a-1,\dots,1$ e $\sum_{c=1}^{m_a}(2c-1)=m_a^2$). Le slide proseguono con la generalizzazione ai momenti di ordine $k$ (p. 45, stima $L(c^k-(c-1)^k)$), la combinazione pratica delle stime (p. 46: medie a gruppi, poi mediana delle medie) e il caso di stream senza fine, in cui $L$ non è noto e le posizioni si scelgono con il [reservoir sampling](#Reservoir%20sampling) (p. 47). Tra le slide di quest'anno c'è anche AMS_F2_estimator_slides_11_2026, sullo sketch AMS nella versione *tug of war*.
 ## Il secondo momento: AMS e la tecnica mean+median
 Lezione 17 (01/12/2026), slide ch04-streams2_Andy_8_12_25, pp. 39-44 (ripresa del surprise number, prima versione dell'algoritmo AMS e sua analisi; i numeri di pagina sono quelli del PDF, stampati in fondo come 42-47; le stesse slide sono nel vecchio deck ch04_2_ABD_Andy_SLIDES alle pp. 30-35), poi AMS_F2_estimator_slides_11_2026, pp. 1-12 (problema, garanzia di approssimazione, tecnica **mean+median**, funzioni hash $k$-wise indipendenti): si riprende il **secondo momento** $F_2$ introdotto la volta scorsa, si dimostra che la prima variante dell'algoritmo di **Alon, Matias e Szegedy** (AMS) è uno stimatore non distorto, e si prepara la seconda variante, basata su funzioni hash, introducendo in generale il **mean+median trick** e la **4-wise independence**. Le slide AMS, dice il docente, le ha preparate "con il grande aiuto dell'AI"; il riferimento consigliato sono le note di Prezza (sez. 5.6.1 e corollario 2.2.10). Il docente avverte che quest'anno farà meno argomenti rispetto all'anno scorso, ma più in profondità.
 ### Ripresa: i momenti di frequenza
 Lo stream è $x_1,\dots,x_m$, con ogni elemento in un universo fissato di $n$ valori ($n$ grande); gli elementi si ripetono. Per ogni valore $i$ dell'universo, $m_i$ è la sua **frequenza** (quante volte compare fino al tempo $m$) e il momento $k$-esimo è
+
 $$F_k=\sum_{i=1}^n m_i^k$$
+
 - $F_0$ è il numero di elementi **distinti**, per cui è già stato visto uno sketch;
 - $F_1$ è la lunghezza dello stream, banale da calcolare;
 - $F_2$ è il **surprise number**, legato alla varianza della distribuzione delle frequenze: una distribuzione piatta ha surprise number molto più piccolo di una concentrata su pochi elementi.
@@ -1442,21 +1583,30 @@ Il valore $c$ è una variabile aleatoria generata dall'algoritmo: dipende in mod
 
 #### Lo stimatore è non distorto
 > [!quote] Teorema (slide ch04-streams2, pp. 42-44)
+>
 > $$\mathbb{E}[S]=\mathbb{E}\big[L\,(2c-1)\big]=\sum_i m_i^2=F_2$$
 
 **Dimostrazione.**
 1. Ogni posizione $t$ è scelta con probabilità $\frac1L$; se $c(t)$ è il contatore che si ottiene scegliendo $t$, per definizione di valore atteso
+
 $$\mathbb{E}\big[L\,(2c-1)\big]=\sum_{t=1}^L\frac1L\cdot L\,\big(2c(t)-1\big)=\sum_{t=1}^L\big(2c(t)-1\big)\qquad(*)$$
+
 Ora $c(t)$ è una funzione deterministica di $t$: resta solo da **contare**.
 2. Si fissa un valore $a$ dell'universo e siano $j(1)<j(2)<\dots<j(m_a)$ le posizioni in cui $a$ compare nello stream. Scegliendo la prima occorrenza si contano tutte le occorrenze di $a$, scegliendo la seconda tutte tranne una, e così via:
+
 $$c\big(j(1)\big)=m_a,\quad c\big(j(2)\big)=m_a-1,\quad\dots,\quad c\big(j(m_a)\big)=1\qquad(**)$$
+
 3. La somma $(*)$ è ordinata per **tempo**: somma il contributo del primo elemento dello stream, poi del secondo, chiunque sia ($a$, $b$, $c$, …). Per la proprietà commutativa la si può riordinare per **valore**: fissato $a$, si raccolgono tutti gli addendi dovuti alle occorrenze di $a$, poi quelli di $b$, e così via. I valori che non compaiono contribuiscono 0. Usando $(**)$, i contributi delle occorrenze di $a$, dall'ultima alla prima, sono $1,3,5,\dots,2m_a-1$:
+
 $$(*)=\sum_a\sum_{z=1}^{m_a}(2z-1)$$
+
 4. La somma interna è la somma dei primi $m_a$ dispari:
+
 $$\sum_{z=1}^{m_a}(2z-1)=2\cdot\frac{m_a(m_a+1)}2-m_a=m_a^2$$
+
 quindi $\mathbb{E}[S]=\sum_am_a^2=F_2$. $\blacksquare$
 
-Con $k$ copie la media ha lo stesso valore atteso, per la [[02 - Algoritmi randomizzati e probabilità#Linearità del valore atteso|linearità]].
+Con $k$ copie la media ha lo stesso valore atteso, per la [linearità](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Linearit%C3%A0%20del%20valore%20atteso).
 
 > [!warning] Refusi nelle slide (p. 42)
 > - Nella seconda riga di $(*)$ la slide lascia la $L$ davanti a $(2c(i)-1)$: il docente fa notare che $\frac1L$ ed $L$ si semplificano e chiede di correggerla.
@@ -1478,14 +1628,16 @@ Un solo stimatore non distorto non basta: in media va bene, ma la probabilità c
 > Descrivi la prima variante dell'algoritmo AMS e dimostra che $\mathbb{E}[L(2c-1)]=F_2$. Traccia: nello stream $a,b,a,a$ ($L=4$, $m_a=3$, $m_b=1$, $F_2=10$) i contatori per $t=1,2,3,4$ sono $c=3,1,2,1$ e gli output $L(2c-1)$ sono $20,4,12,4$; la media sui quattro casi equiprobabili è $\frac{40}4=10=F_2$. Raggruppando per valore: $a$ contribuisce $5+3+1=9=3^2$, $b$ contribuisce $1=1^2$. *(esempio nostro)*
 ### Il problema e la garanzia di approssimazione
 Le slide AMS usano quasi la stessa notazione (slide p. 3): stream $x_1,\dots,x_m$ di elementi dell'universo $[n]=\{1,\dots,n\}$, e per ogni $y\in[n]$
+
 $$f_y=\sum_{i=1}^m\mathbb{1}_{\{x_i=y\}},\qquad\mathbf f=(f_1,\dots,f_n),\qquad F_p=\sum_{y=1}^nf_y^p\ (p>0)$$
+
 quindi $f_y$ corrisponde a $m_i$ della prima parte e $m$ alla lunghezza $L$.
 
 Il **vettore delle frequenze** $\mathbf f$ non dipende dall'**ordine** in cui arrivano gli elementi: le sue componenti seguono l'ordine dell'universo, non quello dello stream. Il docente raccomanda di non confondere i due ordini. Fissato $m$, stream e vettore delle frequenze determinano gli stessi $F_p$, e il docente ne parla in modo intercambiabile.
 
 $F_2=\sum_yf_y^2=\|\mathbf f\|_2^2$ è il quadrato della norma $L_2$ (la norma euclidea è $\sqrt{F_2}$, slide p. 3). Senza vincoli di spazio basta mantenere tutto il vettore, aggiornandolo a ogni elemento: un contatore per ogni elemento dell'universo, ciascuno al più $m$, cioè $O(n\log(m+1))$ bit. È lo spazio **deterministico** per calcolare $F_p$ esattamente; l'obiettivo è stimare $F_2$ in una sola passata senza memorizzare il vettore.
 #### $F_2$ e $\widehat F_2$: chi è aleatorio
-Il docente avverte che queste domande le farà **all'orale**, e vanno risposte subito (i conti si possono sbagliare, i ruoli no): leggendo algoritmi ed enunciati bisogna sapere chi sono $\varepsilon$, $\delta$, $F_2$ e $\widehat F_2$. Saper distinguere il ruolo di ogni variabile è "il cuore del corso", dal min-hashing all'ultimo stimatore (vedi anche [[02 - Algoritmi randomizzati e probabilità#Variabili aleatorie e valori deterministici]]).
+Il docente avverte che queste domande le farà **all'orale**, e vanno risposte subito (i conti si possono sbagliare, i ruoli no): leggendo algoritmi ed enunciati bisogna sapere chi sono $\varepsilon$, $\delta$, $F_2$ e $\widehat F_2$. Saper distinguere il ruolo di ogni variabile è "il cuore del corso", dal min-hashing all'ultimo stimatore (vedi anche [02 - Algoritmi randomizzati e probabilità > Variabili aleatorie e valori deterministici](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Variabili%20aleatorie%20e%20valori%20deterministici)).
 - $F_2$ è il **target**: fissata l'istanza (lo stream), è un valore **deterministico**, sconosciuto, che dipende solo dall'input. Nell'analisi lo si tratta come noto, ma l'algoritmo non lo conosce (come un algoritmo per il minimo albero ricoprente non può basarsi sul conoscerlo già).
 - $\widehat F_2$ è l'**output** dell'algoritmo: se l'algoritmo usa casualità è una **variabile aleatoria**, che dipende dalle scelte casuali. Fissati tutti i bit casuali di un'esecuzione diventa anch'esso un numero.
 
@@ -1493,7 +1645,9 @@ Della distribuzione di $\widehat F_2$ interessano due cose: il **valore medio** 
 
 > [!quote] Garanzia di approssimazione (slide p. 4)
 > Dati $0<\varepsilon<1$ e $0<\delta<1$, si cerca una variabile aleatoria $\widehat F_2$ tale che
+>
 > $$\Pr\big(|\widehat F_2-F_2|>\varepsilon F_2\big)\leq\delta$$
+>
 > cioè, con probabilità almeno $1-\delta$, $(1-\varepsilon)F_2\leq\widehat F_2\leq(1+\varepsilon)F_2$.
 > - $\varepsilon$ è l'**errore relativo** tollerato;
 > - $\delta$ è la massima **probabilità di fallimento**;
@@ -1501,7 +1655,7 @@ Della distribuzione di $\widehat F_2$ interessano due cose: il **valore medio** 
 
 Entrambi i parametri li sceglie l'utente. Ad esempio con $\varepsilon=\delta=\frac13$ si chiede che lo stimatore non superi il valore vero di più di un terzo né scenda sotto di più di un terzo, con probabilità di fallire al più un terzo. Più l'utente è esigente (più $\varepsilon$ e $\delta$ sono piccoli), più cresce il numero $k$ di **copie indipendenti** dello stimatore, e con esso lo spazio dello sketch (oltre al tempo). La domanda fondamentale è: quanto grande deve essere $k$, in funzione di $\varepsilon$ e $\delta$?
 ### La tecnica mean+median
-Lo strumento è la [[02 - Algoritmi randomizzati e probabilità#Disuguaglianza di Chebyshev|disuguaglianza di Chebyshev]], che però richiede, oltre al valore atteso, un **bound sulla varianza**: senza limitare la varianza non si dimostra nessun risultato di concentrazione. Uno studente chiede del [[02 - Algoritmi randomizzati e probabilità#I bound di Chernoff|bound di Chernoff]]: verrà usato, ma richiede ipotesi troppo forti, cioè variabili **completamente indipendenti**, che a volte costa troppo ottenere. Ci si accontenta allora, ad esempio, della 4-wise independence, che basta a limitare la varianza e ad applicare Chebyshev. Nella tecnica si usano entrambi:
+Lo strumento è la [disuguaglianza di Chebyshev](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Disuguaglianza%20di%20Chebyshev), che però richiede, oltre al valore atteso, un **bound sulla varianza**: senza limitare la varianza non si dimostra nessun risultato di concentrazione. Uno studente chiede del [bound di Chernoff](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#I%20bound%20di%20Chernoff): verrà usato, ma richiede ipotesi troppo forti, cioè variabili **completamente indipendenti**, che a volte costa troppo ottenere. Ci si accontenta allora, ad esempio, della 4-wise independence, che basta a limitare la varianza e ad applicare Chebyshev. Nella tecnica si usano entrambi:
 - nella **media aritmetica**, la varianza e Chebyshev (con indipendenza a coppie o a quattro);
 - nella **mediana** delle medie, Chernoff.
 
@@ -1509,28 +1663,37 @@ La tecnica è **generale**: si applica a qualunque stimatore non distorto di cui
 #### Da uno stimatore a una buona approssimazione
 > [!quote] Ipotesi (slide p. 5)
 > $X$ è uno stimatore di una quantità $\mu>0$ con
+>
 > $$\mathbb{E}[X]=\mu,\qquad\mathrm{Var}(X)\leq C\mu^2$$
+>
 > per una costante nota $C>0$. La prima proprietà è la non distorsione; la seconda controlla la dispersione rispetto alla scala di $\mu$: la varianza cresce, ma al più **quadraticamente** nel valore atteso.
 
 Per Chebyshev, con $a=\varepsilon\mu$:
+
 $$\Pr\big(|X-\mu|>\varepsilon\mu\big)\leq\frac{\mathrm{Var}(X)}{\varepsilon^2\mu^2}\leq\frac{C\mu^2}{\varepsilon^2\mu^2}=\frac C{\varepsilon^2}$$
+
 L'ipotesi sulla varianza è scelta apposta: Chebyshev divide per $\mu^2$, e il $\mu^2$ della varianza si semplifica. Resta $\frac C{\varepsilon^2}$, che dipende solo da una costante assoluta e da $\varepsilon$: è il "$\delta$" che si ottiene. Ma con **una sola copia** il bound è inutile: con $\varepsilon=\frac1{10}$ e, ad esempio, $C=20$, si ottiene $\frac{20}{1/100}=2000$, una "probabilità" maggiore di 1 che non dice niente.
 #### Mean trick: ridurre la varianza
 Si prendono $s$ copie **indipendenti** $X_1,\dots,X_s$ di $X$ e la loro media
+
 $$Y=\frac1s\sum_{i=1}^sX_i$$
 > [!quote] Mean trick (slide pp. 6-7)
 > Per la linearità del valore atteso e l'indipendenza delle copie:
+>
 > $$\mathbb{E}[Y]=\frac1s\sum_{i=1}^s\mathbb{E}[X_i]=\mu,\qquad\mathrm{Var}(Y)=\frac1{s^2}\sum_{i=1}^s\mathrm{Var}(X_i)=\frac{\mathrm{Var}(X)}s\leq\frac{C\mu^2}s$$
+>
 > e quindi, per Chebyshev,
+>
 > $$\Pr\big(|Y-\mu|>\varepsilon\mu\big)\leq\frac{\mathrm{Var}(Y)}{\varepsilon^2\mu^2}\leq\frac C{s\varepsilon^2}$$
+>
 > Con $s=\max\{1,\lceil3C/\varepsilon^2\rceil\}$ si ha $\Pr(|Y-\mu|>\varepsilon\mu)\leq\frac13$: bastano $O(\varepsilon^{-2})$ copie per avere successo con probabilità almeno $\frac23$.
 
 Passo per passo:
 1. La media resta non distorta: il valore medio della somma è la somma dei valori medi, diviso $s$.
-2. Per la varianza si usa che la varianza di una somma di variabili **indipendenti** è la somma delle varianze ([[02 - Algoritmi randomizzati e probabilità#Varianza]]; basta l'indipendenza a coppie) e che $\mathrm{Var}(aX)=a^2\mathrm{Var}(X)$, da cui il fattore $\frac1{s^2}$.
+2. Per la varianza si usa che la varianza di una somma di variabili **indipendenti** è la somma delle varianze ([02 - Algoritmi randomizzati e probabilità > Varianza](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Varianza); basta l'indipendenza a coppie) e che $\mathrm{Var}(aX)=a^2\mathrm{Var}(X)$, da cui il fattore $\frac1{s^2}$.
 3. Le $X_i$ sono identicamente distribuite, quindi ogni varianza è $\mathrm{Var}(X)\leq C\mu^2$.
 
-È la stessa idea della [[02 - Algoritmi randomizzati e probabilità#Media di più campioni e legge dei grandi numeri|legge dei grandi numeri]]: la media conserva il valore atteso e **riduce la varianza di un fattore $s$**, che diventa una "manopola" dell'algoritmo. L'esempio del docente: per stimare la frazione di 1 in una sequenza di bit indipendenti con probabilità $\frac12$, un elemento a caso è già uno stimatore non distorto; per avere più fiducia se ne prendono $k$ e si divide per $k$ il numero di 1 visti.
+È la stessa idea della [legge dei grandi numeri](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Media%20di%20pi%C3%B9%20campioni%20e%20legge%20dei%20grandi%20numeri): la media conserva il valore atteso e **riduce la varianza di un fattore $s$**, che diventa una "manopola" dell'algoritmo. L'esempio del docente: per stimare la frazione di 1 in una sequenza di bit indipendenti con probabilità $\frac12$, un elemento a caso è già uno stimatore non distorto; per avere più fiducia se ne prendono $k$ e si divide per $k$ il numero di 1 visti.
 
 > [!warning] Perché non basta la media (slide p. 7)
 > Per avere direttamente probabilità di fallimento $\delta$ con Chebyshev serve $\frac C{s\varepsilon^2}\leq\delta$, cioè $s=O\!\left(\frac1{\varepsilon^2\delta}\right)$: la dipendenza da $\frac1\delta$ è **lineare**. Se al posto di $\frac13$ si vuole $\frac14$ servono il quadruplo di $\frac1{\varepsilon^2}$ copie, e così via. Questo perché non si sta sfruttando l'indipendenza completa delle copie. La mediana migliora la dipendenza da $\delta$.
@@ -1538,7 +1701,9 @@ Passo per passo:
 Chernoff non si può applicare direttamente alla media aritmetica: i bound visti sono per variabili **binarie**, mentre qui le $X_i$ sono valori reali. Con valori reali gli **outlier** (valori che sbagliano di moltissimo) possono spostare la media in modo devastante. La mediana, invece, ordinati i valori, resta al centro anche se gli estremi sono lontanissimi, purché molti valori siano vicini.
 #### Median trick: amplificare la probabilità di successo
 Si costruiscono $r$ medie indipendenti $Y_1,\dots,Y_r$, **$r$ dispari**, ciascuna su $s$ copie **nuove** di $X$, e si restituisce la mediana:
+
 $$\widehat\mu=\mathrm{med}(Y_1,\dots,Y_r),\qquad I=\big[(1-\varepsilon)\mu,\,(1+\varepsilon)\mu\big]$$
+
 Le copie formano una **matrice** con $r$ righe e $s$ colonne di campioni tutti indipendenti: su ogni riga si fa la media, $Y_j=\frac1s\sum_{i=1}^sX_{j,i}$, e delle $r$ medie si prende la mediana (non la media, altrimenti si tornerebbe a una media unica). In totale l'algoritmo fa $k=rs$ copie indipendenti. Ordinate le medie in modo non decrescente, $Y_{(1)}\leq\dots\leq Y_{(r)}$, la mediana è quella centrale, in posizione $\frac{r+1}2$ (a lezione scritta "$\frac r2+1$").
 
 L'intervallo $I$ è quello **buono** (*good*): un esperimento (una riga) va bene se la sua media cade in $I$, e male (*bad*) se cade a sinistra o a destra. Se **più della metà** delle medie sta in $I$, anche la mediana sta in $I$ (slide p. 8).
@@ -1548,7 +1713,9 @@ L'intervallo $I$ è quello **buono** (*good*): un esperimento (una riga) va bene
 
 > [!quote] Median trick (slide p. 9)
 > Se ogni $Y_j$ soddisfa $\Pr(Y_j\notin I)\leq\frac13$ e le $Y_j$ sono indipendenti, allora
+>
 > $$\Pr(\widehat\mu\notin I)\leq e^{-r/18}$$
+>
 > e scegliendo $r$ come il più piccolo intero dispari positivo con $r\geq18\ln(1/\delta)$ si ha $\Pr(\widehat\mu\notin I)\leq\delta$.
 
 **Dimostrazione.**
@@ -1556,7 +1723,9 @@ L'intervallo $I$ è quello **buono** (*good*): un esperimento (una riga) va bene
 2. Sia $B=\sum_{j=1}^rB_j$ il numero di righe cattive: $\mathbb{E}[B]\leq\frac r3$.
 3. Se la mediana è fuori da $I$, per esempio a sinistra, allora la mediana e tutte le medie più piccole, cioè almeno metà delle righe, sono a sinistra di $I$ (lo stesso a destra). Quindi $\widehat\mu\notin I$ implica $B\geq\frac r2$.
 4. Siccome $\mathbb{E}[B]\leq\frac r3$, l'evento $B\geq\frac r2$ implica $B-\mathbb{E}[B]\geq\frac r2-\frac r3=\frac r6$. Per la disuguaglianza di **Hoeffding** (forma additiva del bound di Chernoff per indicatrici indipendenti, $\Pr(B-\mathbb{E}[B]\geq t)\leq e^{-2t^2/r}$):
+
 $$\Pr(\widehat\mu\notin I)\leq\Pr\left(B\geq\frac r2\right)\leq\Pr\left(B-\mathbb{E}[B]\geq\frac r6\right)\leq\exp\left(-\frac{2(r/6)^2}r\right)=e^{-r/18}$$
+
 5. $e^{-r/18}\leq\delta$ equivale a $r\geq18\ln(1/\delta)$. $\blacksquare$
 
 > [!warning] Da verificare: il passaggio "un terzo alla $r$"
@@ -1569,25 +1738,29 @@ Il guadagno: con la sola media il numero di copie cresceva come $\frac1\delta$; 
 #### Il risultato generale
 > [!quote] Principio mean+median (slide p. 10, cfr. corollario 2.2.10 delle note di Prezza)
 > Se $\mathbb{E}[X]=\mu>0$ e $\mathrm{Var}(X)\leq C\mu^2$ con $C$ costante, la mediana di $r$ medie di $s$ copie indipendenti di $X$ è un'approssimazione $(1\pm\varepsilon)$ di $\mu$ con probabilità almeno $1-\delta$:
+>
 > $$\underbrace{X_{j,1},\dots,X_{j,s}}_{\text{copie indipendenti}}\longrightarrow Y_j=\frac1s\sum_{i=1}^sX_{j,i}\quad(j=1,\dots,r),\qquad Y_1,\dots,Y_r\longrightarrow\mathrm{med}(Y_1,\dots,Y_r)$$
+>
 > Numero totale di copie: $sr=O\big(\varepsilon^{-2}(1+\ln(1/\delta))\big)$, che per $\delta\leq\frac12$ si scrive di solito $O(\varepsilon^{-2}\log(1/\delta))$.
 
-Tutta l'analisi usa **solo** le due proprietà dello stimatore, valore medio e bound sulla varianza: ogni volta che valgono, "un bravo statistico" sa di poter applicare questo strumento. Il docente lo contrappone ai "pseudo data scientist" che non sanno calcolare la varianza e scelgono il numero di copie a occhio ("20, 60…"). Il docente lo paragona al min-hashing, dove pure c'erano due parametri (presumibilmente le $b$ bande di $r$ righe della [[03 - Ricerca di oggetti simili#La tecnica delle bande|tecnica delle bande]]; il riferimento a lezione è poco chiaro nella registrazione).
+Tutta l'analisi usa **solo** le due proprietà dello stimatore, valore medio e bound sulla varianza: ogni volta che valgono, "un bravo statistico" sa di poter applicare questo strumento. Il docente lo contrappone ai "pseudo data scientist" che non sanno calcolare la varianza e scelgono il numero di copie a occhio ("20, 60…"). Il docente lo paragona al min-hashing, dove pure c'erano due parametri (presumibilmente le $b$ bande di $r$ righe della [tecnica delle bande](03%20-%20Ricerca%20di%20oggetti%20simili.md#La%20tecnica%20delle%20bande); il riferimento a lezione è poco chiaro nella registrazione).
 
 Su domanda di uno studente: $s$ e $r$ si fissano **prima** dell'esecuzione, appena l'utente fornisce $\varepsilon$ e $\delta$; da lì l'algoritmo ha tutti i parametri, e il bound $\mathbb{E}[B]\leq\frac r3$ dell'analisi vale perché $s$ è noto. Nella prima variante di AMS, ad esempio, il programmatore chiede all'utente $\varepsilon$ e $\delta$: il numero di posizioni da campionare è una costante per $\frac1{\varepsilon^2}$ (con $\varepsilon=\frac1{40}$, dell'ordine di $40^2$) per $\log\frac1\delta$ (con $\delta=\frac18$, $\log 8$). Le $k$ posizioni, che nell'algoritmo erano tenute come un **vettore**, vanno riorganizzate in una **matrice**: media sulle righe, mediana tra le righe.
 
 > [!question] Domanda tipica d'esame
 > Enuncia il mean+median trick e dimostralo: perché la media riduce la varianza di un fattore $s$, quanto vale $s$ per avere errore $\leq\frac13$, perché la mediana fallisce solo se almeno metà delle medie fallisce, e come si ottiene $e^{-r/18}$. Traccia numerica *(nostra)*: con $C=3$, $\varepsilon=0{,}1$ si prende $s=\lceil3C/\varepsilon^2\rceil=900$. Con $\delta=10^{-6}$, $r\geq18\ln10^6\approx248{,}7$, quindi $r=249$: in tutto $sr=224\,100$ copie. Con la sola media servirebbe $s\geq\frac C{\varepsilon^2\delta}=3\cdot10^8$. (Per $\delta$ non piccolo le costanti pesano: con $\delta=0{,}01$ la sola media chiede $30\,000$ copie, il mean+median $900\cdot83=74\,700$.)
 ### Funzioni hash $k$-wise indipendenti
-Il secondo strumento serve per la versione con hashing dell'algoritmo AMS, più efficiente. La nozione di variabili aleatorie $k$-wise indipendenti è già stata vista; ora la si istanzia per una famiglia di funzioni hash con codominio $\{-1,+1\}$: a ogni elemento dell'universo $[n]$ la funzione assegna un **segno** (ad esempio $-1$ all'elemento 27, $+1$ al 47). La nozione si può dare per qualunque codominio. Secondo il docente queste famiglie sono famiglie universali con una proprietà in più, più forte dell'universalità (vedi [[04 - Funzioni hash universali#Famiglie universali]] e l'indipendenza a coppie della [[04 - Funzioni hash universali#Seconda costruzione: una retta casuale|retta casuale]]).
+Il secondo strumento serve per la versione con hashing dell'algoritmo AMS, più efficiente. La nozione di variabili aleatorie $k$-wise indipendenti è già stata vista; ora la si istanzia per una famiglia di funzioni hash con codominio $\{-1,+1\}$: a ogni elemento dell'universo $[n]$ la funzione assegna un **segno** (ad esempio $-1$ all'elemento 27, $+1$ al 47). La nozione si può dare per qualunque codominio. Secondo il docente queste famiglie sono famiglie universali con una proprietà in più, più forte dell'universalità (vedi [04 - Funzioni hash universali > Famiglie universali](04%20-%20Funzioni%20hash%20universali.md#Famiglie%20universali) e l'indipendenza a coppie della [retta casuale](04%20-%20Funzioni%20hash%20universali.md#Seconda%20costruzione%20una%20retta%20casuale)).
 
 **L'intuizione.** Si sceglie $h$ uniformemente nella famiglia e si osserva, ad esempio, $h(a)=+1$. Questo condiziona il valore di $h(b)$ per $b\neq a$? Se la famiglia è $k$-wise indipendente, finché si sono osservati al più $k-1$ valori, il valore su un qualunque altro elemento resta uniforme e indipendente da quelli osservati. Se $h$ fosse **completamente** indipendente si potrebbero fissare tutti gli altri valori del dominio e quello restante resterebbe comunque indipendente.
 
-**Perché non la piena indipendenza.** La famiglia di **tutte** le funzioni da $[n]$ a $\{-1,+1\}$, cioè tutti i $2^n$ vettori di segni, con una scelta uniforme, ha l'indipendenza massima: è come scegliere ogni segno con una moneta indipendente di probabilità $\frac12$. Ma per calcolare $h(a)$ bisogna tenere la tabella: un vettore casuale **incomprimibile** di $n$ bit. Con spazio lineare in $n$ si poteva già tenere il vettore delle frequenze e calcolare $F_2$ esattamente, quindi non si è risolto nulla (lo stesso problema della [[04 - Funzioni hash universali#La funzione perfettamente casuale|funzione perfettamente casuale]]). La speranza è che una famiglia **4-wise** indipendente si possa rappresentare in molto meno di $O(n)$ spazio.
+**Perché non la piena indipendenza.** La famiglia di **tutte** le funzioni da $[n]$ a $\{-1,+1\}$, cioè tutti i $2^n$ vettori di segni, con una scelta uniforme, ha l'indipendenza massima: è come scegliere ogni segno con una moneta indipendente di probabilità $\frac12$. Ma per calcolare $h(a)$ bisogna tenere la tabella: un vettore casuale **incomprimibile** di $n$ bit. Con spazio lineare in $n$ si poteva già tenere il vettore delle frequenze e calcolare $F_2$ esattamente, quindi non si è risolto nulla (lo stesso problema della [funzione perfettamente casuale](04%20-%20Funzioni%20hash%20universali.md#La%20funzione%20perfettamente%20casuale)). La speranza è che una famiglia **4-wise** indipendente si possa rappresentare in molto meno di $O(n)$ spazio.
 
 > [!quote] Definizione (famiglia $k$-wise indipendente, slide p. 11)
 > Una famiglia $\mathcal H$ di funzioni da $[n]$ a $\{-1,+1\}$ è **$k$-wise indipendente** se, scelta $h$ uniformemente in $\mathcal H$, per ogni $1\leq t\leq k$, ogni insieme di $t$ chiavi **distinte** $a_1,\dots,a_t$ e ogni $b_1,\dots,b_t\in\{-1,+1\}$:
+>
 > $$\Pr\big(h(a_1)=b_1,\dots,h(a_t)=b_t\big)=2^{-t}$$
+>
 > - Per $k=2$ si parla di indipendenza **a coppie** (*pairwise*).
 > - Per $k=4$ ogni gruppo di al più quattro chiavi distinte riceve segni uniformi e mutuamente indipendenti.
 > - Non si richiede l'indipendenza congiunta di tutti gli $n$ segni.
@@ -1596,15 +1769,20 @@ La forza della definizione sta nei quantificatori universali: **comunque** si sc
 #### Identità utili per i segni casuali
 > [!quote] Proprietà (slide p. 12)
 > Per ogni $a\in[n]$:
+>
 > $$\mathbb{E}[h(a)]=\tfrac12(+1)+\tfrac12(-1)=0,\qquad h(a)^2=h(a)^4=1$$
+>
 > Per $a\neq b$, l'indipendenza a coppie dà
+>
 > $$\mathbb{E}[h(a)h(b)]=\mathbb{E}[h(a)]\,\mathbb{E}[h(b)]=0$$
+>
 > Più in generale, con la 4-wise independence, se $a_1,\dots,a_t$ sono distinte e $1\leq t\leq4$:
+>
 > $$\mathbb{E}\left[\prod_{i=1}^th(a_i)\right]=\prod_{i=1}^t\mathbb{E}[h(a_i)]=0$$
 
 - Il valore atteso è 0 perché ogni chiave va in $+1$ o $-1$ con probabilità $\frac12$.
 - Il docente si corregge a lezione: $h(a)^2=1$ e $h(a)^4=1$ non solo in media ma **deterministicamente**, per ogni scelta di $h$, perché ogni potenza pari di $\pm1$ vale 1.
-- Per il prodotto di due chiavi distinte si usa il fatto (prima parte del corso, [[02 - Algoritmi randomizzati e probabilità#Varianza]]) che per variabili indipendenti il valore atteso del prodotto è il prodotto dei valori attesi; la linearità invece vale sempre. Qui basta l'indipendenza a coppie, e il risultato è $0\cdot0=0$.
+- Per il prodotto di due chiavi distinte si usa il fatto (prima parte del corso, [02 - Algoritmi randomizzati e probabilità > Varianza](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Varianza)) che per variabili indipendenti il valore atteso del prodotto è il prodotto dei valori attesi; la linearità invece vale sempre. Qui basta l'indipendenza a coppie, e il risultato è $0\cdot0=0$.
 - Per prodotti fino a 4 chiavi distinte con la 4-wise independence si porta fuori la produttoria: ogni fattore ha media 0, e il prodotto vale 0.
 
 Uno studente chiede se con la sola indipendenza a coppie si possa fattorizzare anche il prodotto di tre segni. No: osservati due valori, il terzo può essere fortemente correlato a essi, e non si può portare fuori il valore atteso. Con le coppie invece osservare un valore non dice nulla sull'altro.
@@ -1615,4 +1793,4 @@ Uno studente chiede se con la sola indipendenza a coppie si possa fattorizzare a
 > [!question] Domanda tipica d'esame
 > Definisci una famiglia $k$-wise indipendente da $[n]$ a $\{-1,+1\}$. Perché non si usa una funzione completamente casuale? Calcola $\mathbb{E}[h(a)]$, $h(a)^2$, $\mathbb{E}[h(a)h(b)]$ per $a\neq b$ e $\mathbb{E}[h(a)h(b)h(c)h(d)]$ per chiavi distinte, dicendo che tipo di indipendenza serve in ciascun caso.
 ### Prossimi passi
-Giovedì (03/12/2026) si riprende dalla slide p. 13: esistono famiglie 4-wise indipendenti molto efficienti (polinomi di grado 3 su un campo finito, $O(\log n)$ bit per funzione e valutazione in tempo costante), di cui si darà solo l'enunciato, senza dimostrazione, come già fatto per le [[04 - Funzioni hash universali|funzioni hash universali]]. Poi la seconda variante dell'algoritmo AMS (*tug of war*, pp. 15-17): un contatore $z\gets z+h(x_i)$ e lo stimatore $z^2$, con la dimostrazione che $\mathbb{E}[z^2]=F_2$ (lemma 5.6.1, basta l'indipendenza a coppie) e, forse, l'analisi della varianza $\mathrm{Var}(z^2)\leq3F_2^2$ (lemma 5.6.2, dove serve la 4-wise independence), che permette di applicare il mean+median trick con $C=3$ (pp. 18-32).
+Giovedì (03/12/2026) si riprende dalla slide p. 13: esistono famiglie 4-wise indipendenti molto efficienti (polinomi di grado 3 su un campo finito, $O(\log n)$ bit per funzione e valutazione in tempo costante), di cui si darà solo l'enunciato, senza dimostrazione, come già fatto per le [funzioni hash universali](04%20-%20Funzioni%20hash%20universali.md). Poi la seconda variante dell'algoritmo AMS (*tug of war*, pp. 15-17): un contatore $z\gets z+h(x_i)$ e lo stimatore $z^2$, con la dimostrazione che $\mathbb{E}[z^2]=F_2$ (lemma 5.6.1, basta l'indipendenza a coppie) e, forse, l'analisi della varianza $\mathrm{Var}(z^2)\leq3F_2^2$ (lemma 5.6.2, dove serve la 4-wise independence), che permette di applicare il mean+median trick con $C=3$ (pp. 18-32).

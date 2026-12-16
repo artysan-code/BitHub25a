@@ -1,4 +1,4 @@
-[[12 - Moto rotazionale|Lezione Precedente]]
+[Lezione Precedente](12%20-%20Moto%20rotazionale.md)
 # Momento Angolare
 Il **momento angolare** $\vec{L}(t)$ di un punto materiale è una grandezza vettoriale definita come il prodotto vettoriale del vettore posizione $\vec{R}(t)$ e della quantità di moto $\vec{p}​(t)$:  $$\vec{L}(t)=\vec{R}(t)\times\vec{p}(t)$$
 È misurato in $kg\cdot m^{2}/s$ nel S.I. e, per costruzione, è un vettore perpendicolare al piano definito da $\vec{R}(t)$ e $\vec{p}(t)$.
@@ -27,4 +27,4 @@ Questo si traduce nella relazione tra la velocità del centro di massa $V_{CM}$�
 dove $R$ è il raggio del corpo. 
 Poiché l'attrito che agisce è statico, non viene compiuto lavoro e l'energia meccanica si conserva. L'energia cinetica totale in questo tipo di moto è:$$K(t)=\frac{1}{2}​\left( M+\frac{I_{z^{'}}}{R^{2}}​​ \right)|\vec{V}_{CM​}|^{2}$$
 
-[[14 - Moto oscillatorio e onde|Lezione Successiva]]
+[Lezione Successiva](14%20-%20Moto%20oscillatorio%20e%20onde.md)

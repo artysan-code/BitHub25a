@@ -66,7 +66,7 @@ Le quattro proprietà ACID sono garantite da moduli distinti del DBMS:
 - **Isolamento** → **Gestore della concorrenza**
 - **Consistenza** → **Gestore dell'integrità a tempo di esecuzione** (con il supporto del compilatore del DDL)
 
-Nell'architettura complessiva del DBMS (si veda anche [[16 - Organizzazione Fisica dei Dati]]), il **Gestore delle transazioni** governa il gestore della concorrenza e il gestore dell'affidabilità, entrambi collegati al gestore dei metodi d'accesso e al gestore del buffer, che a loro volta si appoggiano al gestore della memoria secondaria.
+Nell'architettura complessiva del DBMS (si veda anche [16 - Organizzazione Fisica dei Dati](16%20-%20Organizzazione%20Fisica%20dei%20Dati.md)), il **Gestore delle transazioni** governa il gestore della concorrenza e il gestore dell'affidabilità, entrambi collegati al gestore dei metodi d'accesso e al gestore del buffer, che a loro volta si appoggiano al gestore della memoria secondaria.
 # Gestore dell'affidabilità
 Il **gestore dell'affidabilità** gestisce l'esecuzione dei comandi transazionali (`start transaction`/**B**egin, `commit work`/**C**, `rollback work`/**A**bort) e le operazioni di ripristino (*recovery*) dopo i guasti (*warm restart* e *cold restart*). Assicura **atomicità** e **durabilità**, usando il **log**: un archivio permanente che registra le operazioni svolte (due metafore classiche: il filo di Arianna, e le briciole di pane di Hansel e Gretel).
 ### Architettura del controllore dell'affidabilità
@@ -421,7 +421,9 @@ I `write` generano una nuova copia con un nuovo $\text{WTM}$; istante per istant
 
 > [!example] Esempio di deadlock
 > $t_1: read(x),\ write(y)$ e $t_2: read(y),\ write(x)$, con schedule:
+>
 > $$r\_lock_1(x),\ r\_lock_2(y),\ read_1(x),\ read_2(y),\ w\_lock_1(y),\ w\_lock_2(x)$$
+>
 > $t_1$ attende il lock su $y$ (detenuto da $t_2$ in lettura), $t_2$ attende il lock su $x$ (detenuto da $t_1$ in lettura): nessuna delle due può proseguire.
 ### Risoluzione dello stallo
 Uno stallo corrisponde a un **ciclo nel grafo delle attese** (nodo = transazione, arco = attesa). Tre tecniche:

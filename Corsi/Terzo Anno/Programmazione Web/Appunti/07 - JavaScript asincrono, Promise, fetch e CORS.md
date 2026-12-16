@@ -8,7 +8,7 @@ slide:
   - "javascript_2026.pdf"
 ---
 # JavaScript asincrono, Promise, fetch e CORS
-JavaScript è **single-thread**: esiste un solo *thread* di esecuzione, quindi se una riga di codice impiega molto tempo (una richiesta di rete, un timer, una lettura di file) l'intera pagina si blocca finché quella riga non finisce. Questa nota spiega come JavaScript evita il blocco tramite il modello **asincrono** (event loop, callback, Promise, `async`/`await`), come si usa `fetch` per parlare con un backend (GET e POST, gestione degli errori, stati dell'interfaccia) e cos'è il **CORS**, il meccanismo che regola le richieste tra origini diverse — argomenti alla base del frontend del progetto d'esame, che comunica via `fetch` con le API REST viste in [[09 - Express e API REST]].
+JavaScript è **single-thread**: esiste un solo *thread* di esecuzione, quindi se una riga di codice impiega molto tempo (una richiesta di rete, un timer, una lettura di file) l'intera pagina si blocca finché quella riga non finisce. Questa nota spiega come JavaScript evita il blocco tramite il modello **asincrono** (event loop, callback, Promise, `async`/`await`), come si usa `fetch` per parlare con un backend (GET e POST, gestione degli errori, stati dell'interfaccia) e cos'è il **CORS**, il meccanismo che regola le richieste tra origini diverse — argomenti alla base del frontend del progetto d'esame, che comunica via `fetch` con le API REST viste in [09 - Express e API REST](09%20-%20Express%20e%20API%20REST.md).
 ## Codice sincrono e codice asincrono
 Nel **codice sincrono** ogni istruzione è eseguita linea dopo linea, e ogni riga aspetta che finisca la precedente: se un'operazione è lenta, blocca tutto il resto.
 
@@ -39,7 +39,7 @@ Lo stesso vale per eventi come il caricamento di un'immagine: `image.src = 'moun
 > [!warning] Una callback da sola non rende il codice asincrono
 > Passare una funzione come parametro (es. dentro un `forEach`) non basta a renderla asincrona: se l'operazione dentro la callback è sincrona (es. modificare lo stile di alcuni elementi), viene eseguita comunque nell'ordine normale, bloccando come qualsiasi altra riga. È **asincrona solo l'operazione stessa** (timer, rete, caricamento di una risorsa), non il fatto di usare una funzione come argomento.
 ## Call stack, event loop e code dei task
-Il motore JavaScript ha una **call stack** (dove si accumulano le funzioni in esecuzione) e una **memory heap**. Le operazioni asincrone (timer, richieste AJAX, cioè la comunicazione col server senza ricaricare la pagina, vedi [[#fetch]]; eventi del DOM) non sono gestite dal motore JS ma dalle **Web API** del browser: quando un'operazione asincrona finisce, il browser mette la sua callback in una coda.
+Il motore JavaScript ha una **call stack** (dove si accumulano le funzioni in esecuzione) e una **memory heap**. Le operazioni asincrone (timer, richieste AJAX, cioè la comunicazione col server senza ricaricare la pagina, vedi [fetch](#fetch); eventi del DOM) non sono gestite dal motore JS ma dalle **Web API** del browser: quando un'operazione asincrona finisce, il browser mette la sua callback in una coda.
 - La **Callback Queue** (o coda dei *task*/*macrotask*; nei diagrammi dell'esempio delle slide, es. PW31 p. 22, è chiamata **Message Queue**) riceve le callback di `setTimeout`, eventi DOM (`onClick`, `onLoad`), richieste AJAX completate.
 - La **Microtask Queue** riceve le callback di `.then`/`.catch`/`.finally` delle Promise.
 - L'**Event Loop** ha un compito semplice: controlla continuamente se la call stack è vuota; solo quando lo è, preleva ed esegue il prossimo elemento in coda.
@@ -107,7 +107,7 @@ Quando più operazioni asincrone dipendono l'una dal risultato dell'altra, annid
 >   }, 1000);
 > }, 1000);
 > ```
-> Le **Promise** risolvono esattamente questo problema: permettono di concatenare operazioni asincrone in sequenza piatta con `.then`, invece di annidarle (vedi [[#Concatenare Promise]]).
+> Le **Promise** risolvono esattamente questo problema: permettono di concatenare operazioni asincrone in sequenza piatta con `.then`, invece di annidarle (vedi [Concatenare Promise](#Concatenare%20Promise)).
 
 > [!example] Promisifying setTimeout (PW31 p. 45)
 > Si "promettifica" `setTimeout` incapsulandolo in una funzione `wait` che restituisce una Promise; la stessa sequenza del callback hell diventa piatta (`return wait(1)` fa aspettare il `.then` successivo).
@@ -389,7 +389,7 @@ Se la Promise viene **rifiutata**, `await` lancia l'errore come se ci fosse un `
 > ```
 > Risposta: `f: inizio`, `fuori da f`, `true` e, dopo 1 secondo, `f: done!`. Una funzione `async` esegue il codice in modo sincrono fino al primo `await`; lì si sospende e restituisce **subito una Promise** (`p`), mentre il resto del programma continua. `await` funziona solo dentro funzioni `async` e, se la Promise è rifiutata, lancia l'errore come un `throw`, gestibile con `try...catch`. *(extra, non da slide: il fatto che il codice giri in modo sincrono fino al primo `await`.)*
 ## fetch
-`fetch` è l'API moderna, basata su Promise, per fare richieste AJAX (Asynchronous JavaScript And XML — comunicazione col server senza ricaricare la pagina); sostituisce la vecchia `XMLHttpRequest` (vedi [[#XMLHttpRequest — il predecessore di fetch]]) ed è supportata da tutti i browser moderni.
+`fetch` è l'API moderna, basata su Promise, per fare richieste AJAX (Asynchronous JavaScript And XML — comunicazione col server senza ricaricare la pagina); sostituisce la vecchia `XMLHttpRequest` (vedi [XMLHttpRequest — il predecessore di fetch](#XMLHttpRequest%20%E2%80%94%20il%20predecessore%20di%20fetch)) ed è supportata da tutti i browser moderni.
 `fetch(url)` restituisce subito una Promise che si risolve con un oggetto `Response` non appena arrivano gli **header** della risposta (non serve aspettare tutto il body). Da lì il corpo va estratto in modo asincrono con `res.json()` o `res.text()` (che restituiscono a loro volta una Promise), seguendo quella che le slide chiamano la **Promise Pipeline**: `fetch` → controllo dello status → estrazione del body → gestione del risultato, con `.catch()` che intercetta l'errore in qualsiasi punto della catena.
 
 ```text
@@ -428,7 +428,7 @@ Per inviare dati si passa un secondo argomento a `fetch` con `method`, `headers`
 >   .then(res => console.log(res));
 > ```
 ### Gestione dell'errore
-`fetch` mette a disposizione `response.ok` (booleano) e `response.status` (il codice numerico, vedi [[01 - Internet, Web e HTTP]]) per controllare l'esito.
+`fetch` mette a disposizione `response.ok` (booleano) e `response.status` (il codice numerico, vedi [01 - Internet, Web e HTTP](01%20-%20Internet,%20Web%20e%20HTTP.md)) per controllare l'esito.
 
 > [!example] Controllo dello status
 > ```js
@@ -655,10 +655,10 @@ Content-Length: 235
 ```
 
 > [!warning] Un POST con JSON attiva quasi sempre il preflight
-> *(extra, non da slide.)* `Content-Type: application/json` **non** è tra i valori ammessi per una simple request: quindi qualunque `fetch` che invia JSON con `POST` (vedi [[#POST con JSON]] in questa nota) genera prima una richiesta `OPTIONS` di preflight. Se il backend Express non risponde correttamente a `OPTIONS` (tipicamente tramite il middleware `cors`), la richiesta reale non parte mai e il browser mostra un errore CORS.
+> *(extra, non da slide.)* `Content-Type: application/json` **non** è tra i valori ammessi per una simple request: quindi qualunque `fetch` che invia JSON con `POST` (vedi [POST con JSON](#POST%20con%20JSON) in questa nota) genera prima una richiesta `OPTIONS` di preflight. Se il backend Express non risponde correttamente a `OPTIONS` (tipicamente tramite il middleware `cors`), la richiesta reale non parte mai e il browser mostra un errore CORS.
 
 > [!info] Come si abilita in Express
-> *(extra, non da slide.)* Il backend deve rispondere con gli header `Access-Control-Allow-Origin` (ed eventualmente `Access-Control-Allow-Methods`/`Access-Control-Allow-Headers` per le richieste preflight). In pratica si usa il middleware `cors` di Express: i dettagli di configurazione sono in [[09 - Express e API REST]].
+> *(extra, non da slide.)* Il backend deve rispondere con gli header `Access-Control-Allow-Origin` (ed eventualmente `Access-Control-Allow-Methods`/`Access-Control-Allow-Headers` per le richieste preflight). In pratica si usa il middleware `cors` di Express: i dettagli di configurazione sono in [09 - Express e API REST](09%20-%20Express%20e%20API%20REST.md).
 
 > [!question] Domanda tipica d'esame
 > Quando il browser applica i controlli CORS?

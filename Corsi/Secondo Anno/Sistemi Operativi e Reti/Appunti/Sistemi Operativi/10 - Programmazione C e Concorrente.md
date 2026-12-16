@@ -1,10 +1,10 @@
 # Programmazione C e Concorrente
-Questa nota copre gli **elementi di programmazione in C** strumentali al laboratorio (slide 5): come un programma scritto in C usa concretamente i servizi del SO — system call, creazione di processi, segnali, comunicazione tra processi. È il complemento "a livello di codice" dei concetti teorici di [[02 - Concetti di Base e Strutture]] (system call), [[03 - Processi e Thread]] (processi e segnali) e [[04 - Sincronizzazione]] (IPC).
+Questa nota copre gli **elementi di programmazione in C** strumentali al laboratorio (slide 5): come un programma scritto in C usa concretamente i servizi del SO — system call, creazione di processi, segnali, comunicazione tra processi. È il complemento "a livello di codice" dei concetti teorici di [02 - Concetti di Base e Strutture](02%20-%20Concetti%20di%20Base%20e%20Strutture.md) (system call), [03 - Processi e Thread](03%20-%20Processi%20e%20Thread.md) (processi e segnali) e [04 - Sincronizzazione](04%20-%20Sincronizzazione.md) (IPC).
 
 > [!info] Inquadramento
 > Il C fu creato da **Dennis Ritchie (1972)** per scrivere UNIX, e molte scelte di UNIX traspaiono ancora nel linguaggio. Materiale strumentale: gli esempi (`5.x_*.c`) sono in `Materiale Didattico/Sistemi Operativi/Esempi/`. Non serve impararlo a memoria, ma capire *come* il codice arriva al kernel.
 ## Everything is a file
-La filosofia UNIX **"everything is a file"** ([[09 - Linux e BASH|già vista]]) si riflette nel C: socket, device, dischi, stampanti, modem, pipe sono trattati come file, cioè acceduti tramite **file descriptor**. Per convenzione, i programmi avviati da una shell hanno normalmente tre file già aperti (vedi [[09 - Linux e BASH#I tre stream standard]] e [[02 - Concetti di Base e Strutture#Protezione e shell]]):
+La filosofia UNIX **"everything is a file"** ([già vista](09%20-%20Linux%20e%20BASH.md)) si riflette nel C: socket, device, dischi, stampanti, modem, pipe sono trattati come file, cioè acceduti tramite **file descriptor**. Per convenzione, i programmi avviati da una shell hanno normalmente tre file già aperti (vedi [09 - Linux e BASH > I tre stream standard](09%20-%20Linux%20e%20BASH.md#I%20tre%20stream%20standard) e [02 - Concetti di Base e Strutture > Protezione e shell](02%20-%20Concetti%20di%20Base%20e%20Strutture.md#Protezione%20e%20shell)):
 
 | Nome | Short | fd | Default |
 |---|---|---|---|
@@ -55,9 +55,9 @@ Da sorgente a eseguibile, in tre fasi (figura della slide: file `defs.h`, `mac.h
 2. il **C compiler** produce un file oggetto per ciascun sorgente (`main.o`, `help.o`, `other.o`);
 3. il **linker** unisce i file oggetto alla libreria (`libc.a`) generando il **programma binario eseguibile** (storicamente `a.out`).
 
-La struttura interna dell'eseguibile (header, numero magico, segmenti) è in [[07 - File System#Struttura interna dei file]].
+La struttura interna dell'eseguibile (header, numero magico, segmenti) è in [07 - File System > Struttura interna dei file](07%20-%20File%20System.md#Struttura%20interna%20dei%20file).
 ## Dalla libreria alla system call
-Cosa accade *davvero* quando un programma chiama `read()`? La catena, dal user space fino al kernel, è lunga (qui semplificata ma corretta). È l'approfondimento concreto del [[02 - Concetti di Base e Strutture#Meccanismo: i passi di una system call|meccanismo delle system call]].
+Cosa accade *davvero* quando un programma chiama `read()`? La catena, dal user space fino al kernel, è lunga (qui semplificata ma corretta). È l'approfondimento concreto del [meccanismo delle system call](02%20-%20Concetti%20di%20Base%20e%20Strutture.md#Meccanismo%20i%20passi%20di%20una%20system%20call).
 
 > [!info] La libreria standard wrappa le system call
 > La `libc` offre funzioni che permettono ai programmi di usare i servizi del sistema operativo. Alcune, come `read()` e `write()`, sono **wrapper** di system call; altre, come `printf()`, offrono funzionalità di livello più alto. Il programma richiama normalmente funzioni di libreria, senza eseguire direttamente istruzioni assembly.
@@ -91,10 +91,10 @@ Le tappe del viaggio di `read(fd, buf, n)`: (1) il programma la invoca; (2) `gli
 `syscall` **non è una funzione C**: è un'istruzione macchina della CPU x86-64. Quando la CPU la esegue: passa dalla modalità utente alla modalità kernel; trasferisce il controllo a un indirizzo di ingresso configurato dal sistema operativo; memorizza in `RCX` l'indirizzo a cui riprendere l'esecuzione e in `R11` i flag della CPU precedenti alla chiamata, per il successivo ritorno al programma utente. Il passaggio di modalità è realizzato direttamente dall'hardware, non da una normale chiamata a funzione.
 
 **Lato kernel:**
-4. Durante l'inizializzazione Linux imposta il registro speciale `IA32_LSTAR` (`wrmsrq(MSR_LSTAR, (unsigned long)entry_SYSCALL_64)`): l'istruzione `syscall` salta quindi a `entry_SYSCALL_64` (`arch/x86/entry/entry_64.S`). Qui: `swapgs`, salvataggio dello stack utente, `SWITCH_TO_KERNEL_CR3` (KPTI: passa alla [[06 - Gestione della Memoria|page table]] del kernel), impostazione dello stack del kernel, salvataggio dei registri utente in `struct pt_regs`, poi `call do_syscall_64`.
+4. Durante l'inizializzazione Linux imposta il registro speciale `IA32_LSTAR` (`wrmsrq(MSR_LSTAR, (unsigned long)entry_SYSCALL_64)`): l'istruzione `syscall` salta quindi a `entry_SYSCALL_64` (`arch/x86/entry/entry_64.S`). Qui: `swapgs`, salvataggio dello stack utente, `SWITCH_TO_KERNEL_CR3` (KPTI: passa alla [page table](06%20-%20Gestione%20della%20Memoria.md) del kernel), impostazione dello stack del kernel, salvataggio dei registri utente in `struct pt_regs`, poi `call do_syscall_64`.
 5. `do_syscall_64` (`arch/x86/entry/syscall_64.c`) prepara il contesto con `syscall_enter_from_user_mode()` (aggiorna il context tracking, riabilita gli interrupt, gestisce ptrace, seccomp, audit e tracepoint), poi → `do_syscall_x64` → `x64_sys_call(regs, nr)`: uno **switch** generato automaticamente seleziona la funzione in base a `nr` (`case 0 → __x64_sys_read`). Dal kernel 6.9 lo switch sostituisce la chiamata indiretta tramite `sys_call_table`, come mitigazione di Spectre-BHI. L'header `syscalls_64.h` è generato in compilazione dalla tabella `syscall_64.tbl`.
 6. `__x64_sys_read` è generata dalla macro `SYSCALL_DEFINE3(read, …)` in `fs/read_write.c` e chiama `ksys_read(fd, buf, count)`. `SYSCALL_DEFINEn` (da `DEFINE0` a `DEFINE6`) definisce una system call con `n` argomenti (es. `chmod` è `DEFINE2`, `linkat` è `DEFINE5`).
-7. `ksys_read` esegue la logica reale: individua il file associato al descrittore, gestisce la posizione di lettura e invoca `vfs_read()`, che verifica le condizioni e inoltra la richiesta alle operazioni del file: `file->f_op->read` se disponibile, altrimenti `file->f_op->read_iter` tramite `new_sync_read()`, fino al driver o al file system concreto (ext4, procfs, pipe, socket… vedi [[07 - File System|VFS]] e [[08 - Input Output]]). Il VFS fornisce un'interfaccia uniforme verso oggetti differenti.
+7. `ksys_read` esegue la logica reale: individua il file associato al descrittore, gestisce la posizione di lettura e invoca `vfs_read()`, che verifica le condizioni e inoltra la richiesta alle operazioni del file: `file->f_op->read` se disponibile, altrimenti `file->f_op->read_iter` tramite `new_sync_read()`, fino al driver o al file system concreto (ext4, procfs, pipe, socket… vedi [VFS](07%20-%20File%20System.md) e [08 - Input Output](08%20-%20Input%20Output.md)). Il VFS fornisce un'interfaccia uniforme verso oggetti differenti.
 
 > [!info] Altre system call e gestori (slide)
 > `write` → `ksys_write` (`fs/read_write.c`); `lseek` → `ksys_lseek`; `open` → `do_sys_open` (`fs/open.c`); `fchown` → `ksys_fchown`; `mkdirat` → `do_mkdirat` (`fs/namei.c`); `execve` → `do_execve` (`fs/exec.c`); `mprotect` → `do_mprotect_pkey` (`mm/mprotect.c`); `socket` → `__sys_socket`, `connect` → `__sys_connect` (`net/socket.c`); `setpriority` → `set_one_prio` (`kernel/sys.c`); `sched_setattr` → `sched_setattr` (`kernel/sched/syscalls.c`). Lista completa: `syscalls.mebeim.net`.
@@ -105,7 +105,7 @@ Le tappe del viaggio di `read(fd, buf, n)`: (1) il programma la invoca; (2) `gli
 | Meccanismo | prepara i registri + `syscall` | dispatcher `do_syscall_64` |
 | Funzione finale | — | `ksys_read` → `vfs_read` |
 ## Creazione di processi: fork, exec, wait
-Le tre system call cardine (concetti in [[03 - Processi e Thread#System call di gestione]]), qui usate in C:
+Le tre system call cardine (concetti in [03 - Processi e Thread > System call di gestione](03%20-%20Processi%20e%20Thread.md#System%20call%20di%20gestione)), qui usate in C:
 - **`pid_t fork()`** duplica il processo corrente: restituisce il **PID del figlio** al genitore e **0** al figlio (così i due rami si distinguono).
 - **`pid_t wait(int *wstatus)`** attende la terminazione di **uno qualsiasi** dei figli e ne restituisce il PID, scrivendo lo stato in `wstatus`. Per attendere un figlio specifico, o anche i figli sospesi, si usa `waitpid()`.
 - **`int execv(const char *path, char *const argv[])`** carica un nuovo binario (`path`) nel processo corrente, rimuovendo tutte le altre mappature di memoria; `argv` contiene gli argomenti del programma e termina con `NULL` (es. `argv = {"/bin/ls", "-a", NULL}`). Esistono diverse varianti `exec(v)(p)` (si veda `man`: `execl`, `execlp`, `execvp`, …).
@@ -157,7 +157,7 @@ Le tre system call cardine (concetti in [[03 - Processi e Thread#System call di 
 > - **D:** Differenza tra `wait` e `waitpid`. **R:** `wait(&status)` attende la terminazione di **un qualsiasi** figlio; `waitpid(pid, &status, 0)` attende il figlio **con quel PID** specifico — utile quando un processo ne ha generati più di uno.
 
 > [!example] Una shell minimale (in C)
-> È la versione concreta del [[02 - Concetti di Base e Strutture#Protezione e shell|ciclo della shell]]: attende che l'utente digiti un comando, avvia un processo per eseguirlo (`fork` + `execv`), attende che il processo termini (`wait`).
+> È la versione concreta del [ciclo della shell](02%20-%20Concetti%20di%20Base%20e%20Strutture.md#Protezione%20e%20shell): attende che l'utente digiti un comando, avvia un processo per eseguirlo (`fork` + `execv`), attende che il processo termini (`wait`).
 > ```c
 > while (1) {
 >     char cmd[256], *args[256];
@@ -195,14 +195,14 @@ Le tre system call cardine (concetti in [[03 - Processi e Thread#System call di 
 > Questa è la ragione per cui una shell reale mantiene una lista di builtin (`cd`, `exit`, `export`, …) che non genera processi figli.
 
 > [!info] Mettiti alla prova
-> - **C:** [[Indice degli Esercizi#Processi|fork_sum.c]], [[Indice degli Esercizi#Processi|fork_pari_dispari_soglia.c]], [[Indice degli Esercizi#Processi|fork_catena_moltiplica.c]], [[Indice degli Esercizi#Processi|matrix_fork.c]], [[Indice degli Esercizi#Processi|26_01_24_appello.c]].
-> - **Tracce d'esame:** [[Tracce d'Esame Pratiche#Processi|P2]], [[Tracce d'Esame Pratiche#Processi|P3]], [[Tracce d'Esame Pratiche#Processi|P5]], [[Tracce d'Esame Pratiche#Processi|P6]], [[Tracce d'Esame Pratiche#Processi|P10]].
+> - **C:** [fork_sum.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi), [fork_pari_dispari_soglia.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi), [fork_catena_moltiplica.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi), [matrix_fork.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi), [26_01_24_appello.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi).
+> - **Tracce d'esame:** [P2](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P3](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P5](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P6](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P10](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi).
 ## Segnali in C
-I [[03 - Processi e Thread#I segnali|segnali]] gestiscono eventi asincroni: a volte un processo deve essere interrotto durante la sua esecuzione, e gli si invia un segnale. Il processo interrotto può **catturare** il segnale installando un gestore di segnali (*signal handler*).
+I [segnali](03%20-%20Processi%20e%20Thread.md#I%20segnali) gestiscono eventi asincroni: a volte un processo deve essere interrotto durante la sua esecuzione, e gli si invia un segnale. Il processo interrotto può **catturare** il segnale installando un gestore di segnali (*signal handler*).
 
 Quando l'utente preme una combinazione di tasti, il **driver del terminale** la intercetta e invia un segnale a tutti i processi del gruppo in foreground:
 - `Ctrl+C` → `SIGINT`: per default termina il processo;
-- `Ctrl+Z` → `SIGTSTP`: per default sospende il processo (vedi [[09 - Linux e BASH#Foreground e background|job control]]);
+- `Ctrl+Z` → `SIGTSTP`: per default sospende il processo (vedi [job control](09%20-%20Linux%20e%20BASH.md#Foreground%20e%20background));
 - `Ctrl+\` → `SIGQUIT`: per default termina il processo e genera un core dump.
 
 API principali:
@@ -271,10 +271,10 @@ API principali:
 > ```
 
 > [!info] Mettiti alla prova
-> - **C:** [[Indice degli Esercizi#Processi|fork_pari_dispari_soglia.c]] e [[Indice degli Esercizi#Processi|fork_sum.c]] terminano i figli con `kill(pid, SIGTERM)`.
-> - **Tracce d'esame:** [[Tracce d'Esame Pratiche#Processi|P2]], [[Tracce d'Esame Pratiche#Processi|P6]].
+> - **C:** [fork_pari_dispari_soglia.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) e [fork_sum.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) terminano i figli con `kill(pid, SIGTERM)`.
+> - **Tracce d'esame:** [P2](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P6](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi).
 ## Comunicazione tra processi: le pipe
-Le [[02 - Concetti di Base e Strutture#File speciali e pipe|pipe]] collegano processi su un canale FIFO. In shell: `cat names.txt | sort` (pipe anonima: la shell collega l'output standard di `cat` all'input standard di `sort`) oppure `mkfifo named.pipe` (pipe **con nome**, FIFO). In C servono le system call:
+Le [pipe](02%20-%20Concetti%20di%20Base%20e%20Strutture.md#File%20speciali%20e%20pipe) collegano processi su un canale FIFO. In shell: `cat names.txt | sort` (pipe anonima: la shell collega l'output standard di `cat` all'input standard di `sort`) oppure `mkfifo named.pipe` (pipe **con nome**, FIFO). In C servono le system call:
 - `int open(const char *pathname, int flags, ...)` apre il file indicato; il parametro `mode` va aggiunto quando si usa `O_CREAT`;
 - `int close(int fd)` chiude il descrittore `fd`;
 - `int pipe(int pipefd[2])` crea una pipe con due fd per le sue estremità (`pipefd[0]` lettura, `pipefd[1]` scrittura);
@@ -292,7 +292,7 @@ Le [[02 - Concetti di Base e Strutture#File speciali e pipe|pipe]] collegano pro
 > [!quote] Definizione — dup / dup2
 > `dup(oldfd)` duplica un file descriptor sul **più basso fd libero**; `dup2(oldfd, newfd)` lo duplica su un fd **specifico**. Servono ad **"agganciare"** `STDOUT_FILENO` (1) o `STDIN_FILENO` (0) a un file o a una pipe.
 
-Questo è il **meccanismo concreto** dietro la [[09 - Linux e BASH#Redirezione e pipe|redirezione della shell]]: "cambiare dove punta un fd" significa fare `dup2` prima di `execv`.
+Questo è il **meccanismo concreto** dietro la [redirezione della shell](09%20-%20Linux%20e%20BASH.md#Redirezione%20e%20pipe): "cambiare dove punta un fd" significa fare `dup2` prima di `execv`.
 
 > [!example] Redirezione dell'output su file
 > ```c
@@ -375,14 +375,14 @@ Le `close` sulle estremità non usate **non** sono opzionali, per queste ragioni
 5. Il **padre** deve chiudere entrambe le estremità dopo la `fork`.
 
 > [!example] Esercizio d'esame — somma di pari e dispari
-> Un processo genera due figli **P1** e **P2**. P1 cicla generando interi casuali in $[0,100]$ e comunica al padre **solo i dispari**; P2 fa lo stesso ma **solo i pari**. Il padre, per ogni coppia ricevuta, ne calcola e stampa la somma. Il programma termina quando la somma supera **190**: il padre invia allora un segnale di terminazione a ciascun figlio. Richiede `fork`, `pipe`, `signal`/`kill`. Soluzione: [[Tracce d'Esame Pratiche#Processi|P2]]; altre tracce in [[Tracce d'Esame Pratiche]].
+> Un processo genera due figli **P1** e **P2**. P1 cicla generando interi casuali in $[0,100]$ e comunica al padre **solo i dispari**; P2 fa lo stesso ma **solo i pari**. Il padre, per ogni coppia ricevuta, ne calcola e stampa la somma. Il programma termina quando la somma supera **190**: il padre invia allora un segnale di terminazione a ciascun figlio. Richiede `fork`, `pipe`, `signal`/`kill`. Soluzione: [P2](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi); altre tracce in [Tracce d'Esame Pratiche](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md).
 >
 > Specifiche della slide: una pipe **distinta** per ciascun figlio; a ogni iterazione il padre legge un numero da P1 e uno da P2 (la «coppia»); alla fine il padre invia `SIGTERM` a entrambi i figli e ne attende la terminazione con `waitpid()`. Attenzione: se i figli chiamano `srand()` con lo stesso seme generano la stessa sequenza; la slide suggerisce `srand(time(NULL) ^ getpid())` dopo la `fork()`.
 
 > [!info] Mettiti alla prova
-> - **C — pipe:** [[Indice degli Esercizi#Processi|fork_sum.c]], [[Indice degli Esercizi#Processi|fork_seek_occurrences.c]], [[Indice degli Esercizi#Processi|fork_file_pari_dispari.c]], [[Indice degli Esercizi#Processi|fork_fusione_pari_dispari.c]].
-> - **dup/dup2 + pipe bidirezionale:** [[Indice degli Esercizi#Processi|fork_pipe_bidirezionale_quadrato.c]] (traccia [[Tracce d'Esame Pratiche#Processi|P7]]).
-> - **Tracce d'esame:** [[Tracce d'Esame Pratiche#Processi|P1]], [[Tracce d'Esame Pratiche#Processi|P8]], [[Tracce d'Esame Pratiche#Processi|P9]].
+> - **C — pipe:** [fork_sum.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi), [fork_seek_occurrences.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi), [fork_file_pari_dispari.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi), [fork_fusione_pari_dispari.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi).
+> - **dup/dup2 + pipe bidirezionale:** [fork_pipe_bidirezionale_quadrato.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) (traccia [P7](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi)).
+> - **Tracce d'esame:** [P1](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P8](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P9](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi).
 ## File di esempio del laboratorio
 *(Sezione di riferimento rapido — inventario del codice, non argomento d'esame.)* Gli esempi del corso (in `Materiale Didattico/Sistemi Operativi/Esempi/`):
 - `5.1_hello_world_1/2/3.c` — le tre versioni di Hello World.
@@ -399,11 +399,11 @@ Lo **script di compilazione** (`compile.sh`) fa parte del materiale: vale la pen
 > *(extra, non da slide)* I file `5.2_my_first_fork_1.c`, `5.2_my_first_fork_2.c` e `5.4_fork_pipe.c` usano `wait`/`waitpid` senza `#include <sys/wait.h>`: con compilatori recenti (GCC ≥ 14, clang ≥ 16) la dichiarazione implicita è un **errore** e non compilano finché non si aggiunge l'include.
 ## Collegamenti con altri argomenti
 > [!info] Mappa dei rimandi
-> - **Meccanismo delle system call (TRAP, registri, modalità kernel/user)** → [[02 - Concetti di Base e Strutture]]
-> - **Processi, `fork`/`exec`/`wait`, segnali, stati** → [[03 - Processi e Thread]]
-> - **IPC, pipe, race condition** → [[04 - Sincronizzazione]]
-> - **fd standard, redirezione e pipe in shell, job control** → [[09 - Linux e BASH]]
-> - **VFS ed eseguibili** → [[07 - File System]] · **driver e dispositivi** → [[08 - Input Output]]
+> - **Meccanismo delle system call (TRAP, registri, modalità kernel/user)** → [02 - Concetti di Base e Strutture](02%20-%20Concetti%20di%20Base%20e%20Strutture.md)
+> - **Processi, `fork`/`exec`/`wait`, segnali, stati** → [03 - Processi e Thread](03%20-%20Processi%20e%20Thread.md)
+> - **IPC, pipe, race condition** → [04 - Sincronizzazione](04%20-%20Sincronizzazione.md)
+> - **fd standard, redirezione e pipe in shell, job control** → [09 - Linux e BASH](09%20-%20Linux%20e%20BASH.md)
+> - **VFS ed eseguibili** → [07 - File System](07%20-%20File%20System.md) · **driver e dispositivi** → [08 - Input Output](08%20-%20Input%20Output.md)
 
 ---
-**Argomento precedente:** [[09 - Linux e BASH]]
+**Argomento precedente:** [09 - Linux e BASH](09%20-%20Linux%20e%20BASH.md)

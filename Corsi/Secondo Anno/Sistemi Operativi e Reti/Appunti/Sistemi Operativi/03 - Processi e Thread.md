@@ -1,15 +1,15 @@
 # Processi e Thread
-Il **processo** è l'astrazione con cui il SO esegue programmi per conto degli utenti; il **thread** è il flusso di esecuzione *dentro* un processo. Questa nota copre modello, gestione, stati, segnali/interrupt e thread. Prerequisito: l'astrazione di processo introdotta in [[02 - Concetti di Base e Strutture]].
+Il **processo** è l'astrazione con cui il SO esegue programmi per conto degli utenti; il **thread** è il flusso di esecuzione *dentro* un processo. Questa nota copre modello, gestione, stati, segnali/interrupt e thread. Prerequisito: l'astrazione di processo introdotta in [02 - Concetti di Base e Strutture](02%20-%20Concetti%20di%20Base%20e%20Strutture.md).
 
 > [!info] Per il laboratorio
-> La pratica di questa nota — `fork`/`exec`/`wait`, segnali, pipe, pthreads — si scrive in **C**. Se segui l'ordine delle lezioni, vedi prima [[10 - Programmazione C e Concorrente]] (le system call in C) e [[09 - Linux e BASH]] (shell e terminale): nelle slide il laboratorio precede questa teoria, mentre qui l'ordine segue il libro.
+> La pratica di questa nota — `fork`/`exec`/`wait`, segnali, pipe, pthreads — si scrive in **C**. Se segui l'ordine delle lezioni, vedi prima [10 - Programmazione C e Concorrente](10%20-%20Programmazione%20C%20e%20Concorrente.md) (le system call in C) e [09 - Linux e BASH](09%20-%20Linux%20e%20BASH.md) (shell e terminale): nelle slide il laboratorio precede questa teoria, mentre qui l'ordine segue il libro.
 ## Il modello di processo
 > [!quote] Definizione — Processo
 > Un **processo è un programma in esecuzione**. È un'astrazione fondamentale del SO, che gli consente di semplificare **allocazione**, **accounting** (contabilizzazione) e **limitazione** delle risorse. Il SO mantiene in una **tabella dei processi** le informazioni sulle risorse e sullo stato interno di ogni processo.
 
-Con la multiprogrammazione la CPU passa rapidamente da un processo all'altro (**process switch**): a livello fisico esiste **un solo program counter** e **un solo processo è attivo** in un dato istante, ma concettualmente ogni processo ha il **proprio flusso di controllo** (il proprio program counter logico). A ogni cambio si **salva il PC** del processo uscente e si **ripristina** quello entrante. Il risultato è uno **pseudo-parallelismo**: tutti i processi progrediscono, ma uno solo alla volta usa davvero la CPU *(slide 2025-2026; nel 2026-2027 la precisazione è «per CPU», vedi [[#Processi concorrenti]])*.
+Con la multiprogrammazione la CPU passa rapidamente da un processo all'altro (**process switch**): a livello fisico esiste **un solo program counter** e **un solo processo è attivo** in un dato istante, ma concettualmente ogni processo ha il **proprio flusso di controllo** (il proprio program counter logico). A ogni cambio si **salva il PC** del processo uscente e si **ripristina** quello entrante. Il risultato è uno **pseudo-parallelismo**: tutti i processi progrediscono, ma uno solo alla volta usa davvero la CPU *(slide 2025-2026; nel 2026-2027 la precisazione è «per CPU», vedi [Processi concorrenti](#Processi%20concorrenti))*.
 ### Processi concorrenti
-In linea di principio i processi sono **reciprocamente indipendenti**: per interagire hanno bisogno di **mezzi espliciti** (vedi [[04 - Sincronizzazione]]). La CPU è assegnata a turno e il SO **non offre garanzie di tempistica né di ordine** di esecuzione: non si può quindi assumere *quando* o *in che ordine* i processi verranno eseguiti.
+In linea di principio i processi sono **reciprocamente indipendenti**: per interagire hanno bisogno di **mezzi espliciti** (vedi [04 - Sincronizzazione](04%20-%20Sincronizzazione.md)). La CPU è assegnata a turno e il SO **non offre garanzie di tempistica né di ordine** di esecuzione: non si può quindi assumere *quando* o *in che ordine* i processi verranno eseguiti.
 
 **Concorrenza e parallelismo** *(slide 2026-2027, p. 7)*: su una **singola CPU** più processi possono avanzare nel tempo condividendo la CPU, ma in un dato istante **uno solo** è in esecuzione su quella CPU; il SO li alterna con **cambi di contesto** (*context switch*). Sui sistemi **multicore** più processi possono invece essere eseguiti **realmente in parallelo**, su core differenti. *Idea chiave*: **concorrenza e parallelismo non sono sinonimi**. La slide 2026-2027 (p. 4) apre inoltre con la domanda «Quanti processi per ogni programma?».
 ### Gerarchie di processi
@@ -26,7 +26,7 @@ Nei sistemi UNIX-like i processi formano una **gerarchia** *(slide 2026-2027, p.
 >
 > Slide 2026-2027: il primo comando esegue `find` **in background** e ne salva l'output nel file `t.log`; il secondo collega due programmi attraverso una **pipe**.
 
-L'uso pratico della shell e del **job control** (`ps`, `kill`, `bg`/`fg`, `&`) è in [[09 - Linux e BASH#Processi e job control]].
+L'uso pratico della shell e del **job control** (`ps`, `kill`, `bg`/`fg`, `&`) è in [09 - Linux e BASH > Processi e job control](09%20-%20Linux%20e%20BASH.md#Processi%20e%20job%20control).
 
 > [!question] Domanda tipica d'esame
 > **D:** Cos'è un processo e in cosa differisce da un programma? **R:** Un processo è un *programma in esecuzione*: è l'istanza dinamica di un programma statico, dotata di proprio spazio di indirizzi, stato della CPU (registri, PC, stack) e risorse (file aperti, segnali). Il programma è il codice statico su disco; il processo è l'entità a cui il SO alloca la CPU e le risorse.
@@ -55,22 +55,22 @@ Quattro condizioni tipiche:
 Schema tipico della shell *(slide 2026-2027, p. 12)*: `fork()` → `execve()` → `waitpid()`.
 
 > [!info] Codice di laboratorio
-> Esempi C su `fork`, `exec`, segnali e pipe in `Materiale Didattico/Sistemi Operativi/Esempi/5_elementi_di_programmazione_concorrente_code/`. Il pattern `fork` + `exec` + `waitpid` è quello della shell visto in [[02 - Concetti di Base e Strutture]]. La trattazione in C di `fork`/`exec`/`wait`, dei segnali (`signal`/`alarm`/`kill`) e delle pipe (`pipe`/`dup2`) è in [[10 - Programmazione C e Concorrente]].
+> Esempi C su `fork`, `exec`, segnali e pipe in `Materiale Didattico/Sistemi Operativi/Esempi/5_elementi_di_programmazione_concorrente_code/`. Il pattern `fork` + `exec` + `waitpid` è quello della shell visto in [02 - Concetti di Base e Strutture](02%20-%20Concetti%20di%20Base%20e%20Strutture.md). La trattazione in C di `fork`/`exec`/`wait`, dei segnali (`signal`/`alarm`/`kill`) e delle pipe (`pipe`/`dup2`) è in [10 - Programmazione C e Concorrente](10%20-%20Programmazione%20C%20e%20Concorrente.md).
 
 > [!question] Domanda tipica d'esame
 > **D:** Cosa fa `fork()` e in che modo è usata con `exec`? **R:** `fork()` crea un nuovo processo figlio come clone "privato" del genitore: condividono il segmento di codice e le variabili d'ambiente ereditate, ma hanno spazi di indirizzi separati. Il valore di ritorno distingue padre (PID del figlio) da figlio (0). `exec` (nella forma `execve`) sostituisce poi l'immagine del processo figlio con un nuovo programma: il pattern `fork` + `exec` + `wait` è quello usato dalla shell per lanciare comandi.
 
 > [!info] Mettiti alla prova
-> - **Teorico:** conteggio processi da `fork` → [[03 - Processi e Thread (Esercizi)#Es. 1 — Conteggio processi: `fork` sequenziali|Es. 1]] e [[03 - Processi e Thread (Esercizi)#Es. 2 — `fork` dentro un ciclo|Es. 2]]; duplicazione del buffer (`fflush` prima della `fork`) → [[03 - Processi e Thread (Esercizi)#Es. 4 — Duplicazione del buffer: `printf` prima della `fork`|Es. 4]].
-> - **Tracce d'esame:** tutte le [[Tracce d'Esame Pratiche#Processi|tracce P1–P10]] usano `fork`/`exec`/`wait`/`kill`.
-> - **C:** [[Indice degli Esercizi#Processi|fork_sum.c]] (fork + pipe + `SIGTERM`) e [[Indice degli Esercizi#Processi|matrix_fork.c]] (fork + calcolo parallelo su pipe).
+> - **Teorico:** conteggio processi da `fork` → [Es. 1](../../Esercizi/Sistemi%20Operativi/03%20-%20Processi%20e%20Thread%20%28Esercizi%29.md#Es.%201%20%E2%80%94%20Conteggio%20processi%20%60fork%60%20sequenziali) e [Es. 2](../../Esercizi/Sistemi%20Operativi/03%20-%20Processi%20e%20Thread%20%28Esercizi%29.md#Es.%202%20%E2%80%94%20%60fork%60%20dentro%20un%20ciclo); duplicazione del buffer (`fflush` prima della `fork`) → [Es. 4](../../Esercizi/Sistemi%20Operativi/03%20-%20Processi%20e%20Thread%20%28Esercizi%29.md#Es.%204%20%E2%80%94%20Duplicazione%20del%20buffer%20%60printf%60%20prima%20della%20%60fork%60).
+> - **Tracce d'esame:** tutte le [tracce P1–P10](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi) usano `fork`/`exec`/`wait`/`kill`.
+> - **C:** [fork_sum.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) (fork + pipe + `SIGTERM`) e [matrix_fork.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) (fork + calcolo parallelo su pipe).
 ## Stati di un processo
 Un processo può trovarsi in **tre stati**:
 - **Running** (in esecuzione): sta effettivamente usando la CPU.
 - **Ready** (pronto): eseguibile, temporaneamente fermo per lasciare la CPU a un altro.
 - **Blocked** (bloccato): non eseguibile finché non si verifica un **evento esterno** (es. arrivo di input).
 
-Il SO alloca la CPU tenendo traccia di questi stati; è lo **[[05 - Scheduling|scheduler]]** a (de)assegnare la CPU. Lo stato evolve secondo quattro transizioni:
+Il SO alloca la CPU tenendo traccia di questi stati; è lo **[scheduler](05%20-%20Scheduling.md)** a (de)assegnare la CPU. Lo stato evolve secondo quattro transizioni:
 
 ```text
 Running ──(1) si blocca in attesa di input──►  Blocked
@@ -82,7 +82,7 @@ Blocked ──(4) l'input diventa disponibile────►  Ready
 Il corso adotta il modello a **tre stati** *operativi*: la **creazione** e la **terminazione** del processo (le sezioni precedenti) sono **eventi** agli estremi del ciclo di vita, non stati stazionari del diagramma — un processo «non finisce mai» *nel diagramma* perché questo descrive solo la fase in cui è *vivo* e contende la CPU. Alcuni testi rendono espliciti due stati aggiuntivi — **new** *(extra, non da slide)* (appena creato, non ancora ammesso tra i *ready*) e **terminated/zombie** (ha già fatto `exit`, ma la sua voce resta finché il genitore non ne raccoglie lo stato di uscita con `wait`) — ma **non sono nelle slide di Croce**, che si fermano ai tre stati.
 
 > [!question] Domanda tipica d'esame
-> **D:** Quali sono i tre stati di un processo e le quattro transizioni tra essi? **R:** Gli stati sono **Running** (la CPU è assegnata al processo), **Ready** (eseguibile ma in attesa della CPU) e **Blocked** (non eseguibile, in attesa di un evento esterno). Le transizioni sono: (1) Running→Blocked, quando il processo si blocca in attesa di input; (2) Running→Ready, quando lo [[05 - Scheduling|scheduler]] sceglie un altro processo; (3) Ready→Running, quando lo scheduler sceglie questo processo; (4) Blocked→Ready, quando l'input atteso diventa disponibile.
+> **D:** Quali sono i tre stati di un processo e le quattro transizioni tra essi? **R:** Gli stati sono **Running** (la CPU è assegnata al processo), **Ready** (eseguibile ma in attesa della CPU) e **Blocked** (non eseguibile, in attesa di un evento esterno). Le transizioni sono: (1) Running→Blocked, quando il processo si blocca in attesa di input; (2) Running→Ready, quando lo [scheduler](05%20-%20Scheduling.md) sceglie un altro processo; (3) Ready→Running, quando lo scheduler sceglie questo processo; (4) Blocked→Ready, quando l'input atteso diventa disponibile.
 
 > [!question] Domanda tipica d'esame
 > **D:** Il modello a tre stati (Running/Ready/Blocked) descrive l'intero ciclo di vita del processo? **R:** No: descrive solo la fase *operativa* in cui il processo è vivo e contende la CPU. La **creazione** e la **terminazione** sono **eventi** agli estremi — alla nascita il processo entra come *ready*, e con `exit` lascia il diagramma — non stati di esso. Il corso e il Tanenbaum si fermano a tre stati; il modello a cinque stati di altri testi esplicita anche *new* e *terminated/zombie*.
@@ -115,7 +115,7 @@ La slide 2025-2026 precisava che queste informazioni sono memorizzate nella **ta
 | **PID**, processo genitore, gruppo del processo | Puntatore al segmento **stack** | Descrittori dei file aperti |
 | Segnali, tempi di CPU (proprio e dei figli), allarmi | | **UID**, **GID** |
 
-I campi di memoria sono ripresi in [[06 - Gestione della Memoria]], quelli dei file in [[07 - File System]]. È sulla voce del PCB che, a ogni **interrupt**, l'hardware e la routine assembly salvano i registri del processo corrente (vedi sotto).
+I campi di memoria sono ripresi in [06 - Gestione della Memoria](06%20-%20Gestione%20della%20Memoria.md), quelli dei file in [07 - File System](07%20-%20File%20System.md). È sulla voce del PCB che, a ogni **interrupt**, l'hardware e la routine assembly salvano i registri del processo corrente (vedi sotto).
 
 *(Extra, non da slide: chiarimento.)* **Anche il processo in *running* ha la sua voce nel PCB**: la tabella contiene *tutti* i processi e un campo ne registra proprio lo *stato* (`running`/`ready`/`blocked`). Ciò che cambia è *dove* vive lo stato «vivo»: mentre il processo esegue, i suoi registri e il PC stanno nei **registri fisici della CPU**, e la copia nel PCB è quella salvata all'ultimo cambio di contesto (quindi non aggiornata); al successivo **context switch** (running → ready/blocked) l'hardware e la routine assembly riscrivono i registri correnti nella sua voce. Il PCB esiste appunto per poter **sospendere e riprendere** ogni processo, qualunque sia il suo stato.
 
@@ -124,8 +124,10 @@ I campi di memoria sono ripresi in [[06 - Gestione della Memoria]], quelli dei f
 ## Modellazione della multiprogrammazione
 *(Approfondimento dal Tanenbaum, cap. 2 — non presente nelle slide di Croce: utile per capire il «perché» della multiprogrammazione, non materia d'esame stretta.)*
 
-Quanto rende davvero la [[01 - Introduzione ai Sistemi Operativi#Terza generazione (1965-80) — circuiti integrati e multiprogrammazione|multiprogrammazione]]? Un modello **probabilistico** lo quantifica. Se un processo passa una frazione **$p$** del suo tempo in **attesa di I/O**, con **$n$** processi in memoria la probabilità che siano **tutti** in attesa nello stesso istante (CPU inattiva) è $p^n$. L'utilizzo della CPU è quindi:
+Quanto rende davvero la [multiprogrammazione](01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md#Terza%20generazione%20%281965-80%29%20%E2%80%94%20circuiti%20integrati%20e%20multiprogrammazione)? Un modello **probabilistico** lo quantifica. Se un processo passa una frazione **$p$** del suo tempo in **attesa di I/O**, con **$n$** processi in memoria la probabilità che siano **tutti** in attesa nello stesso istante (CPU inattiva) è $p^n$. L'utilizzo della CPU è quindi:
+
 $$\text{Utilizzo CPU} = 1 - p^n$$
+
 dove **$n$** è il **grado di multiprogrammazione** (numero di processi contemporaneamente in memoria).
 Conseguenze pratiche:
 - Più processi in memoria → più utilizzo, ma con **rendimenti decrescenti**.
@@ -134,7 +136,9 @@ Conseguenze pratiche:
 
 > [!example] Esempio — quanta CPU guadagno aggiungendo RAM?
 > Memoria di 8 GB: 2 GB al SO e 2 GB per programma → **3 programmi** in memoria. Con $p = 0{,}8$:
+>
 > $$\text{Utilizzo} = 1 - 0{,}8^3 = 1 - 0{,}512 \approx 49\%$$
+>
 > Salendo a 16 GB → **7 programmi**: $1 - 0{,}8^7 \approx 79\%$ (**+30%** di throughput). Altri 8 GB portano dal 79% a circa il **91%** (solo **+12%**): il primo upgrade conviene, il secondo molto meno.
 
 > [!question] Domanda tipica d'esame
@@ -185,7 +189,7 @@ L'**interrupt vector** è associato a ciascun dispositivo di I/O e linea di inte
 > *(Slide 2025-2026)* A ogni interruzione lo scheduler ottiene il controllo: **un processo non può cedere la CPU a un altro (context switch) senza passare attraverso lo scheduler**. *(Slide 2026-2027: lo scheduler viene invocato solo «se necessario» e non ogni interrupt provoca un cambio di processo.)*
 
 > [!info] Approfondimento — Architettura dei Sistemi di Elaborazione
-> Il salvataggio dei registri e la commutazione a livello assembly sono trattati in [[07 - Livello del linguaggio Assemblativo]]; gli interrupt come dispositivo hardware sono ripresi in [[08 - Input Output]].
+> Il salvataggio dei registri e la commutazione a livello assembly sono trattati in [07 - Livello del linguaggio Assemblativo](../../../../Primo%20Anno/Architettura%20dei%20Sistemi%20di%20Elaborazione/Appunti/Architettura%20dei%20Calcolatori/07%20-%20Livello%20del%20linguaggio%20Assemblativo.md); gli interrupt come dispositivo hardware sono ripresi in [08 - Input Output](08%20-%20Input%20Output.md).
 ### I segnali
 Esempi di segnali POSIX *(slide 2026-2027, p. 19)*: `SIGINT` (richiesta di interruzione, tipicamente da `Ctrl+C`), `SIGTERM` (richiesta di terminazione), `SIGKILL` (terminazione forzata), `SIGSEGV` (accesso non valido alla memoria), `SIGSTOP`/`SIGCONT` (sospensione e ripresa), `SIGPIPE` (scrittura su una pipe senza lettori). Quando arriva un segnale il processo può, a seconda del segnale, **eseguire l'azione predefinita**, **ignorarlo** o **eseguire un handler personalizzato** (*signal handler*). *Idea chiave*: un segnale non significa necessariamente terminazione del processo.
 
@@ -224,11 +228,11 @@ int main() {
 ```
 
 > [!question] Domanda tipica d'esame
-> **D:** Qual è la differenza tra interrupt e segnale? **R:** Un **interrupt** è generato da un dispositivo *hardware* (tastiera, disco) e gestito da una ISR (Interrupt Service Routine) del SO tramite il vettore di interrupt (IDT); interrompe temporaneamente il processo corrente e passa a un gestore del kernel, che può (non sempre) invocare lo [[05 - Scheduling|scheduler]] per cambiare processo. Un **segnale** è un meccanismo *software* che notifica a un processo un evento (es. `SIGINT` da Ctrl+C, `SIGKILL` per forzare la terminazione): il processo può registrare un handler, ignorarlo (se il segnale lo permette) o accettare l'azione di default. La consegna avviene tramite il kernel, che salva il contesto corrente, esegue l'handler in user space e lo ripristina via `rt_sigreturn`.
+> **D:** Qual è la differenza tra interrupt e segnale? **R:** Un **interrupt** è generato da un dispositivo *hardware* (tastiera, disco) e gestito da una ISR (Interrupt Service Routine) del SO tramite il vettore di interrupt (IDT); interrompe temporaneamente il processo corrente e passa a un gestore del kernel, che può (non sempre) invocare lo [scheduler](05%20-%20Scheduling.md) per cambiare processo. Un **segnale** è un meccanismo *software* che notifica a un processo un evento (es. `SIGINT` da Ctrl+C, `SIGKILL` per forzare la terminazione): il processo può registrare un handler, ignorarlo (se il segnale lo permette) o accettare l'azione di default. La consegna avviene tramite il kernel, che salva il contesto corrente, esegue l'handler in user space e lo ripristina via `rt_sigreturn`.
 
 > [!info] Mettiti alla prova
-> - **C:** [[Indice degli Esercizi#Processi|fork_sum.c]], [[Indice degli Esercizi#Processi|fork_pari_dispari_soglia.c]] e [[Indice degli Esercizi#Processi|26_01_24_appello.c]] terminano i figli con `kill(pid, SIGTERM)`.
-> - **Tracce d'esame:** [[Tracce d'Esame Pratiche#Processi|P2]], [[Tracce d'Esame Pratiche#Processi|P6]], [[Tracce d'Esame Pratiche#Processi|P10]].
+> - **C:** [fork_sum.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi), [fork_pari_dispari_soglia.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) e [26_01_24_appello.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) terminano i figli con `kill(pid, SIGTERM)`.
+> - **Tracce d'esame:** [P2](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P6](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P10](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi).
 ## Thread
 Finora abbiamo assunto **1 processo ⇒ 1 thread**. Con l'esecuzione **multithreaded** un processo ha **N thread**. Perché più thread per processo? Sono **lightweight process** (processi leggeri): consentono **parallelismo efficiente** in spazio e tempo e una **comunicazione/sincronizzazione semplici** (condividono lo **spazio di indirizzi**).
 
@@ -253,7 +257,7 @@ Finora abbiamo assunto **1 processo ⇒ 1 thread**. Con l'esecuzione **multithre
 > }
 > ```
 ### Thread e processi
-I thread **risiedono nello stesso spazio di indirizzi di un singolo processo**: tutti gli scambi avvengono **tramite dati condivisi** (e i thread si sincronizzano con [[04 - Sincronizzazione|semplici primitive]]). Ogni thread ha però **stack**, **registri hardware** e **stato** propri, cioè un proprio **contesto di esecuzione** (registri, program counter, stack); *(slide 2026-2027)* le informazioni necessarie alla sua gestione sono mantenute dalla **libreria dei thread** o dal **kernel**, secondo il modello di implementazione. *(Slide 2025-2026)* La tabella dei thread è più leggera di quella dei processi. Ciascun thread può effettuare qualsiasi system call per conto del processo a cui appartiene.
+I thread **risiedono nello stesso spazio di indirizzi di un singolo processo**: tutti gli scambi avvengono **tramite dati condivisi** (e i thread si sincronizzano con [semplici primitive](04%20-%20Sincronizzazione.md)). Ogni thread ha però **stack**, **registri hardware** e **stato** propri, cioè un proprio **contesto di esecuzione** (registri, program counter, stack); *(slide 2026-2027)* le informazioni necessarie alla sua gestione sono mantenute dalla **libreria dei thread** o dal **kernel**, secondo il modello di implementazione. *(Slide 2025-2026)* La tabella dei thread è più leggera di quella dei processi. Ciascun thread può effettuare qualsiasi system call per conto del processo a cui appartiene.
 
 | Per processo (condiviso) | Per thread (privato) |
 |---|---|
@@ -295,14 +299,14 @@ int main(int argc, char *argv[]) {
 ```
 
 > [!warning] Output non deterministico — domanda del docente
-> Il `main` **non chiama `pthread_join`**: termina (con `return 0`) senza attendere il completamento dei thread figli. L'ordine in cui i 10 thread eseguono `printf` dipende dallo **scheduler**, che non offre garanzie di tempistica né di ordine (cfr. [[#Processi concorrenti]]). L'output osservabile può essere qualsiasi permutazione dei messaggi, o addirittura incompleto se il processo termina prima che tutti i thread abbiano stampato. *"What will the output be?"* — la risposta corretta è: **non si può sapere a priori**.
+> Il `main` **non chiama `pthread_join`**: termina (con `return 0`) senza attendere il completamento dei thread figli. L'ordine in cui i 10 thread eseguono `printf` dipende dallo **scheduler**, che non offre garanzie di tempistica né di ordine (cfr. [Processi concorrenti](#Processi%20concorrenti)). L'output osservabile può essere qualsiasi permutazione dei messaggi, o addirittura incompleto se il processo termina prima che tutti i thread abbiano stampato. *"What will the output be?"* — la risposta corretta è: **non si può sapere a priori**.
 
 > [!info] Codice di laboratorio
 > Esempi su thread, producer-consumer e reader-writer in `Materiale Didattico/Sistemi Operativi/Esempi/6_thread_e_sincronizzazione/`.
 
 > [!info] Mettiti alla prova
-> - **C — pthreads:** [[Indice degli Esercizi#Thread e Sincronizzazione|pos_neg_one_thread_mutex.c]], [[Indice degli Esercizi#Thread e Sincronizzazione|pari_dispari_insert_mutex.c]], [[Indice degli Esercizi#Thread e Sincronizzazione|init_max_min_mutex.c]] — `pthread_create`/`join`/`exit`.
-> - **Tracce d'esame:** [[Tracce d'Esame Pratiche#Thread — Mutex|TM1]], [[Tracce d'Esame Pratiche#Thread — Mutex|TM2]], [[Tracce d'Esame Pratiche#Thread — Mutex|TM3]].
+> - **C — pthreads:** [pos_neg_one_thread_mutex.c](../../Esercizi/Indice%20degli%20Esercizi.md#Thread%20e%20Sincronizzazione), [pari_dispari_insert_mutex.c](../../Esercizi/Indice%20degli%20Esercizi.md#Thread%20e%20Sincronizzazione), [init_max_min_mutex.c](../../Esercizi/Indice%20degli%20Esercizi.md#Thread%20e%20Sincronizzazione) — `pthread_create`/`join`/`exit`.
+> - **Tracce d'esame:** [TM1](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Thread%20%E2%80%94%20Mutex), [TM2](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Thread%20%E2%80%94%20Mutex), [TM3](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Thread%20%E2%80%94%20Mutex).
 ### Implementazione dei thread
 Esistono **tre luoghi** di implementazione: nello **spazio utente**, nel **kernel**, o **ibrida**.
 #### Nello spazio utente
@@ -335,12 +339,12 @@ Si effettua il **multiplexing** dei thread utente sui **thread del kernel**, com
 > [!question] Domanda tipica d'esame
 > **D:** Che differenza c'è tra thread utente e thread kernel, e cosa significa farne il *multiplexing* nell'approccio ibrido? **R:** Un **thread utente** è gestito e schedulato da una **libreria** in user space ed è invisibile al kernel; un **thread kernel** è conosciuto e schedulato dal **kernel**. Il *multiplexing* ibrido **mappa N thread utente su M thread kernel** ($M \le N$, modello **M:N**): più thread utente si avvicendano sullo stesso thread kernel, che è l'unità realmente messa in esecuzione. Solo-utente corrisponde a **N:1**, solo-kernel a **1:1**.
 ### Problemi aperti
-La programmazione con thread richiede cautela. *(Slide 2026-2027, p. 39)* Esempio: due thread usano lo **stesso buffer** per preparare un messaggio; il thread A scrive il messaggio nel buffer condiviso e, prima che A lo invii, il thread B modifica lo stesso buffer; quando A riprende, invia il contenuto del buffer. Quale messaggio viene inviato, quello di A o quello di B? Il risultato **dipende dall'ordine** con cui vengono eseguite le operazioni dei due thread: è una **race condition**, trattata nella lezione successiva ([[04 - Sincronizzazione]]). *(Slide 2025-2026)*:
-- Molte **procedure di libreria** possono causare **conflitti** se un thread sovrascrive dati cruciali per un altro (es. un buffer condiviso per assemblare un messaggio di rete, sovrascritto da un secondo thread dopo un interrupt del clock). I **wrapper** (un bit "libreria in uso") evitano i conflitti ma limitano il parallelismo → tema della [[04 - Sincronizzazione]].
+La programmazione con thread richiede cautela. *(Slide 2026-2027, p. 39)* Esempio: due thread usano lo **stesso buffer** per preparare un messaggio; il thread A scrive il messaggio nel buffer condiviso e, prima che A lo invii, il thread B modifica lo stesso buffer; quando A riprende, invia il contenuto del buffer. Quale messaggio viene inviato, quello di A o quello di B? Il risultato **dipende dall'ordine** con cui vengono eseguite le operazioni dei due thread: è una **race condition**, trattata nella lezione successiva ([04 - Sincronizzazione](04%20-%20Sincronizzazione.md)). *(Slide 2025-2026)*:
+- Molte **procedure di libreria** possono causare **conflitti** se un thread sovrascrive dati cruciali per un altro (es. un buffer condiviso per assemblare un messaggio di rete, sovrascritto da un secondo thread dopo un interrupt del clock). I **wrapper** (un bit "libreria in uso") evitano i conflitti ma limitano il parallelismo → tema della [04 - Sincronizzazione](04%20-%20Sincronizzazione.md).
 - La **gestione dei segnali** è complicata: alcuni sono specifici di un thread, altri no, e decidere chi li gestisce è non banale.
 
 > [!question] Domanda tipica d'esame
 > **D:** Quali sono i vantaggi dei thread rispetto ai processi e come differiscono le tre implementazioni (user space, kernel, ibrida)? **R:** I thread (processi leggeri) condividono lo spazio di indirizzi del processo, quindi la comunicazione è più rapida e il context switch tra thread è meno costoso di quello tra processi *(extra, non da slide)*. Nell'implementazione **user space** il cambio di thread non richiede necessariamente una trap al kernel (più veloce, scheduling personalizzabile), ma una system call bloccante ferma tutti i thread del processo. Nell'implementazione **kernel** il cambio è una system call (costo maggiore), ma se un thread si blocca il kernel può eseguirne un altro dello stesso processo. L'approccio **ibrido** effettua il multiplexing di N thread utente su M thread kernel, combinando i vantaggi di entrambi.
 
 ---
-**Argomento precedente:** [[02 - Concetti di Base e Strutture]] · **Prossimo:** [[04 - Sincronizzazione]] — race condition, mutua esclusione, semafori, mutex, monitor e problemi classici di IPC.
+**Argomento precedente:** [02 - Concetti di Base e Strutture](02%20-%20Concetti%20di%20Base%20e%20Strutture.md) · **Prossimo:** [04 - Sincronizzazione](04%20-%20Sincronizzazione.md) — race condition, mutua esclusione, semafori, mutex, monitor e problemi classici di IPC.

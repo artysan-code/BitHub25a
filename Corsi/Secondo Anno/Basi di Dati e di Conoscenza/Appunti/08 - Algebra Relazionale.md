@@ -405,8 +405,11 @@ Se $\theta$ è una relazione di **uguaglianza** tra un attributo della prima rel
 Le tre espressioni seguenti sono equivalenti:
 
 $$\pi_{\text{Impiegato, Reparto, Capo}}(\text{Impiegati} \bowtie_{\text{Reparto}=\text{Codice}} \text{Reparti})$$
+
 $$= \pi_{\text{Impiegato, Reparto, Capo}}(\sigma_{\text{Reparto}=\text{Codice}}(\text{Impiegati} \times \text{Reparti}))$$
+
 $$= \text{Impiegati} \bowtie \rho_{\text{Reparto} \leftarrow \text{Codice}}(\text{Reparti})$$
+
 ### Join esterni (Outer Join)
 Il join naturale tralascia le tuple dangling. L'**outer join** le preserva, estendendole con valori `NULL` dove mancano le controparti.
 
@@ -557,37 +560,50 @@ Due espressioni sono **equivalenti** se producono lo stesso risultato su ogni is
 Le principali equivalenze utili sono:
 
 **Atomizzazione delle selezioni:**
+
 $$\sigma_{F_1 \land F_2}(E) \equiv \sigma_{F_1}(\sigma_{F_2}(E))$$
 
 **Idempotenza delle proiezioni:**
+
 $$\pi_X(E) \equiv \pi_X(\pi_{XY}(E))$$
 
 **Anticipazione della selezione rispetto al join** (push-down della selezione):
+
 $$\sigma_F(E_1 \bowtie E_2) \equiv \sigma_F(E_1) \bowtie \sigma_F(E_2)$$
 
 **Anticipazione della proiezione rispetto al join:**
+
 $$\pi_{X_1 Y_2}(E_1 \bowtie E_2) \equiv \pi_{X_1}(E_1) \bowtie \pi_{Y_2}(E_2)$$
+
 (se gli attributi in $X - X_1$ e $Y - Y_2$ non sono coinvolti nel join).
 
 **Inglobamento di una selezione nel prodotto cartesiano** (formazione di un join):
+
 $$\sigma_F(E_1 \times E_2) \equiv E_1 \bowtie_F E_2$$
 
 **Distributività della selezione rispetto all'unione:**
+
 $$\sigma_F(E_1 \cup E_2) \equiv \sigma_F(E_1) \cup \sigma_F(E_2)$$
 
 **Distributività della selezione rispetto alla differenza:**
+
 $$\sigma_F(E_1 - E_2) \equiv \sigma_F(E_1) - \sigma_F(E_2)$$
 
 **Distributività della proiezione rispetto all'unione:**
+
 $$\pi_X(E_1 \cup E_2) \equiv \pi_X(E_1) \cup \pi_X(E_2)$$
 
 > [!warning] La proiezione NON è distributiva rispetto alla differenza
 > $\pi_X(E_1 - E_2) \not\equiv \pi_X(E_1) - \pi_X(E_2)$ in generale. Tutti gli operatori binari eccetto la differenza godono delle proprietà associativa e commutativa.
 
 **Corrispondenze tra selezioni complesse e operatori insiemistici:**
+
 $$\sigma_{F_1 \lor F_2}(R) \equiv \sigma_{F_1}(R) \cup \sigma_{F_2}(R)$$
+
 $$\sigma_{F_1 \land F_2}(R) \equiv \sigma_{F_1}(R) \cap \sigma_{F_2}(R)$$
+
 $$\sigma_{F_1 \land \lnot F_2}(R) \equiv \sigma_{F_1}(R) - \sigma_{F_2}(R)$$
+
 ## Viste (Relazioni derivate)
 In una base di dati si distinguono:
 - **Relazioni di base**: contenuto autonomo, memorizzato fisicamente.

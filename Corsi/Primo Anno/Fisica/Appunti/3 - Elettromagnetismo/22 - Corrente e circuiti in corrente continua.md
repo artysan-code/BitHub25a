@@ -1,4 +1,4 @@
-[[21 - Potenziale elettrico e capacità|Lezione Precedente]]
+[Lezione Precedente](21%20-%20Potenziale%20elettrico%20e%20capacit%C3%A0.md)
 # Corrente Elettrica
 La **corrente elettrica** è la velocità con cui la carica elettrica fluisce attraverso una superficie. 
 La sua unità di misura nel Sistema Internazionale è l'**Ampere** ($A$), dove $1A=\frac{1C}{s}$​. 
@@ -42,4 +42,4 @@ Per analizzare circuiti più complessi, si usano le due leggi di Kirchhoff:
 1. **Regola dei nodi:** La somma algebrica delle correnti che convergono in un nodo è nulla. (*Principio di conservazione della carica*).
 2. **Regola delle maglie:** La somma algebrica delle differenze di potenziale in una maglia chiusa è nulla. (*Principio di conservazione dell'energia*).
 
-[[23 - Forze e campi magnetici|Lezione Succesiva]]
+[Lezione Succesiva](23%20-%20Forze%20e%20campi%20magnetici.md)

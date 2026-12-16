@@ -121,6 +121,7 @@ Si basa sulla nozione di **equivalenza**: due espressioni sono equivalenti se pr
 
 > [!example] Push selections down
 > Assumendo A attributo di $R_2$:
+>
 > $$\text{SEL}_{A=10}(R_1 \Join R_2) = R_1 \Join \text{SEL}_{A=10}(R_2)$$
 >
 > Anticipare la selezione prima del join riduce in modo significativo la dimensione del risultato intermedio (e quindi il costo dell'operazione).
@@ -143,12 +144,15 @@ Questa equivalenza può essere rappresentata tramite **alberi di interrogazione*
 > ```
 >
 > La traduzione diretta in algebra relazionale è:
+>
 > $$\text{PROJ}_{AE}\big(\text{SEL}_{C=D \,\wedge\, B>100 \,\wedge\, F=G \,\wedge\, H=7 \,\wedge\, I>2}\big((R_1 \Join R_2) \Join R_3)\big)$$
 >
 > Applicando le euristiche (decomposizione delle selezioni, anticipazione di selezioni e join per attributi comuni) diventa:
+>
 > $$\text{PROJ}_{AE}\Big(\big(\text{SEL}_{B>100}(R_1) \Join_{C=D} R_2\big) \Join_{F=G} \text{SEL}_{I>2}\big(\text{SEL}_{H=7}(R_3)\big)\Big)$$
 >
 > Anticipando anche le proiezioni si ottiene una forma ancora più ottimizzata:
+>
 > $$\text{PROJ}_{AE}\Big(\text{PROJ}_{AEF}\big((\text{PROJ}_{AC}(\text{SEL}_{B>100}(R_1))) \Join_{C=D} R_2\big) \Join_{F=G} \text{PROJ}_G\big(\text{SEL}_{I>2}(\text{SEL}_{H=7}(R_3))\big)\Big)$$
 ### Join
 Il **join** è l'operazione più costosa dell'algebra relazionale. I metodi più noti per calcolarlo sono:

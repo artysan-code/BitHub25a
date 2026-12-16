@@ -27,6 +27,7 @@ Prima di poter convertire in esadecimale bisogna aggiungere dei caratteri che ra
 - E = 14
 - F = 15
 Per convertire da binario a esadecimale, similmente alla conversione bin $\rightarrow$ ott, bisogna raggruppare il numero a gruppi di 4 cifre partendo da destra, per esempio il numero $110101111010_{2}$ verrebbe convertito nel seguente modo:
+
 $$\begin{array}{c|c}
 1\quad1\quad0\quad1 & 0\quad1\quad1\quad1 & 1\quad0\quad1\quad0 \\
 \cdot\quad\cdot\quad\cdot\quad\cdot\quad & \cdot\quad\cdot\quad\cdot\quad\cdot\quad & \cdot\quad\cdot\quad\cdot\quad\cdot\quad \\
@@ -36,9 +37,11 @@ $$\begin{array}{c|c}
 || & || & || \\
 D & 7 & A \\
 \end{array}$$
+
 Il risultato è quindi $D7A_{H}$.
 ## Ott $\rightarrow$ Bin
 Avendo un numero in base ottale, per esempio $56572_{8}$, per portarlo in binario bisogna separare ogni singola cifra e convertirla in binario considerandola come se fosse un numero in decimale:
+
 $$\begin{array}{c|c}
 5 & 6 & 5 & 7 & 2 \\
 5/2\quad r=1 & 6/2\quad r=0 & 5/2\quad r=1 & 7/2\quad r=1 &2/2\quad r=0  \\
@@ -46,6 +49,7 @@ $$\begin{array}{c|c}
 1/2\quad r=1 & 1/2\quad r=1 & 1/2\quad r=1 & 1/2\quad r=1 & ----- \\
 101 &  110 & 101 & 111 & 010 \\
 \end{array}$$
+
 dato che ogni cifra dell'ottale equivale a 3 cifre nel binario, nell'ultima colonna non possiamo far scalare il resto del numero altrimenti avremmo un valore diverso quindi completiamo la tripla con uno 0. Il valore finale sarà letto da sinistra a destra: $0101110101111010_{2}$
 ## Dec $\rightarrow$ Bin
 Avendo un numero in decimale, per esempio $3450_{10}$, per convertirlo in binario bisogna dividere il numero per due e considerare il resto dell'operazione: $$\begin{array}{r}
@@ -72,6 +76,7 @@ Per convertire da decimale a ottale bisogna prendere il valore decimale e divide
 quindi il risultato, letto dal basso verso l'alto, è $6572_{}$
 ## Hex $\rightarrow$ Bin
 Similmente alla conversione ott $\rightarrow$ bin, bisogna considerare cifra per cifra e trovare le sue 4 cifre in binario. Consideriamo il numero $D7A_{H}$
+
 $$\begin{array}{r|r}
 D & 7 & A \\
 \hline D=13 & 7 & A=10 \\
@@ -81,6 +86,7 @@ D & 7 & A \\
 1/2 \quad r=1 & ----- & 1/2 \quad r=1 \\
 1101 & 0111 & 1010
 \end{array}$$
+
 Il valore in binario sarà $110101111010_{2}$
 ## Base n $\rightarrow$ Dec
 Per convertire da una qualsiasi base *n* a decimale bisogna moltiplicare cifra per cifra per $n^{\text{posizione del numero}}$ ed infine sommarli. Prendiamo come esempio questo numero $D7A_{H}$ e portiamolo in decimale: $$\begin{array}{c|c}

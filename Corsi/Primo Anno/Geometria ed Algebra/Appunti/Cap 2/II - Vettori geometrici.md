@@ -51,7 +51,7 @@ Siano $\lambda$ e $\mu$ due numeri reali, e $\overrightarrow{OA}$, $\overrightar
 Le proprietà ii) - iv)  sono ovvie; 
 i):
 Se $O$,$A$ e $B$ sono allineati, è di nuovo tutto banale; supponiamo che non lo siano, e cominciamo prendendo $\lambda>0$, per cui troviamo nella situazione della figura sotto:
-![[Figura 1.png]]
+![Figura 1](assets/Figura%201.png)
 Poniamo $\overrightarrow{OA_{1}}=\lambda\overrightarrow{OA}$, $\overrightarrow{OB_{1}}=\lambda\overrightarrow{OB}$, e $\overrightarrow{OC}=\overrightarrow{OA}+\overrightarrow{OB}$; dobbiamo dimostrare che $$\lambda\overrightarrow{OC}=\overrightarrow{OA_{1}}+\overrightarrow{OB_{1}}$$
 Consideriamo le rette passanti per $A$ e $A_1$ parallele al segmento $\overline{OB}$; queste intersecano la retta passante per $O$ e $C$ rispettivamente nei punti $C$ e $C_1$. Per il teorema di Talete, il rapporto fra le lunghezze dei segmenti $\overline{OA_{1}}$ e $\overline{OA}$ è uguale al rapporto fra le lunghezze dei segmenti $\overline{OC_{1}}$ e $\overline{OC}$; quindi il vettore $\overrightarrow{OC_{1}}$ è proprio $\lambda\overrightarrow{OC}$.
 Tracciamo ora le rette passanti per $C$ e $C_1$ parallele al segmento $\overline{OA}$. La retta per $C$ interseca la retta passante per $O$ e $B$ nel punto $B$, in quanto $OACB$ è un parallelogramma; la retta per $C_1$ invece interseca la retta passante per $O$  e $B$ in un punto che chiameremo $B'$ . Sempre il teorema di Talete ci dice che il rapporto fra le lunghezze dei segmenti $\overline{OC_{1}}$ e $\overline{OC}$ è uguale al rapporto fra le lunghezze dei segmenti $\overline{OB_{1}^{'}}$ e $\overline{OB}$; quindi il vettore $\overrightarrow{OB_{1}^{'}}$ è proprio $\lambda\overrightarrow{OB}$, cioè $B_{1}^{'}=B_{1}$. Quindi $OA_1C_1B_1$ è un parallelogramma e dunque $\overrightarrow{OC_{1}}=\overrightarrow{OA_{1}}+\overrightarrow{OB_{1}}$, come volevamo dimostrare.
@@ -80,7 +80,7 @@ Dunque una volta scelti due vettori non proporzionali $\overrightarrow{i}$ e $\o
 In modo più formale, abbiamo definito un'applicazione $$F_{B}(\overrightarrow{OP})=\left|\begin{array}{}
 x_{1} \\
 x_{2}
-\end{array}\right|$$dove $x_1$ e $x_2$ sono gli unici numeri reali che verificano la [[#^89ab91|prop 2.3]]. 
+\end{array}\right|$$dove $x_1$ e $x_2$ sono gli unici numeri reali che verificano la [prop 2.3](#^89ab91). 
 Gli elementi di $\textsf{I\kern-0.1ex R}^{2}$ verranno scritti per colonna, non per riga.
 
 ***Esempio 2.1***

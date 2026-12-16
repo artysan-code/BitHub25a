@@ -4,8 +4,8 @@ Tutti i programmi devono **memorizzare e recuperare informazioni**. Mentre un pr
 La memoria di lavoro (RAM) da sola non basta come supporto per le informazioni a lungo termine.
 
 > [!warning] I tre limiti della sola RAM
-> - **Capacità limitata**: la [[06 - Gestione della Memoria|RAM fisica]] è piccola; molte applicazioni richiedono molto più spazio (anche terabyte).
-> - **Perdita dei dati (volatilità)**: le informazioni in RAM si perdono al termine del [[03 - Processi e Thread|processo]] o in caso di crash/blackout.
+> - **Capacità limitata**: la [RAM fisica](06%20-%20Gestione%20della%20Memoria.md) è piccola; molte applicazioni richiedono molto più spazio (anche terabyte).
+> - **Perdita dei dati (volatilità)**: le informazioni in RAM si perdono al termine del [processo](03%20-%20Processi%20e%20Thread.md) o in caso di crash/blackout.
 > - **Accesso concorrente**: più processi devono poter accedere alle stesse informazioni *simultaneamente*; tenerle nello spazio di indirizzi di un singolo processo lo impedisce.
 
 Da qui i tre **requisiti per la memorizzazione a lungo termine**: salvare grandi quantità di dati, **persistenza** oltre la vita del processo, **accessibilità** condivisa da più processi. La soluzione hardware sono **dischi magnetici e SSD** (operazioni essenziali: leggere/scrivere blocchi); la soluzione concettuale è l'astrazione **file**.
@@ -24,12 +24,12 @@ A basso livello un disco è una **sequenza lineare di blocchi di dimensione fiss
 > [!info] Roadmap — dove operano queste lezioni
 > Tra il programma utente e lo storage il SO impila più livelli:
 > - **Syscall** (`open`, `read`, `write`, `readdir`, …) ← interfaccia del programma utente.
-> - **Virtual File System (VFS)** ← strato comune che unifica i file system reali (vedi [[#File system virtuali (VFS)]]).
+> - **Virtual File System (VFS)** ← strato comune che unifica i file system reali (vedi [File system virtuali (VFS)](#File%20system%20virtuali%20%28VFS%29)).
 > - **Page cache** + driver specifici (FAT, NTFS, Ext4, …).
-> - **Buffer cache** ← blocchi del disco tenuti in RAM (vedi [[#Performance del file system]]).
+> - **Buffer cache** ← blocchi del disco tenuti in RAM (vedi [Performance del file system](#Performance%20del%20file%20system)).
 > - **Storage** (HDD, SSD, rete, RAM).
 >
-> Le **lezioni sul File System** coprono dal VFS ai driver; le **lezioni su I/O** coprono lo strato dello storage fisico ([[08 - Input Output]]).
+> Le **lezioni sul File System** coprono dal VFS ai driver; le **lezioni su I/O** coprono lo strato dello storage fisico ([08 - Input Output](08%20-%20Input%20Output.md)).
 # I file
 Il file è il mattone dell'astrazione: serve a salvare e leggere informazioni su disco **nascondendo i dettagli tecnici** all'utente.
 ## Nomi dei file
@@ -55,7 +55,7 @@ Il SO può vedere il contenuto del file in tre modi diversi.
 > - **(c) Albero di record**: record a lunghezza variabile con un **campo chiave** in posizione fissa, organizzati ad albero per ricerche rapide per chiave. Usato in mainframe per elaborazioni commerciali.
 ### Tipi di file
 - **File normali**: contengono informazioni utente, la forma più comune.
-- **Directory**: file di sistema che mantengono la struttura del file system (vedi [[#Le directory]]).
+- **Directory**: file di sistema che mantengono la struttura del file system (vedi [Le directory](#Le%20directory)).
 - **File speciali a caratteri**: modellano dispositivi seriali di I/O (terminali, stampanti).
 - **File speciali a blocchi**: modellano i dischi.
 
@@ -112,7 +112,7 @@ Le chiamate di sistema tipiche su file sono:
 5. **Read** — legge dati dalla posizione corrente, in un buffer fornito.
 6. **Write** — scrive dati alla posizione corrente; può ampliare il file o sovrascrivere.
 7. **Append** — aggiunge dati solo alla fine (forma limitata di write).
-8. **Seek** — riposiziona il puntatore per l'[[#^random|accesso casuale]]. ^random
+8. **Seek** — riposiziona il puntatore per l'[accesso casuale](#^random). ^random
 9. **Get Attributes** — legge gli attributi (es. il programma UNIX `make` li usa per la gestione dei progetti).
 10. **Set Attributes** — modifica attributi (protezione, flag) dopo la creazione.
 11. **Rename** — rinomina il file, alternativa a copia + eliminazione (utile per file grandi).
@@ -150,8 +150,8 @@ L'apertura di un file restituisce un **handle** (descrittore di file, *file desc
 Altre operazioni UNIX: `unlink("foo.txt")` (rimuove), `rename("foo.txt","bar.txt")` (rinomina), `chmod("foo.txt", 0755)` (cambia i permessi), `chown("foo.txt", uid, gid)` (cambia il proprietario). Un programma `11_copyfile.c` copia un file tramite un **buffer da 4096 byte**, con controllo dei parametri e gestione degli errori in apertura/lettura/scrittura/chiusura. Il programma `11_write_and_read_POSIX.c` illustra e confronta due metodi di scrittura/lettura: **binario** (più efficiente, ma non leggibile direttamente dall'utente) e **testuale** (più leggibile, meno efficiente); introduce inoltre una funzione custom `read_line` che legge un file riga per riga fino al carattere `\n`.
 
 > [!info] Mettiti alla prova
-> - **C:** [[Indice degli Esercizi#Processi|fork_seek_occurrences.c]] (`open`/`lseek`/`stat`) e [[Indice degli Esercizi#Processi|fork_file_pari_dispari.c]] (`creat`/`lseek` su file condiviso).
-> - **Tracce d'esame:** [[Tracce d'Esame Pratiche#Processi|P1]] (conteggio occorrenze su file) e [[Tracce d'Esame Pratiche#Processi|P9]] (file condiviso pari/dispari).
+> - **C:** [fork_seek_occurrences.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) (`open`/`lseek`/`stat`) e [fork_file_pari_dispari.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) (`creat`/`lseek` su file condiviso).
+> - **Tracce d'esame:** [P1](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi) (conteggio occorrenze su file) e [P9](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi) (file condiviso pari/dispari).
 # Le directory
 Per tenere traccia dei file, il file system usa le **directory**.
 
@@ -159,7 +159,7 @@ Per tenere traccia dei file, il file system usa le **directory**.
 > Le **directory** (o cartelle) sono **file** che tengono traccia degli altri file all'interno di un file system, mappando i nomi alle informazioni necessarie per localizzare i dati su disco.
 ## Da singolo livello a gerarchia
 - **Directory a livello singolo**: una sola directory (talvolta *root directory*) contiene tutti i file. Comune nei primi PC e nel supercomputer CDC 6600; vantaggio = semplicità e rapidità nel localizzare i file. Limite: **impraticabile con migliaia di file**.
-- **Riemersione moderna**: molti concetti del file system sono ciclici. La directory singola è ancora utile in **dispositivi embedded** (fotocamere, lettori MP3) e tecnologie **RFID**/carte di credito, dove la semplicità conta più della scalabilità. Cos'è un sistema **embedded**? Un sistema dedicato a basso costo: vedi [[01 - Introduzione ai Sistemi Operativi#^embedded|sistemi embedded]].
+- **Riemersione moderna**: molti concetti del file system sono ciclici. La directory singola è ancora utile in **dispositivi embedded** (fotocamere, lettori MP3) e tecnologie **RFID**/carte di credito, dove la semplicità conta più della scalabilità. Cos'è un sistema **embedded**? Un sistema dedicato a basso costo: vedi [sistemi embedded](01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md#^embedded).
 
 > [!quote] Definizione — Directory gerarchiche
 > Un **sistema di directory gerarchico** organizza i file in gruppi correlati mediante directory ramificate ad **albero**. Ogni utente può avere una directory principale privata (es. reti aziendali). Tutti i file system moderni usano questa struttura; storicamente sperimentata in **MULTICS** negli anni '60.
@@ -189,9 +189,9 @@ Un programma `11_show_dir_content.c` mostra informazioni dettagliate sui file (s
 ## Link e file condivisi
 - **`link`** — crea un **hard link**: collega un file esistente a un nuovo percorso **condividendone l'i-node**.
 - **`unlink`** — rimuove una voce di directory, cancellando il file solo se è l'**ultimo** link.
-- **Link simbolici (soft link)**: varianti che puntano al **nome** di un file (non all'i-node) e possono attraversare i confini del file system o macchine remote; più flessibili ma meno efficienti. Approfonditi in [[#File condivisi: hard link e link simbolici]].
+- **Link simbolici (soft link)**: varianti che puntano al **nome** di un file (non all'i-node) e possono attraversare i confini del file system o macchine remote; più flessibili ma meno efficienti. Approfonditi in [File condivisi: hard link e link simbolici](#File%20condivisi%20hard%20link%20e%20link%20simbolici).
 # Creazione di archivi
-Operazioni di livello utente per raggruppare e comprimere file. *(Argomento pratico, ripreso anche in [[09 - Linux e BASH]]; qui per completezza rispetto al file system.)*
+Operazioni di livello utente per raggruppare e comprimere file. *(Argomento pratico, ripreso anche in [09 - Linux e BASH](09%20-%20Linux%20e%20BASH.md); qui per completezza rispetto al file system.)*
 
 > [!info] tar e gzip
 > - **TAR (Tape Archive)**: raccoglie più file e cartelle in un **unico archivio**, mantenendo struttura e permessi originali. Usato per backup, trasferimento, archiviazione.
@@ -206,11 +206,11 @@ Comandi base:
 > - **TAR.GZ** raccoglie tutto e comprime l'intero archivio. Vantaggi: tasso di **compressione più alto** (archivi grandi) e migliore conservazione di struttura e **permessi**.
 # Implementazione del file system
 Il file system risponde a **cinque domande** chiave: ^cinque-domande
-1. Come **memorizzare i file**? → [[#Implementazione dei file]]
-2. Come **implementare le directory**? → [[#Implementazione delle directory]]
-3. Come **gestire lo spazio su disco**? → [[#Gestione dello spazio su disco]]
-4. Come garantire le **prestazioni**? → [[#Performance del file system]]
-5. Come garantire l'**affidabilità**? → [[#Affidabilità del file system]]
+1. Come **memorizzare i file**? → [Implementazione dei file](#Implementazione%20dei%20file)
+2. Come **implementare le directory**? → [Implementazione delle directory](#Implementazione%20delle%20directory)
+3. Come **gestire lo spazio su disco**? → [Gestione dello spazio su disco](#Gestione%20dello%20spazio%20su%20disco)
+4. Come garantire le **prestazioni**? → [Performance del file system](#Performance%20del%20file%20system)
+5. Come garantire l'**affidabilità**? → [Affidabilità del file system](#Affidabilit%C3%A0%20del%20file%20system)
 ## Layout del file system
 Il file system è il metodo per organizzare i dati su memoria **non volatile** (dischi/SSD). Un disco può essere suddiviso in più **partizioni**, ciascuna con un proprio file system indipendente. I metodi di strutturazione variano con l'epoca del computer.
 
@@ -231,7 +231,7 @@ Obiettivo: gestire l'**associazione tra file e blocchi del disco**. È fondament
 > I file sono memorizzati come **sequenze contigue di blocchi** sul disco. Esempio: un file di 50 KB su disco con blocchi da 1 KB occupa **50 blocchi consecutivi**. Nella figura sette file A–G occupano rispettivamente 4, 3, 6, 5, 12, 6 e 3 blocchi consecutivi.
 
 - **Vantaggi**: semplice da implementare (basta l'indirizzo del primo blocco + numero di blocchi); **alta efficienza di lettura** (l'intero file si legge in una sola operazione, senza ritardi).
-- **Svantaggio — frammentazione**: col tempo i dischi si **frammentano** per la rimozione di file, lasciando intervalli di blocchi liberi sparsi. Allocare un nuovo file richiede di **conoscerne in anticipo la dimensione finale** e trovare un buco adeguato → serve **compattazione** del disco. È l'analogo su disco della [[06 - Gestione della Memoria|frammentazione della memoria]]. Nella figura, dopo la rimozione dei file D e F restano due buchi di **5** e **6 blocchi liberi** tra i file superstiti.
+- **Svantaggio — frammentazione**: col tempo i dischi si **frammentano** per la rimozione di file, lasciando intervalli di blocchi liberi sparsi. Allocare un nuovo file richiede di **conoscerne in anticipo la dimensione finale** e trovare un buco adeguato → serve **compattazione** del disco. È l'analogo su disco della [frammentazione della memoria](06%20-%20Gestione%20della%20Memoria.md). Nella figura, dopo la rimozione dei file D e F restano due buchi di **5** e **6 blocchi liberi** tra i file superstiti.
 ### Allocazione a liste concatenate
 > [!quote] Definizione — Liste concatenate
 > I file sono organizzati come **liste concatenate di blocchi**: ogni blocco contiene una parte di dati e un **puntatore** al blocco successivo. La voce di directory traccia solo l'indirizzo del **primo blocco**.
@@ -274,9 +274,9 @@ Ottimizza le liste concatenate **spostando i puntatori** dai blocchi a una tabel
 > **R:** (1) **Allocazione contigua**: blocchi consecutivi — semplice e lettura veloce, ma causa frammentazione e richiede di conoscere la dimensione finale. (2) **Liste concatenate**: ogni blocco punta al successivo — zero frammentazione esterna, ma accesso casuale lentissimo e spazio ridotto per i dati (puntatori nel blocco). (3) **FAT**: i puntatori sono in una tabella in RAM anziché nei blocchi — accesso casuale più rapido, ma la tabella deve stare intera in memoria e non scala su dischi grandi. (4) **I-node**: struttura con metadati e indirizzi dei blocchi, solo gli i-node dei file aperti stanno in memoria — efficiente, scala bene, gestisce file grandi con indirizzamento indiretto; è il modello dei file system UNIX-like.
 
 > [!info] Mettiti alla prova
-> Esercizi di calcolo svolti in [[07 - File System (Esercizi)]]:
-> - **Dimensione massima** di un file con i-node multi-livello → [[07 - File System (Esercizi)#Es. 1 — Dimensione massima di un file con i-node multi-livello|Es. 1]];
-> - **Occupazione della FAT** in memoria → [[07 - File System (Esercizi)#Es. 2 — Occupazione di memoria della FAT|Es. 2]].
+> Esercizi di calcolo svolti in [07 - File System (Esercizi)](../../Esercizi/Sistemi%20Operativi/07%20-%20File%20System%20%28Esercizi%29.md):
+> - **Dimensione massima** di un file con i-node multi-livello → [Es. 1](../../Esercizi/Sistemi%20Operativi/07%20-%20File%20System%20%28Esercizi%29.md#Es.%201%20%E2%80%94%20Dimensione%20massima%20di%20un%20file%20con%20i-node%20multi-livello);
+> - **Occupazione della FAT** in memoria → [Es. 2](../../Esercizi/Sistemi%20Operativi/07%20-%20File%20System%20%28Esercizi%29.md#Es.%202%20%E2%80%94%20Occupazione%20di%20memoria%20della%20FAT).
 ## Implementazione delle directory
 > [!quote] Definizione — Funzione delle directory
 > Le directory mappano i **nomi ASCII** dei file sulle informazioni necessarie a localizzare i dati su disco. Il metodo di allocazione varia: indirizzi di blocchi contigui, primo blocco delle liste concatenate, oppure **numero di i-node**.
@@ -315,15 +315,15 @@ In ambienti collaborativi più utenti devono lavorare sugli **stessi file**: un 
 > **R:** Una directory mappa nomi ASCII alle informazioni per localizzare i dati su disco. Due strutture base: (a) **voce con attributi** — indirizzi su disco e metadati direttamente nella voce; (b) **riferimento a i-node** — la voce contiene solo il numero dell'i-node, che a sua volta tiene gli attributi (modello UNIX). Per nomi a lunghezza variabile si usano voci di dimensione variabile con header fisso, o voci fisse con puntatore a uno heap separato. La ricerca avviene per: (1) **lista lineare** — semplice ma lenta su directory grandi; (2) **tabella di hash** — hashing del nome per trovare rapidamente la voce, collisioni gestite a catena; (3) **cache delle ricerche** — si memorizzano i risultati frequenti, efficace se le ricerche si concentrano su pochi file.
 
 > [!info] Mettiti alla prova
-> - **C:** [[Indice degli Esercizi#Processi|fork_readdir_permessi.c]] — `opendir`/`readdir` con `stat`/`chmod` sui file di una directory.
-> - **Tracce d'esame:** [[Tracce d'Esame Pratiche#Processi|P4]] (lettura directory e modifica permessi).
+> - **C:** [fork_readdir_permessi.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) — `opendir`/`readdir` con `stat`/`chmod` sui file di una directory.
+> - **Tracce d'esame:** [P4](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi) (lettura directory e modifica permessi).
 # Gestione dello spazio su disco
 I file si memorizzano su disco in due modi: **allocazione contigua** o **suddivisione in blocchi non contigui**. La contigua richiede di spostare il file se cresce (come la segmentazione in memoria); i **blocchi non contigui** di dimensione fissa danno più flessibilità e migliore utilizzo.
 ## Dimensione dei blocchi — il compromesso
 La scelta della dimensione del blocco è un **compromesso tra spazio ed efficienza**.
 
 > [!info] Prestazioni vs efficienza dello spazio
-> - **Blocchi grandi**: più dati per operazione di lettura/scrittura (trasferimento veloce) **MA** spreco di spazio con file piccoli ([[06 - Gestione della Memoria|frammentazione interna]]).
+> - **Blocchi grandi**: più dati per operazione di lettura/scrittura (trasferimento veloce) **MA** spreco di spazio con file piccoli ([frammentazione interna](06%20-%20Gestione%20della%20Memoria.md)).
 > - **Blocchi piccoli**: minimo spreco con file piccoli **MA** un file si distribuisce su più blocchi → più ricerche e ritardi (anche di **rotazione** nei dischi).
 > - Il valore comune **4 KB** bilancia tempo di trasferimento ed efficienza dello spazio.
 
@@ -357,9 +357,9 @@ Nei sistemi **multiutente** il SO limita lo spazio per utente.
 > - **Limiti soft e hard**: il limite **soft** può essere superato *temporaneamente* (durante una sessione), il **hard** mai. Superare il hard o ignorare gli avvisi del soft porta alla **restrizione dell'accesso**; l'utente deve rientrare nel soft prima di scollegarsi.
 
 > [!info] Mettiti alla prova
-> Esercizi di calcolo in [[07 - File System (Esercizi)]]:
-> - **Bitmap vs free list** per i blocchi liberi → [[07 - File System (Esercizi)#Es. 3 — Bitmap vs free list per i blocchi liberi|Es. 3]];
-> - **Dimensione del blocco** e frammentazione interna → [[07 - File System (Esercizi)#Es. 4 — Dimensione del blocco e frammentazione interna|Es. 4]].
+> Esercizi di calcolo in [07 - File System (Esercizi)](../../Esercizi/Sistemi%20Operativi/07%20-%20File%20System%20%28Esercizi%29.md):
+> - **Bitmap vs free list** per i blocchi liberi → [Es. 3](../../Esercizi/Sistemi%20Operativi/07%20-%20File%20System%20%28Esercizi%29.md#Es.%203%20%E2%80%94%20Bitmap%20vs%20free%20list%20per%20i%20blocchi%20liberi);
+> - **Dimensione del blocco** e frammentazione interna → [Es. 4](../../Esercizi/Sistemi%20Operativi/07%20-%20File%20System%20%28Esercizi%29.md#Es.%204%20%E2%80%94%20Dimensione%20del%20blocco%20e%20frammentazione%20interna).
 ## Struttura di Ext2 (esempio concreto)
 > [!example] Componenti del file system Ext2 (cap. 10.6.3 del libro)
 > Il disco è diviso in un **blocco di boot** seguito da **gruppi di blocchi** (0, 1, 2, …). Ogni gruppo contiene, nell'ordine:
@@ -388,7 +388,7 @@ Il collo di bottiglia è la differenza di velocità tra memoria e disco.
 Funzionamento: a ogni richiesta di lettura si verifica **se il blocco è già in cache**. Se sì, la richiesta è soddisfatta senza accedere al disco; se no, il blocco viene prima letto da disco, portato in cache e poi usato. La ricerca in cache usa una **tabella di hash** (lista concatenata per i blocchi con lo stesso valore).
 
 > [!info] Algoritmi di sostituzione nella cache
-> Quando la cache è piena, i nuovi blocchi sostituiscono quelli esistenti (riscritti su disco se modificati). Si usano gli stessi algoritmi della [[06 - Gestione della Memoria|paginazione]]: **FIFO**, **seconda chance**, **LRU**. La lista LRU è bidirezionale (meno recenti in testa, più recenti in fondo).
+> Quando la cache è piena, i nuovi blocchi sostituiscono quelli esistenti (riscritti su disco se modificati). Si usano gli stessi algoritmi della [paginazione](06%20-%20Gestione%20della%20Memoria.md): **FIFO**, **seconda chance**, **LRU**. La lista LRU è bidirezionale (meno recenti in testa, più recenti in fondo).
 >
 > **Limite di LRU**: in caso di **crash** può lasciare il file system **incoerente**, specialmente per blocchi critici come i blocchi degli i-node → si usa uno schema LRU modificato basato su importanza e necessità immediata. I **blocchi critici** modificati si scrivono **subito** su disco per mantenere la coerenza.
 
@@ -396,7 +396,7 @@ Funzionamento: a ogni richiesta di lettura si verifica **se il blocco è già in
 > Leggere anche un file piccolo basato su i-node richiede **due accessi al disco**: uno per l'i-node e uno per il blocco dati. *(extra, non da slide)* Per ridurre lo spostamento della testina si adottano due strategie:
 > - **I-node a metà disco** *(extra, non da slide)*: posizionare gli i-node al centro del disco **dimezza in media** il tempo di ricerca rispetto al posizionamento tradizionale (i-node all'inizio del disco).
 > - **Gruppi di cilindri** *(extra, non da slide)*: dividere il disco in **gruppi di cilindri**, ciascuno con i propri i-node, blocchi dati e lista dei blocchi liberi; così i-node e dati di un file restano vicini fisicamente.
-> - Nelle slide compaiono idee analoghe: Ext2 distribuisce gli i-node delle directory tra i **gruppi di blocchi** e posiziona i file nella stessa area della directory genitore (slide 12 p. 43, vedi [[#Struttura di Ext2 (esempio concreto)]]); l'allocazione intelligente tiene blocchi vicini nello stesso cilindro per minimizzare il movimento del braccio (slide 12 p. 49, vedi sotto).
+> - Nelle slide compaiono idee analoghe: Ext2 distribuisce gli i-node delle directory tra i **gruppi di blocchi** e posiziona i file nella stessa area della directory genitore (slide 12 p. 43, vedi [Struttura di Ext2 (esempio concreto)](#Struttura%20di%20Ext2%20%28esempio%20concreto%29)); l'allocazione intelligente tiene blocchi vicini nello stesso cilindro per minimizzare il movimento del braccio (slide 12 p. 49, vedi sotto).
 
 > [!info] Read ahead e deframmentazione
 > - **Allocazione intelligente**: blocchi vicini nello stesso cilindro per minimizzare il movimento del braccio del disco; bitmap in memoria per allocare blocchi adiacenti (scrittura sequenziale efficiente).
@@ -425,7 +425,7 @@ Funzionamento: a ogni richiesta di lettura si verifica **se il blocco è già in
 > - **Deduplicazione**: rileva e rimuove i dati **duplicati** in tutto il file system, conservando una sola copia di ciascun dato unico (a livello di blocchi o di porzioni di file). Richiede un **controllo degli hash** per evitare falsi positivi dovuti a collisioni.
 
 > [!question] Domanda tipica d'esame
-> **D:** Quali tecniche usa il file system per ridurre il divario di velocità tra RAM e disco? **R:** La principale è la **block cache** (*buffer cache*): i blocchi di disco più usati restano in RAM e le letture che vi trovano il blocco evitano del tutto l'accesso al disco; quando è piena, i blocchi vengono sostituiti con gli stessi algoritmi della [[06 - Gestione della Memoria|paginazione]] (**FIFO**, **seconda chance**, **LRU**), scrivendo però **subito** su disco i blocchi critici (i-node) per non compromettere la coerenza. Si aggiungono il **read ahead** (precaricare i blocchi successivi attesi, utile in accesso sequenziale), il **posizionamento degli i-node** a metà disco o in gruppi di cilindri (per ridurre i tempi di *seek*) e l'**allocazione contigua** con deframmentazione.
+> **D:** Quali tecniche usa il file system per ridurre il divario di velocità tra RAM e disco? **R:** La principale è la **block cache** (*buffer cache*): i blocchi di disco più usati restano in RAM e le letture che vi trovano il blocco evitano del tutto l'accesso al disco; quando è piena, i blocchi vengono sostituiti con gli stessi algoritmi della [paginazione](06%20-%20Gestione%20della%20Memoria.md) (**FIFO**, **seconda chance**, **LRU**), scrivendo però **subito** su disco i blocchi critici (i-node) per non compromettere la coerenza. Si aggiungono il **read ahead** (precaricare i blocchi successivi attesi, utile in accesso sequenziale), il **posizionamento degli i-node** a metà disco o in gruppi di cilindri (per ridurre i tempi di *seek*) e l'**allocazione contigua** con deframmentazione.
 # Affidabilità del file system
 Diverse minacce possono compromettere i dati.
 
@@ -614,8 +614,8 @@ In Linux **anche i dispositivi sono visti come file**. La gerarchia parte dalla 
 > Queste operazioni richiedono privilegi di root.
 # Collegamenti con altri argomenti
 > [!info] Mappa dei rimandi
-> - **Memoria virtuale e paginazione**: gli algoritmi di sostituzione della [[#Block cache (buffer cache)|block cache]] (FIFO, seconda chance, LRU) e la frammentazione interna/esterna sono trattati in [[06 - Gestione della Memoria]].
-> - **I/O e storage fisico**: il comportamento di dischi e SSD (tempo di `seek`, ritardo di rotazione, **DMA**, buffer cache lato hardware) è nelle lezioni su [[08 - Input Output]].
-> - **Processi**: i descrittori di file e le syscall sono legati alla gestione dei [[03 - Processi e Thread|processi]].
-> - **Concetti di base**: il ruolo del file system come gestore di risorse è introdotto in [[02 - Concetti di Base e Strutture]].
-> - **Uso pratico di Linux** (struttura delle cartelle, `mount`, `tar`, comandi e permessi `chmod`) → [[09 - Linux e BASH]].
+> - **Memoria virtuale e paginazione**: gli algoritmi di sostituzione della [block cache](#Block%20cache%20%28buffer%20cache%29) (FIFO, seconda chance, LRU) e la frammentazione interna/esterna sono trattati in [06 - Gestione della Memoria](06%20-%20Gestione%20della%20Memoria.md).
+> - **I/O e storage fisico**: il comportamento di dischi e SSD (tempo di `seek`, ritardo di rotazione, **DMA**, buffer cache lato hardware) è nelle lezioni su [08 - Input Output](08%20-%20Input%20Output.md).
+> - **Processi**: i descrittori di file e le syscall sono legati alla gestione dei [processi](03%20-%20Processi%20e%20Thread.md).
+> - **Concetti di base**: il ruolo del file system come gestore di risorse è introdotto in [02 - Concetti di Base e Strutture](02%20-%20Concetti%20di%20Base%20e%20Strutture.md).
+> - **Uso pratico di Linux** (struttura delle cartelle, `mount`, `tar`, comandi e permessi `chmod`) → [09 - Linux e BASH](09%20-%20Linux%20e%20BASH.md).

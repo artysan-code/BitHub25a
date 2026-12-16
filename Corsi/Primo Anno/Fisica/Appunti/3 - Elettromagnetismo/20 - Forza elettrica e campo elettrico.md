@@ -1,5 +1,5 @@
-[[10 - Quantità di moto e sistemi|Macro argomento Precedente]]
-[[14 - Moto oscillatorio e onde|Lezione Precedente]]
+[Macro argomento Precedente](../2%20-%20Meccanica%20Avanzata/10%20-%20Quantit%C3%A0%20di%20moto%20e%20sistemi.md)
+[Lezione Precedente](../2%20-%20Meccanica%20Avanzata/14%20-%20Moto%20oscillatorio%20e%20onde.md)
 # Cariche e Legge di Coulomb
 Esistono due tipi di cariche elettriche: **positiva** e **negativa**. 
 Cariche dello stesso segno si respingono, cariche di segno opposto si attraggono. 
@@ -36,4 +36,4 @@ Questo perché qualsiasi campo presente causerebbe un movimento di cariche liber
 - Il modulo del campo elettrico sulla superficie di un conduttore è $E=\sigma/\epsilon_{0}$​, dove $\sigma$ è la densità di carica superficiale. 
   La densità di carica è maggiore nelle punte e nelle zone con minor raggio di curvatura, e di conseguenza, il campo elettrico esterno è più intenso in tali punti.
 
-[[21 - Potenziale elettrico e capacità|Prossima lezione]]
+[Prossima lezione](21%20-%20Potenziale%20elettrico%20e%20capacit%C3%A0.md)

@@ -1,19 +1,19 @@
 # Modelli discreti
 Appunti sui **modelli discreti** del corso (lezioni 05-12), organizzati nelle seguenti sezioni:
-1. [[02 - Modelli discreti#Variabili aleatorie discrete|Variabili aleatorie discrete]] — definizione di v.a., funzione di distribuzione $F_{X}$, densità discreta.
-2. [[02 - Modelli discreti#Distribuzioni binomiale e ipergeometrica|Distribuzioni binomiale e ipergeometrica]] — schemi successo-fallimento su $n$ prove.
-3. [[02 - Modelli discreti#Distribuzione multinomiale|Distribuzione multinomiale]] — il caso di $r$ risultati possibili per prova.
-4. [[02 - Modelli discreti#Distribuzioni uniforme discreta e di Poisson|Distribuzioni uniforme discreta e di Poisson]] — con l'approssimazione poissoniana della binomiale.
-5. [[02 - Modelli discreti#Distribuzione geometrica|Distribuzione geometrica]] — geometrica e geometrica traslata, mancanza di memoria.
-6. [[02 - Modelli discreti#Distribuzione binomiale negativa|Distribuzione binomiale negativa]] — generalizzazione al successo $r$-simo.
-7. [[02 - Modelli discreti#Variabili aleatorie multidimensionali discrete|Variabili aleatorie multidimensionali discrete]] — densità congiunta e marginali, indipendenza.
-8. [[02 - Modelli discreti#Trasformazioni e somme di variabili aleatorie discrete|Trasformazioni e somme di variabili aleatorie discrete]] — densità di $f(\underline{X})$, somme di binomiali e di poissoniane.
-9. [[02 - Modelli discreti#Massimi e minimi di variabili aleatorie discrete|Massimi e minimi di variabili aleatorie discrete]] — densità di $\max$ e $\min$ tra v.a. indipendenti.
+1. [Variabili aleatorie discrete](#Variabili%20aleatorie%20discrete) — definizione di v.a., funzione di distribuzione $F_{X}$, densità discreta.
+2. [Distribuzioni binomiale e ipergeometrica](#Distribuzioni%20binomiale%20e%20ipergeometrica) — schemi successo-fallimento su $n$ prove.
+3. [Distribuzione multinomiale](#Distribuzione%20multinomiale) — il caso di $r$ risultati possibili per prova.
+4. [Distribuzioni uniforme discreta e di Poisson](#Distribuzioni%20uniforme%20discreta%20e%20di%20Poisson) — con l'approssimazione poissoniana della binomiale.
+5. [Distribuzione geometrica](#Distribuzione%20geometrica) — geometrica e geometrica traslata, mancanza di memoria.
+6. [Distribuzione binomiale negativa](#Distribuzione%20binomiale%20negativa) — generalizzazione al successo $r$-simo.
+7. [Variabili aleatorie multidimensionali discrete](#Variabili%20aleatorie%20multidimensionali%20discrete) — densità congiunta e marginali, indipendenza.
+8. [Trasformazioni e somme di variabili aleatorie discrete](#Trasformazioni%20e%20somme%20di%20variabili%20aleatorie%20discrete) — densità di $f(\underline{X})$, somme di binomiali e di poissoniane.
+9. [Massimi e minimi di variabili aleatorie discrete](#Massimi%20e%20minimi%20di%20variabili%20aleatorie%20discrete) — densità di $\max$ e $\min$ tra v.a. indipendenti.
 ## Nota sulla struttura
 Il prof tratta questi argomenti come un unico capitolo (Capitolo 3). I marcatori `--- Fine lezione NN ---` all'interno delle sezioni conservano la corrispondenza con i PDF delle lezioni in `Materiale Didattico/Slide/6 CFU/`.
 ## Variabili aleatorie discrete
 Nozioni generali sulle variabili aleatorie: definizione, funzione di distribuzione, densità discreta.
-In questo capitolo tratteremo essenzialmente Variabili Aleatorie Discrete (spesso definite su [[01 - Introduzione alla probabilità#Fenomeni aleatori e spazio di probabilità|spazi di probabilità]] ($\Omega,\mathcal{A},P$) con $\Omega$ discreto, cioè finito o numerabile).
+In questo capitolo tratteremo essenzialmente Variabili Aleatorie Discrete (spesso definite su [spazi di probabilità](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Fenomeni%20aleatori%20e%20spazio%20di%20probabilit%C3%A0) ($\Omega,\mathcal{A},P$) con $\Omega$ discreto, cioè finito o numerabile).
 
 In ogni caso nella parte iniziale di questa lezione diremo alcune cose sulle variabili aleatorie in generale. Spesso useremo l'abbreviazione "v.a.".
 
@@ -142,22 +142,22 @@ Quindi
   $F_{X}(t)=0$ per $t<0$ e $F_{X}(t)=1$ per $t\geq0$ (unico salto, di altezza $P(B^{c})=1$, in $t=0$)
 #### Schemi Successo-Fallimento su un numero finito di prove
 Si tratta di una premessa comune per due casi che vedremo nella prossima lezione:
-1) **[[02 - Modelli discreti#Caso 1): distribuzione binomiale|Distribuzione Binomiale]]** (caso di $n$ prove indipendenti, tutte con la stessa probabilità di successo $p$)
-2) **[[02 - Modelli discreti#Caso 2): distribuzione ipergeometrica|Distribuzione Ipergeometrica]]** (caso di $n$ estrazioni casuali di un oggetto alla volta senza reinserimento (un caso particolare senza avere prove indipendenti)) ^8912f8
+1) **[Distribuzione Binomiale](#Caso%201%29%20distribuzione%20binomiale)** (caso di $n$ prove indipendenti, tutte con la stessa probabilità di successo $p$)
+2) **[Distribuzione Ipergeometrica](#Caso%202%29%20distribuzione%20ipergeometrica)** (caso di $n$ estrazioni casuali di un oggetto alla volta senza reinserimento (un caso particolare senza avere prove indipendenti)) ^8912f8
 ##### Osservazione
-Nel caso [[#^8912f8|2)]] otterremo nuovamente le formule delle [[01 - Introduzione alla probabilità#Estrazioni casuali in blocco|estrazioni casuali in blocco]] già viste in passato
+Nel caso [2)](#^8912f8) otterremo nuovamente le formule delle [estrazioni casuali in blocco](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Estrazioni%20casuali%20in%20blocco) già viste in passato
 
 In entrambi i casi si vuole studiare la v.a. $X$ che conta il numero di successi.
-Nel caso [[#^8912f8|2)]] gli oggetti sono di due tipi, e si ha successo con l'estrazione di oggetti di un certo tipo. Ad esempio: 
+Nel caso [2)](#^8912f8) gli oggetti sono di due tipi, e si ha successo con l'estrazione di oggetti di un certo tipo. Ad esempio: 
 oggetti colorati con un certo colore,
 oggetti numerati con un certo numero,
 ecc.
 
 In entrambi i casi conviene fare riferimento all'insieme $\Omega$ così definito: $$\Omega=\underset{n\text{ volte}}{\underbrace{\{0,1\}\times\dots\times\{0,1\}}}= \{\omega=(\omega_{1},\dots,\omega_{n}):\omega_{1},\dots,\omega_{n}\in\{0,1\}\}$$Ogni punto $\omega\in\Omega$ descrive i possibili risultati (successi o fallimenti) nelle $n$ prove.
 Sceglieremo $\mathcal{A}=\mathcal{P}(\Omega)$.
-Avremo due diverse [[01 - Introduzione alla probabilità#Definizione (Misure di Probabilità)|misure di probabilità]] $P$ per i casi 1) e 2).
+Avremo due diverse [misure di probabilità](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Definizione%20%28Misure%20di%20Probabilit%C3%A0%29) $P$ per i casi 1) e 2).
 ##### Osservazione
-- Per $n=1$ abbiamo ovviamente una [[02 - Modelli discreti#Distribuzione Bernoulliana|distribuzione Bernoulliana]]
+- Per $n=1$ abbiamo ovviamente una [distribuzione Bernoulliana](#Distribuzione%20Bernoulliana)
 - In generale si dovrà avere $S_{X}=\{0,1,\dots,n\}$ e questo è quel che accadrà.
 
 Noi siamo interessati a contare successi (cioè quanti "1") ci sono nella stringa dei risultati. 
@@ -281,22 +281,22 @@ Talvolta si scrive $X\sim BIN(n,p)$.
 ##### Digressione: perché si dice che $0^{0}=1$
 La giustificazione data a lezione è un calcolo di limite (dalla foto della lavagna `zero-alla-zero-uguale-a-1-spiegazione.jpg`, in `Materiale Didattico/Slide/6 CFU/`; le slide dicono solo «regola: $0^{0}=1$»): $$\lim_{x\to 0^{+}}x^{x}=\lim_{x\to 0^{+}}e^{x\log x}\overset{(1)}{=}e^{\overset{(*)}{\overbrace{\lim_{x\to 0^{+}}x\log x}}}=e^{0}=1$$dove in $(1)$ si è usato che $f(x)=e^{x}$ è una funzione continua, e dove il limite $(*)$ si calcola con il teorema di de l'Hôpital: $$(*)=\lim_{x\to 0^{+}}\frac{\log x}{1/x}=\lim_{x\to 0^{+}}\frac{1/x}{-1/x^{2}}=\lim_{x\to 0^{+}}-\frac{x^{2}}{x}=\lim_{x\to 0^{+}}-x=0$$
 #### Caso 2): distribuzione ipergeometrica
-Supponiamo di avere $n_{1}$ oggetti di "tipo 1" e $n_{2}$ oggetti di "tipo 2". Si estraggono a caso $n$ oggetti (dove $n<n_{1}+n_{2}$), una alla volta e **senza** reinserimento: quindi *non* c'è [[01 - Introduzione alla probabilità#Definizione (Indipendenza tra due eventi)|indipendenza]], a differenza del caso di estrazioni con reinserimento.
+Supponiamo di avere $n_{1}$ oggetti di "tipo 1" e $n_{2}$ oggetti di "tipo 2". Si estraggono a caso $n$ oggetti (dove $n<n_{1}+n_{2}$), una alla volta e **senza** reinserimento: quindi *non* c'è [indipendenza](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Definizione%20%28Indipendenza%20tra%20due%20eventi%29), a differenza del caso di estrazioni con reinserimento.
 La convenzione è: $$\begin{array}{l}
 \text{successo} & \longleftrightarrow & \text{"estrazione di un oggetto di tipo 1"} \\
 \text{fallimento} & \longleftrightarrow & \text{"estrazione di un oggetto di tipo 2"}
 \end{array}$$
 Consideriamo il caso della sequenza $$\omega=(\underset{k\text{ volte}}{\underbrace{1,\dots,1}},\underset{n-k\text{ volte}}{\underbrace{0,\dots,0}})$$Si ha $P(\{\omega\})=0$ se $k>n_{1}$ oppure $n-k>n_{2}$ (ovvio: non ci sono abbastanza oggetti di quel tipo).
-Al contrario, se $0\leq k\leq n_{1}$ e $0\leq n-k\leq n_{2}$, si ha $$P(\{\omega\})=\underset{\text{prob. 1}^{\text{a}}\text{ estr.}}{\underbrace{\frac{n_{1}}{n_{1}+n_{2}}}}\cdot\underset{\text{prob. 2}^{\text{a}}\text{ estr.}}{\underbrace{\frac{n_{1}-1}{n_{1}+n_{2}-1}}}\cdot\ \dots\ \cdot\underset{\text{prob. }k^{\text{a}}\text{ estr.}}{\underbrace{\frac{n_{1}-(k-1)}{n_{1}+n_{2}-(k-1)}}}\cdot\underset{\text{prob. }(k+1)^{\text{a}}\text{ estr.}}{\underbrace{\frac{n_{2}}{n_{1}+n_{2}-k}}}\cdot\frac{n_{2}-1}{n_{1}+n_{2}-k-1}\cdot\ \dots\ \cdot\frac{n_{2}-(n-k-1)}{n_{1}+n_{2}-(n-1)}$$dove ogni fattore dal secondo in poi è una probabilità condizionata "sapendo il passato" (si veda la [[01 - Introduzione alla probabilità#Regola del Prodotto|regola del prodotto]]). *(extra, non da slide)*
+Al contrario, se $0\leq k\leq n_{1}$ e $0\leq n-k\leq n_{2}$, si ha $$P(\{\omega\})=\underset{\text{prob. 1}^{\text{a}}\text{ estr.}}{\underbrace{\frac{n_{1}}{n_{1}+n_{2}}}}\cdot\underset{\text{prob. 2}^{\text{a}}\text{ estr.}}{\underbrace{\frac{n_{1}-1}{n_{1}+n_{2}-1}}}\cdot\ \dots\ \cdot\underset{\text{prob. }k^{\text{a}}\text{ estr.}}{\underbrace{\frac{n_{1}-(k-1)}{n_{1}+n_{2}-(k-1)}}}\cdot\underset{\text{prob. }(k+1)^{\text{a}}\text{ estr.}}{\underbrace{\frac{n_{2}}{n_{1}+n_{2}-k}}}\cdot\frac{n_{2}-1}{n_{1}+n_{2}-k-1}\cdot\ \dots\ \cdot\frac{n_{2}-(n-k-1)}{n_{1}+n_{2}-(n-1)}$$dove ogni fattore dal secondo in poi è una probabilità condizionata "sapendo il passato" (si veda la [regola del prodotto](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Regola%20del%20Prodotto)). *(extra, non da slide)*
 ##### Osservazione
 Se si cambia sequenza (sempre con $k$ volte "1" e $n-k$ volte "0") si ottiene sempre lo stesso valore: i denominatori sono gli stessi, cambia solo l'ordine dei fattori a numeratore.
 Quindi siamo nella condizione di dire che, per ogni $k\in\{0,1,\dots,n\}$, esiste $q_{k}$ tale che $X(\omega)=k\implies P(\{\omega\})=q_{k}$, dove $$q_{k}=\begin{cases}
 0 & \text{se }k>n_{1}\text{ oppure }n-k>n_{2} \\
 \frac{n_{1}}{n_{1}+n_{2}}\cdot\dots\cdot\frac{n_{1}-(k-1)}{n_{1}+n_{2}-(k-1)}\cdot\frac{n_{2}}{n_{1}+n_{2}-k}\cdot\dots\cdot\frac{n_{2}-(n-k-1)}{n_{1}+n_{2}-(n-1)} & \text{altrimenti}
 \end{cases}$$
-Il secondo caso si riscrive in termini di [[01 - Introduzione alla probabilità#Cenni di calcolo combinatorio|coefficienti binomiali]]: $$q_{k}=\frac{\frac{n_{1}!}{(n_{1}-k)!}\cdot\frac{n_{2}!}{(n_{2}-(n-k))!}}{\frac{(n_{1}+n_{2})!}{(n_{1}+n_{2}-n)!}}=\frac{\overset{}{\frac{n_{1}!}{k!(n_{1}-k)!}}k!\cdot \frac{n_{2}!}{(n-k)!(n_{2}-(n-k))!}(n-k)!}{\frac{(n_{1}+n_{2})!}{n!(n_{1}+n_{2}-n)!}n!}=\frac{\binom{n_{1}}{k}k!\binom{n_{2}}{n-k}(n-k)!}{\binom{n_{1}+n_{2}}{n}n!}=\frac{\binom{n_{1}}{k}\binom{n_{2}}{n-k}}{\binom{n_{1}+n_{2}}{n}\binom{n}{k}}$$
+Il secondo caso si riscrive in termini di [coefficienti binomiali](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Cenni%20di%20calcolo%20combinatorio): $$q_{k}=\frac{\frac{n_{1}!}{(n_{1}-k)!}\cdot\frac{n_{2}!}{(n_{2}-(n-k))!}}{\frac{(n_{1}+n_{2})!}{(n_{1}+n_{2}-n)!}}=\frac{\overset{}{\frac{n_{1}!}{k!(n_{1}-k)!}}k!\cdot \frac{n_{2}!}{(n-k)!(n_{2}-(n-k))!}(n-k)!}{\frac{(n_{1}+n_{2})!}{n!(n_{1}+n_{2}-n)!}n!}=\frac{\binom{n_{1}}{k}k!\binom{n_{2}}{n-k}(n-k)!}{\binom{n_{1}+n_{2}}{n}n!}=\frac{\binom{n_{1}}{k}\binom{n_{2}}{n-k}}{\binom{n_{1}+n_{2}}{n}\binom{n}{k}}$$
 ##### Osservazione
-Questa formula si estende anche al caso $k>n_{1}$ oppure $n-k>n_{2}$ con la regola $\binom{a}{b}=0$ per $b>a$ (già incontrata nelle [[01 - Introduzione alla probabilità#Estrazioni casuali in blocco|estrazioni casuali in blocco]]).
+Questa formula si estende anche al caso $k>n_{1}$ oppure $n-k>n_{2}$ con la regola $\binom{a}{b}=0$ per $b>a$ (già incontrata nelle [estrazioni casuali in blocco](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Estrazioni%20casuali%20in%20blocco)).
 In conclusione, con riferimento alla formula ($\diamondsuit$), si ha $$p_{X}(k)=\cancel{\binom{n}{k}}\frac{\binom{n_{1}}{k}\binom{n_{2}}{n-k}}{\binom{n_{1}+n_{2}}{n}\cancel{\binom{n}{k}}}=\begin{bmatrix}
 \frac{\binom{n_{1}}{k}\binom{n_{2}}{n-k}}{\binom{n_{1}+n_{2}}{n}}
 \end{bmatrix}\quad\quad\forall\ k\in\{0,1,\dots,n\}$$Questa è la densità discreta delle v.a. con **distribuzione ipergeometrica**.
@@ -305,7 +305,7 @@ Qui abbiamo tre parametri: $n_{1},n_{2}\geq 1$ interi, e $n$ intero con $n<n_{1}
 1) Si può verificare che $\displaystyle\sum_{k=0}^{n}p_{X}(k)=1$ (il prof omette i dettagli).
 2) A differenza del caso della distribuzione binomiale si può avere qualche caso con $p_{X}(k)=0$ "non banale": si tratta di trovare valori di $k$ tali che $k>n_{1}$ oppure $n-k>n_{2}$. In qualche caso si riesce a trovarli, in altri no: dipende da $n_{1}$ e $n_{2}$.
 ##### Osservazione (raccordo con le estrazioni in blocco della nota 01)
-Ritroviamo esattamente la formula delle [[01 - Introduzione alla probabilità#Estrazioni casuali in blocco|estrazioni casuali in blocco]], come anticipato: estrarre $n$ oggetti uno alla volta senza reinserimento e contare i successi dà la stessa distribuzione che estrarli in blocco.
+Ritroviamo esattamente la formula delle [estrazioni casuali in blocco](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Estrazioni%20casuali%20in%20blocco), come anticipato: estrarre $n$ oggetti uno alla volta senza reinserimento e contare i successi dà la stessa distribuzione che estrarli in blocco.
 #### Un commento sulla validità della formula ($\diamondsuit$)
 La formula ($\diamondsuit$) segue dall'ipotesi $$\forall\ k\in\{0,1,\dots,n\}\ \text{ esiste }q_{k}\text{ tale che }X(\omega)=k\implies P(\{\omega\})=q_{k}\quad\quad(\bullet\bullet)$$cioè dal fatto che *ogni sequenza con esattamente $k$ successi ha la stessa probabilità*.
 Ora presentiamo un esempio dove $(\bullet\bullet)$ **non** è vera. Prendiamo $n=2$ prove indipendenti, con probabilità di successo $p_{1}$ e $p_{2}$ diverse tra loro ($p_{1}\neq p_{2}$). Si ha $$\begin{array}{ll}
@@ -329,7 +329,7 @@ Un'urna ha 3 palline bianche e 6 nere. Si estraggono a caso 4 palline, una alla 
 8/81 & k=3 \\
 1/81 & k=4
 \end{cases}$$(la somma fa 1).
-2) **Senza reinserimento**: $X$ è [[02 - Modelli discreti#Caso 2): distribuzione ipergeometrica|ipergeometrica]] con $n_{1}=3$, $n_{2}=6$, $n=4$, e per $k\in\{0,1,2,3,4\}$ $$p_{X}(k)=\frac{\binom{3}{k}\binom{6}{4-k}}{\binom{9}{4}}=\begin{cases}
+2) **Senza reinserimento**: $X$ è [ipergeometrica](#Caso%202%29%20distribuzione%20ipergeometrica) con $n_{1}=3$, $n_{2}=6$, $n=4$, e per $k\in\{0,1,2,3,4\}$ $$p_{X}(k)=\frac{\binom{3}{k}\binom{6}{4-k}}{\binom{9}{4}}=\begin{cases}
 15/126 & k=0 \\
 60/126 & k=1 \\
 45/126 & k=2 \\
@@ -341,7 +341,7 @@ Abbiamo 4 urne, tutte con 2 palline bianche e 3 rosse. Da ogni urna si estraggon
 1) Trovare la densità discreta della v.a. $X_{1}$ che conta il numero di urne dalle quali si estraggono 2 palline di colori diversi.
 2) Trovare la densità discreta della v.a. $X_{2}$ che conta il numero di urne dalle quali si estraggono una pallina rossa e una bianca *in quest'ordine*.
 
-**Svolgimento.** Le estrazioni da urne diverse non si influenzano, e quindi definiscono famiglie di eventi [[01 - Introduzione alla probabilità#Indipendenza tra Eventi|indipendenti]]. Quindi in entrambi i casi si tratta di contare il numero di successi su 4 prove indipendenti, tutte con la stessa probabilità di successo: $$\begin{array}{ll}
+**Svolgimento.** Le estrazioni da urne diverse non si influenzano, e quindi definiscono famiglie di eventi [indipendenti](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Indipendenza%20tra%20Eventi). Quindi in entrambi i casi si tratta di contare il numero di successi su 4 prove indipendenti, tutte con la stessa probabilità di successo: $$\begin{array}{ll}
 X_{1}\sim BIN(n=4,p_{1}) & p_{1}=\text{prob. di estrarre colori diversi da una singola urna} \\
 X_{2}\sim BIN(n=4,p_{2}) & p_{2}=\text{prob. di estrarre la sequenza }(R,B)\text{ da una singola urna}
 \end{array}$$
@@ -413,14 +413,14 @@ k_{1},\dots,k_{r}\geq 0\text{ interi} \\
 k_{1}+\dots+k_{r}=n
 \end{cases}$$
 ##### Osservazione
-Se si ha $r=2$ si recupera il caso della [[02 - Modelli discreti#Caso 1): distribuzione binomiale|binomiale]]; ad esempio risultato 1 $\longleftrightarrow$ successo ($p_{1}=p$) e risultato 2 $\longleftrightarrow$ fallimento ($p_{2}=1-p$), perché $p_{1}+p_{2}=1$.
+Se si ha $r=2$ si recupera il caso della [binomiale](#Caso%201%29%20distribuzione%20binomiale); ad esempio risultato 1 $\longleftrightarrow$ successo ($p_{1}=p$) e risultato 2 $\longleftrightarrow$ fallimento ($p_{2}=1-p$), perché $p_{1}+p_{2}=1$.
 Consideriamo la seguente sequenza di risultati: $$(\underset{k_{1}\text{ volte}}{\underbrace{R_{1},\dots,R_{1}}},\underset{k_{2}\text{ volte}}{\underbrace{R_{2},\dots,R_{2}}},\ \dots\ ,\underset{k_{r}\text{ volte}}{\underbrace{R_{r},\dots,R_{r}}})$$Allora, per indipendenza delle prove, questa sequenza ha probabilità $p_{1}^{k_{1}}\cdot\dots\cdot p_{r}^{k_{r}}$. Ovviamente si ottiene la stessa probabilità per qualsiasi altra sequenza con "$k_{1}$ volte $R_{1}$, …, $k_{r}$ volte $R_{r}$". Quindi la grandezza che vogliamo calcolare è $$P\begin{pmatrix}
 k_{1}\text{ volte }R_{1} \\
 \vdots \\
 k_{r}\text{ volte }R_{r}
 \end{pmatrix}=\#\{\text{sequenze con "}k_{1}\text{ volte }R_{1},\dots,k_{r}\text{ volte }R_{r}\text{"}\}\cdot p_{1}^{k_{1}}\cdot\dots\cdot p_{r}^{k_{r}}$$e si può verificare che il numero di tali sequenze vale $$\begin{bmatrix}
 \frac{n!}{k_{1}!\cdot\dots\cdot k_{r}!}
-\end{bmatrix}$$detto **coefficiente multinomiale** (per $r=2$ è un [[01 - Introduzione alla probabilità#Cenni di calcolo combinatorio|coefficiente binomiale]]).
+\end{bmatrix}$$detto **coefficiente multinomiale** (per $r=2$ è un [coefficiente binomiale](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Cenni%20di%20calcolo%20combinatorio)).
 ##### Osservazione (risultati equiprobabili)
 Se in ogni prova i risultati $R_{1},\dots,R_{r}$ sono equiprobabili, cioè $p_{1}=\dots=p_{r}=\frac{1}{r}$, si ha $$P\begin{pmatrix}
 k_{1}\text{ volte }R_{1} \\
@@ -446,8 +446,8 @@ Un'urna contiene 3 palline bianche, 3 rosse e 2 nere. Si estraggono 4 palline a 
 2) $$P(\text{"2R e 1N"})=P(\text{"1B, 2R, 1N"})=\underset{=\frac{4\cdot 3\cdot 2}{2}=12}{\underbrace{\frac{4!}{1!\,2!\,1!}}}\left( \frac{3}{8} \right)^{1}\left( \frac{3}{8} \right)^{2}\left( \frac{2}{8} \right)^{1}=\frac{648}{4096}$$(si sono estratte 4 palline: se 2 sono rosse e 1 nera, la quarta è necessariamente bianca).
 3) Qui conviene contare solo "rosse" e "non rosse" (senza distinguere tra bianche e nere): il numero di rosse estratte è $\sim BIN\left( n=4,p=p_{R}=\frac{3}{8} \right)$, quindi $$P(\text{"2R"})=\binom{4}{2}\left( \frac{3}{8} \right)^{2}\left( 1-\frac{3}{8} \right)^{4-2}=6\left( \frac{3}{8} \right)^{2}\left( \frac{5}{8} \right)^{2}=\frac{1350}{4096}$$   **Osservazione.** Se volessimo tenere conto dei 3 colori si ha $$P(\text{"2R"})=P(\text{"2R, 1B, 1N"})+P(\text{"2R, 2B"})+P(\text{"2R, 2N"})=\frac{648+486+216}{4096}=\frac{1350}{4096}$$dove $P(\text{"2R, 2B"})=\frac{4!}{2!\,2!\,0!}\left( \frac{3}{8} \right)^{2}\left( \frac{3}{8} \right)^{2}\left( \frac{2}{8} \right)^{0}$ e $P(\text{"2R, 2N"})=\frac{4!}{0!\,2!\,2!}\left( \frac{3}{8} \right)^{0}\left( \frac{3}{8} \right)^{2}\left( \frac{2}{8} \right)^{2}$. Calcoli più complicati: metodo meno conveniente.
 ##### Lo stesso esercizio con estrazioni "senza reinserimento"
-1) Qui non c'è indipendenza e si usa la [[01 - Introduzione alla probabilità#Regola del Prodotto|regola del prodotto]]: $$P(R_{1}\cap N_{2}\cap N_{3}\cap B_{4})=\underset{=\frac{3}{8}}{\underbrace{P(R_{1})}}\ \underset{=\frac{2}{7}}{\underbrace{P(N_{2}|R_{1})}}\ \underset{=\frac{1}{6}}{\underbrace{P(N_{3}|R_{1}\cap N_{2})}}\ \underset{=\frac{3}{5}}{\underbrace{P(B_{4}|R_{1}\cap N_{2}\cap N_{3})}}=\frac{3}{280}$$
-2) Si usano le formule delle [[01 - Introduzione alla probabilità#Estensione al caso con più di 2 tipi|estrazioni in blocco con più di 2 tipi]]: $$P(\text{"2R e 1N"})=P(\text{"1B, 2R, 1N"})=\frac{\binom{3}{1}\binom{3}{2}\binom{2}{1}}{\binom{8}{4}}=\frac{3\cdot 3\cdot 2}{70}=\frac{18}{70}=\frac{9}{35}$$dove $\binom{8}{4}=\frac{8!}{4!\,4!}=\frac{8\cdot7\cdot6\cdot5}{4\cdot3\cdot2}=70$.
+1) Qui non c'è indipendenza e si usa la [regola del prodotto](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Regola%20del%20Prodotto): $$P(R_{1}\cap N_{2}\cap N_{3}\cap B_{4})=\underset{=\frac{3}{8}}{\underbrace{P(R_{1})}}\ \underset{=\frac{2}{7}}{\underbrace{P(N_{2}|R_{1})}}\ \underset{=\frac{1}{6}}{\underbrace{P(N_{3}|R_{1}\cap N_{2})}}\ \underset{=\frac{3}{5}}{\underbrace{P(B_{4}|R_{1}\cap N_{2}\cap N_{3})}}=\frac{3}{280}$$
+2) Si usano le formule delle [estrazioni in blocco con più di 2 tipi](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Estensione%20al%20caso%20con%20pi%C3%B9%20di%202%20tipi): $$P(\text{"2R e 1N"})=P(\text{"1B, 2R, 1N"})=\frac{\binom{3}{1}\binom{3}{2}\binom{2}{1}}{\binom{8}{4}}=\frac{3\cdot 3\cdot 2}{70}=\frac{18}{70}=\frac{9}{35}$$dove $\binom{8}{4}=\frac{8!}{4!\,4!}=\frac{8\cdot7\cdot6\cdot5}{4\cdot3\cdot2}=70$.
 3) Contando "rosse" e "non rosse": $$P(\text{"2R"})=\frac{\binom{3}{2}\binom{5}{2}}{\binom{8}{4}}=\frac{3\cdot 10}{70}=\frac{30}{70}=\frac{3}{7}$$e in effetti, distinguendo i tre colori, $$P(\text{"2R"})=\underset{=\frac{18}{70}}{\underbrace{P(\text{"2R, 1B, 1N"})}}+\underset{=\frac{\binom{3}{2}\binom{3}{2}\binom{2}{0}}{\binom{8}{4}}=\frac{9}{70}}{\underbrace{P(\text{"2R, 2B"})}}+\underset{=\frac{\binom{3}{0}\binom{3}{2}\binom{2}{2}}{\binom{8}{4}}=\frac{3}{70}}{\underbrace{P(\text{"2R, 2N"})}}=\frac{18+9+3}{70}=\frac{30}{70}=\frac{3}{7}$$
 #### Esempio: raggruppare i risultati (5 lanci di un dado)
 Si lancia 5 volte un dado equo. Calcolare la probabilità che escano (esattamente) "2 volte $1$ e 1 volta $3$" (in un qualsiasi ordine).
@@ -466,11 +466,11 @@ Pensiamo a 6 risultati possibili tutti con probabilità $\frac{1}{6}$. Abbiamo l
 > Qual è la probabilità di ottenere $k_{1}$ volte il risultato $R_{1}$, $\dots$, $k_{r}$ volte il risultato $R_{r}$ in $n$ prove indipendenti? Che cosa si ottiene per $r=2$?
 > **Risposta.** $\frac{n!}{k_{1}!\cdot\dots\cdot k_{r}!}p_{1}^{k_{1}}\cdot\dots\cdot p_{r}^{k_{r}}$ (con $k_{1}+\dots+k_{r}=n$ e $p_{1}+\dots+p_{r}=1$), dove $\frac{n!}{k_{1}!\cdot\dots\cdot k_{r}!}$ è il numero di sequenze (coefficiente multinomiale). Per $r=2$ si ritrova la binomiale $\binom{n}{k_{1}}p_{1}^{k_{1}}(1-p_{1})^{n-k_{1}}$.
 ## Distribuzioni uniforme discreta e di Poisson
-Distribuzione uniforme discreta, distribuzione di Poisson e approssimazione poissoniana della [[02 - Modelli discreti#Caso 1): distribuzione binomiale|binomiale]].
+Distribuzione uniforme discreta, distribuzione di Poisson e approssimazione poissoniana della [binomiale](#Caso%201%29%20distribuzione%20binomiale).
 #### Prossimi argomenti (altre distribuzioni discrete notevoli)
 - **Distribuzione uniforme discreta**
 - **Distribuzione di Poisson** (nome di un matematico francese)
-- **[[02 - Modelli discreti#Distribuzione geometrica|Distribuzione geometrica]] e distribuzioni collegate** (nelle prossime lezioni)
+- **[Distribuzione geometrica](#Distribuzione%20geometrica) e distribuzioni collegate** (nelle prossime lezioni)
 ##### Osservazione
 Spesso saranno definite a partire dall'espressione della distribuzione (o della densità discreta) senza fare riferimento a $(\Omega,\mathcal{A},P)$.
 #### Distribuzione uniforme discreta
@@ -510,7 +510,7 @@ Questo limite ha un interesse teorico che non approfondiremo. Al contrario c'è 
 ##### Esempio 1
 Sia $X\sim BIN\left( n=1000,p=\frac{3}{500} \right)$; calcolare $P(X\geq 5)$.
 (Si può pensare di fare riferimento a un'urna con 500 palline numerate da 1 a 500; si compiono 1000 estrazioni casuali **con** reinserimento e si vuole la probabilità di estrarre almeno 5 volte uno dei numeri 1, 2, 3.)
-Il valore esatto è $$P(X\geq 5)=\sum_{k=5}^{1000}\binom{1000}{k}\left( \frac{3}{500} \right)^{k}\left( 1-\frac{3}{500} \right)^{1000-k}=1-\sum_{k=0}^{4}\binom{1000}{k}\left( \frac{3}{500} \right)^{k}\left( 1-\frac{3}{500} \right)^{1000-k}$$ma non è semplice calcolarne un valore approssimato. Facciamo quindi riferimento all'[[02 - Modelli discreti#Approssimazione della binomiale con la Poisson|approssimazione Poissoniana della binomiale]]: si ha $p_{X}(k)\approx p_{Z}(k)$ (per $k\geq 0$ intero) dove $Z\sim POISSON\left( \lambda=np=1000\cdot \frac{3}{500}=6 \right)$. Allora $$P(X\geq 5)=1-P(X\leq 4)=1-\sum_{k=0}^{4}P(X=k)\overset{\text{approx.}}{\approx}1-\sum_{k=0}^{4}\frac{6^{k}}{k!}e^{-6}=1-(1+6+18+36+54)e^{-6}=1-115e^{-6}$$
+Il valore esatto è $$P(X\geq 5)=\sum_{k=5}^{1000}\binom{1000}{k}\left( \frac{3}{500} \right)^{k}\left( 1-\frac{3}{500} \right)^{1000-k}=1-\sum_{k=0}^{4}\binom{1000}{k}\left( \frac{3}{500} \right)^{k}\left( 1-\frac{3}{500} \right)^{1000-k}$$ma non è semplice calcolarne un valore approssimato. Facciamo quindi riferimento all'[approssimazione Poissoniana della binomiale](#Approssimazione%20della%20binomiale%20con%20la%20Poisson): si ha $p_{X}(k)\approx p_{Z}(k)$ (per $k\geq 0$ intero) dove $Z\sim POISSON\left( \lambda=np=1000\cdot \frac{3}{500}=6 \right)$. Allora $$P(X\geq 5)=1-P(X\leq 4)=1-\sum_{k=0}^{4}P(X=k)\overset{\text{approx.}}{\approx}1-\sum_{k=0}^{4}\frac{6^{k}}{k!}e^{-6}=1-(1+6+18+36+54)e^{-6}=1-115e^{-6}$$
 ##### Esempio 2
 Stessa urna dell'esempio precedente. Si estraggono 200 palline, una alla volta e **con** reinserimento. Calcolare la probabilità di estrarre al più 2 volte uno dei numeri 1, 2, 3, 4, 5, 6, 7.
 La probabilità richiesta è $P(Y\leq 2)$ dove $Y\sim BIN\left( n=200,p=\frac{7}{500} \right)$, cioè $P(Y\leq 2)=\sum_{k=0}^{2}\binom{200}{k}\left( \frac{7}{500} \right)^{k}\left( 1-\frac{7}{500} \right)^{200-k}$.
@@ -520,7 +520,7 @@ Si ha $p_{Y}(k)\approx p_{Z}(k)$ (per ogni $k\geq 0$ intero) dove $Z\sim POISSON
 #### Esercizio teorico: un numero aleatorio di lanci (Poisson "assottigliata")
 
 > [!info] Esercizio segnalato dal prof come "teorico, un po' difficile"
-> È un risultato notevole: se il **numero di prove** è a sua volta aleatorio con [[02 - Modelli discreti#Distribuzione di Poisson|distribuzione di Poisson]], il numero di successi resta di Poisson, con parametro riscalato da $p$. *(extra, non da slide)*
+> È un risultato notevole: se il **numero di prove** è a sua volta aleatorio con [distribuzione di Poisson](#Distribuzione%20di%20Poisson), il numero di successi resta di Poisson, con parametro riscalato da $p$. *(extra, non da slide)*
 
 Sia $N\sim POISSON(\lambda)$ per qualche $\lambda>0$. Si lancia una moneta $N$ volte: per ogni lancio esce testa con probabilità $p\in(0,1)$ ed esce croce con probabilità $1-p$. Sia $X$ la v.a. che conta il numero di teste ottenute.
 1) Trovare la densità discreta di $X$.
@@ -529,7 +529,7 @@ Sia $N\sim POISSON(\lambda)$ per qualche $\lambda>0$. Si lancia una moneta $N$ v
 - Si escludono i casi $p=0$ e $p=1$ per evitare casi banali.
 - Se si verifica l'evento $\{N=0\}$ (non si lanciano monete), allora si verifica $\{X=0\}$ (non escono teste).
 ##### Svolgimento
-1) La v.a. $X$ assume valori interi non negativi. Conviene fare riferimento alla [[01 - Introduzione alla probabilità#Formula delle Probabilità Totali|formula delle probabilità totali]] con la partizione $\{\{N=n\}:n\geq 0\}$: $$\forall\ k\geq 0\text{ (intero)}\quad\quad p_{X}(k)=P(X=k)=\sum_{n=0}^{\infty}\underset{(*)}{\underbrace{P(X=k|N=n)}}\ \underset{=\frac{\lambda^{n}}{n!}e^{-\lambda}}{\underbrace{P(N=n)}}$$dove $$(*)=P(X=k|N=n)=\begin{cases}
+1) La v.a. $X$ assume valori interi non negativi. Conviene fare riferimento alla [formula delle probabilità totali](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Formula%20delle%20Probabilit%C3%A0%20Totali) con la partizione $\{\{N=n\}:n\geq 0\}$: $$\forall\ k\geq 0\text{ (intero)}\quad\quad p_{X}(k)=P(X=k)=\sum_{n=0}^{\infty}\underset{(*)}{\underbrace{P(X=k|N=n)}}\ \underset{=\frac{\lambda^{n}}{n!}e^{-\lambda}}{\underbrace{P(N=n)}}$$dove $$(*)=P(X=k|N=n)=\begin{cases}
 0 & \text{se }k>n \\
 \binom{n}{k}p^{k}(1-p)^{n-k} & \text{se }0\leq k\leq n
 \end{cases}$$Quindi (la somma parte da $n=k$ perché gli addendi con $n<k$ sono nulli) $$\begin{array}{ll}
@@ -539,7 +539,7 @@ p_{X}(k) & =\displaystyle\sum_{n=k}^{\infty}\binom{n}{k}p^{k}(1-p)^{n-k}\frac{\l
 \frac{(\lambda p)^{k}}{k!}e^{-\lambda p}
 \end{bmatrix}
 \end{array}$$   **Osservazione.** Possiamo dire che $X\sim POISSON(\lambda p)$.
-2) Per calcolare $P(N=n|X=k)$ usiamo la [[01 - Introduzione alla probabilità#Formula di Bayes|formula di Bayes]], perché conosciamo $P(X=k|N=n)$ (l'espressione $(*)$ vista sopra). Quindi, per $n\geq k$ intero, $$\begin{array}{ll}
+2) Per calcolare $P(N=n|X=k)$ usiamo la [formula di Bayes](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Formula%20di%20Bayes), perché conosciamo $P(X=k|N=n)$ (l'espressione $(*)$ vista sopra). Quindi, per $n\geq k$ intero, $$\begin{array}{ll}
 P(N=n|X=k) & =\frac{P(X=k|N=n)P(N=n)}{P(X=k)}=\frac{\binom{n}{k}p^{k}(1-p)^{n-k}\frac{\lambda^{n}}{n!}e^{-\lambda}}{\frac{(\lambda p)^{k}}{k!}e^{-\lambda p}}=\frac{\frac{\cancel{n!}}{\cancel{k!}(n-k)!}\cancel{p^{k}}(1-p)^{n-k}\frac{\lambda^{n}}{\cancel{n!}}e^{-\lambda}}{\frac{\lambda^{k}\cancel{p^{k}}}{\cancel{k!}}e^{-\lambda p}} \\
  & =\frac{(1-p)^{n-k}}{(n-k)!}\lambda^{n-k}e^{-\lambda+\lambda p}=\frac{(\lambda(1-p))^{n-k}}{(n-k)!}e^{-\lambda(1-p)}
 \end{array}$$   **Osservazione.** Possiamo dire che $$p(n)=\begin{cases}
@@ -595,7 +595,7 @@ Per ogni $h\geq 0$ intero e per ogni $r$ tale che $|r|<1$ (cioè $-1<r<1$) si ha
 ##### Dimostrazione
 Si ha $$\sum_{k=h}^{\infty}r^{k}=r^{h}+r^{h+1}+r^{h+2}+\dots\overset{(*)}{=}r^{h}(1+r+r^{2}+\dots)=\,?\quad\text{(si calcola la somma tra parentesi)}$$Inoltre si ha $1-r^{k}=(1-r)(1+r+r^{2}+\dots+r^{k-1})$ (basta fare i prodotti a secondo membro), da cui segue $$1+r+r^{2}+\dots+r^{k-1}=\frac{1-r^{k}}{1-r}\quad\underset{k\to\infty}{\longrightarrow}\quad \frac{1}{1-r}\quad\text{perché }|r|<1$$Allora, poiché la serie è il limite delle somme parziali, si ha $$\sum_{k=h}^{\infty}r^{k}\overset{(*)}{=}r^{h}\lim_{k\to\infty}(1+\dots+r^{k-1})=r^{h}\cdot \frac{1}{1-r}=\frac{r^{h}}{1-r}\qquad\Box$$
 #### Formula per la "coda" di una v.a. geometrica (e per la traslata)
-- Sia $X\sim Geo(p)$. Allora, per $j\geq 0$, si ha ([[02 - Modelli discreti#Formula della serie geometrica|formula della serie geometrica]] con $r=1-p$) $$P(X\geq j)=\sum_{k=j}^{\infty}p_{X}(k)=\sum_{k=j}^{\infty}(1-p)^{k}p=p\sum_{k=j}^{\infty}(1-p)^{k}=\cancel{p}\ \frac{(1-p)^{j}}{1-(1-p)}=\cancel{p}\ \frac{(1-p)^{j}}{\cancel{p}}=\begin{bmatrix}
+- Sia $X\sim Geo(p)$. Allora, per $j\geq 0$, si ha ([formula della serie geometrica](#Formula%20della%20serie%20geometrica) con $r=1-p$) $$P(X\geq j)=\sum_{k=j}^{\infty}p_{X}(k)=\sum_{k=j}^{\infty}(1-p)^{k}p=p\sum_{k=j}^{\infty}(1-p)^{k}=\cancel{p}\ \frac{(1-p)^{j}}{1-(1-p)}=\cancel{p}\ \frac{(1-p)^{j}}{\cancel{p}}=\begin{bmatrix}
 (1-p)^{j}
 \end{bmatrix}$$   **Osservazione.** In particolare (per $j=0$) $P(X\geq 0)=(1-p)^{0}=1$, in accordo con quanto ci si aspetta dalla teoria.
 - Sia $Y\sim GeoTraslata(p)$. Allora, per $j\geq 1$, si ha $$P(Y\geq j)=\sum_{h=j}^{\infty}p_{Y}(h)=\sum_{h=j}^{\infty}(1-p)^{h-1}p=\frac{p}{1-p}\sum_{h=j}^{\infty}(1-p)^{h}=\frac{\cancel{p}}{1-p}\cdot \frac{(1-p)^{j}}{\cancel{p}}=\begin{bmatrix}
@@ -645,9 +645,9 @@ In ogni risposta si fa riferimento a una opportuna v.a. $Y\sim GeoTraslata(p)$.
 > Enunciare la mancanza di memoria della geometrica e dimostrarla.
 > **Risposta.** Per $k,h\geq0$ interi, $P(X=k+h|X\geq h)=P(X=k)$. Dimostrazione: $\{X=k+h\}\subset\{X\geq h\}$, quindi il quoziente è $\frac{(1-p)^{k+h}p}{(1-p)^{h}}=(1-p)^{k}p=P(X=k)$, usando $P(X\geq h)=(1-p)^{h}$ (formula per la coda).
 ## Distribuzione binomiale negativa
-Generalizzazione della [[02 - Modelli discreti#Distribuzione geometrica|geometrica]] al "successo $r$-simo": densità discreta, versione traslata e recupero della geometrica per $r=1$.
+Generalizzazione della [geometrica](#Distribuzione%20geometrica) al "successo $r$-simo": densità discreta, versione traslata e recupero della geometrica per $r=1$.
 ### Impostazione
-Vogliamo considerare una generalizzazione di quel che abbiamo visto per la [[02 - Modelli discreti#Distribuzione geometrica|geometrica (e la geometrica traslata)]] facendo riferimento al "successo $r$-simo", dove $r\geq 1$ è un intero fissato. Nel caso $r=1$ si dovrà recuperare quel che abbiamo visto, come caso particolare.
+Vogliamo considerare una generalizzazione di quel che abbiamo visto per la [geometrica (e la geometrica traslata)](#Distribuzione%20geometrica) facendo riferimento al "successo $r$-simo", dove $r\geq 1$ è un intero fissato. Nel caso $r=1$ si dovrà recuperare quel che abbiamo visto, come caso particolare.
 Quindi consideriamo ancora una successione di prove indipendenti con probabilità di successo $p\in(0,1]$ e di fallimento $1-p\in[0,1)$. Siamo interessati alle due seguenti v.a.: $$\begin{cases}
 X=\#\text{ fallimenti prima di avere il successo }r\text{-simo} & (\text{è a valori in }\{0,1,2,\dots\}) \\
 Y=\#\text{ prove per avere il successo }r\text{-simo} & (\text{è a valori in }\{r,r+1,r+2,\dots\})
@@ -655,13 +655,14 @@ Y=\#\text{ prove per avere il successo }r\text{-simo} & (\text{è a valori in }\
 #### Esempio specifico con $r=4$
 $$\underset{\substack{\uparrow \\ 1°\text{ succ.}}}{S}\ F\ F\ F\ \underset{\substack{\uparrow \\ 2°\text{ succ.}}}{S}\ \underset{\substack{\uparrow \\ 3°\text{ succ.}}}{S}\ F\ F\ F\ F\ \underset{\substack{\uparrow \\ 4°\text{ succ.}}}{S}$$Abbiamo 7 simboli "$F$" e 11 simboli in totale. Quindi si ha $X=7$ e $Y=11$ (questi valori sono in accordo con $X=Y-r$ e $Y=X+r$, dove $r=4$).
 #### Terminologia
+
 $$\begin{cases}
 X\text{ ha distribuzione }\mathbf{\text{binomiale negativa}}\text{ con parametri }r\text{ e }p & (X\sim BIN\text{-}NEG(r,p)) \\
 Y\text{ ha distribuzione }\mathbf{\text{binomiale negativa traslata}}\text{ con parametri }r\text{ e }p & (Y\sim BIN\text{-}NEG\text{-}traslata(r,p))
 \end{cases}$$
 
 > [!warning] Attenzione ai libri
-> In altri libri le terminologie potrebbero essere scambiate (stessa avvertenza già vista per la [[02 - Modelli discreti#Terminologia|geometrica]]). Per evitare ambiguità possiamo distinguere i due casi con riferimento al fatto che **$X$ parte da zero** e **$Y$ parte da $r$**.
+> In altri libri le terminologie potrebbero essere scambiate (stessa avvertenza già vista per la [geometrica](#Terminologia)). Per evitare ambiguità possiamo distinguere i due casi con riferimento al fatto che **$X$ parte da zero** e **$Y$ parte da $r$**.
 #### Osservazioni sui casi limite
 - Il caso $p=0$ si esclude per i motivi visti nel caso della geometrica e della geometrica traslata (in generale si avrà certamente fallimento in ogni prova, e quindi non si arriverà mai al successo $r$-simo).
 - Il caso $p=1$ è consentito ma è banale. Infatti si avrà certamente successo in ogni prova, e quindi $P(X=0)=1$ e $P(Y=r)=1$: $$\underset{r\text{ volte}}{\underbrace{S,\dots,S}}\quad\quad\begin{array}{l}
@@ -729,7 +730,7 @@ p_{X}(k)=\binom{k+1-1}{k}p^{1}(1-p)^{k}=(1-p)^{k}p & p_{Y}(h)=\binom{h-1}{h-1}p^
 
 **Urna con 2 bianche e 3 nere, con reinserimento.** Si estraggono palline a caso, una alla volta e con reinserimento. Si vuole la probabilità di ottenere la sequenza $(B,N,B)$ nelle prime tre estrazioni sapendo che la 2ª pallina nera viene estratta alla 4ª estrazione. Sia $E$ l'evento "esce $(B,N,B)$ nelle prime tre estrazioni" e $Y=\#$ estrazioni necessarie per avere per la 2ª volta una pallina nera ($Y\sim BIN\text{-}NEG\text{-}traslata(2,\frac{3}{5})$). Si chiede $P(E|Y=4)$: $$P(E|Y=4)=\frac{P(E\cap\{Y=4\})}{P(Y=4)}=\frac{P(\text{esce }(B,N,B,N))}{\binom{4-1}{2-1}\left(\frac{3}{5}\right)^{2}\left(1-\frac{3}{5}\right)^{4-2}}=\frac{\frac{2}{5}\cdot\frac{3}{5}\cdot\frac{2}{5}\cdot\frac{3}{5}}{3\left(\frac{3}{5}\right)^{2}\left(\frac{2}{5}\right)^{2}}=\frac{1}{3}.$$ *Commento.* Con $F=(B,B,N)$ e $G=(N,B,B)$ al posto di $E$ si trova lo stesso valore $P(F|Y=4)=P(G|Y=4)=\frac{1}{3}$; quindi $P(E|Y=4)+P(F|Y=4)+P(G|Y=4)=1$, e questo non sorprende perché $\{Y=4\}=(E\cap\{Y=4\})\cup(F\cap\{Y=4\})\cup(G\cap\{Y=4\})$ ed $E,F,G$ sono disgiunti a due a due.
 
-**Esercizio teorico.** Si consideri una successione di prove indipendenti con probabilità di successo $p\in(0,1]$ e sia $Z_{j}=\#$ prove per avere il $j$-simo successo ($j=1,2$). Si calcola $P(Z_{1}=k|Z_{2}=n)$ per $n\geq2$ e $1\leq k\leq n-1$. Si ha $\{Z_{1}=k\}\cap\{Z_{2}=n\}=\{(F,\dots,F,S,F,\dots,F,S)\}$ con $S$ al $k$-simo e all'$n$-simo posto, di probabilità $(1-p)^{n-2}p^{2}$, e $Z_{2}\sim BIN\text{-}NEG\text{-}traslata(r=2,p)$ con $p_{Z_{2}}(n)=\binom{n-1}{2-1}p^{2}(1-p)^{n-2}$. Quindi $$P(Z_{1}=k|Z_{2}=n)=\frac{(1-p)^{n-2}p^{2}}{\binom{n-1}{1}p^{2}(1-p)^{n-2}}=\frac{1}{n-1}\quad\quad\text{per ogni }k\in\{1,\dots,n-1\}.$$ Commenti: (1) i valori $k\in\{1,\dots,n-1\}$ sono tutti equiprobabili (probabilità $\frac{1}{n-1}$) e il risultato non dipende da $p$: questo sembra non sorprendente per la proprietà di [[02 - Modelli discreti#Proprietà della "mancanza di memoria"|mancanza di memoria]]; (2) per $n=2$ è certo che il 1° successo sia alla 1ª prova, infatti $P(Z_{1}=1|Z_{2}=2)=1$; (3) se $p=1$ si deve avere $n=2$: per $n\geq3$ si ha $P(Z_{2}=n)=0$ e "non si può condizionare".
+**Esercizio teorico.** Si consideri una successione di prove indipendenti con probabilità di successo $p\in(0,1]$ e sia $Z_{j}=\#$ prove per avere il $j$-simo successo ($j=1,2$). Si calcola $P(Z_{1}=k|Z_{2}=n)$ per $n\geq2$ e $1\leq k\leq n-1$. Si ha $\{Z_{1}=k\}\cap\{Z_{2}=n\}=\{(F,\dots,F,S,F,\dots,F,S)\}$ con $S$ al $k$-simo e all'$n$-simo posto, di probabilità $(1-p)^{n-2}p^{2}$, e $Z_{2}\sim BIN\text{-}NEG\text{-}traslata(r=2,p)$ con $p_{Z_{2}}(n)=\binom{n-1}{2-1}p^{2}(1-p)^{n-2}$. Quindi $$P(Z_{1}=k|Z_{2}=n)=\frac{(1-p)^{n-2}p^{2}}{\binom{n-1}{1}p^{2}(1-p)^{n-2}}=\frac{1}{n-1}\quad\quad\text{per ogni }k\in\{1,\dots,n-1\}.$$ Commenti: (1) i valori $k\in\{1,\dots,n-1\}$ sono tutti equiprobabili (probabilità $\frac{1}{n-1}$) e il risultato non dipende da $p$: questo sembra non sorprendente per la proprietà di [mancanza di memoria](#Propriet%C3%A0%20della%20%22mancanza%20di%20memoria%22); (2) per $n=2$ è certo che il 1° successo sia alla 1ª prova, infatti $P(Z_{1}=1|Z_{2}=2)=1$; (3) se $p=1$ si deve avere $n=2$: per $n\geq3$ si ha $P(Z_{2}=n)=0$ e "non si può condizionare".
 
 **Gioco dado + moneta** (sulle geometriche traslate e argomenti passati). Si lancia un dado equo e sia $X$ il numero ottenuto; poi si lancia $X$ volte una moneta equa e si vince il gioco se esce almeno una testa. Sia $V=\{\text{vince il gioco}\}$.
 1) Per la formula delle probabilità totali, con $P(V|X=k)=1-\left(\frac{1}{2}\right)^{k}$ (complementare dell'uscita di $k$ croci) e $P(X=k)=\frac{1}{6}$: $$P(V)=\sum_{k=1}^{6}\left[1-\left(\tfrac{1}{2}\right)^{k}\right]\frac{1}{6}=\frac{1}{6}\left(6-\frac{32+16+8+4+2+1}{64}\right)=1-\frac{1}{6}\cdot\frac{63}{64}=1-\frac{21}{128}=\frac{107}{128}.$$
@@ -737,11 +738,11 @@ p_{X}(k)=\binom{k+1-1}{k}p^{1}(1-p)^{k}=(1-p)^{k}p & p_{Y}(h)=\binom{h-1}{h-1}p^
 3) Si ripete il gioco più volte e sia $Y\sim GeoTraslata(p=P(V))$ il numero di tentativi per la 1ª vittoria; si calcola la probabilità di vincere per la 1ª volta a un tentativo dispari: $$P(Y\in\{1,3,5,\dots\})=\sum_{h=1}^{\infty}p_{Y}(2h-1)=p\sum_{h=1}^{\infty}(1-p)^{2h-2}=p\sum_{j=0}^{\infty}\left[(1-p)^{2}\right]^{j}=\frac{p}{1-(1-p)^{2}}=\frac{1}{2-p}$$(con $j=h-1$; in alternativa si raccoglie $\frac{p}{(1-p)^{2}}\sum_{h\geq1}(1-p)^{2h}$, con lo stesso risultato). Con $p=\frac{107}{128}$ si ottiene $\frac{1}{2-\frac{107}{128}}=\frac{128}{149}$.
 
 --- Fine parte sulla binomiale negativa (lezione 09, pp. 1-20) ---
-La lezione 09 prosegue a p. 21 con un argomento nuovo: le [[02 - Modelli discreti#Variabili aleatorie multidimensionali discrete|variabili aleatorie multidimensionali]].
+La lezione 09 prosegue a p. 21 con un argomento nuovo: le [variabili aleatorie multidimensionali](#Variabili%20aleatorie%20multidimensionali%20discrete).
 ### Un legame tra binomiale negativa (traslata) e geometrica (traslata)
 
 > [!info] Ripreso nella lezione 12 (pp. 9-10)
-> Questa sezione arriva più avanti nel corso, dopo aver introdotto le [[02 - Modelli discreti#Trasformazioni e somme di variabili aleatorie discrete|somme di v.a. indipendenti]]; è raccolta qui perché tematicamente appartiene alla binomiale negativa.
+> Questa sezione arriva più avanti nel corso, dopo aver introdotto le [somme di v.a. indipendenti](#Trasformazioni%20e%20somme%20di%20variabili%20aleatorie%20discrete); è raccolta qui perché tematicamente appartiene alla binomiale negativa.
 
 Consideriamo lo schema della binomiale negativa (traslata), con $$\begin{array}{l}
 X=\#\text{ fallimenti prima del successo }r\text{-simo} \\
@@ -766,9 +767,9 @@ X=X_{1}+\dots+X_{r} & \text{e si può dimostrare che }X_{1},\dots,X_{r}\text{ so
 \end{array}$$
 
 > [!quote] In sintesi *(extra, non da slide)*
-> Una binomiale negativa (traslata) di parametri $r$ e $p$ è la **somma di $r$ geometriche (traslate) indipendenti** di parametro $p$. È coerente con la [[02 - Modelli discreti#Proprietà della "mancanza di memoria"|mancanza di memoria]]: dopo ogni successo il conteggio "riparte da zero".
+> Una binomiale negativa (traslata) di parametri $r$ e $p$ è la **somma di $r$ geometriche (traslate) indipendenti** di parametro $p$. È coerente con la [mancanza di memoria](#Propriet%C3%A0%20della%20%22mancanza%20di%20memoria%22): dopo ogni successo il conteggio "riparte da zero".
 #### Rivisitazione di un esercizio fatto in passato
-Avevamo dimostrato (nell'esercizio teorico della lezione 09, riportato negli [[02 - Modelli discreti#Esempi svolti (lezione 09, pp. 9-20)|esempi svolti]]) che $$P(Y_{1}=k|Y_{1}+Y_{2}=n)=\frac{1}{n-1}\quad\quad\text{per }k\in\{1,\dots,n-1\}\text{ con }n\geq 2$$Ora recuperiamo questo risultato tenendo conto di quanto detto qui: essendo $Y_{1},Y_{2}$ indipendenti $GeoTraslata(p)$, la somma $Y_{1}+Y_{2}$ è una $BIN\text{-}NEG\text{-}traslata(r=2,p)$ e quindi $P(Y_{1}+Y_{2}=n)=\binom{n-1}{2-1}p^{2}(1-p)^{n-2}=(n-1)p^{2}(1-p)^{n-2}$. Allora $$\begin{array}{ll}
+Avevamo dimostrato (nell'esercizio teorico della lezione 09, riportato negli [esempi svolti](#Esempi%20svolti%20%28lezione%2009%20pp.%209-20%29)) che $$P(Y_{1}=k|Y_{1}+Y_{2}=n)=\frac{1}{n-1}\quad\quad\text{per }k\in\{1,\dots,n-1\}\text{ con }n\geq 2$$Ora recuperiamo questo risultato tenendo conto di quanto detto qui: essendo $Y_{1},Y_{2}$ indipendenti $GeoTraslata(p)$, la somma $Y_{1}+Y_{2}$ è una $BIN\text{-}NEG\text{-}traslata(r=2,p)$ e quindi $P(Y_{1}+Y_{2}=n)=\binom{n-1}{2-1}p^{2}(1-p)^{n-2}=(n-1)p^{2}(1-p)^{n-2}$. Allora $$\begin{array}{ll}
 P(Y_{1}=k|Y_{1}+Y_{2}=n) & =\frac{P(\{Y_{1}=k\}\cap\{Y_{1}+Y_{2}=n\})}{P(Y_{1}+Y_{2}=n)}=\frac{P(\{Y_{1}=k\}\cap\{Y_{2}=n-k\})}{\binom{n-1}{2-1}p^{2}(1-p)^{n-2}}\underset{\text{indip.}}{=}\frac{P(Y_{1}=k)P(Y_{2}=n-k)}{(n-1)p^{2}(1-p)^{n-2}} \\
  & =\frac{(1-p)^{k-1}\cancel{p}(1-p)^{n-k-1}\cancel{p}}{(n-1)\cancel{p^{2}}(1-p)^{n-2}}=\frac{\cancel{(1-p)^{n-2}}}{(n-1)\cancel{(1-p)^{n-2}}}=\frac{1}{n-1}
 \end{array}$$in accordo con quanto già dimostrato.
@@ -784,7 +785,7 @@ Densità congiunta e densità marginali, legame tra le due, e indipendenza tra v
 ### Definizione
 Date $m$ v.a. discrete (come quelle viste finora) $X_{1},\dots,X_{m}$ definite su uno stesso spazio di probabilità, quindi $X_{i}:\Omega\to \mathbb{R}$ con opportune proprietà, vogliamo considerare la funzione $\underline{X}=(X_{1},\dots,X_{m}):\Omega\to \mathbb{R}^{m}$ così definita: $$\underline{X}(\omega)=(X_{1}(\omega),\dots,X_{m}(\omega))\quad\quad\forall\ \omega\in\Omega$$L'insieme dei valori assunti dalla v.a. $\underline{X}$, che indicheremo con $S_{\underline{X}}$, soddisfa la seguente condizione: $$S_{\underline{X}}\subset\underset{\text{prodotto cartesiano di insiemi finiti o numerabili}}{\underbrace{S_{X_{1}}\times\dots\times S_{X_{m}}}}$$Quindi l'insieme $S_{\underline{X}}$ è finito o numerabile, e la funzione $\underline{X}:\Omega\to \mathbb{R}^{m}$ è una v.a. **multidimensionale** (anzi **$m$-dimensionale**) **discreta**.
 #### Esempio
-Si lanciano due dadi e sia $\Omega=\{1,\dots,6\}\times\{1,\dots,6\}$. (Se i dadi sono equi si ha $P(A)=\frac{\#A}{36}$ per ogni $A\subset \Omega$, cioè uno [[01 - Introduzione alla probabilità#Spazio di Probabilità Uniforme Discreto|spazio di probabilità uniforme discreto]].)
+Si lanciano due dadi e sia $\Omega=\{1,\dots,6\}\times\{1,\dots,6\}$. (Se i dadi sono equi si ha $P(A)=\frac{\#A}{36}$ per ogni $A\subset \Omega$, cioè uno [spazio di probabilità uniforme discreto](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Spazio%20di%20Probabilit%C3%A0%20Uniforme%20Discreto).)
 Vogliamo considerare la v.a. di dimensione 2 che indica la somma e il prodotto dei due numeri ottenuti. Allora avremo $$\underline{X}(\omega)=\underline{X}(\omega_{1},\omega_{2})=(\underset{=X_{1}(\omega_{1},\omega_{2})}{\underbrace{\omega_{1}+\omega_{2}}},\underset{=X_{2}(\omega_{1},\omega_{2})}{\underbrace{\omega_{1}\cdot \omega_{2}}})\quad\quad\forall\ \omega=(\omega_{1},\omega_{2})\in\Omega$$
 #### Osservazioni
 - Spesso, quando tratteremo le v.a. discrete multidimensionali, avremo a che fare con **sommatorie con più indici**.
@@ -812,7 +813,7 @@ Quindi, note le congiunte, abbiamo una formula che consente di ottenere ciascuna
 Per ogni $i\in\{1,\dots,m\}$ si ha $$\begin{array}{ll}
 p_{X_{i}}(x_{i})=P(X_{i}=x_{i}) & =P\left( \bigcup_{\underline{x}\in S_{\underline{X}}}\{\underline{X}=\underline{x}\} \right)=P\left( \bigcup_{\underline{x}\in S_{\underline{X}}}(\{X_{1}=x_{1}\}\cap\dots\cap\{X_{m}=x_{m}\}) \right) \\
  & \overset{(\star)}{=}\displaystyle\sum_{\underline{x}\in S_{\underline{X}}}P(\{X_{1}=x_{1}\}\cap\dots\cap\{X_{m}=x_{m}\})=\sum_{\underline{x}\in S_{\underline{X}}}P(\underline{X}=\underline{x})=\sum_{\underline{x}\in S_{\underline{X}}}p_{\underline{X}}(\underline{x})
-\end{array}$$dove in $(\star)$ si è usato che l'insieme $S_{\underline{X}}$ è al più numerabile, e quindi si ha un'unione al più numerabile di eventi disgiunti a due a due (si applica la [[01 - Introduzione alla probabilità#Definizione (Misure di Probabilità)|$\sigma$-additività]]) $\Box$
+\end{array}$$dove in $(\star)$ si è usato che l'insieme $S_{\underline{X}}$ è al più numerabile, e quindi si ha un'unione al più numerabile di eventi disgiunti a due a due (si applica la [$\sigma$-additività](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Definizione%20%28Misure%20di%20Probabilit%C3%A0%29)) $\Box$
 #### Esempio: due congiunte diverse con le stesse marginali
 Presentiamo due diverse densità congiunte $m$-dimensionali, in particolare con $m=2$, per cui si ha $$\begin{cases}
 \text{"}p_{X_{1}}\text{ della 1}^{\text{a}}\text{ congiunta" coincidente con "}p_{X_{1}}\text{ della 2}^{\text{a}}\text{ congiunta"} \\
@@ -821,7 +822,7 @@ Presentiamo due diverse densità congiunte $m$-dimensionali, in particolare con 
 **Congiunta n. 1:** $p_{\underline{X}}(0,0)=p_{\underline{X}}(0,1)=p_{\underline{X}}(1,0)=p_{\underline{X}}(1,1)=\frac{1}{4}$ (è ben posta). Le marginali sono $$\begin{array}{l|l}
 p_{X_{1}}(0)=p_{\underline{X}}(0,0)+p_{\underline{X}}(0,1)=\frac{1}{4}+\frac{1}{4}=\frac{1}{2} & p_{X_{2}}(0)=p_{\underline{X}}(0,0)+p_{\underline{X}}(1,0)=\frac{1}{4}+\frac{1}{4}=\frac{1}{2} \\
 p_{X_{1}}(1)=p_{\underline{X}}(1,0)+p_{\underline{X}}(1,1)=\frac{1}{4}+\frac{1}{4}=\frac{1}{2} & p_{X_{2}}(1)=p_{\underline{X}}(0,1)+p_{\underline{X}}(1,1)=\frac{1}{4}+\frac{1}{4}=\frac{1}{2}
-\end{array}$$Quindi le marginali di $X_{1}$ e $X_{2}$ coincidono, cioè $p_{X_{1}}=p_{X_{2}}$; inoltre in entrambi i casi si ha la [[02 - Modelli discreti#Distribuzione Bernoulliana|distribuzione bernoulliana]] di parametro $p=\frac{1}{2}$.
+\end{array}$$Quindi le marginali di $X_{1}$ e $X_{2}$ coincidono, cioè $p_{X_{1}}=p_{X_{2}}$; inoltre in entrambi i casi si ha la [distribuzione bernoulliana](#Distribuzione%20Bernoulliana) di parametro $p=\frac{1}{2}$.
 **Congiunta n. 2:** $p_{\underline{X}}(0,0)=p_{\underline{X}}(1,1)=\frac{1}{3}$ e $p_{\underline{X}}(1,0)=p_{\underline{X}}(0,1)=\frac{1}{6}$ (è ben posta). Le marginali sono $$\begin{array}{l|l}
 p_{X_{1}}(0)=\frac{1}{3}+\frac{1}{6}=\frac{1}{2} & p_{X_{2}}(0)=\frac{1}{3}+\frac{1}{6}=\frac{1}{2} \\
 p_{X_{1}}(1)=\frac{1}{6}+\frac{1}{3}=\frac{1}{2} & p_{X_{2}}(1)=\frac{1}{6}+\frac{1}{3}=\frac{1}{2}
@@ -834,7 +835,7 @@ p_{X_{1}}(1)=\frac{1}{6}+\frac{1}{3}=\frac{1}{2} & p_{X_{2}}(1)=\frac{1}{6}+\fra
 #### Definizione
 Una famiglia finita di v.a. **discrete** $X_{1},\dots,X_{m}$, con $m\geq 2$, è una famiglia di **v.a. indipendenti** se $$\forall\ A_{1},\dots,A_{m}\subset \mathbb{R}\quad\quad P(\{X_{1}\in A_{1}\}\cap\dots\cap\{X_{m}\in A_{m}\})=P(X_{1}\in A_{1})\cdot\dots\cdot P(X_{m}\in A_{m})$$Una famiglia **infinita** di v.a. discrete è una famiglia di v.a. indipendenti se questo accade per qualsiasi sottofamiglia finita.
 #### Proposizione (gli eventi associati sono indipendenti)
-Sia $X_{1},\dots,X_{m}$, con $m\geq 2$, una famiglia finita di v.a. indipendenti. Allora, per ogni $A_{1},\dots,A_{m}\subset \mathbb{R}$, gli eventi $\{X_{1}\in A_{1}\},\dots,\{X_{m}\in A_{m}\}$ sono [[01 - Introduzione alla probabilità#Indipendenza tra Eventi|eventi indipendenti]].
+Sia $X_{1},\dots,X_{m}$, con $m\geq 2$, una famiglia finita di v.a. indipendenti. Allora, per ogni $A_{1},\dots,A_{m}\subset \mathbb{R}$, gli eventi $\{X_{1}\in A_{1}\},\dots,\{X_{m}\in A_{m}\}$ sono [eventi indipendenti](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Indipendenza%20tra%20Eventi).
 ##### Dimostrazione
 Per ogni $\{i_{1},\dots,i_{k}\}\subset\{1,\dots,m\}$ con $k\geq 2$ si deve avere $$P(\{X_{i_{1}}\in A_{i_{1}}\}\cap\dots\cap\{X_{i_{k}}\in A_{i_{k}}\})=P(X_{i_{1}}\in A_{i_{1}})\cdot\dots\cdot P(X_{i_{k}}\in A_{i_{k}})$$Si vede subito che questo è vero se $k=m$, e quindi $\{i_{1},\dots,i_{k}\}=\{1,\dots,m\}$. Vediamo cosa succede nel caso in cui $2\leq k\leq m-1$.
 Sia $\{j_{1},\dots,j_{m-k}\}$ il complementare di $\{i_{1},\dots,i_{k}\}$; quindi $$\{i_{1},\dots,i_{k}\}\cup\{j_{1},\dots,j_{m-k}\}=\{1,\dots,m\}\quad\quad(\text{con intersezione vuota})$$Allora, completando con gli eventi certi $\{X_{j}\in \mathbb{R}\}=\Omega$, $$\begin{array}{ll}
@@ -941,10 +942,11 @@ p_{Y}(2)=p_{Y}(12)=\frac{1}{36}, & p_{Y}(3)=p_{Y}(11)=\frac{2}{36}, & p_{Y}(4)=p
 p_{Y}(5)=p_{Y}(9)=\frac{4}{36}, & p_{Y}(6)=p_{Y}(8)=\frac{5}{36}, & p_{Y}(7)=\frac{6}{36}
 \end{array}$$La somma vale $2\cdot \frac{1}{36}+2\cdot \frac{2}{36}+2\cdot \frac{3}{36}+2\cdot \frac{4}{36}+2\cdot \frac{5}{36}+\frac{6}{36}=\frac{2+4+6+8+10+6}{36}=\frac{36}{36}=1$.
 #### Caso specifico 2 (somma di 2 binomiali indipendenti con lo stesso parametro $p$)
-Siano $X_{1}\sim BIN(n_{1},p)$ e $X_{2}\sim BIN(n_{2},p)$ **indipendenti**. Allora, per la [[02 - Modelli discreti#Proposizione (condizione necessaria e sufficiente)|caratterizzazione dell'indipendenza]], $$p_{\underline{X}}(x_{1},x_{2})=p_{X_{1}}(x_{1})p_{X_{2}}(x_{2})=\binom{n_{1}}{x_{1}}p^{x_{1}}(1-p)^{n_{1}-x_{1}}\binom{n_{2}}{x_{2}}p^{x_{2}}(1-p)^{n_{2}-x_{2}}=\binom{n_{1}}{x_{1}}\binom{n_{2}}{x_{2}}p^{x_{1}+x_{2}}(1-p)^{n_{1}+n_{2}-(x_{1}+x_{2})}$$per ogni $(x_{1},x_{2})\in\{0,1,\dots,n_{1}\}\times\{0,1,\dots,n_{2}\}$.
-Sia $Y=X_{1}+X_{2}$, con $S_{Y}=\{0,1,\dots,n_{1}+n_{2}\}$. Allora, per ogni $y\in S_{Y}$, $$p_{Y}(y)=\sum_{(x_{1},x_{2})\ :\ x_{1}+x_{2}=y}\binom{n_{1}}{x_{1}}\binom{n_{2}}{x_{2}}p^{\overset{=y}{\overbrace{x_{1}+x_{2}}}}(1-p)^{n_{1}+n_{2}-\overset{=y}{\overbrace{(x_{1}+x_{2})}}}=p^{y}(1-p)^{n_{1}+n_{2}-y}\underset{=\binom{n_{1}+n_{2}}{y}}{\underbrace{\sum_{(x_{1},x_{2})\ :\ x_{1}+x_{2}=y}\binom{n_{1}}{x_{1}}\binom{n_{2}}{x_{2}}}}=\binom{n_{1}+n_{2}}{y}p^{y}(1-p)^{n_{1}+n_{2}-y}$$dove per la somma dei prodotti di coefficienti binomiali, $\sum_{x_{1}+x_{2}=y}\binom{n_{1}}{x_{1}}\binom{n_{2}}{x_{2}}=\binom{n_{1}+n_{2}}{y}$ (identità di Vandermonde), si usano le formule viste per l'[[02 - Modelli discreti#Caso 2): distribuzione ipergeometrica|ipergeometrica]].
+Siano $X_{1}\sim BIN(n_{1},p)$ e $X_{2}\sim BIN(n_{2},p)$ **indipendenti**. Allora, per la [caratterizzazione dell'indipendenza](#Proposizione%20%28condizione%20necessaria%20e%20sufficiente%29), $$p_{\underline{X}}(x_{1},x_{2})=p_{X_{1}}(x_{1})p_{X_{2}}(x_{2})=\binom{n_{1}}{x_{1}}p^{x_{1}}(1-p)^{n_{1}-x_{1}}\binom{n_{2}}{x_{2}}p^{x_{2}}(1-p)^{n_{2}-x_{2}}=\binom{n_{1}}{x_{1}}\binom{n_{2}}{x_{2}}p^{x_{1}+x_{2}}(1-p)^{n_{1}+n_{2}-(x_{1}+x_{2})}$$per ogni $(x_{1},x_{2})\in\{0,1,\dots,n_{1}\}\times\{0,1,\dots,n_{2}\}$.
+Sia $Y=X_{1}+X_{2}$, con $S_{Y}=\{0,1,\dots,n_{1}+n_{2}\}$. Allora, per ogni $y\in S_{Y}$, $$p_{Y}(y)=\sum_{(x_{1},x_{2})\ :\ x_{1}+x_{2}=y}\binom{n_{1}}{x_{1}}\binom{n_{2}}{x_{2}}p^{\overset{=y}{\overbrace{x_{1}+x_{2}}}}(1-p)^{n_{1}+n_{2}-\overset{=y}{\overbrace{(x_{1}+x_{2})}}}=p^{y}(1-p)^{n_{1}+n_{2}-y}\underset{=\binom{n_{1}+n_{2}}{y}}{\underbrace{\sum_{(x_{1},x_{2})\ :\ x_{1}+x_{2}=y}\binom{n_{1}}{x_{1}}\binom{n_{2}}{x_{2}}}}=\binom{n_{1}+n_{2}}{y}p^{y}(1-p)^{n_{1}+n_{2}-y}$$dove per la somma dei prodotti di coefficienti binomiali, $\sum_{x_{1}+x_{2}=y}\binom{n_{1}}{x_{1}}\binom{n_{2}}{x_{2}}=\binom{n_{1}+n_{2}}{y}$ (identità di Vandermonde), si usano le formule viste per l'[ipergeometrica](#Caso%202%29%20distribuzione%20ipergeometrica).
 
 > [!quote] Commento
+>
 > $$Y=X_{1}+X_{2}\sim BIN(n_{1}+n_{2},p)$$
 ##### Altri commenti (1ª parte): estensione a $m$ addendi
 Il risultato si estende al caso di $m$ addendi indipendenti: $$\begin{cases}
@@ -969,9 +971,10 @@ p_{Y}(y) & =\displaystyle\sum_{(x_{1},x_{2})\ :\ x_{1}+x_{2}=y}\frac{\lambda_{1}
 \end{array}$$
 
 > [!quote] Commento
+>
 > $$Y=X_{1}+X_{2}\sim POISSON(\lambda_{1}+\lambda_{2})$$
 ##### Altri commenti
-Il risultato si estende al caso di $m$ addendi indipendenti (simile a quello per le [[02 - Modelli discreti#Caso specifico 2 (somma di 2 binomiali indipendenti con lo stesso parametro $p$)|binomiali]] visto prima): $$\begin{cases}
+Il risultato si estende al caso di $m$ addendi indipendenti (simile a quello per le [binomiali](#Caso%20specifico%202%20%28somma%20di%202%20binomiali%20indipendenti%20con%20lo%20stesso%20parametro%20p%20%29) visto prima): $$\begin{cases}
 X_{1}\sim POISSON(\lambda_{1}) \\
 \quad\vdots \\
 X_{m}\sim POISSON(\lambda_{m})
@@ -982,7 +985,7 @@ P(X_{1}=0)P(X_{2}=0)=e^{-\lambda}\cdot e^{-\lambda}=e^{-2\lambda}
 
 > [!info] Esercizi della lezione 11
 > Le pp. 13-26 della lezione 11 contengono esercizi su densità congiunte discrete, marginali e indipendenza; sono svolti qui sotto.
-> Vale la pena ricordare la **tecnica** usata per verificare che una congiunta a supporto "triangolare" è ben posta: si può sommare fissando $x_{1}$ e variando $x_{2}$ (sulle verticali), oppure fissando $x_{2}$ e variando $x_{1}$ (sulle orizzontali). Per usare le formule sulle [[02 - Modelli discreti#Formula della serie geometrica|serie geometriche]] conviene la seconda.
+> Vale la pena ricordare la **tecnica** usata per verificare che una congiunta a supporto "triangolare" è ben posta: si può sommare fissando $x_{1}$ e variando $x_{2}$ (sulle verticali), oppure fissando $x_{2}$ e variando $x_{1}$ (sulle orizzontali). Per usare le formule sulle [serie geometriche](#Formula%20della%20serie%20geometrica) conviene la seconda.
 #### Esempi svolti (lezione 11, pp. 13-26)
 **Congiunta con supporto triangolare.** Siano $p_{1},p_{2}\in(0,1)$ e $$p_{\underline{X}}(x_{1},x_{2})=(1-p_{2})^{x_{2}-1}(1-p_{1})^{x_{1}-x_{2}}p_{1}p_{2}\quad\quad\text{per }x_{1}\geq x_{2}\geq 1\text{ interi.}$$
 1) *Ben posta.* Si deve verificare che $\sum_{x_{1}\geq x_{2}\geq 1}p_{\underline{X}}(x_{1},x_{2})=1$. Si fissa $x_{2}$ e si somma sulle orizzontali (con $h=x_{1}-x_{2}\geq 0$): $$p_{1}p_{2}\sum_{x_{2}=1}^{\infty}(1-p_{2})^{x_{2}-1}\underset{=\frac{1}{p_{1}}}{\underbrace{\sum_{h=0}^{\infty}(1-p_{1})^{h}}}=p_{2}\sum_{x_{2}=1}^{\infty}(1-p_{2})^{x_{2}-1}=p_{2}\cdot\frac{1}{p_{2}}=1.$$
@@ -1009,10 +1012,10 @@ P(X_{1}=0)P(X_{2}=0)=e^{-\lambda}\cdot e^{-\lambda}=e^{-2\lambda}
 - $p_{W}(-2)=p_{\underline{X}}(0,2)=\frac{2}{12}$; $p_{W}(-1)=p_{\underline{X}}(1,2)+p_{\underline{X}}(0,1)=\frac{2}{12}$; $p_{W}(0)=p_{\underline{X}}(0,0)+p_{\underline{X}}(1,1)+p_{\underline{X}}(2,2)=\frac{3}{12}$; $p_{W}(1)=p_{\underline{X}}(1,0)+p_{\underline{X}}(2,1)=\frac{3}{12}$; $p_{W}(2)=p_{\underline{X}}(2,0)=\frac{2}{12}$. La somma fa $1$.
 
 > [!info] Rimando
-> Su questa stessa congiunta la lavagna aggiuntiva della lezione 12 calcola $\mathbb{E}[X_{1}+X_{2}]=\frac{18}{5}$ con tre metodi diversi: si veda la nota [[03 - Speranza matematica e momenti]], perché è un'applicazione della speranza.
+> Su questa stessa congiunta la lavagna aggiuntiva della lezione 12 calcola $\mathbb{E}[X_{1}+X_{2}]=\frac{18}{5}$ con tre metodi diversi: si veda la nota [03 - Speranza matematica e momenti](03%20-%20Speranza%20matematica%20e%20momenti.md), perché è un'applicazione della speranza.
 
 **Lanci di una moneta con numero aleatorio di lanci.** Sia $N\sim POISSON(\lambda)$; si lancia $N$ volte una moneta con $P(\text{testa})=p\in(0,1)$, con $X_{1}=\#$ teste e $X_{2}=\#$ croci (quindi $N=X_{1}+X_{2}$). Si cerca la densità congiunta di $(X_{1},X_{2})$.
-*Osservazione preliminare.* Nell'[[02 - Modelli discreti#Esercizio teorico: un numero aleatorio di lanci (Poisson "assottigliata")|esercizio già visto]] si è ottenuto $X_{1}\sim POISSON(\lambda p)$; scambiando i ruoli di teste e croci (cioè di successi e fallimenti) si ha $X_{2}\sim POISSON(\lambda(1-p))$. Quindi $p_{X_{1}}(x_{1})=\frac{(\lambda p)^{x_{1}}}{x_{1}!}e^{-\lambda p}$ e $p_{X_{2}}(x_{2})=\frac{(\lambda(1-p))^{x_{2}}}{x_{2}!}e^{-\lambda(1-p)}$ per $x_{1},x_{2}\geq0$ interi.
+*Osservazione preliminare.* Nell'[esercizio già visto](#Esercizio%20teorico%20un%20numero%20aleatorio%20di%20lanci%20%28Poisson%20%22assottigliata%22%29) si è ottenuto $X_{1}\sim POISSON(\lambda p)$; scambiando i ruoli di teste e croci (cioè di successi e fallimenti) si ha $X_{2}\sim POISSON(\lambda(1-p))$. Quindi $p_{X_{1}}(x_{1})=\frac{(\lambda p)^{x_{1}}}{x_{1}!}e^{-\lambda p}$ e $p_{X_{2}}(x_{2})=\frac{(\lambda(1-p))^{x_{2}}}{x_{2}!}e^{-\lambda(1-p)}$ per $x_{1},x_{2}\geq0$ interi.
 *Congiunta.* Per ogni $(x_{1},x_{2})\in\{0,1,2,\dots\}^{2}$, per la formula delle probabilità totali, $$p_{\underline{X}}(x_{1},x_{2})=\sum_{n=0}^{\infty}P(\{X_{1}=x_{1}\}\cap\{X_{2}=x_{2}\}|N=n)\,P(N=n),\quad P(N=n)=\frac{\lambda^{n}}{n!}e^{-\lambda}.$$ Il fattore condizionato vale $0$ se $x_{1}+x_{2}\neq n$, e se $x_{1}+x_{2}=n$ (quindi $x_{2}=n-x_{1}$) è il caso particolare di binomiale $\binom{n}{x_{1}}p^{x_{1}}(1-p)^{n-x_{1}}$ (con $\binom{n}{x_{1}}=\binom{n}{x_{2}}$). Quindi la serie si riduce a un unico addendo, quello con $n=x_{1}+x_{2}$: $$p_{\underline{X}}(x_{1},x_{2})=\binom{x_{1}+x_{2}}{x_{1}}p^{x_{1}}(1-p)^{x_{2}}\frac{\lambda^{x_{1}+x_{2}}}{(x_{1}+x_{2})!}e^{-\lambda}\quad\quad\forall\ x_{1},x_{2}\geq 0\text{ interi}.$$ Svolgendo il coefficiente binomiale e usando $\lambda^{x_{1}+x_{2}}=\lambda^{x_{1}}\lambda^{x_{2}}$ e $e^{-\lambda}=e^{-\lambda p}e^{-\lambda(1-p)}$, $$p_{\underline{X}}(x_{1},x_{2})=\frac{p^{x_{1}}(1-p)^{x_{2}}}{x_{1}!\,x_{2}!}\lambda^{x_{1}}\lambda^{x_{2}}e^{-\lambda p}e^{-\lambda(1-p)}=\frac{(\lambda p)^{x_{1}}}{x_{1}!}e^{-\lambda p}\cdot\frac{(\lambda(1-p))^{x_{2}}}{x_{2}!}e^{-\lambda(1-p)}=p_{X_{1}}(x_{1})\,p_{X_{2}}(x_{2}).$$
 
 > [!quote] Conclusione
@@ -1022,7 +1025,7 @@ P(X_{1}=0)P(X_{2}=0)=e^{-\lambda}\cdot e^{-\lambda}=e^{-2\lambda}
 > Come si ricava la densità di $Y=f(\underline{X})$ dalla congiunta? Qual è la densità di $X_{1}+X_{2}$ se $X_{1}\sim BIN(n_{1},p)$ e $X_{2}\sim BIN(n_{2},p)$ sono indipendenti? E per due Poisson? Che cosa succede senza indipendenza?
 > **Risposta.** $p_{\underline{Y}}(\underline{y})=\sum_{\underline{x}\in S_{\underline{X}}:\ f(\underline{x})=\underline{y}}p_{\underline{X}}(\underline{x})$. Con indipendenza: $X_{1}+X_{2}\sim BIN(n_{1}+n_{2},p)$ (stesso $p$) e $X_{1}+X_{2}\sim POISSON(\lambda_{1}+\lambda_{2})$. Senza indipendenza il risultato è falso: con $X_{2}=X_{1}$ si ha $X_{1}+X_{2}=2X_{1}$, che non assume mai valori dispari.
 ## Massimi e minimi di variabili aleatorie discrete
-Come calcolare la densità discreta di $\max\{X_{1},X_{2}\}$ e $\min\{X_{1},X_{2}\}$ passando per le [[02 - Modelli discreti#Funzione di distribuzione di una v.a. reale|funzioni di distribuzione]].
+Come calcolare la densità discreta di $\max\{X_{1},X_{2}\}$ e $\min\{X_{1},X_{2}\}$ passando per le [funzioni di distribuzione](#Funzione%20di%20distribuzione%20di%20una%20v.a.%20reale).
 ### Impostazione
 Per semplicità consideriamo il caso di $\underline{X}=(X_{1},X_{2})$ e consideriamo le seguenti v.a.: $$\begin{array}{l}
 Y=\max\{X_{1},X_{2}\} \\
@@ -1075,7 +1078,7 @@ W=\min\{X_{1},X_{2}\}\text{ assume valori in }S_{W}=\{1,2,3,4,5,6\}
 --- Fine parte su massimi e minimi (lezione 12, pp. 5-8) ---
 
 ## Esercizi di riepilogo (lezione 23)
-Esercizi della lezione 23 (pp. 1-15 e 21-28) che riassumono i modelli discreti: binomiale, multinomiale, ipergeometrica, geometrica, binomiale negativa traslata, approssimazione di Poisson, congiunte e probabilità condizionate. Per media e varianza si usano le formule viste in [[03 - Speranza matematica e momenti]].
+Esercizi della lezione 23 (pp. 1-15 e 21-28) che riassumono i modelli discreti: binomiale, multinomiale, ipergeometrica, geometrica, binomiale negativa traslata, approssimazione di Poisson, congiunte e probabilità condizionate. Per media e varianza si usano le formule viste in [03 - Speranza matematica e momenti](03%20-%20Speranza%20matematica%20e%20momenti.md).
 ### Urna riempita con $X\sim BIN(n,p)$ palline bianche (lezione 23, pp. 1-3)
 Un'urna è inizialmente vuota e una moneta ha probabilità $p\in(0,1)$ di dare testa. La moneta viene lanciata $n$ volte e $X$ conta le teste; poi si mettono nell'urna $X$ palline bianche e $n-X$ nere e infine si estrae una pallina a caso. Sia $B$ l'evento "la pallina estratta è bianca".
 1) Calcolare $P(B)$. 2) Calcolare la probabilità di aver messo esattamente $k$ palline bianche sapendo di aver estratto una pallina bianca, al variare di $k\in\{0,1,\dots,n\}$.

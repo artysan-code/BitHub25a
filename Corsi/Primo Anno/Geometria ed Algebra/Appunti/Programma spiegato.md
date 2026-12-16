@@ -192,10 +192,12 @@ Costruiamo la matrice A:$$A=\begin{pmatrix}
 2 & 1 & 0 \\
 3 & 2 & 1
 \end{pmatrix}$$Calcoliamo il determinante (usando lo sviluppo di Laplace lungo la prima riga):
+
 $$\begin{array}{l}
 det(A)=1⋅(1⋅1−0⋅2)−0⋅(…)+2⋅(2⋅2−1⋅3) \\
 det(A)=1⋅(1)+2⋅(4−3)=1+2⋅(1)=3
 \end{array}$$
+
 Poiché $det(A)=3\neq0$.
 **Conclusione:** 
 I vettori sono **linearmente indipendenti**. 
@@ -219,7 +221,9 @@ Infatti, esiste una relazione di dipendenza lineare tra loro: si può notare che
 Data la base $B={b_{1}​=(1,1),b_{2}​=(1,−1)}$ di $\mathbb{R}^{2}$, trovare le coordinate del vettore $v=(3,5)$ rispetto a questa base.
 **Soluzione Spiegata:** 
 Cercare le coordinate di $v$ rispetto a $B$ significa trovare due scalari $c_1 ​,c_2$ ​ tali che: $v=c_1 ​b_1​+c_2 ​b_2$​$$(3, 5) = c_1 (1, 1) + c_2 (1, -1)$$Questo porta al sistema:$$\begin{cases} c_1 + c_2 = 3 \\ c_1 - c_2 = 5 \end{cases} $$Sommando le due equazioni, otteniamo:
+
 $$2c_1 ​=8\implies c_1 ​=4$$
+
 Sostituendo $c_1 ​=4$ nella prima equazione:$$4+c_2 ​=3\implies c_2 ​=−1$$Le coordinate di v rispetto alla base $B$ sono ($4,−1$).
 **Conclusione:** 
 Il vettore delle coordinate è $[v]_{\mathcal{B}}​=(4−1​)$.
@@ -314,11 +318,13 @@ Un qualsiasi sistema di $m$ equazioni lineari in $n$ incognite può essere scrit
 
 Consideriamo un generico sistema:
 $$\begin{cases} a_{11}x_1 + a_{12}x_2 + \dots + a_{1n}x_n = b_1 \\ a_{21}x_1 + a_{22}x_2 + \dots + a_{2n}x_n = b_2 \\ \vdots \\ a_{m1}x_1 + a_{m2}x_2 + \dots + a_{mn}x_n = b_m \end{cases} $$Questo sistema può essere rappresentato come un'unica equazione matriciale: **$A\mathbf{x} = \mathbf{b}$** Dove: $A$ è la **matrice dei coefficienti**, una matrice di dimensione $m \times n$:
+
 $$A = \begin{pmatrix} a\_{11} & a\_{12} & \dots & a\_{1n} \\
  a\_{21} & a\_{22} & \dots & a\_{2n} \\
  \vdots & \vdots & \ddots & \vdots \\
  a\_{m1} & a\_{m2} & \dots & a\_{mn}
 \end{pmatrix} $$
+
 - $\mathbf{x}$ è il **vettore colonna delle incognite**, di dimensione $n\times1$: $$\mathbf{x} = \begin{pmatrix} 
 x\_1 \\
 x\_2 \\
@@ -326,11 +332,13 @@ x\_2 \\
 x\_n
 \end{pmatrix}$$
 - $\mathbf{b}$ è il **vettore colonna dei termini noti**, di dimensione $m\times1$:
+
 $$\mathbf{b} = \begin{pmatrix}
 b\_1 \\
 b\_2 \\
 \vdots \\
 b\_m \end{pmatrix}$$
+
 Questa formulazione non è solo una notazione più comoda, ma è fondamentale perché permette di applicare tutta la potenza dell'algebra delle matrici per studiare e risolvere i sistemi.
 ### Teorema di Struttura per le Soluzioni
 Questo teorema descrive come è fatto l'insieme di tutte le soluzioni di un sistema lineare $A\mathbf{x}=\mathbf{b}$.
@@ -382,9 +390,13 @@ Passaggi dell'algoritmo:
   Le incognite che non corrispondono a un pivot possono essere trattate come parametri liberi.
 
 **Esempio pratico:** Risolviamo il sistema:
+
 $$\begin{cases} x + 2y + z = 2 \\ 3x + 8y + z = 12 \\ 4y + z = 2 \end{cases} $$
+
 1. **Matrice completa:**
+
 $$\begin{pmatrix} 1 & 2 & 1 & | & 2 \\ 3 & 8 & 1 & | & 12 \\ 0 & 4 & 1 & | & 2 \end{pmatrix} $$
+
 2. **Eliminazione di Gauss:**
    Vogliamo uno zero al posto del 3 nella seconda riga. Sostituiamo la seconda riga ($R_2$) con $R_2−3R_1$:   $$\begin{pmatrix} 1 & 2 & 1 & | & 2 \\ 0 & 2 & -2 & | & 6 \\ 0 & 4 & 1 & | & 2 \end{pmatrix}$$Vogliamo uno zero al posto del 4 nella terza riga. Sostituiamo la terza riga ($R_3$) con $R_3−2R_2$:$$\begin{pmatrix} 1 & 2 & 1 & | & 2 \\ 0 & 2 & -2 & | & 6 \\ 0 & 0 & 5 & | & -10 \end{pmatrix}$$La matrice è ora a scala.
 3. **Risoluzione:**

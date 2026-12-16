@@ -1,5 +1,5 @@
 # Gestione della Memoria
-Il **gestore della memoria** (*memory manager*) è la parte del sistema operativo che astrae la [gerarchia fisica della memoria](#Gerarchia%20della%20memoria%20e%20ruolo%20del%20gestore) in un modello utilizzabile, tiene traccia di quali zone sono occupate o libere, alloca memoria ai processi che la richiedono e la libera quando non serve più. Tutta questa lezione riguarda la **memoria principale (RAM)**; lo storage di massa (dischi/SSD) e il [[07 - File System|file system]] sono trattati a parte.
+Il **gestore della memoria** (*memory manager*) è la parte del sistema operativo che astrae la [gerarchia fisica della memoria](#Gerarchia%20della%20memoria%20e%20ruolo%20del%20gestore) in un modello utilizzabile, tiene traccia di quali zone sono occupate o libere, alloca memoria ai processi che la richiedono e la libera quando non serve più. Tutta questa lezione riguarda la **memoria principale (RAM)**; lo storage di massa (dischi/SSD) e il [file system](07%20-%20File%20System.md) sono trattati a parte.
 
 > [!quote] Legge di Parkinson (parafrasi)
 > *I programmi si espandono fino a riempire tutta la memoria disponibile.* Per quanta RAM si aggiunga, il software cresce più in fretta: un laptop con 32 GB ha 20 000 volte la memoria dell'IBM 7094 (32 768 parole da 36 bit; il più grande computer del mondo nei primi anni '60)… ed è sempre pieno.
@@ -16,7 +16,7 @@ Il modello più semplice è l'**uso diretto della memoria fisica**: il programma
 ### Monoprogrammazione
 Con un solo programma per volta in memoria, esistono tre organizzazioni storiche:
 - **OS in RAM** (a) in basso, *user program* sopra — mainframe e minicomputer (ormai desueto).
-- **OS in ROM** (b) in alto — tipico dei [[01 - Introduzione ai Sistemi Operativi#^embedded|sistemi embedded]].
+- **OS in ROM** (b) in alto — tipico dei [sistemi embedded](01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md#^embedded).
 - **OS + driver in ROM, resto in RAM** (c) — primi PC: la ROM con i driver di base si chiamava **BIOS** (*Basic Input Output System*), es. MS-DOS.
 ### Multiprogrammazione senza astrazione
 Si possono eseguire più programmi anche senza astrazione, usando lo **swapping**.
@@ -56,7 +56,7 @@ Con partizioni dinamiche, lo swapping continuo di processi di taglie diverse las
 ### Crescita dei processi
 I segmenti di **dati** e di **stack** possono crescere durante l'esecuzione. Si lascia perciò *room for growth* attorno a ciascun processo (stack che cresce verso il basso, dati verso l'alto). In caso di *out of memory* le opzioni sono: «**uccidere**» il processo, **trasferirlo** altrove, oppure fare **swapping**. Nella figura della slide: in (a) il processo ha spazio per la crescita del solo segmento dati; in (b) c'è spazio per la crescita sia dello stack sia del segmento dati (ogni processo ha programma, dati e stack, con spazio libero in mezzo).
 ### Bitmap vs liste collegate
-Per tenere traccia della memoria (es. in blocchi da 4 byte) ci sono due metodi; il problema riguarda non solo la memoria, ma anche risorse come il [[07 - File System|file system]].
+Per tenere traccia della memoria (es. in blocchi da 4 byte) ci sono due metodi; il problema riguarda non solo la memoria, ma anche risorse come il [file system](07%20-%20File%20System.md).
 - **Bitmap**: un bit per blocco indica se è allocato. Trovare un buco di *k* blocchi richiede una **scansione** (lenta).
 - **Lista collegata** di segmenti processo/buco (P/H, con indirizzo di partenza e lunghezza): trade-off tra allocazione lenta e deallocazione lenta. Tenere i buchi **ordinati per indirizzo** permette una rapida **coalescenza** (fusione di buchi adiacenti). In pratica si usa spesso una **doppia** linked list, che facilita il controllo del segmento precedente e l'aggiornamento dei puntatori alla terminazione di un processo.
 
@@ -105,7 +105,7 @@ Quando un oggetto viene deallocato non torna subito al sistema: resta nella **ca
 > 3. **`kmalloc()`** (sopra lo Slab): interfaccia generale del kernel per allocazioni di piccole dimensioni; internamente usa lo Slab allocator.
 
 > [!info] Mettiti alla prova
-> - **Teorico:** [[06 - Gestione della Memoria (Esercizi)#Es. 8 — Buddy allocation|Es. 8 — Buddy allocation]] — simulazione di allocazione/deallocazione con coalescenza dei *buddy*.
+> - **Teorico:** [Es. 8 — Buddy allocation](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md#Es.%208%20%E2%80%94%20Buddy%20allocation) — simulazione di allocazione/deallocazione con coalescenza dei *buddy*.
 ## Memoria virtuale
 > [!info] Equivalenze di memoria (base 2)
 > | Nome | Simbolo | Decimale | Binario |
@@ -193,10 +193,10 @@ Uno spazio di indirizzi virtuali molto grande porterebbe a una tabella enorme e 
 > - **Indirizzo non valido**: la page walk non trova la pagina né in RAM né altrove; il SO invia un segnale al processo (tipicamente **SIGSEGV** → *segmentation fault*) e lo termina.
 
 > [!info] Mettiti alla prova
-> Esercizi di calcolo svolti in [[06 - Gestione della Memoria (Esercizi)]]:
-> - **Traduzione** indirizzo virtuale→fisico → [[06 - Gestione della Memoria (Esercizi)#Es. 1 — Traduzione indirizzo virtuale → fisico|Es. 1]];
-> - **Dimensione** della page table (32/64 bit, multi-livello) → [[06 - Gestione della Memoria (Esercizi)#Es. 2 — Dimensione della page table|Es. 2]];
-> - **EAT con TLB** (hit ratio, 1 e 2 livelli) → [[06 - Gestione della Memoria (Esercizi)#Es. 3 — Tempo di accesso effettivo (EAT) con TLB|Es. 3]].
+> Esercizi di calcolo svolti in [06 - Gestione della Memoria (Esercizi)](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md):
+> - **Traduzione** indirizzo virtuale→fisico → [Es. 1](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md#Es.%201%20%E2%80%94%20Traduzione%20indirizzo%20virtuale%20%E2%86%92%20fisico);
+> - **Dimensione** della page table (32/64 bit, multi-livello) → [Es. 2](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md#Es.%202%20%E2%80%94%20Dimensione%20della%20page%20table);
+> - **EAT con TLB** (hit ratio, 1 e 2 livelli) → [Es. 3](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md#Es.%203%20%E2%80%94%20Tempo%20di%20accesso%20effettivo%20%28EAT%29%20con%20TLB).
 ## Algoritmi di sostituzione delle pagine
 Quando si verifica un **page fault** e la memoria fisica è piena, il SO deve scegliere **quale pagina** rimuovere (scrivendola su disco se modificata). La paginazione crea l'illusione di una memoria praticamente illimitata. Promemoria sui bit della voce: **M** (modificato/*dirty*) e **R** (riferito/*accessed*).
 ### Algoritmo ottimale
@@ -271,7 +271,7 @@ Evoluzione del Clock che integra le informazioni del working set; popolare per *
 Per limitare il traffico su disco si fissa un **numero massimo** di scritture (*n* pagine) per giro di orologio. Al completamento del giro: se ci sono scritture pendenti la lancetta cerca pagine **pulite** (una scrittura completata rende la pagina pulita); se **non** ci sono scritture pendenti significa che tutte le pagine sono nel working set, e si sceglie una pagina pulita **a caso** (o, se non ce ne sono, la corrente, scrivendola su disco). Nella figura della slide il tempo virtuale attuale è $2204$ e i frame, in ordine orario (tempo di ultimo utilizzo, R), sono $(2084,1)$, $(1620,0)$, $(2032,1)$, $(2020,1)$, $(2014,1)$, $(1213,0)$, $(1980,1)$, $(2003,1)$: la lancetta punta a $(2014,1)$, che ha $R=1$, quindi il suo R diventa 0 (la figura (b) riporta $(2204,0)$, ma il testo della slide azzera solo R) e la lancetta avanza; arriva a $(1213,0)$ e, se la sua età supera $\tau$ e la pagina è pulita, il frame è riciclato e la nuova pagina vi entra con tempo $2204$ e $R=1$.
 
 > [!question] Domanda tipica d'esame
-> **D:** Cos'è il *working set* di un processo e come lo sfrutta l'algoritmo **WSClock**? **R:** Il **working set** è l'insieme delle pagine che un processo sta usando in una fase dell'esecuzione (formalmente $w(k,t)$, le pagine usate negli ultimi $k$ riferimenti — in pratica negli ultimi $\tau$ secondi): cattura la **località di riferimento**. Se sta tutto in RAM i page fault sono pochi; se eccede la memoria si ha **thrashing**. **WSClock** unisce il [[#Clock]] al working set: scorre una lista circolare di frame con bit **R**, bit **M** ed età. Una pagina con $R=1$ è "graziata" ($R \to 0$, lancetta avanza); con $R=0$ ed **età $> \tau$** è fuori dal working set e viene sostituita se **pulita** ($M=0$), mentre se **sporca** ($M=1$) se ne **schedula la scrittura** su disco e si prosegue. Efficiente e con buone prestazioni, perciò molto usato.
+> **D:** Cos'è il *working set* di un processo e come lo sfrutta l'algoritmo **WSClock**? **R:** Il **working set** è l'insieme delle pagine che un processo sta usando in una fase dell'esecuzione (formalmente $w(k,t)$, le pagine usate negli ultimi $k$ riferimenti — in pratica negli ultimi $\tau$ secondi): cattura la **località di riferimento**. Se sta tutto in RAM i page fault sono pochi; se eccede la memoria si ha **thrashing**. **WSClock** unisce il [Clock](#Clock) al working set: scorre una lista circolare di frame con bit **R**, bit **M** ed età. Una pagina con $R=1$ è "graziata" ($R \to 0$, lancetta avanza); con $R=0$ ed **età $> \tau$** è fuori dal working set e viene sostituita se **pulita** ($M=0$), mentre se **sporca** ($M=1$) se ne **schedula la scrittura** su disco e si prosegue. Efficiente e con buone prestazioni, perciò molto usato.
 ### Riepilogo
 | Algoritmo | Commento |
 |---|---|
@@ -294,11 +294,11 @@ Per limitare il traffico su disco si fissa un **numero massimo** di scritture (*
 > **R:** **NRU** classifica le pagine in 4 classi in base ai bit R (riferimento) e M (modificato/dirty); il bit R è azzerato periodicamente a ogni interrupt del clock. Al page fault viene rimossa una pagina a caso dalla classe più bassa non vuota (classe 0 = non referenziata, non modificata; classe 3 = referenziata e modificata). Semplice e veloce, ma approssimazione rozza dell'LRU. **Seconda Chance** migliora FIFO controllando il bit R della pagina più vecchia: se R = 0 la rimuove, se R = 1 azzera R, reinserisce la pagina in fondo alla lista e controlla la successiva; degenera in FIFO puro se tutte le pagine sono referenziate. **Clock** realizza la stessa logica con una lista circolare e una lancetta: se R = 0 sulla pagina puntata la rimuove, se R = 1 azzera R e avanza; più efficiente di Seconda Chance perché evita spostamenti nella lista. Confronto (dalla slide): Clock è più efficiente e più performante di Seconda Chance e di FIFO. *(extra, non da slide)* NRU e Clock hanno complessità O(1) per sostituzione; Seconda Chance può richiedere scansione intera. Clock è considerato il migliore tra i tre per il rapporto prestazioni/semplicità implementativa.
 
 > [!info] Mettiti alla prova
-> Simulazioni svolte passo-passo in [[06 - Gestione della Memoria (Esercizi)]]:
-> - **FIFO / LRU / Ottimale** (conteggio dei page fault) → [[06 - Gestione della Memoria (Esercizi)#Es. 4 — Simulazione algoritmi di sostituzione (FIFO, LRU, Ottimale)|Es. 4]];
-> - **Anomalia di Belady** → [[06 - Gestione della Memoria (Esercizi)#Es. 5 — Anomalia di Belady (FIFO)|Es. 5]];
-> - **Clock** (seconda chance circolare) → [[06 - Gestione della Memoria (Esercizi)#Es. 6 — Algoritmo Clock (seconda chance circolare)|Es. 6]];
-> - **Aging** (NFU con scorrimento) → [[06 - Gestione della Memoria (Esercizi)#Es. 7 — Aging (NFU con scorrimento)|Es. 7]].
+> Simulazioni svolte passo-passo in [06 - Gestione della Memoria (Esercizi)](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md):
+> - **FIFO / LRU / Ottimale** (conteggio dei page fault) → [Es. 4](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md#Es.%204%20%E2%80%94%20Simulazione%20algoritmi%20di%20sostituzione%20%28FIFO%20LRU%20Ottimale%29);
+> - **Anomalia di Belady** → [Es. 5](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md#Es.%205%20%E2%80%94%20Anomalia%20di%20Belady%20%28FIFO%29);
+> - **Clock** (seconda chance circolare) → [Es. 6](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md#Es.%206%20%E2%80%94%20Algoritmo%20Clock%20%28seconda%20chance%20circolare%29);
+> - **Aging** (NFU con scorrimento) → [Es. 7](../../Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md#Es.%207%20%E2%80%94%20Aging%20%28NFU%20con%20scorrimento%29).
 ## Problemi di progettazione
 La paginazione richiede di bilanciare molti aspetti. I problemi più comuni: allocazione **globale vs locale**, **equa vs proporzionale**, dinamica di allocazione, policy di pulizia, dimensione delle pagine, spazi separati istruzioni/dati, pagine e librerie condivise, file mappati in memoria.
 ### Allocazione globale vs locale
@@ -322,7 +322,7 @@ Secondo algoritmi come LRU, più frame → meno page fault. Si contano i page fa
 Anche con il miglior algoritmo, il **thrashing** può sempre verificarsi se i working set di **tutti** i processi eccedono la memoria: il PFF segnala una richiesta collettiva senza che nessun processo possa cedere frame. Strategie di mitigazione:
 - **OOM Killer** (*Out Of Memory Killer*): processo di sistema che seleziona e **termina** processi in base a un punteggio di "cattiveria" (alto uso di memoria o minore importanza) per liberare RAM.
 - **Swapping**: meno drastico, sposta interi processi su memoria non volatile liberando le loro pagine, senza interromperne l'esecuzione.
-- **Scheduling a due livelli**: alcuni processi stanno in memoria non volatile e solo una parte è schedulata attivamente (utile per ridurre l'occupazione dei processi in background nei [[01 - Introduzione ai Sistemi Operativi|sistemi interattivi]]). La selezione considera se i processi sono [[05 - Scheduling#Comportamento dei processi|CPU bound o I/O bound]] e la loro frequenza di paginazione.
+- **Scheduling a due livelli**: alcuni processi stanno in memoria non volatile e solo una parte è schedulata attivamente (utile per ridurre l'occupazione dei processi in background nei [sistemi interattivi](01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md)). La selezione considera se i processi sono [CPU bound o I/O bound](05%20-%20Scheduling.md#Comportamento%20dei%20processi) e la loro frequenza di paginazione.
 - **Altre tecniche**: **compattamento**, **compressione** e **deduplicazione** (*same page merging*).
 ### Policy di pulizia e paging daemon
 L'aging è più efficace con molti **frame liberi** disponibili: se i frame sono tutti occupati e modificati, occorre scrivere le vecchie pagine su disco prima di caricarne di nuove. È preferibile mantenere un buon numero di frame liberi.
@@ -359,7 +359,7 @@ La maggior parte dei computer ha un **unico** spazio di indirizzi condiviso da p
 > Rimuovere un processo dalla memoria può causare numerosi page fault in un altro processo che condivide le stesse pagine: è cruciale sapere se le pagine sono ancora in uso per non liberarle per sbaglio.
 
 > [!quote] Definizione — Copy on Write (COW)
-> Dopo una [[03 - Processi e Thread#^fork|fork]] in UNIX, genitore e figlio condividono testo e dati inizialmente in **sola lettura**. Se un processo **modifica** i dati si genera una trap e viene creata una **copia** della sola pagina modificata (entrambe diventano poi scrivibili). Evita di copiare pagine che non vengono mai modificate: estremamente efficiente.
+> Dopo una [fork](03%20-%20Processi%20e%20Thread.md#^fork) in UNIX, genitore e figlio condividono testo e dati inizialmente in **sola lettura**. Se un processo **modifica** i dati si genera una trap e viene creata una **copia** della sola pagina modificata (entrambe diventano poi scrivibili). Evita di copiare pagine che non vengono mai modificate: estremamente efficiente.
 
 Le **librerie condivise** (*Dynamic Link Libraries*, DLL; in UNIX: file `.so`, *Shared Objects*) riducono l'ingombro di grandi librerie comuni; per i dati si applica il copy on write. Poiché possono essere caricate a indirizzi diversi nei vari processi, devono essere **compilate con indirizzi relativi** (offset) anziché assoluti. Nella figura della slide la stessa libreria sta a $36$K nello spazio del processo 1 e a $12$K in quello del processo 2, ma in entrambi i casi è mappata sulle stesse pagine della RAM.
 ### File mappati in memoria
@@ -369,8 +369,8 @@ Le **librerie condivise** (*Dynamic Link Libraries*, DLL; in UNIX: file `.so`, *
 Offre un **modello di I/O alternativo**: si accede al file come a un grande array di caratteri in memoria. Se più processi mappano lo **stesso** file, possono **comunicare** attraverso questa memoria condivisa (le modifiche di uno sono immediatamente visibili agli altri).
 ### Interfaccia della memoria virtuale
 Finora la memoria virtuale è stata **trasparente** al programmatore. Alcuni sistemi avanzati permettono invece ai processi di **controllare esplicitamente la propria mappa di memoria**, soprattutto per **condividere** regioni con altri processi: se un processo può *dare un nome* a una regione, può comunicarlo a un altro, che la mappa nel proprio spazio di indirizzi. Tre usi tipici:
-- **Memoria condivisa ad alta banda**: due processi mappano le **stesse pagine** — uno scrive, l'altro legge, senza copie intermedie. È la versione *esplicita* di quanto già visto coi [[#File mappati in memoria|file mappati]].
-- **Scambio di messaggi ad alte prestazioni**: invece di **copiare** il messaggio da uno spazio di indirizzi all'altro (costoso), il mittente *toglie* dalla propria mappa la pagina che lo contiene e il destinatario la *mappa* nella sua — il messaggio "passa" senza copia (cfr. [[04 - Sincronizzazione#Scambio di messaggi|scambio di messaggi]]).
+- **Memoria condivisa ad alta banda**: due processi mappano le **stesse pagine** — uno scrive, l'altro legge, senza copie intermedie. È la versione *esplicita* di quanto già visto coi [file mappati](#File%20mappati%20in%20memoria).
+- **Scambio di messaggi ad alte prestazioni**: invece di **copiare** il messaggio da uno spazio di indirizzi all'altro (costoso), il mittente *toglie* dalla propria mappa la pagina che lo contiene e il destinatario la *mappa* nella sua — il messaggio "passa" senza copia (cfr. [scambio di messaggi](04%20-%20Sincronizzazione.md#Scambio%20di%20messaggi)).
 - **Distributed Shared Memory (DSM)**: estende l'idea **attraverso la rete** — più macchine condividono un unico spazio di indirizzi paginato; l'accesso a una pagina non presente in locale genera un fault che la **recupera dalla macchina remota**.
 ## Dettagli implementativi
 ### Attività del SO nella paginazione
@@ -397,12 +397,12 @@ Finora la memoria virtuale è stata **trasparente** al programmatore. Alcuni sis
 > 10. **Ricarica dei registri** e ritorno allo spazio utente, riprendendo da dove era stato interrotto.
 ### Pinning delle pagine durante l'I/O
 > [!warning] Problema con il page fault durante l'I/O
-> Un processo avvia una lettura in un buffer nel suo spazio di indirizzi e viene sospeso in attesa. Se un secondo processo genera un page fault, c'è il rischio che la pagina contenente il buffer di I/O venga scelta per la rimozione: se è in corso un trasferimento **DMA** (vedi [[08 - Input Output#DMA|Direct Memory Access]]), la rimozione causerebbe scritture errate.
+> Un processo avvia una lettura in un buffer nel suo spazio di indirizzi e viene sospeso in attesa. Se un secondo processo genera un page fault, c'è il rischio che la pagina contenente il buffer di I/O venga scelta per la rimozione: se è in corso un trasferimento **DMA** (vedi [Direct Memory Access](08%20-%20Input%20Output.md#DMA)), la rimozione causerebbe scritture errate.
 
 **Soluzione — *pinning***: le pagine usate per l'I/O vengono "bloccate" (*pinned*) in memoria, impedendone la rimozione finché l'operazione non è completa. **Alternativa**: gestire l'I/O nei buffer del **kernel** e poi copiare i dati nelle pagine utente (richiede una copia in più, potenzialmente più lenta).
 ### Gestione dello spazio di scambio (swap)
 *Dove* viene messa una pagina quando è "paginata fuori" dalla memoria?
-- **Spazio di scambio** (*file* o **partizione di swap**): il SO prevede una partizione speciale o un dispositivo separato (come nei sistemi UNIX), strutturato in modo diverso dal [[07 - File System|file system]] usato per file e cartelle — partizione con file system semplificato e numeri di blocco relativi.
+- **Spazio di scambio** (*file* o **partizione di swap**): il SO prevede una partizione speciale o un dispositivo separato (come nei sistemi UNIX), strutturato in modo diverso dal [file system](07%20-%20File%20System.md) usato per file e cartelle — partizione con file system semplificato e numeri di blocco relativi.
 - **Allocazione**: all'avvio si alloca spazio nella partizione pari alla dimensione del processo, gestito come lista di parti libere.
 - **Associazione processo–area**: ogni processo ha un'area di scambio; l'indirizzo dove scrivere una pagina si calcola sommando l'offset della pagina all'inizio dell'area di scambio.
 
@@ -476,6 +476,6 @@ Fino all'x86-64, Intel x86 rifletteva il modello MULTICS combinando segmentazion
 Opzioni utili: `-h` (formato leggibile MB/GB); `-b`, `--kilo`, `--mega`, `--giga` (unità di misura); `-t` (mostra i totali); `-s N` (aggiornamento continuo ogni N secondi, simile a `watch`).
 
 > [!info] Collegamenti con Architettura
-> La struttura della **CPU**, dei registri e della gerarchia di cache è approfondita nel corso di Architettura dei Sistemi di Elaborazione del primo anno: vedi [[02 - Organizzazione dei sistemi di calcolo]] e la nota dedicata [[03 - Gestione della Memoria]], che copre lo stesso materiale di Tanenbaum (paginazione, MMU, sostituzione delle pagine) da una prospettiva architetturale.
+> La struttura della **CPU**, dei registri e della gerarchia di cache è approfondita nel corso di Architettura dei Sistemi di Elaborazione del primo anno: vedi [02 - Organizzazione dei sistemi di calcolo](../../../../Primo%20Anno/Architettura%20dei%20Sistemi%20di%20Elaborazione/Appunti/Architettura%20dei%20Calcolatori/02%20-%20Organizzazione%20dei%20sistemi%20di%20calcolo.md) e la nota dedicata [03 - Gestione della Memoria](../../../../Primo%20Anno/Architettura%20dei%20Sistemi%20di%20Elaborazione/Appunti/Sistemi%20Operativi/03%20-%20Gestione%20della%20Memoria.md), che copre lo stesso materiale di Tanenbaum (paginazione, MMU, sostituzione delle pagine) da una prospettiva architetturale.
 
 ^collegamenti-architettura

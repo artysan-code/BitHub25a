@@ -33,61 +33,61 @@ In tutti gli esami saranno presenti
 ## Programma e Appunti
 Le note sono organizzate per capitolo, con la numerazione del programma del corso; le note dei capitoli II, III e IV contengono definizioni, proprietà con dimostrazione ed esempi.
 ### I - Teoria degli Insiemi
-- [[1.1 Insiemi]]: nozione di insieme, appartenenza, sottoinsiemi, inclusione, insieme vuoto.
-- [[1.2 Operazioni tra Insiemi]]: intersezione, unione, complementare, proprietà associative e distributive, De Morgan, prodotto cartesiano.
-- [[1.3 Applicazioni tra insiemi]]: funzioni iniettive, suriettive, biunivoche, composizione, inversa, immagine e controimmagine, permutazioni.
-- [[1.4 Relazioni]]: relazioni riflessive, simmetriche, transitive, relazioni di equivalenza, classi di equivalenza e partizioni.
-- [[Esempi]]: esempi sulle applicazioni tra insiemi e sulle relazioni.
+- [1.1 Insiemi](Appunti/I%20-%20Teoria%20degli%20Insiemi/1.1%20Insiemi.md): nozione di insieme, appartenenza, sottoinsiemi, inclusione, insieme vuoto.
+- [1.2 Operazioni tra Insiemi](Appunti/I%20-%20Teoria%20degli%20Insiemi/1.2%20Operazioni%20tra%20Insiemi.md): intersezione, unione, complementare, proprietà associative e distributive, De Morgan, prodotto cartesiano.
+- [1.3 Applicazioni tra insiemi](Appunti/I%20-%20Teoria%20degli%20Insiemi/1.3%20Applicazioni%20tra%20insiemi.md): funzioni iniettive, suriettive, biunivoche, composizione, inversa, immagine e controimmagine, permutazioni.
+- [1.4 Relazioni](Appunti/I%20-%20Teoria%20degli%20Insiemi/1.4%20Relazioni.md): relazioni riflessive, simmetriche, transitive, relazioni di equivalenza, classi di equivalenza e partizioni.
+- [Esempi](Appunti/I%20-%20Teoria%20degli%20Insiemi/Esempi.md): esempi sulle applicazioni tra insiemi e sulle relazioni.
 - Esercizi svolti sugli insiemi in `Appunti/I - Teoria degli Insiemi/Esercizi Svolti.md` (nome condiviso con la nota del capitolo V, quindi non linkabile in modo univoco).
 ### II - Numeri
-- [[2.1 Principio di Induzione Matematica]]: principio di induzione completa, dimostrazioni per induzione.
-- [[2.2 Principio di Buon Ordinamento]]: buon ordinamento dei naturali e teorema collegato.
-- [[2.3 Numeri Positivi, Interi e Razionali]]: costruzione dei numeri interi e razionali.
-- [[2.4 Numeri Reali]]: numeri reali.
-- [[2.5 Numeri Primi e Composti]]: divisibilità, numeri perfetti, primi e composti, coprimi, fattorizzazione.
-- [[2.6 Algoritmo Euclideo]]: massimo comune divisore, lemma della divisione, algoritmo euclideo.
-- [[2.7 Conseguenze dell'Algoritmo Euclideo]]: identità di Bézout e sue conseguenze.
-- [[2.8 Equazioni Diofantee Lineari (OPA 1)]]: condizione di risolubilità e soluzioni delle equazioni diofantee lineari.
-- [[2.9 Classi di Resto (OPA 2)]]: congruenza, classi di resto, somma e prodotto, inversa moltiplicativa.
-- [[2.9.E Esercizi]]: esercizi su MCD e classi di resto.
-- [[2.10 La Funzione di Eulero]]: funzione di Eulero, formula chiusa, teorema di Eulero.
-- [[2.11 Il Codice RSA]]: problema fondamentale della crittografia, codifica e decodifica RSA.
-- [[2.12 Numerazioni in Basi Diverse]]: rappresentazione dei numeri in basi diverse.
-- [[2.13 Numeri Complessi]]: numeri complessi, coniugato, norma, forma polare.
+- [2.1 Principio di Induzione Matematica](Appunti/II%20-%20Numeri/2.1%20Principio%20di%20Induzione%20Matematica.md): principio di induzione completa, dimostrazioni per induzione.
+- [2.2 Principio di Buon Ordinamento](Appunti/II%20-%20Numeri/2.2%20Principio%20di%20Buon%20Ordinamento.md): buon ordinamento dei naturali e teorema collegato.
+- [2.3 Numeri Positivi, Interi e Razionali](Appunti/II%20-%20Numeri/2.3%20Numeri%20Positivi,%20Interi%20e%20Razionali.md): costruzione dei numeri interi e razionali.
+- [2.4 Numeri Reali](Appunti/II%20-%20Numeri/2.4%20Numeri%20Reali.md): numeri reali.
+- [2.5 Numeri Primi e Composti](Appunti/II%20-%20Numeri/2.5%20Numeri%20Primi%20e%20Composti.md): divisibilità, numeri perfetti, primi e composti, coprimi, fattorizzazione.
+- [2.6 Algoritmo Euclideo](Appunti/II%20-%20Numeri/2.6%20Algoritmo%20Euclideo.md): massimo comune divisore, lemma della divisione, algoritmo euclideo.
+- [2.7 Conseguenze dell'Algoritmo Euclideo](Appunti/II%20-%20Numeri/2.7%20Conseguenze%20dell%27Algoritmo%20Euclideo.md): identità di Bézout e sue conseguenze.
+- [2.8 Equazioni Diofantee Lineari (OPA 1)](Appunti/II%20-%20Numeri/2.8%20Equazioni%20Diofantee%20Lineari%20%28OPA%201%29.md): condizione di risolubilità e soluzioni delle equazioni diofantee lineari.
+- [2.9 Classi di Resto (OPA 2)](Appunti/II%20-%20Numeri/2.9%20Classi%20di%20Resto%20%28OPA%202%29.md): congruenza, classi di resto, somma e prodotto, inversa moltiplicativa.
+- [2.9.E Esercizi](Appunti/II%20-%20Numeri/2.9.E%20Esercizi.md): esercizi su MCD e classi di resto.
+- [2.10 La Funzione di Eulero](Appunti/II%20-%20Numeri/2.10%20La%20Funzione%20di%20Eulero.md): funzione di Eulero, formula chiusa, teorema di Eulero.
+- [2.11 Il Codice RSA](Appunti/II%20-%20Numeri/2.11%20Il%20Codice%20RSA.md): problema fondamentale della crittografia, codifica e decodifica RSA.
+- [2.12 Numerazioni in Basi Diverse](Appunti/II%20-%20Numeri/2.12%20Numerazioni%20in%20Basi%20Diverse.md): rappresentazione dei numeri in basi diverse.
+- [2.13 Numeri Complessi](Appunti/II%20-%20Numeri/2.13%20Numeri%20Complessi.md): numeri complessi, coniugato, norma, forma polare.
 ### III - Combinazioni Enumerative
-- [[3.1 Il problema fondamentale della combinatoria enumerativa]]: problema fondamentale e possibili soluzioni (formule, ricorsioni, funzioni generatrici).
-- [[3.2 Proprietà Fondamentali]]: cardinalità di prodotto cartesiano, potenza e unione di insiemi.
-- [[3.3 Coefficienti Binomiali]]: sottoinsiemi di un insieme, coefficienti binomiali e loro proprietà.
-- [[3.4 Il Principio di Inclusione-Esclusione]]: principio di inclusione-esclusione.
-- [[3.5 Composizioni]]: composizioni e composizioni deboli.
-- [[3.6 Coefficienti Multinomiali]]: assegnazione di oggetti in categorie, coefficienti multinomiali.
-- [[3.7 Sequenze con Ripetizioni]]: permutazioni di sequenze con ripetizioni.
-- [[3.8 Enumerazione Pratica Poker]]: esempio di enumerazione applicato alle mani di poker.
-- [[3.9 Ricorsioni Lineari a Coefficienti Costanti (OPA 3)]]: risoluzione delle ricorsioni lineari a coefficienti costanti.
+- [3.1 Il problema fondamentale della combinatoria enumerativa](Appunti/III%20-%20Combinazioni%20Enumerative/3.1%20Il%20problema%20fondamentale%20della%20combinatoria%20enumerativa.md): problema fondamentale e possibili soluzioni (formule, ricorsioni, funzioni generatrici).
+- [3.2 Proprietà Fondamentali](Appunti/III%20-%20Combinazioni%20Enumerative/3.2%20Propriet%C3%A0%20Fondamentali.md): cardinalità di prodotto cartesiano, potenza e unione di insiemi.
+- [3.3 Coefficienti Binomiali](Appunti/III%20-%20Combinazioni%20Enumerative/3.3%20Coefficienti%20Binomiali.md): sottoinsiemi di un insieme, coefficienti binomiali e loro proprietà.
+- [3.4 Il Principio di Inclusione-Esclusione](Appunti/III%20-%20Combinazioni%20Enumerative/3.4%20Il%20Principio%20di%20Inclusione-Esclusione.md): principio di inclusione-esclusione.
+- [3.5 Composizioni](Appunti/III%20-%20Combinazioni%20Enumerative/3.5%20Composizioni.md): composizioni e composizioni deboli.
+- [3.6 Coefficienti Multinomiali](Appunti/III%20-%20Combinazioni%20Enumerative/3.6%20Coefficienti%20Multinomiali.md): assegnazione di oggetti in categorie, coefficienti multinomiali.
+- [3.7 Sequenze con Ripetizioni](Appunti/III%20-%20Combinazioni%20Enumerative/3.7%20Sequenze%20con%20Ripetizioni.md): permutazioni di sequenze con ripetizioni.
+- [3.8 Enumerazione Pratica Poker](Appunti/III%20-%20Combinazioni%20Enumerative/3.8%20Enumerazione%20Pratica%20Poker.md): esempio di enumerazione applicato alle mani di poker.
+- [3.9 Ricorsioni Lineari a Coefficienti Costanti (OPA 3)](Appunti/III%20-%20Combinazioni%20Enumerative/3.9%20Ricorsioni%20Lineari%20a%20Coefficienti%20Costanti%20%28OPA%203%29.md): risoluzione delle ricorsioni lineari a coefficienti costanti.
 ### IV - Somme e approssimazioni
-- [[4.1 Somme e Approssimazioni]]: formule chiuse, metodo della perturbazione, somma geometrica.
-- [[4.2 Somme Polinomiali]]: formula chiusa per le somme polinomiali.
-- [[4.3 Somme Non Polinominiali]]: stima di somme non polinomiali con gli integrali.
-- [[4.4 Somme Doppie]]: somme doppie e inversione dell'ordine di sommatoria.
-- [[4.5 Prodotti]]: tecnica del logaritmo per i prodotti, formula di Stirling.
-- [[4.6 Notazione Asintotiche]]: o-piccolo, O-grande, Omega, Teta, equivalenza asintotica.
-- [[4.7 Quanto è grande l'infinito]]: insiemi infiniti, cardinalità, teorema di Cantor.
+- [4.1 Somme e Approssimazioni](Appunti/IV%20-%20Somme%20e%20approssimazioni/4.1%20Somme%20e%20Approssimazioni.md): formule chiuse, metodo della perturbazione, somma geometrica.
+- [4.2 Somme Polinomiali](Appunti/IV%20-%20Somme%20e%20approssimazioni/4.2%20Somme%20Polinomiali.md): formula chiusa per le somme polinomiali.
+- [4.3 Somme Non Polinominiali](Appunti/IV%20-%20Somme%20e%20approssimazioni/4.3%20Somme%20Non%20Polinominiali.md): stima di somme non polinomiali con gli integrali.
+- [4.4 Somme Doppie](Appunti/IV%20-%20Somme%20e%20approssimazioni/4.4%20Somme%20Doppie.md): somme doppie e inversione dell'ordine di sommatoria.
+- [4.5 Prodotti](Appunti/IV%20-%20Somme%20e%20approssimazioni/4.5%20Prodotti.md): tecnica del logaritmo per i prodotti, formula di Stirling.
+- [4.6 Notazione Asintotiche](Appunti/IV%20-%20Somme%20e%20approssimazioni/4.6%20Notazione%20Asintotiche.md): o-piccolo, O-grande, Omega, Teta, equivalenza asintotica.
+- [4.7 Quanto è grande l'infinito](Appunti/IV%20-%20Somme%20e%20approssimazioni/4.7%20Quanto%20%C3%A8%20grande%20l%27infinito.md): insiemi infiniti, cardinalità, teorema di Cantor.
 ### V - Grafi
-- [[5.1 Grafi]]: grafi, cammini, connessione, alberi, grado, isomorfismi.
-- [[5.2 Accoppiamenti]]: accoppiamenti e grafi bipartiti, teorema di Hall.
-- [[5.3 Colorazioni]]: colorazioni e numero cromatico.
-- [[5.4 Grafi Diretti]]: digrafi, cammini e cicli diretti, raggiungibilità, digrafi aciclici.
-- [[5.5 Reti di Comunicazione]]: reti di comunicazione, smistamenti, latenza e congestione.
-- [[5.6 Orari Paralleli]]: orari paralleli, sentieri critici, profondità.
-- [[Esercizi da Svolgere]]: esercizi proposti sulle somme doppie.
+- [5.1 Grafi](Appunti/V%20-%20Grafi/5.1%20Grafi.md): grafi, cammini, connessione, alberi, grado, isomorfismi.
+- [5.2 Accoppiamenti](Appunti/V%20-%20Grafi/5.2%20Accoppiamenti.md): accoppiamenti e grafi bipartiti, teorema di Hall.
+- [5.3 Colorazioni](Appunti/V%20-%20Grafi/5.3%20Colorazioni.md): colorazioni e numero cromatico.
+- [5.4 Grafi Diretti](Appunti/V%20-%20Grafi/5.4%20Grafi%20Diretti.md): digrafi, cammini e cicli diretti, raggiungibilità, digrafi aciclici.
+- [5.5 Reti di Comunicazione](Appunti/V%20-%20Grafi/5.5%20Reti%20di%20Comunicazione.md): reti di comunicazione, smistamenti, latenza e congestione.
+- [5.6 Orari Paralleli](Appunti/V%20-%20Grafi/5.6%20Orari%20Paralleli.md): orari paralleli, sentieri critici, profondità.
+- [Esercizi da Svolgere](Appunti/V%20-%20Grafi/Esercizi%20da%20Svolgere.md): esercizi proposti sulle somme doppie.
 - Esercizi svolti del capitolo in `Appunti/V - Grafi/Esercizi Svolti.md` (ricorsioni lineari e confronto asintotico; nome condiviso con la nota del capitolo I).
 ### Esercizi
 Esercizi svolti, numerati come le esercitazioni del docente (in `Materiale Didattico/Esercitazioni/`).
-- [[01 - Insiemi e Relazioni]], [[02 - Funzioni e Relazioni]], [[03 - Induzione]], [[04 - MCD]]
-- [[05 - Equazioni Diofantee Lineari (OPA)]], [[06 - Inversa moltiplicativa (OPA)]], [[07 - Funzione di Eulero]], [[8 e 9 - RSA]]
-- [[11 - Coefficienti Binomiali]], [[12 e 13 - Inclusione-Esclusione]], [[14, 15, 16, 17 - Ricorsioni (OPA)]]
-- [[18 - Somme Polinomiali]], [[19 - Somme non Polinomiali]], [[20 - Somme Doppie]], [[21, 22, 23 - Asintotica]]
-- [[24 - Grafi]], [[25 - Accoppiamenti]], [[26 - Isomorfismi]], [[27 e 28 - Reti di Comunicazione]]
+- [01 - Insiemi e Relazioni](Esercizi/01%20-%20Insiemi%20e%20Relazioni.md), [02 - Funzioni e Relazioni](Esercizi/02%20-%20Funzioni%20e%20Relazioni.md), [03 - Induzione](Esercizi/03%20-%20Induzione.md), [04 - MCD](Esercizi/04%20-%20MCD.md)
+- [05 - Equazioni Diofantee Lineari (OPA)](Esercizi/05%20-%20Equazioni%20Diofantee%20Lineari%20%28OPA%29.md), [06 - Inversa moltiplicativa (OPA)](Esercizi/06%20-%20Inversa%20moltiplicativa%20%28OPA%29.md), [07 - Funzione di Eulero](Esercizi/07%20-%20Funzione%20di%20Eulero.md), [8 e 9 - RSA](Esercizi/8%20e%209%20-%20RSA.md)
+- [11 - Coefficienti Binomiali](Esercizi/11%20-%20Coefficienti%20Binomiali.md), [12 e 13 - Inclusione-Esclusione](Esercizi/12%20e%2013%20-%20Inclusione-Esclusione.md), [14, 15, 16, 17 - Ricorsioni (OPA)](Esercizi/14,%2015,%2016,%2017%20-%20Ricorsioni%20%28OPA%29.md)
+- [18 - Somme Polinomiali](Esercizi/18%20-%20Somme%20Polinomiali.md), [19 - Somme non Polinomiali](Esercizi/19%20-%20Somme%20non%20Polinomiali.md), [20 - Somme Doppie](Esercizi/20%20-%20Somme%20Doppie.md), [21, 22, 23 - Asintotica](Esercizi/21,%2022,%2023%20-%20Asintotica.md)
+- [24 - Grafi](Esercizi/24%20-%20Grafi.md), [25 - Accoppiamenti](Esercizi/25%20-%20Accoppiamenti.md), [26 - Isomorfismi](Esercizi/26%20-%20Isomorfismi.md), [27 e 28 - Reti di Comunicazione](Esercizi/27%20e%2028%20-%20Reti%20di%20Comunicazione.md)
 ### Programma didattico (A.A. 2023/2024)
 Il programma del corso è quello che si trova qui sotto.
 #### Tipo Verde 

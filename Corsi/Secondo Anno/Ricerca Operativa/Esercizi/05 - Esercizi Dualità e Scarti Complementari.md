@@ -39,6 +39,7 @@ Scrivere il problema **duale**.
 - $Cx + Dy = e \implies u_3$ (vincolo $=$ $\implies u_3$ libera)
 
 **Passo 2 — F.O. duale:** coefficienti = termini noti del primale.
+
 $$\max\ a^{T}u_1 + b^{T}u_2 + e^{T}u_3$$
 
 **Passo 3 — vincoli duali (uno per variabile primale):**
@@ -93,6 +94,7 @@ $$\begin{array}{rl}
 ---
 # Esercizio 3 — Dualizzazione numerica
 ## Traccia
+
 $$\begin{array}{rl}
 \max & 4x_1 + 3x_2 + 2x_3 \\
 \text{s.t.} & x_1 + 2x_2 + 3x_3 \leq 8 \\
@@ -117,15 +119,21 @@ Scrivere il problema **duale**.
 | $x_2 + x_3 \le 6$ | $u_4 \ge 0$ |
 
 **Passo 2 — F.O. duale** (coefficienti = termini noti primale):
+
 $$\min\ 8u_1 + 7u_2 + 5u_3 + 6u_4$$
 
 **Passo 3 — vincoli duali (uno per ogni variabile primale):**
 
 - Colonna $x_1$ (libera) → vincolo duale di $=$ con RHS $= c_1 = 4$:
+
   $$u_1 + 2u_2 + 3u_3 + 0u_4 = 4$$
+
 - Colonna $x_2$ ($\ge 0$) → vincolo duale $\ge c_2 = 3$:
+
   $$2u_1 + 0u_2 + 4u_3 + u_4 \geq 3$$
+
 - Colonna $x_3$ (libera) → vincolo duale di $=$ con RHS $= c_3 = 2$:
+
   $$3u_1 - u_2 - u_3 + u_4 = 2$$
 
 **Duale:**
@@ -141,9 +149,10 @@ $$\begin{array}{rl}
 ---
 # Esercizio 4 — Verifica ottimalità con Scarti Complementari
 ## Traccia
-Verificare se $\bar{x} = (12, 9)$ è ottima per il problema dei profumi (Esercizio 1 di [[04 - Esercizi Simplesso e Due Fasi]]) usando le **Condizioni degli Scarti Complementari** (CSC).
+Verificare se $\bar{x} = (12, 9)$ è ottima per il problema dei profumi (Esercizio 1 di [04 - Esercizi Simplesso e Due Fasi](04%20-%20Esercizi%20Simplesso%20e%20Due%20Fasi.md)) usando le **Condizioni degli Scarti Complementari** (CSC).
 
 **Primale (MAX):**
+
 $$\begin{array}{rl}
 \max & 130x_1 + 100x_2 \\
 \text{s.t.} & 1.5x_1 + x_2 \leq 27 \\
@@ -151,8 +160,10 @@ $$\begin{array}{rl}
  & 0.3x_1 + 0.5x_2 \leq 9 \\
  & x_1, x_2 \geq 0
 \end{array}$$
+
 ## Svolgimento
 **Duale associato (MIN)** — vincoli $\leq$ del MAX danno $u_i \geq 0$; $x_j \geq 0$ danno vincoli duali $\geq c_j$:
+
 $$\begin{array}{rl}
 \min & 27u_1 + 21u_2 + 9u_3 \\
 \text{s.t.} & 1.5u_1 + u_2 + 0.3u_3 \geq 130 \\
@@ -169,22 +180,27 @@ $$\begin{array}{rl}
 | $0.3(12)+0.5(9)=8.1\leq 9$ | ✓ | $s_3=0.9$ |
 
 **Step 2 — CSC sui vincoli primali** (slack $> 0 \implies$ variabile duale $= 0$):
+
 $$s_3 = 0.9 > 0 \implies u_3 = 0$$
 
 **Step 3 — CSC sulle variabili primali** ($x_j > 0 \implies$ vincolo duale $j$ saturo):
+
 $$x_1=12>0 \implies 1.5u_1+u_2+0.3u_3=130 \xrightarrow{u_3=0} 1.5u_1+u_2=130$$
+
 $$x_2=9>0 \implies u_1+u_2+0.5u_3=100 \xrightarrow{u_3=0} u_1+u_2=100$$
 
 **Risolvo il sistema:**
+
 $$1.5u_1+u_2=130 \quad \text{e} \quad u_1+u_2=100 \implies 0.5u_1=30 \implies u_1=60,\quad u_2=40$$
 
 **Step 4 — Ammissibilità duale:** $u_1=60\geq 0$ ✓, $u_2=40\geq 0$ ✓, $u_3=0\geq 0$ ✓.
 
 **Step 5 — Verifica Dualità Forte:**
+
 $$z^* = 130(12)+100(9)=2460 \qquad w^* = 27(60)+21(40)+9(0)=1620+840=2460\ \checkmark$$
 
 Conclusione: $\bar{x}=(12,9)$ è **OTTIMA**.
 
 ---
 
-[[06 - Esercizi Branch & Bound|Prossimo Argomento]]
+[Prossimo Argomento](06%20-%20Esercizi%20Branch%20&%20Bound.md)

@@ -1,5 +1,5 @@
 # Esercizi Svolti — Linux e BASH
-Soluzioni svolte di una selezione degli **Esercizi di Autovalutazione** del prof. Croce (file `SOR2025-2026_3.1_Exercises-on-Linux-and-BASH`), scelti perché usano strumenti (`awk`, `sed`, `cut`, `od`, `split`, `tr`, `find -exec`) la cui sintassi operativa va oltre quella di base. Per la teoria dei comandi vedi [[09 - Linux e BASH]].
+Soluzioni svolte di una selezione degli **Esercizi di Autovalutazione** del prof. Croce (file `SOR2025-2026_3.1_Exercises-on-Linux-and-BASH`), scelti perché usano strumenti (`awk`, `sed`, `cut`, `od`, `split`, `tr`, `find -exec`) la cui sintassi operativa va oltre quella di base. Per la teoria dei comandi vedi [09 - Linux e BASH](../../Appunti/Sistemi%20Operativi/09%20-%20Linux%20e%20BASH.md).
 
 > [!info] Verifica
 > Tutti i comandi sono stati **eseguiti** e l'output riportato è quello reale. I file di prova sono **tab-separated** dove indicato (`\t`).
@@ -243,14 +243,14 @@ uva 2
 > [!note] Il blocco `END` e gli array associativi
 > Il blocco `{ … }` viene eseguito **per ogni riga**; il blocco `END { … }` **una volta sola** alla fine, quando si stampano i totali accumulati. `q[$1]+=$2` crea automaticamente una voce dell'array per ogni valore distinto della prima colonna: è il modo `awk` di fare un *group-by*.
 ## Da svolgere
-Esercizi senza soluzione: prova i comandi a terminale e verifica l'output. Teoria in [[09 - Linux e BASH]].
+Esercizi senza soluzione: prova i comandi a terminale e verifica l'output. Teoria in [09 - Linux e BASH](../../Appunti/Sistemi%20Operativi/09%20-%20Linux%20e%20BASH.md).
 
 > [!todo] Da svolgere
-> 1. **grep + regex.** Da `log.txt`, estrai solo le righe che **non** sono di livello `INFO` (suggerimento: `grep -v`), poi solo quelle che contengono `memoria` **o** `rete` (regex con `grep -E`). Vedi [[09 - Linux e BASH#Espressioni regolari|espressioni regolari]].
+> 1. **grep + regex.** Da `log.txt`, estrai solo le righe che **non** sono di livello `INFO` (suggerimento: `grep -v`), poi solo quelle che contengono `memoria` **o** `rete` (regex con `grep -E`). Vedi [espressioni regolari](../../Appunti/Sistemi%20Operativi/09%20-%20Linux%20e%20BASH.md#Espressioni%20regolari).
 > 2. **sed.** In `vendite.tsv` sostituisci `mela` con `mela rossa` su tutte le righe, stampando il risultato **senza** modificare il file; poi rifallo **in place** con `-i`.
-> 3. **find + xargs.** Trova tutti i file `.tsv` nella directory corrente e, per ciascuno, stampa numero di righe e nome (`wc -l`), usando sia `-exec … {} +` sia `xargs`. Confronta con [[#Es. 24 — Ricerca file con `find` (nome, tipo, azione)|Es. 24]].
+> 3. **find + xargs.** Trova tutti i file `.tsv` nella directory corrente e, per ciascuno, stampa numero di righe e nome (`wc -l`), usando sia `-exec … {} +` sia `xargs`. Confronta con [Es. 24](#Es.%2024%20%E2%80%94%20Ricerca%20file%20con%20%60find%60%20%28nome%20tipo%20azione%29).
 > 4. **Pipeline completa.** Da `vendite.tsv`, ottieni la classifica dei prodotti per **incasso** decrescente (qta×prezzo per riga, sommato per prodotto, ordinato). Combina `awk` e `sort`.
 > 5. **cut + sort -u.** Estrai l'elenco dei prodotti **distinti** da `vendite.tsv`, in ordine alfabetico, senza intestazione.
 
 ---
-**Teoria di riferimento:** [[09 - Linux e BASH]] · **Indice di tutti gli esercizi:** [[Indice degli Esercizi]]
+**Teoria di riferimento:** [09 - Linux e BASH](../../Appunti/Sistemi%20Operativi/09%20-%20Linux%20e%20BASH.md) · **Indice di tutti gli esercizi:** [Indice degli Esercizi](../Indice%20degli%20Esercizi.md)

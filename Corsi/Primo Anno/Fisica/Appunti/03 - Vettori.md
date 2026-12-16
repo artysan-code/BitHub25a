@@ -57,11 +57,11 @@ Tramite la rappresentazione geometrica, $\overrightarrow w=\overrightarrow v_{1}
 
 1) Regola del parallelogramma:
 	Nota bene: le lunghezze delle frecce sono proporzionali ai moduli dei vettori corrispondenti
-	![[Primo Anno/Fisica/Appunti/assets/l31.png|300]]
+	![l31|300](assets/l31.png)
 	
 2) Regola del triangolo:
 	Rispetto al punto 1), il vettore $\overrightarrow v_{2}$ e' stato traslato parallelamente a se stesso in modo da far coincidere la "punta" di $\overrightarrow v{1}$ con la coda di $\overrightarrow v_{2}$
-	![[Primo Anno/Fisica/Appunti/assets/l32.png|300]]
+	![l32|300](assets/l32.png)
 
 Valgono le proprietà seguenti:
 - *proprietà commutativa*: $\overrightarrow v_{1}+\overrightarrow v_{2}=\overrightarrow v_{2}+\overrightarrow v_{1}$
@@ -70,14 +70,14 @@ Valgono le proprietà seguenti:
 Somma di più vettori:
 $\overrightarrow w=\overrightarrow v_{1}+\overrightarrow v_{2}+\overrightarrow v_{3}+\overrightarrow v_{4}$
 Applicando la regola 2) in "cascata", si vede agevolmente che il vettore somma $\overrightarrow w$  e' rappresentato dalla freccia che congiunge la "coda" del primo vettore con la "punta" dell'ultimo vettore della catena
-![[Primo Anno/Fisica/Appunti/assets/l33.png|300]]
+![l33|300](assets/l33.png)
 ### Opposto di un vettore
 Il vettore $-\overrightarrow u$ e' il vettore che, sommato a $\overrightarrow u$ , fornisce come risultato il vettore nulla $\overrightarrow 0$ .
 $\overrightarrow u$ e $-\overrightarrow u$ hanno lo stesso modulo ($|\ \overrightarrow u\ |=|\ -\overrightarrow u\ |$), stessa direzione, ma versi opposti.
 ### Sottrazione tra vettori
 $\overrightarrow w=\overrightarrow v_{1}-\overrightarrow v_{2}=\overrightarrow v_{1}+(-\overrightarrow v_{2})$
 Si calcola sommando il primo vettore e l'opposto del secondo vettore 
-![[Primo Anno/Fisica/Appunti/assets/l34.png|600]]
+![l34|600](assets/l34.png)
 ### Moltiplicazione di un vettore per uno scalare
 $\overrightarrow w=c\ \overrightarrow v$  e' un vettore, e risulta $|\overrightarrow w|=|c|\cdot|\ \overrightarrow v\ |$ 
 $\overrightarrow w$ ha lo stesso verso di $\overrightarrow v$ se $c>0$
@@ -86,7 +86,7 @@ $\overrightarrow w$ ha verso opposto di $\overrightarrow v$ se $c<0$
 Molto spesso conviene introdurre un **sistema di coordinate cartesiane ortogonali** per eseguire calcoli con grandezze vettoriali nel piano o nello spazio.
 Analizziamo in modo più specifico il caso di un vettore nel piano.
 Per semplificare questo primo approccio, trasliamo il vettore $\overrightarrow v$ parallelamente a se stesso finché la "coda" della freccia coincide con l'origine del sistema di coordinate.
-![[l35.png|500]]
+![l35|500](assets/l35.png)
 Indichiamo con la lettera greca $\theta$ ("theta") l'angolo formato dal vettore con il semi asse positivo delle ascisse, misurando in senso antiorario a partire dal semiasse positivo delle ascisse. Le proiezioni ortogonali della "punta" della freccia sui due assi cartesiani individuano le **componenti** di $\overrightarrow v$ nel sistema di coordinate cartesiane considerato. Le componenti sono quantità algebriche con segno; cioè, sono grandezze scalari.
 $\overrightarrow v$ nel 1° quadrante: $\displaystyle v_{x}>0,\quad v_{y}>0\quad;0<\theta<\frac{\pi}{2} rad$
 $\overrightarrow v$ nel 2° quadrante: $\displaystyle v_{x}<0,\quad v_{y}>\frac{\pi}{2}rad\quad;0<\theta<\pi\ rad$

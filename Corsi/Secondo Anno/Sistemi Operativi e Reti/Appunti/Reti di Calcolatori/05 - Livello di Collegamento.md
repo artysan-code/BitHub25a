@@ -1,5 +1,5 @@
 # Livello di Collegamento
-Il livello di collegamento è il quarto livello della pila di protocolli Internet (secondo salendo dal basso) e si occupa del trasferimento dei dati tra nodi **adiacenti** lungo un singolo collegamento fisico. A differenza del livello di rete, che gestisce il percorso end-to-end tra host (vedi [[04 - Livello di Rete]]), il livello di collegamento risolve soltanto il problema locale: "come si muove questo datagramma da questo nodo al nodo successivo sul percorso?". Questa nota copre i meccanismi di rilevazione degli errori, i protocolli di accesso multiplo e le tecnologie LAN (Ethernet, switch, VLAN, ARP).
+Il livello di collegamento è il quarto livello della pila di protocolli Internet (secondo salendo dal basso) e si occupa del trasferimento dei dati tra nodi **adiacenti** lungo un singolo collegamento fisico. A differenza del livello di rete, che gestisce il percorso end-to-end tra host (vedi [04 - Livello di Rete](04%20-%20Livello%20di%20Rete.md)), il livello di collegamento risolve soltanto il problema locale: "come si muove questo datagramma da questo nodo al nodo successivo sul percorso?". Questa nota copre i meccanismi di rilevazione degli errori, i protocolli di accesso multiplo e le tecnologie LAN (Ethernet, switch, VLAN, ARP).
 ## Introduzione
 ### Terminologia di base
 Nella terminologia del livello di collegamento, ogni dispositivo connesso a un collegamento prende il nome di **nodo**: host, router e switch sono tutti nodi. Il **collegamento (link)** è il canale di comunicazione che connette nodi adiacenti lungo il percorso — può essere cablato (fibra, doppino, coassiale) o wireless. La PDU del livello di collegamento è il **frame**, che incapsula il datagramma di livello di rete aggiungendo intestazione e trailer.
@@ -7,7 +7,7 @@ Nella terminologia del livello di collegamento, ogni dispositivo connesso a un c
 > [!quote] Definizione — Frame
 > Il **frame** è l'unità dati del livello di collegamento. Incapsula un datagramma di livello di rete e aggiunge campi di controllo (intestazione e trailer) necessari al trasferimento affidabile tra nodi adiacenti.
 
-Il livello di rete si serve del livello di collegamento per trasportare datagrammi hop-by-hop lungo il percorso. Gli **switch** operano esclusivamente a livello di collegamento: non sono destinatari finali dei frame ma li inoltrano tra i propri segmenti; dalla prospettiva del livello di rete, uno switch è invisibile (vedi [[01 - Introduzione]], sezione incapsulamento).
+Il livello di rete si serve del livello di collegamento per trasportare datagrammi hop-by-hop lungo il percorso. Gli **switch** operano esclusivamente a livello di collegamento: non sono destinatari finali dei frame ma li inoltrano tra i propri segmenti; dalla prospettiva del livello di rete, uno switch è invisibile (vedi [01 - Introduzione](01%20-%20Introduzione.md), sezione incapsulamento).
 ### Implementazione: la scheda di rete (NIC)
 Il livello di collegamento è implementato principalmente nell'**adattatore di rete (NIC — Network Interface Controller)**, un elemento ibrido di hardware, software e firmware.
 
@@ -45,7 +45,7 @@ Nessuno schema rileva il 100% degli errori: ridurre la probabilità di mancata r
 > [!info] Limite della parità nella realtà
 > La parità è adatta solo quando gli errori sono rari e statisticamente indipendenti. Nella pratica gli errori avvengono in **burst** (raffiche): un burst non rilevato da un singolo bit di parità ha probabilità che può avvicinarsi al 50%.
 ### Checksum Internet
-Il checksum Internet (già introdotto nel contesto di UDP in [[03 - Livello di Trasporto]]) tratta il contenuto del segmento come una sequenza di interi a 16 bit. Il mittente calcola il **complemento a 1 della somma in complemento a 1** di tutta la sequenza. Il ricevente somma il checksum ricevuto agli altri campi: il risultato deve essere tutto 1 (equivalentemente, il complemento a 1 del risultato deve essere tutto 0). Rilevazione debole ma calcolo semplicissimo, adatto per il software; il CRC è invece preferito nell'hardware della NIC.
+Il checksum Internet (già introdotto nel contesto di UDP in [03 - Livello di Trasporto](03%20-%20Livello%20di%20Trasporto.md)) tratta il contenuto del segmento come una sequenza di interi a 16 bit. Il mittente calcola il **complemento a 1 della somma in complemento a 1** di tutta la sequenza. Il ricevente somma il checksum ricevuto agli altri campi: il risultato deve essere tutto 1 (equivalentemente, il complemento a 1 del risultato deve essere tutto 0). Rilevazione debole ma calcolo semplicissimo, adatto per il software; il CRC è invece preferito nell'hardware della NIC.
 ### CRC (Cyclic Redundancy Check)
 Il CRC è la tecnica di rilevazione degli errori più potente ed è ampiamente usato in pratica da **Ethernet** e **802.11 WiFi**.
 
@@ -125,7 +125,7 @@ Regola fondamentale: **"ascolta prima di trasmettere" (carrier sense)**. Se il c
 Le collisioni possono tuttavia ancora verificarsi a causa del **ritardo di propagazione**: due nodi possono non aver ancora sentito la trasmissione dell'altro già avviata quando iniziano la propria. Una collisione spreca l'intero tempo di trasmissione del pacchetto.
 
 > [!info] CSMA e wireless
-> CSMA/CD è usato in Ethernet; CSMA/CA (Collision Avoidance) è usato in 802.11 WiFi (vedi [[06 - Reti Wireless e Mobilita]]). Il rilevamento della collisione sul wireless è non banale perché il segnale trasmesso domina quello ricevuto.
+> CSMA/CD è usato in Ethernet; CSMA/CA (Collision Avoidance) è usato in 802.11 WiFi (vedi [06 - Reti Wireless e Mobilita](06%20-%20Reti%20Wireless%20e%20Mobilita.md)). Il rilevamento della collisione sul wireless è non banale perché il segnale trasmesso domina quello ricevuto.
 #### CSMA/CD (CSMA with Collision Detection)
 CSMA/CD riduce lo spreco interrompendo la trasmissione **non appena la collisione è rilevata** e inviando un segnale di disturbo (**jam**) che garantisce a tutti i nodi di scartare il frame per errore CRC.
 
@@ -160,6 +160,7 @@ dove $d_\text{prop}$ è il massimo ritardo di propagazione tra due NIC e $d_\tex
 
 > [!example] Efficienza CSMA/CD — esempio numerico
 > $d_\text{prop} = 256$ bit time; $d_\text{trasm} = 12144$ bit time (frame 1518 B a 100 Mbps).
+>
 > $$\text{efficienza} = \frac{1}{1 + 5 \times 256 / 12144} \approx 90\%$$
 ### Protocolli a Rotazione (Taking Turns)
 La suddivisione del canale è inefficiente a basso carico (slot/banda assegnati anche a nodi inattivi); l'accesso casuale genera overhead a carico elevato (collisioni frequenti). I protocolli a rotazione cercano il meglio di entrambi.
@@ -250,12 +251,13 @@ Dimensione totale del frame (escluso preambolo): da 64 byte (512 bit) a 1518 byt
 
 **Proprietà di Ethernet:**
 - **Senza connessione:** nessun handshake tra NIC mittente e ricevente prima dell'invio del frame.
-- **Non affidabile:** la NIC ricevente non invia ACK né NAK; i dati persi sono recuperati solo dai livelli superiori (es. TCP, vedi [[03 - Livello di Trasporto]]).
+- **Non affidabile:** la NIC ricevente non invia ACK né NAK; i dati persi sono recuperati solo dai livelli superiori (es. TCP, vedi [03 - Livello di Trasporto](03%20-%20Livello%20di%20Trasporto.md)).
 - **Protocollo MAC:** CSMA/CD unslotted con binary exponential backoff.
 
 **Limite fisico:** segmento massimo di 100 m su doppino Cat. 5 per Fast Ethernet (100BASE-TX) e Gigabit Ethernet. Il ritardo di propagazione sul doppino è circa il 60% della velocità della luce:
 
 $$v = \frac{200\text{ m}}{111{,}2 \times 10^{-8}\text{ s}} \approx 1{,}8 \times 10^8\text{ m/s} \approx 0{,}6\,c$$
+
 ### Switch a Livello di Collegamento
 Lo **switch** è un commutatore di pacchetti a livello di collegamento. Opera in modalità **store-and-forward**: riceve il frame completo, verifica il CRC, poi lo inoltra sull'interfaccia di uscita appropriata.
 
@@ -322,4 +324,4 @@ All'aumentare della LAN, il singolo dominio di broadcast genera problemi di scal
 
 ---
 
-**Prossimo argomento:** [[06 - Reti Wireless e Mobilita]] — IEEE 802.11 WiFi, accesso multiplo CSMA/CA, reti cellulari 4G/5G e gestione della mobilità.
+**Prossimo argomento:** [06 - Reti Wireless e Mobilita](06%20-%20Reti%20Wireless%20e%20Mobilita.md) — IEEE 802.11 WiFi, accesso multiplo CSMA/CA, reti cellulari 4G/5G e gestione della mobilità.

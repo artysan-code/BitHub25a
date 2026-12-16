@@ -9,14 +9,14 @@ slide:
   - "PW10-CSS-HTML-6.pdf"
 ---
 # CSS - layout, Flexbox, Grid e responsive
-Dopo [[03 - CSS - selettori, specificità e box model]], che spiega come si seleziona un elemento e come si calcola la dimensione del suo box, questa nota affronta il problema successivo: come **disporre i box nella pagina** e come far sì che la pagina funzioni bene su schermi di dimensioni molto diverse (da un telefono a un monitor desktop). Si parte dal comportamento di base di ogni elemento (`display`, incluso lo stile delle liste), si passa a come toglierlo dal flusso normale (`position`, `float`), poi ai due sistemi di layout moderni (**Flexbox** e **Grid**, con il criterio per scegliere tra i due), e infine al design responsive (layout fisso e fluido, viewport, media query, immagini responsive, variabili CSS, Bootstrap).
+Dopo [03 - CSS - selettori, specificità e box model](03%20-%20CSS%20-%20selettori,%20specificit%C3%A0%20e%20box%20model.md), che spiega come si seleziona un elemento e come si calcola la dimensione del suo box, questa nota affronta il problema successivo: come **disporre i box nella pagina** e come far sì che la pagina funzioni bene su schermi di dimensioni molto diverse (da un telefono a un monitor desktop). Si parte dal comportamento di base di ogni elemento (`display`, incluso lo stile delle liste), si passa a come toglierlo dal flusso normale (`position`, `float`), poi ai due sistemi di layout moderni (**Flexbox** e **Grid**, con il criterio per scegliere tra i due), e infine al design responsive (layout fisso e fluido, viewport, media query, immagini responsive, variabili CSS, Bootstrap).
 ## Il flusso normale e la proprietà display
 Ogni elemento HTML, prima di ricevere qualunque altra regola CSS, viene disposto dal browser secondo il **flusso normale** (normal flow): gli elementi si susseguono nell'ordine del documento, uno dopo l'altro. Il modo in cui un elemento si comporta all'interno di questo flusso è deciso dalla proprietà `display`.
 
 > [!quote] Definizione — display
 > `display` stabilisce il **tipo di box** generato da un elemento e come si comporta rispetto agli elementi vicini. Il default è `inline` e la proprietà si applica a tutti gli elementi (slide PW07 p.40). I valori elencati dalla slide sono `inline`, `block`, `list-item`, `inline-block`, `table`, `inline-table`, `table-row-group`, `table-header-group`, `table-footer-group`, `table-row`, `table-column-group`, `table-column`, `table-cell`, `table-caption` e `none`; CSS3 ne aggiunge altri (`run-in`, `compact`, `ruby`, …). *(extra, non da slide: `run-in` è oggi obsoleto e non supportato dai browser)* I più usati sono `inline`, `block`, `inline-block` e `none`, descritti qui sotto. *(extra, non da slide)* Il foglio di stile predefinito del browser assegna `block` a tag come `<div>`, `<p>`, `<h1>`, mentre `flex` e `grid` non sono nell'elenco della slide e vengono introdotti nelle sezioni dedicate.
 
-- **`block`**: l'elemento occupa **tutta la larghezza disponibile** del contenitore e va sempre a capo prima e dopo (es. `<div>`, `<p>`, `<h1>`). Rispetta `width`, `height`, tutto il `padding`/`margin`/`border` (vedi [[03 - CSS - selettori, specificità e box model#Box model]]).
+- **`block`**: l'elemento occupa **tutta la larghezza disponibile** del contenitore e va sempre a capo prima e dopo (es. `<div>`, `<p>`, `<h1>`). Rispetta `width`, `height`, tutto il `padding`/`margin`/`border` (vedi [03 - CSS - selettori, specificità e box model > Box model](03%20-%20CSS%20-%20selettori,%20specificit%C3%A0%20e%20box%20model.md#Box%20model)).
 - **`inline`**: l'elemento occupa **solo lo spazio necessario al suo contenuto** e sta sulla stessa riga degli elementi vicini (es. `<span>`, `<a>`, `<strong>`). *Ignora* `width` e `height`. *(extra, non da slide)* Ignora anche `margin-top`/`margin-bottom` (accetta solo `left`/`right`).
 - **`inline-block`**: comportamento ibrido: l'elemento sta in riga come un `inline`, ma accetta `width`, `height` e tutti i margini come un `block`. *(extra, non da slide)* Era molto usato per affiancare più box prima dell'arrivo di Flexbox.
 - **`none`**: l'elemento **non viene disegnato e non occupa spazio**: l'elemento resta nel DOM, ma non genera alcun box nella pagina. *(extra, non da slide)* È diverso da `visibility: hidden`, che nasconde l'elemento ma gli lascia lo spazio.
@@ -41,7 +41,7 @@ Esempio nostro *(extra, non da slide)*:
 > Uno `<span>` ha `width: 200px; height: 50px;` ma sulla pagina non cambia nulla. Perché, e come si risolve?
 > **Risposta**: `<span>` è un elemento `inline` per default, e un elemento `inline` occupa solo lo spazio del proprio contenuto e **ignora `width` e `height`**. Si risolve cambiando il `display`: `inline-block` mantiene l'elemento in riga e fa valere le dimensioni, `block` lo fa andare a capo occupando tutta la larghezza disponibile. `display: none` invece non è una soluzione: l'elemento sparisce e non occupa più spazio.
 ## Liste: personalizzare i marcatori
-Le liste (`<ul>`, `<ol>`, `<li>`, vedi [[02 - HTML semantico e form#Liste]]) hanno di default un `display` di tipo `list-item`, che mostra un marcatore (pallino o numero) davanti a ogni voce. CSS mette a disposizione tre proprietà dedicate per personalizzare questo marcatore.
+Le liste (`<ul>`, `<ol>`, `<li>`, vedi [02 - HTML semantico e form > Liste](02%20-%20HTML%20semantico%20e%20form.md#Liste)) hanno di default un `display` di tipo `list-item`, che mostra un marcatore (pallino o numero) davanti a ogni voce. CSS mette a disposizione tre proprietà dedicate per personalizzare questo marcatore.
 
 > [!quote] Definizione — list-style-type
 > `list-style-type` sceglie il **simbolo del marcatore** di ogni voce di lista. Si applica a `ul`, `ol`, `li` (o a qualunque elemento con `display: list-item`); il valore di default è `disc` (pallino pieno). La proprietà è ereditata (*Inherits: yes*) e ammette anche il valore `inherit` (slide PW07 p.43).
@@ -66,7 +66,7 @@ ul {
 ```
 
 > [!info] Togliere i pallini per un menu
-> `list-style-type: none;` è la tecnica standard per trasformare un `<ul>` in un menu di navigazione senza pallini, prima di disporne gli `<li>` in riga con Flexbox (vedi [[#Flexbox: layout a una dimensione]]).
+> `list-style-type: none;` è la tecnica standard per trasformare un `<ul>` in un menu di navigazione senza pallini, prima di disporne gli `<li>` in riga con Flexbox (vedi [Flexbox: layout a una dimensione](#Flexbox%20layout%20a%20una%20dimensione)).
 
 La seconda proprietà controlla se il marcatore sta dentro o fuori dal blocco di testo della voce:
 
@@ -95,7 +95,7 @@ ul {
 | `static` | posizione normale, quella del flusso (**default**) | non si applica *(extra, non da slide)*: `top`/`left`/… vengono ignorati |
 | `relative` | resta nel flusso, lo spazio originale è comunque riservato | **rispetto al suo posto originale** |
 | `absolute` | esce dal flusso, gli altri elementi si comportano come se non ci fosse | rispetto al suo **containing block** (l'elemento contenitore di riferimento, definito subito sotto) |
-| `fixed` | esce dal flusso, resta fermo anche durante lo scroll | rispetto al **viewport** (la finestra visibile del browser, vedi [[#Il tag meta viewport]]) |
+| `fixed` | esce dal flusso, resta fermo anche durante lo scroll | rispetto al **viewport** (la finestra visibile del browser, vedi [Il tag meta viewport](#Il%20tag%20meta%20viewport)) |
 
 Il concetto chiave per `absolute` (e per `fixed`) è quello di **containing block**, cioè l'elemento contenitore usato come riferimento per `top`/`right`/`bottom`/`left`.
 
@@ -201,7 +201,7 @@ Il problema tipico del float è che l'elemento contenitore **non si allunga** pe
 > `clear` impedisce che un elemento si affianchi a elementi float precedenti, forzandolo a comparire **sotto** di essi. I valori sono `left` (libera dai float a sinistra), `right`, `both` (libera da entrambi) e `none` (default); si applica **solo agli elementi di tipo block** e non è ereditata (slide PW08 p.15).
 
 > [!warning] Trabocchetto — margini che non collassano
-> Il [[03 - CSS - selettori, specificità e box model#Margini che collassano|collasso dei margini verticali]] tra elementi adiacenti **non avviene** se uno dei due elementi è float oppure `position: absolute`.
+> Il [collasso dei margini verticali](03%20-%20CSS%20-%20selettori,%20specificit%C3%A0%20e%20box%20model.md#Margini%20che%20collassano) tra elementi adiacenti **non avviene** se uno dei due elementi è float oppure `position: absolute`.
 
 > [!question] Domanda tipica d'esame
 > Un contenitore ha come figli solo immagini con `float: left` e sembra avere altezza zero. Perché, e come si risolve? A che cosa serve `clear: both`?
@@ -314,7 +314,7 @@ grid-template-columns: 1fr 2fr 1fr;     /* 3 colonne: la centrale è il doppio d
 > [!info] repeat() e fr
 > - `minmax(min, max)` *(extra, non da slide: la slide lo usa senza spiegarlo)* definisce un intervallo: `minmax(80px, auto)` è una colonna larga almeno 80px e al massimo quanto serve al contenuto (`auto`).
 > - `repeat(n, valore)` ripete `n` volte lo stesso valore di colonna/riga, evitando di scriverlo a mano. *(extra, non da slide)*
-> - `fr` distribuisce lo spazio **rimasto** dopo aver assegnato le colonne/righe a larghezza fissa *(extra, non da slide)*; `repeat(12, 1fr)` crea 12 colonne di uguale larghezza che occupano tutto lo spazio disponibile (la base della griglia a 12 colonne, vedi [[#Bootstrap: la griglia a 12 colonne|Bootstrap]]).
+> - `fr` distribuisce lo spazio **rimasto** dopo aver assegnato le colonne/righe a larghezza fissa *(extra, non da slide)*; `repeat(12, 1fr)` crea 12 colonne di uguale larghezza che occupano tutto lo spazio disponibile (la base della griglia a 12 colonne, vedi [Bootstrap](#Bootstrap%20la%20griglia%20a%2012%20colonne)).
 ### Posizionare gli elementi: grid-column, grid-area e grid-template-areas
 Un elemento figlio può occupare più celle indicando su quali *grid line* inizia e finisce:
 
@@ -790,7 +790,7 @@ Le classi `col-*` includono un **breakpoint** nel nome (`sm`, `md`, `lg`, `xl`, 
 >   </div>
 > </div>
 > ```
-> Su schermi medi (`md`, tablet) header, menu e footer occupano tutta la riga (12/12) uno sotto l'altro, mentre main e aside si affiancano (8+4=12). Sotto `md` (`xs`, `sm`) nessuna classe `col-md-*` si applica e tutti gli elementi sono impilati a larghezza piena. Su schermi grandi (`lg`, desktop) menu, main e aside si affiancano tutti e tre (3+6+3=12), mentre header e footer restano a riga intera: lo stesso markup produce layout diversi solo cambiando le classi, senza scrivere media query a mano. Confrontalo con `bootstrap-test-start.html`, che parte dagli stessi tag [[02 - HTML semantico e form|semantici]] senza alcuna classe di griglia.
+> Su schermi medi (`md`, tablet) header, menu e footer occupano tutta la riga (12/12) uno sotto l'altro, mentre main e aside si affiancano (8+4=12). Sotto `md` (`xs`, `sm`) nessuna classe `col-md-*` si applica e tutti gli elementi sono impilati a larghezza piena. Su schermi grandi (`lg`, desktop) menu, main e aside si affiancano tutti e tre (3+6+3=12), mentre header e footer restano a riga intera: lo stesso markup produce layout diversi solo cambiando le classi, senza scrivere media query a mano. Confrontalo con `bootstrap-test-start.html`, che parte dagli stessi tag [semantici](02%20-%20HTML%20semantico%20e%20form.md) senza alcuna classe di griglia.
 
 Esempi della slide PW10 p.36-39. Dentro `.container` (larghezza massima centrata) due colonne `col-sm-6` (6+6=12) affiancate da `sm` in su e impilate sui telefoni; con `.container-fluid` la larghezza è sempre il 100%; con `col-sm-3` e `col-sm-9` le colonne sono 3+9. Più classi di breakpoint nello stesso elemento si combinano: `col-sm-3 col-md-6` e `col-sm-9 col-md-6` danno 3+9 da `sm` e 6+6 da `md`.
 
@@ -811,7 +811,7 @@ Esempi della slide PW10 p.36-39. Dentro `.container` (larghezza massima centrata
 > [!warning] Trabocchetto — colonne senza .row o .container
 > Le classi `.col-*` funzionano solo se l'elemento è figlio diretto di una `.row`, a sua volta dentro un `.container` (o `.container-fluid`): usare `.col-md-6` fuori da questa struttura produce un layout rotto, perché Bootstrap calcola larghezze e *(extra, non da slide)* margini negativi assumendo quella gerarchia.
 ## Riferimenti
-- `PW07-CSS-3.pdf`: "Cambiare il display" (p. 40), "LISTE" / list-style (p. 41-45; la slide p. 46 è vuota). Box model, box-sizing, margin collapsing, background (p. 1-27, 29-39) e pseudo-classi dei link (p. 53-55) sono trattati in [[03 - CSS - selettori, specificità e box model]] (che copre anche `reset.css`, corrispondente alla slide di p. 58); le pagine su ancore, `target` e link a mail/telefono (p. 47-51) sono trattate in [[02 - HTML semantico e form#Ancore: link a punti specifici di una pagina]].
+- `PW07-CSS-3.pdf`: "Cambiare il display" (p. 40), "LISTE" / list-style (p. 41-45; la slide p. 46 è vuota). Box model, box-sizing, margin collapsing, background (p. 1-27, 29-39) e pseudo-classi dei link (p. 53-55) sono trattati in [03 - CSS - selettori, specificità e box model](03%20-%20CSS%20-%20selettori,%20specificit%C3%A0%20e%20box%20model.md) (che copre anche `reset.css`, corrispondente alla slide di p. 58); le pagine su ancore, `target` e link a mail/telefono (p. 47-51) sono trattate in [02 - HTML semantico e form > Ancore: link a punti specifici di una pagina](02%20-%20HTML%20semantico%20e%20form.md#Ancore%20link%20a%20punti%20specifici%20di%20una%20pagina).
 - `PW08-CSS-HTML-4.pdf`: "Proprietà position" e "Modalità di posizionamento" (p. 4-6), "Gestire sovrapposizioni" / z-index (p. 7), "float" e "clear dei float" (p. 9-17, con gli esempi `ogre-fl.html` e `float-test.html` e i rimandi a esempi esterni di dropdown, menu fisso e navbar a p. 8 e p. 17), "FLEXBOX DISPLAY" (p. 18-27), "Menu" (p. 28: navigazione verticale o orizzontale con una lista `ul`, esempi `test-menu.html` e `test-menu-sub.html`, non presenti nel repository).
 - `PW09-CSS-HTML-5.pdf`: "Layout delle pagine" e confronto fixed vs fluid (p. 1-7), "SITI RESPONSIVE", viewport e meta tag (p. 8-16), "MEDIA query" (p. 17-25), "Breakpoints", "Strategie per le MQ", "Mobile first", "Graceful Degradation vs. Progressive Enhancement" ed esempi (p. 26-33), "Altre tecniche responsive" / media flessibili, `background-size`, `<picture>` (p. 34-38).
 - `PW10-CSS-HTML-6.pdf`: "CSS Variables" (p. 1-11), "Grid Layout e Bootstrap" e concetto di grid system (p. 12-20), "CSS grid", grid lines, grid template, posizionamento degli item e page layout (p. 21-32), "GRID FRAMEWORKS" (p. 33), Bootstrap, tabella dei breakpoint ed esempi grid 1-4 (p. 34-40).

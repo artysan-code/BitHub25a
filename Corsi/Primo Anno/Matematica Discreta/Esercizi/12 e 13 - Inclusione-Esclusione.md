@@ -2,6 +2,7 @@
 Sia $n\in\mathbb{P}$ il parametro pubblico di un RSA. Dimostrare che, se $\Phi(n)$ è noto, allora posso posso rompere l'RSA.
 
 Abbiamo che 
+
 $$\begin{array}{l}
 n=p\cdot q\quad\quad\quad\Phi(n)=(p-1)(q-1) \\
 \implies p=\frac{n}{q}\implies\Phi(n)=\left( \frac{n}{q}-1\right)(q-1) \\
@@ -11,11 +12,13 @@ n=p\cdot q\quad\quad\quad\Phi(n)=(p-1)(q-1) \\
 \implies q=\frac{n+1-\Phi(n)\pm\sqrt{(\Phi(n)-n-1)^2-4n}}{2} \\
 \implies p=\frac{n}{q}
 \end{array}$$
+
 ## Es. (binomiale)
 Quanti sottoinsiemi di $[7]$ ci sono di cardinalità 4?
 
 Sappiamo dalla teoria che il numero è $\binom{7}{4}=\frac{7\cdot6\cdot5\cdot4}{4!}=7\cdot5=35$
 Possiamo calcolarlo anche con la F.G.:
+
 $$\begin{array}{l}
 (1+x)^7=(1+x)^3(1+x)^3(1+x) \\
 =(1+3x+3x^2+x^3)(1+3x+3x^2+x^3)(1+x) \\
@@ -24,6 +27,7 @@ $$\begin{array}{l}
 =1+6x+15x^2+20x^3+15x^4+6x^5+x^6+x+6x^2+15x^3+20x^4+15x^5+6x^6+x^7 \\
 =\underset{\binom{7}{4}}{\underset{\uparrow}{\underbrace{1+7x+21x^2+35x^3+35x^4+21x^5+7x^6+x^7}}}
 \end{array}$$
+
 ## Es. (inclusione-esclusione)
 Calcolare $|\{A\subseteq[9]:2\notin A \text{ o } 8 \notin A\}|$
 
@@ -91,6 +95,7 @@ Dobbiamo quindi calcolare
 $|A_{1}\cup A_{2}\cup A_{3}\cup A_{4}\cup A_{5}|$
 
 Applichiamo I.E.
+
 $$\begin{array}{l}
 |A_{1}\cup A_{2}\cup A_{3}\cup A_{4}\cup A_{5}|= \\
 =|A_{1}|+|A_{2}|+|A_{3}|+|A_{4}|+|A_{5}|-|A_{1}\cap A_{2}|-|A_{1}\cap A_{3}|-|A_{1}\cap A_{4}|-|A_{1}\cap A_{5}|- \\
@@ -134,6 +139,7 @@ infine
 $|A_{1}\cap A_{2}\cap A_{3}\cap A_{4}\cap A_{5}|=10$
 
 Concludendo
+
 $$\begin{array}{l}
 |A_{1}\cup A_{2}\cup A_{3}\cup A_{4}\cup A_{5}|= \\
 =5\cdot 10^5-(4\cdot10^4+3\cdot10^3+2\cdot10^3+10^3)+ \\

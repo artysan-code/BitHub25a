@@ -252,4 +252,4 @@ Il sistema di I/O è organizzato in vari livelli: hardware, gestori degli interr
 ## 5.9 - Stato della ricerca sull'input/output
 (pagine riassunte: 1.5)
 
-[[|Prossimo Capitolo]]
+[Prossimo Capitolo](05%20-%20Input%20&%20Output.md)

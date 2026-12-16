@@ -39,7 +39,7 @@ A seconda del dominio delle variabili distinguiamo:
 - Caso speciale: variabili **binarie** $x \in \{0,1\}$ (PLI 0-1) — modellano decisioni *sì/no*.
 
 > [!warning] Attenzione: un modello PL deve essere LINEARE
-> Le variabili possono essere solo **moltiplicate per costanti** e **sommate tra loro**. Sono vietati: prodotti tra variabili ($x_1 \cdot x_2$), divisioni per variabili ($1/x$), potenze ($x^2$), funzioni non lineari ($\sin x, \log x, |x|$ — quest'ultima si può linearizzare, [[01 - Modellazione Matematica#^44d55a|vedi 1.6]]).
+> Le variabili possono essere solo **moltiplicate per costanti** e **sommate tra loro**. Sono vietati: prodotti tra variabili ($x_1 \cdot x_2$), divisioni per variabili ($1/x$), potenze ($x^2$), funzioni non lineari ($\sin x, \log x, |x|$ — quest'ultima si può linearizzare, [vedi 1.6](#^44d55a)).
 ## 1.4 Costruzione di un modello — esempio guida
 Vediamo un esempio classico, passo dopo passo.
 
@@ -47,12 +47,15 @@ Vediamo un esempio classico, passo dopo passo.
 > Un coltivatore ha 12 ettari, 70 kg di semi di lattuga, 18 t di tuberi, 160 m³ di fertilizzante. La resa è 3000 €/ettaro per la lattuga, 5000 €/ettaro per le patate. Consumo per ettaro: lattuga richiede 7 kg semi, 10 m³ fertilizzante; patate richiedono 3 t tuberi, 20 m³ fertilizzante. Quanto seminare di ciascuno per massimizzare il ricavo?
 
 **Passo 1 — Variabili decisionali.** Le decisioni sono "quanti ettari a lattuga / patate":
+
 $$x_L = \text{ettari di lattuga}, \quad x_P = \text{ettari di patate}$$
 
 **Passo 2 — Funzione obiettivo.** Si vuole massimizzare il ricavo:
+
 $$\max\ z = 3000\, x_L + 5000\, x_P$$
 
 **Passo 3 — Vincoli.** Per ciascuna risorsa, "uso $\le$ disponibilità":
+
 $$\begin{array}{ll}
 x_L + x_P \le 12 & \text{(ettari di terreno)} \\
 7 x_L \le 70 & \text{(semi di lattuga)} \\
@@ -61,6 +64,7 @@ x_L + x_P \le 12 & \text{(ettari di terreno)} \\
 \end{array}$$
 
 **Passo 4 — Dominio.** Non si possono coltivare ettari negativi e non c'è vincolo di interezza ("frazioni di ettaro" sono accettabili):
+
 $$x_L, x_P \ge 0$$
 
 **Modello finale:**
@@ -73,6 +77,7 @@ $$\begin{array}{rl}
 & 10 x_L + 20 x_P \le 160 \\
 & x_L, x_P \ge 0
 \end{array}$$
+
 ## 1.5 Schemi di modellazione ricorrenti
 Molti problemi reali ricadono in **schemi tipici**. Riconoscerli accelera la modellazione.
 ### Schema 1 — Mix ottimo di produzione (massimizzazione del profitto)
@@ -99,6 +104,7 @@ $$\begin{array}{rl}
 Esempi: dieta economica, turni in ospedale, indagine di mercato, localizzazione di servizi.
 ### Schema 3 — Trasporto / flusso
 Decidere quanto trasportare tra origini $i \in I$ e destinazioni $j \in J$ a costo minimo:
+
 $$\begin{array}{rl}
 \min & \sum_{i \in I} \sum_{j \in J} C_{ij} x_{ij} \\
 \text{s.t.} & \sum_{j \in J} x_{ij} \le O_i \quad \forall i \in I \quad \text{(offerta)} \\
@@ -115,10 +121,14 @@ Alcune funzioni obiettivo *sembrano* non lineari, ma si possono **linearizzare**
 Si vuole minimizzare il *peggiore* (massimo) tra più valori. Introducendo $y$ "maggiore o uguale a tutti gli $e_i$" e minimizzando $y$, il minimo possibile di $y$ è proprio il massimo degli $e_i$:
 
 $$\min \max\{e_1, \dots, e_n\} \quad\equiv\quad \begin{array}{rl}\min & y \\ \text{s.t.} & y \ge e_i \quad \forall i = 1, \dots, n \end{array}$$
+
 ### Caso B — $\max\, \min\{e_1, e_2, \dots, e_n\}$ (simmetrico)
+
 $$\max \min\{e_1, \dots, e_n\} \quad\equiv\quad \begin{array}{rl}\max & y \\ \text{s.t.} & y \le e_i \quad \forall i \end{array}$$
+
 ### Caso C — $\min |e|$ (valore assoluto)
 Si osserva che $|e| = \max\{e, -e\}$ — è un sotto-caso del min-max:
+
 $$\min |e| \quad\equiv\quad \begin{array}{rl}\min & y \\ \text{s.t.} & y \ge e \\ & y \ge -e \end{array}$$
 
 > [!example] Mini-esempio — penalità di anticipo/ritardo
@@ -164,7 +174,9 @@ $M$ deve essere "sufficientemente grande" per non tagliare soluzioni ammissibili
 
 > [!example] Esempio Big-M con vincoli di attivazione/dimensione
 > Localizzazione di ipermercati con dimensione massima $U_i$ e minima $L_i$ se aperti:
+>
 > $$\begin{array}{ll} x_i \le U_i \cdot y_i & \text{(massimo se aperto, 0 se chiuso)} \\ x_i \ge L_i \cdot y_i & \text{(minimo se aperto, 0 se chiuso)} \end{array}$$
+>
 > Se $y_i = 0$: $0 \le x_i \le 0 \implies x_i = 0$. Se $y_i = 1$: $L_i \le x_i \le U_i$.
 ## 1.8 Checklist per costruire un modello
 Quando affronti un esercizio di modellazione, segui sempre questi passi nell'ordine:

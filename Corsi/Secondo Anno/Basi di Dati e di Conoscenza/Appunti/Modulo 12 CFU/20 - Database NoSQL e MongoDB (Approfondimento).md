@@ -1,5 +1,5 @@
 ## Introduzione
-Questa lezione riprende e approfondisce i temi già trattati in [[19 - Database NoSQL]] (rationale del NoSQL, proprietà BASE, teorema CAP, categorie di database NoSQL), aggiungendo un confronto più dettagliato con i sistemi RDBMS tradizionali e, soprattutto, una trattazione pratica e approfondita di **MongoDB**: installazione, shell, operazioni CRUD, modellazione dei documenti, indicizzazione, replica, sharding, sicurezza e linguaggio di interrogazione.
+Questa lezione riprende e approfondisce i temi già trattati in [19 - Database NoSQL](19%20-%20Database%20NoSQL.md) (rationale del NoSQL, proprietà BASE, teorema CAP, categorie di database NoSQL), aggiungendo un confronto più dettagliato con i sistemi RDBMS tradizionali e, soprattutto, una trattazione pratica e approfondita di **MongoDB**: installazione, shell, operazioni CRUD, modellazione dei documenti, indicizzazione, replica, sharding, sicurezza e linguaggio di interrogazione.
 ## Big Data Storage e limiti dei RDBMS tradizionali
 I RDBMS tradizionali sono progettati attorno alle proprietà **ACID**:
 
@@ -8,7 +8,7 @@ I RDBMS tradizionali sono progettati attorno alle proprietà **ACID**:
 - **Isolation**: transazioni concorrenti non interferiscono tra loro come se fossero eseguite in sequenza
 - **Durability**: una volta confermata (commit), una transazione rimane persistente anche in caso di guasti
 
-> [!info] Per il dettaglio completo di ACID (log, WAL, undo/redo, concorrenza) si veda [[18 - Gestione delle Transazioni]]
+> [!info] Per il dettaglio completo di ACID (log, WAL, undo/redo, concorrenza) si veda [18 - Gestione delle Transazioni](18%20-%20Gestione%20delle%20Transazioni.md)
 ### Pro e contro dei RDBMS
 | Pro | Contro |
 |---|---|
@@ -26,7 +26,7 @@ Quando il carico di dati o di richieste cresce, i RDBMS tradizionali affrontano 
 > Scalare verticalmente un RDBMS (hardware più potente su un unico nodo) ha un costo che cresce in modo non lineare (super-lineare) rispetto alla capacità ottenuta, mentre scalare orizzontalmente con molte macchine economiche (tipico dei sistemi NoSQL) ha un costo complessivo molto più contenuto per la stessa capacità.
 ## NoSQL: perché e caratteristiche principali
 > [!info] Rimando
-> Per la definizione di NoSQL, il confronto con RDBMS e il quadro generale, si veda [[19 - Database NoSQL]] — qui si riportano solo le caratteristiche principali con taglio più pratico.
+> Per la definizione di NoSQL, il confronto con RDBMS e il quadro generale, si veda [19 - Database NoSQL](19%20-%20Database%20NoSQL.md) — qui si riportano solo le caratteristiche principali con taglio più pratico.
 
 Caratteristiche principali dei sistemi NoSQL:
 
@@ -47,7 +47,7 @@ Caratteristiche principali dei sistemi NoSQL:
 ### NoSQL e consistenza (CAP)
 I RDBMS tradizionali privilegiano la consistenza forte e sono tipicamente sistemi **CA** o **CP** (a seconda della configurazione). La maggior parte dei sistemi NoSQL sceglie invece la disponibilità, risultando **AP** (consistenza eventuale). Alcuni sistemi NoSQL, come **Cassandra** e **MongoDB**, offrono però una consistenza *tunable* (configurabile), avvicinandosi a garanzie più forti quando richiesto.
 
-> [!info] Per la formulazione completa del teorema CAP ("pick two" tra Consistency, Availability, Partition tolerance) si veda [[19 - Database NoSQL]]
+> [!info] Per la formulazione completa del teorema CAP ("pick two" tra Consistency, Availability, Partition tolerance) si veda [19 - Database NoSQL](19%20-%20Database%20NoSQL.md)
 ### Pro e contro del NoSQL
 | Pro | Contro |
 |---|---|
@@ -70,7 +70,7 @@ Le quattro categorie principali di database NoSQL, ciascuna basata su una specif
 | **Column-Family** | Righe e colonne, ma righe diverse possono avere colonne diverse; ottimizzato per lettura/scrittura di grandi volumi su molti server | Serie temporali, data warehousing su larga scala, analytics real-time | Apache Cassandra, HBase |
 | **Graph Database** | Nodi, archi e proprietà: le relazioni (archi) sono importanti quanto le entità (nodi) | Social network, motori di raccomandazione, fraud detection | Neo4j, Amazon Neptune |
 
-> [!info] Per il dettaglio di BigTable/HBase (SSTable, column family/qualifier, namespace/table/row/cell) si veda [[19 - Database NoSQL]]
+> [!info] Per il dettaglio di BigTable/HBase (SSTable, column family/qualifier, namespace/table/row/cell) si veda [19 - Database NoSQL](19%20-%20Database%20NoSQL.md)
 ### Differenze chiave tra le categorie NoSQL
 - **Modello dei dati**: key-value (semplice), document (JSON-like semi-strutturato), column-family (wide-column, schema-agnostic), graph (nodi/archi)
 - **Flessibilità delle query**: key-value ha capacità di query limitata; document supporta query ricche sul contenuto; column-family è efficiente su letture/scritture wide-column; graph è ottimizzato per l'attraversamento di relazioni
@@ -169,9 +169,9 @@ MongoDB consente design dinamici, senza schema fisso. È possibile annidare docu
 ```
 
 > [!info] Rimando
-> Le strategie di modellazione dei dati in MongoDB (denormalizzata/embedded, referenced, normalizzata) con relativa analisi dei trade-off sono trattate in [[19 - Database NoSQL]].
+> Le strategie di modellazione dei dati in MongoDB (denormalizzata/embedded, referenced, normalizzata) con relativa analisi dei trade-off sono trattate in [19 - Database NoSQL](19%20-%20Database%20NoSQL.md).
 ## Indicizzazione in MongoDB
-Gli indici migliorano la velocità di recupero dei dati (concetto analogo agli indici nei RDBMS: si veda [[15 - Indici e Progettazione Fisica]]).
+Gli indici migliorano la velocità di recupero dei dati (concetto analogo agli indici nei RDBMS: si veda [15 - Indici e Progettazione Fisica](15%20-%20Indici%20e%20Progettazione%20Fisica.md)).
 
 ```js
 db.collection.createIndex({name: 1})
@@ -341,7 +341,7 @@ db.students.aggregate([
 ```
 
 > [!info] Analogia con SQL
-> `$match` corrisponde a `WHERE`, `$group` a `GROUP BY` (con funzioni di aggregazione come `$avg`, `$sum`), `$project` alla proiezione delle colonne (`SELECT`), `$sort` a `ORDER BY`. Si veda [[11 - SQL Interrogazioni]] per il confronto con le clausole SQL corrispondenti.
+> `$match` corrisponde a `WHERE`, `$group` a `GROUP BY` (con funzioni di aggregazione come `$avg`, `$sum`), `$project` alla proiezione delle colonne (`SELECT`), `$sort` a `ORDER BY`. Si veda [11 - SQL Interrogazioni](../11%20-%20SQL%20Interrogazioni.md) per il confronto con le clausole SQL corrispondenti.
 ## Esercizi
 > [!example] Esercizio 1 — CRUD di base
 > Obiettivo: eseguire le operazioni CRUD di base in MongoDB.

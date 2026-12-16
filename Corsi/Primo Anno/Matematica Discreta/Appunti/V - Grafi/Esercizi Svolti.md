@@ -38,33 +38,46 @@ f(0)=\frac{4}{5}+(-\frac{4}{5}+0)(1)
 \end{array}$$ ^bd1fc1
 #### Esercizio Confronto Asintotico
 Siano $f,g:N\to R_{>0}$ definite ponendo:
+
 $$\begin{array}{} 
     f(n)\stackrel{def}=\log_{2}(n)  & \\
      &\forall x\in\textsf{I\kern-0.1ex P} \\
     g(n) \stackrel{def}= \log_{10}(n)&
 \end{array}$$
+
 $$\text{quale delle relazioni} \quad o, O, \ohm, \cong \quad\text{valgono tra}\quad f\quad\ e\ \quad g?$$
+
 Abbiamo che:
+
 $$\begin{array}{}
 f(n)\frac{ln(n)}{\ln 2}\quad & g(n)\frac{ln(n)}{\ln 10}\quad & \forall n\in\textsf{I\kern-0.1ex P}
 \end{array}$$
+
 Quindi:
+
 $$\lim_{n\to +\infty}\frac{f(n)}{g(n)}=\lim_{n\to +\infty}\frac{\ln(10)}{\ln(2)}=\frac{\ln(10)}{\ln(2)} (*)\implies f\not\cong g \quad \text{e} \quad f\not = g$$
+
 $*\not=1$ quindi NON sono asintoticamente equivalenti
 $\not=0\implies$ non è $\circ$ di $g$
 similmente
+
 $$\frac {f(n)}{g(n)}=\frac{\ln(2)}{\ln(10)}\implies g \not = \circ(f) $$
+
 inoltre $(*)$ implica che $\exists\ N \in\textsf{I\kern-0.1ex P}$ tale che $$\frac{\ln(10)}{\ln(2)}-\frac{1}{2}\leq \frac{f(n)}{g(n)}\leq \frac{\ln(1)}{\ln(2)}+ \frac{1}{2}\quad\quad se\quad n>N$$
 Pertanto
+
 $$|f(n)|\leq \left(\frac{\ln(10)}{\ln(2)}+ \frac{1}{2}\right)g(n)\quad\quad se\quad n>N \implies f=O(g)$$
 
  Similmente
+
 $$g=O(f) \implies g=\Omega(f) \quad\text{e}\quad f=\Omega(g)\quad\text{e}\quad f=\theta(g)$$
+
 #### Esercizio Studio Asintotico
 Sia $f:\textsf{I\kern-0.1ex N}\to \textsf{I\kern-0.1ex R}_{>0}$ definita da $$f(n)\stackrel{def}=n+\ln(n)+\ln(n)^2$$
 quale delle seguenti affermazioni è vera?
 $f=\theta(2^{n\ln(n)}),f=\theta(n),f=\theta(n^2),f=\theta(2^n),f=\theta(n^2\log_{10}(n))$?
 - $f=\theta(2^n\ln(n))$?
+
   $$\begin{array}{}
     f(n)=n+\ln(n)+\ln(n)^2 \\
     \text{se }\quad f=\theta(2^{n\ln(n)})\implies 2^{n\ln(n)}=\bigcirc(f)\implies \exists\ c>0\quad e\quad \exists\ N\in\textsf{I\kern-0.1ex P} \\
@@ -81,29 +94,38 @@ $f=\theta(2^{n\ln(n)}),f=\theta(n),f=\theta(n^2),f=\theta(2^n),f=\theta(n^2\log_
     \text{se }n>N \text{ ma la parte sinistra tende a infinito se n tende a infinito }\implies \text{assurdo. Quindi} \\
     2^{n\ln(n)}\not=\bigcirc(f)\implies 2^{n\ln(n)}\not=\theta(f) 
 \end{array}$$
+
 - $f=\theta(n)?$
+
   $$\begin{array}{l}
     \text{cioè }\quad n+\ln(n)+\ln(n)^2=\theta(n) \\
     \text{ma }\quad \frac{n+\ln(n)+\ln(n)^2}{n}\to 1\quad \text{ se }\quad n\to+\infty \implies \\
     f\cong n\implies f=\bigcirc(n)\quad e\quad n=\bigcirc(f)\implies f=\theta(n) 
 \end{array}$$
+
 - $f=\theta(n^2)$?
+
    $$\begin{array}{l}
     \text{cioè }\quad n+\ln(n)+\ln(n)^2=\theta(n^2) \\
     \text{ma }\quad\displaystyle\lim_{ n \to \infty }\frac{n^2}{n+\ln(n)+\ln(n)^2}=+\infty \\
     \text{pertanto } n^2\not=\bigcirc(f)\quad(\text{se lo fosse }\implies\exists\ c>0\quad e\quad\exists\ N>0\quad\text{t.c.}\\
     n^2\leq c(n+\ln(n)+\ln(n)^2)\quad\quad\forall\ n>N\text{, assurdo)} 
 \end{array}$$
+
 - $f=\theta(2^n)$?
+
   $$\begin{array}{l}
     \text{cioè }\quad n+\ln(n)+\ln(n)^2=\theta(2^n) \\
     \text{poiché }\quad\displaystyle\lim_{n\to\infty}\frac{n^2\log_{10}(n)}{n+\ln(n)+\ln(n)^2}=+\infty \\
     \text{concludiamo come prima che }\quad f\not=\theta(2^n) 
 \end{array}$$
+
 - $f=\theta(n^2\log(n))$?
+
    $$\begin{array}{l}
     \text{cioè }\quad n+\ln(n)+\ln(n)^2=\theta(n^2\log_{10}(n)) \\
     \text{poiché }\quad\displaystyle\lim_{n\to\infty}\frac{n^2\log_{10}(n)}{n+\ln(n)+\ln(n)^2} =+\infty \\
     \implies f\not=\theta(n^2\log_{10}(n))
 \end{array}$$
+
 Concludendo $f=\theta(n)$

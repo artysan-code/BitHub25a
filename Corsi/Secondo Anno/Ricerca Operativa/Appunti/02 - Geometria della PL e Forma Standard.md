@@ -10,7 +10,9 @@ Quando si scrive un PL, l'insieme di tutti i punti $x \in \mathbb{R}^n$ che sodd
 In $\mathbb{R}^2$ è un poligono; in $\mathbb{R}^3$ è un solido a facce piane; in dimensioni più alte è la generalizzazione naturale.
 
 Un PL si scrive in forma compatta:
+
 $$\min\ c^T x \quad \text{s.t.} \quad x \in P$$
+
 ## 2.2 I tre casi possibili per un problema di PL
 Ogni problema di PL ricade in **uno e uno solo** dei seguenti tre casi:
 
@@ -40,13 +42,16 @@ In parole: un vertice è un punto del poliedro che non sta "in mezzo" a nessun s
 ## 2.4 Teoremi fondamentali
 > [!quote] Teorema 1 — Rappresentazione (Minkowski-Weyl, caso limitato)
 > Sia $P$ un poliedro limitato e $v^1, \dots, v^k$ i suoi vertici. Ogni punto $x \in P$ si può scrivere come combinazione convessa dei vertici:
+>
 > $$x = \sum_{i=1}^k \lambda_i v^i, \quad \lambda_i \ge 0, \quad \sum_{i=1}^k \lambda_i = 1$$
 
 > [!quote] Teorema 2 — Esistenza vertice ottimo
 > Se $P$ è non vuoto e limitato, il problema $\min\{c^T x : x \in P\}$ ammette soluzione ottima ed esiste **almeno un vertice ottimo**.
 
 **Idea della dimostrazione** (importante!): siano $v^1, \dots, v^k$ i vertici e $v^*$ quello in cui $c^T v$ è minimo. Per il Teorema 1, ogni $x \in P$ è $\sum \lambda_i v^i$, quindi:
+
 $$c^T x = c^T \sum_i \lambda_i v^i = \sum_i \lambda_i \underbrace{c^T v^i}_{\ge\ c^T v^*} \ge c^T v^* \sum_i \lambda_i = c^T v^*$$
+
 Quindi $v^*$ è ottimo.
 
 > [!info] Conseguenza pratica
@@ -61,12 +66,15 @@ con $A \in \mathbb{R}^{m \times n}$, $n > m$ e $\rho(A) = m$ (rango massimo).
 **Regole di conversione** — un qualsiasi PL si riconduce alla forma standard tramite:
 1. **F.O. di massimizzazione** $\to$ minimizzazione: $\max\ c^T x \equiv \min\ -c^T x$. Le costanti additive si trascurano (non cambiano la posizione dell'ottimo); le moltiplicative positive si possono trascurare (scala $z$, ma non $x^*$).
 2. **Vincolo $\le$** $\to$ uguaglianza tramite variabile di **slack** (scarto) non negativa:
+
    $$a^T x \le b \quad \Longleftrightarrow \quad a^T x + s = b,\ s \ge 0$$
 
 3. **Vincolo $\ge$** $\to$ uguaglianza tramite variabile di **surplus** (eccedenza) non negativa:
+
    $$a^T x \ge b \quad \Longleftrightarrow \quad a^T x - s = b,\ s \ge 0$$
 
 4. **RHS negativo** ($b_i < 0$): moltiplicare l'intero vincolo per $-1$ (cambiando il verso della disuguaglianza, se presente). Esempio:
+
    $$x_1 + x_2 \le -2 \quad \Longleftrightarrow \quad -x_1 - x_2 \ge 2$$
 
 5. **Variabile libera di segno** ($x \in \mathbb{R}$): sostituirla con due variabili non negative $x = x^+ - x^-$, con $x^+, x^- \ge 0$.
@@ -81,6 +89,7 @@ con $A \in \mathbb{R}^{m \times n}$, $n > m$ e $\rho(A) = m$ (rango massimo).
 
 > [!example] Esempio di forma standard
 > Da $\max\ 13x_1 + 10x_2$ s.t. $3x_1 + 4x_2 \le 24$, $x_1 + 4x_2 \le 20$, $3x_1 + 2x_2 \le 18$, $x_{1,2} \ge 0$, si ottiene:
+>
 > $$\min\ -13x_1 - 10x_2 \quad \text{s.t.}\quad \begin{cases} 3x_1 + 4x_2 + s_1 = 24 \\ x_1 + 4x_2 + s_2 = 20 \\ 3x_1 + 2x_2 + s_3 = 18 \\ x_1, x_2, s_1, s_2, s_3 \ge 0 \end{cases}$$
 ## 2.6 Caratterizzazione algebrica dei vertici: Soluzioni di Base
 In forma standard si ha $Ax = b$ con $A \in \mathbb{R}^{m \times n}$, $n > m$, $\rho(A) = m$. Il sistema ha $\infty^{n-m}$ soluzioni (Rouché-Capelli). Tra queste, alcune speciali corrispondono ai vertici.
@@ -91,11 +100,14 @@ Se da $n$ variabili ne mettiamo $n - m$ a zero, restano $m$ incognite e $m$ equa
 > Una **base** di $A$ è una sottomatrice $B \in \mathbb{R}^{m \times m}$ ottenuta scegliendo $m$ colonne **linearmente indipendenti** di $A$. Equivalentemente: $B$ quadrata e invertibile ($\det B \ne 0$).
 
 Le restanti $n - m$ colonne formano la **fuori-base** $F$. Riordinando le variabili:
+
 $$A = [B \mid F], \quad x = \begin{bmatrix} x_B \\ x_F \end{bmatrix}, \quad Ax = b \implies B x_B + F x_F = b$$
 
 > [!quote] Definizione — Soluzione di Base (SB)
 > Ponendo $x_F = 0$ e risolvendo $B x_B = b$:
+>
 > $$x_B = B^{-1} b,\quad x_F = 0$$
+>
 > Il vettore $x$ così ottenuto si dice **Soluzione di Base** associata a $B$.
 
 > [!quote] Definizione — Soluzione di Base Ammissibile (SBA / BFS)
@@ -110,6 +122,7 @@ $$A = [B \mid F], \quad x = \begin{bmatrix} x_B \\ x_F \end{bmatrix}, \quad Ax =
 **Significato pratico**: invece di cercare vertici geometricamente (irrealizzabile in alta dimensione), si cercano SBA del sistema algebrico — il che è un problema *meccanico* di scelta di colonne di $A$.
 ### Numero di SBA (limite superiore)
 Le possibili scelte di $m$ colonne tra $n$ sono al più $\binom{n}{m} = \frac{n!}{m!(n-m)!}$. Quindi:
+
 $$\#\{\text{vertici di } P\} \le \binom{n}{m}$$
 
 > [!info] Perché il Simplesso non è "provarle tutte"
@@ -128,7 +141,9 @@ $$\begin{array}{rl}
 Qui $n = 5$, $m = 3$. La matrice $A$ ha 3 righe e 5 colonne. Una base = scelta di 3 colonne lin. indipendenti.
 
 **Scelta 1**: base $B = $ colonne di $\{x_1, x_2, s_3\}$.
+
 $$B = \begin{bmatrix} 3 & 4 & 0 \\ 1 & 4 & 0 \\ 3 & 2 & 1 \end{bmatrix}, \quad B^{-1} b = \begin{bmatrix} 2 \\ 9/2 \\ 3 \end{bmatrix} \ge 0 \implies \text{SBA}$$
+
 Corrisponde al vertice $B = (2,\ 9/2)$ con $s_1 = s_2 = 0$ (vincoli (e1) ed (e2) saturi) e $s_3 = 3$.
 
 **Scelta 2**: base con colonne di $\{x_1, s_2, s_3\}$.

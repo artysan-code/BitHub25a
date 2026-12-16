@@ -1,10 +1,10 @@
 # Convergenze e approssimazioni
 Appunti sul **Capitolo 5** del corso (lezione 22, più gli esercizi sul teorema del limite centrale e sulla correzione di continuità della lezione 24, pp. 21-29 del PDF): il comportamento della somma/media di tante v.a. i.i.d. al crescere di $n$. Sezioni:
-1. [[05 - Convergenze e approssimazioni#Legge dei grandi numeri|Legge dei grandi numeri]] — legge debole e forte: la media campionaria $\overline{X}_{n}$ si concentra sulla media $\mu$.
-2. [[05 - Convergenze e approssimazioni#Teorema del limite centrale|Teorema del limite centrale]] — la somma standardizzata di v.a. i.i.d. tende a $N(0,1)$ (materia dell'[[06 - Normale e teorema del limite centrale|esercizio 6 dello scritto]]).
-3. [[05 - Convergenze e approssimazioni#Approssimazione Normale e correzione di continuità|Approssimazione Normale e correzione di continuità]] — uso pratico del TLC, con la correzione per v.a. a valori interi.
+1. [Legge dei grandi numeri](#Legge%20dei%20grandi%20numeri) — legge debole e forte: la media campionaria $\overline{X}_{n}$ si concentra sulla media $\mu$.
+2. [Teorema del limite centrale](#Teorema%20del%20limite%20centrale) — la somma standardizzata di v.a. i.i.d. tende a $N(0,1)$ (materia dell'[esercizio 6 dello scritto](../Esercizi/06%20-%20Normale%20e%20teorema%20del%20limite%20centrale.md)).
+3. [Approssimazione Normale e correzione di continuità](#Approssimazione%20Normale%20e%20correzione%20di%20continuit%C3%A0) — uso pratico del TLC, con la correzione per v.a. a valori interi.
 ## Nota sulla struttura
-Blocco successivo a [[04 - Modelli continui]]. È il **Capitolo 5** del corso. I marcatori `--- Fine lezione NN ---` conservano la corrispondenza con i PDF delle lezioni in `Materiale Didattico/Slide/6 CFU/`.
+Blocco successivo a [04 - Modelli continui](04%20-%20Modelli%20continui.md). È il **Capitolo 5** del corso. I marcatori `--- Fine lezione NN ---` conservano la corrispondenza con i PDF delle lezioni in `Materiale Didattico/Slide/6 CFU/`.
 ## Legge dei grandi numeri
 Per una successione di v.a. i.i.d., la media aritmetica delle prime $n$ variabili si concentra sulla media comune $\mu$.
 ### La media campionaria
@@ -19,14 +19,14 @@ Sia $\{X_{n}:n\geq 1\}$ una successione di v.a. **i.i.d.** (indipendenti e ident
 
 Anche per $\varepsilon>0$ piccolissimo, la probabilità che $\overline{X}_{n}$ cada **fuori** da $(\mu-\varepsilon,\mu+\varepsilon)$ tende a $0$: all'aumentare di $n$ la media campionaria si concentra attorno a $\mu$.
 ### Dimostrazione (con varianza finita)
-Aggiungiamo l'ipotesi di **varianza finita** $\sigma^{2}$. Allora $$\mathbb{E}[\overline{X}_{n}]=\frac{n\mu}{n}=\mu\qquad \text{Var}[\overline{X}_{n}]=\frac{1}{n^{2}}\,\text{Var}[X_{1}+\dots+X_{n}]\overset{\text{indip.}}{=}\frac{1}{n^{2}}\,n\sigma^{2}=\frac{\sigma^{2}}{n}$$Applicando la [[03 - Speranza matematica e momenti#Disuguaglianza di Chebyshev|disuguaglianza di Chebyshev]] a $\overline{X}_{n}$: $$0\leq P\big(|\overline{X}_{n}-\mu|\geq\varepsilon\big)\leq \frac{\text{Var}[\overline{X}_{n}]}{\varepsilon^{2}}=\frac{\sigma^{2}}{n\varepsilon^{2}}\xrightarrow[n\to\infty]{}0$$e per il teorema del confronto si conclude. $\Box$
+Aggiungiamo l'ipotesi di **varianza finita** $\sigma^{2}$. Allora $$\mathbb{E}[\overline{X}_{n}]=\frac{n\mu}{n}=\mu\qquad \text{Var}[\overline{X}_{n}]=\frac{1}{n^{2}}\,\text{Var}[X_{1}+\dots+X_{n}]\overset{\text{indip.}}{=}\frac{1}{n^{2}}\,n\sigma^{2}=\frac{\sigma^{2}}{n}$$Applicando la [disuguaglianza di Chebyshev](03%20-%20Speranza%20matematica%20e%20momenti.md#Disuguaglianza%20di%20Chebyshev) a $\overline{X}_{n}$: $$0\leq P\big(|\overline{X}_{n}-\mu|\geq\varepsilon\big)\leq \frac{\text{Var}[\overline{X}_{n}]}{\varepsilon^{2}}=\frac{\sigma^{2}}{n\varepsilon^{2}}\xrightarrow[n\to\infty]{}0$$e per il teorema del confronto si conclude. $\Box$
 ### Esercizi tipici
 
 > [!example] Media dei lanci di un dado
 > $X_{n}=$ numero uscito all'$n$-simo lancio di un dado equo. Il $\mu$ cercato è la media comune: $\mu=\sum_{k=1}^{6}k\cdot\frac{1}{6}=\frac{21}{6}=\frac{7}{2}$.
 
 > [!example] Processo di Poisson
-> Per un [[04 - Modelli continui#Il processo di Poisson|processo di Poisson]] di intensità $\lambda$, con $T_{n}=S_{1}+\dots+S_{n}$ e $\{S_{m}\}$ i.i.d. $\sim Exp(\lambda)$: poiché $\frac{T_{n}}{n}=\overline{S}_{n}$, il $\mu$ è $\mathbb{E}[S_{m}]=\frac{1}{\lambda}$.
+> Per un [processo di Poisson](04%20-%20Modelli%20continui.md#Il%20processo%20di%20Poisson) di intensità $\lambda$, con $T_{n}=S_{1}+\dots+S_{n}$ e $\{S_{m}\}$ i.i.d. $\sim Exp(\lambda)$: poiché $\frac{T_{n}}{n}=\overline{S}_{n}$, il $\mu$ è $\mathbb{E}[S_{m}]=\frac{1}{\lambda}$.
 
 > [!question] Domanda tipica d'esame
 > Enunciare la legge debole dei grandi numeri e dimostrarla con varianza finita.
@@ -42,20 +42,20 @@ La somma standardizzata di $n$ v.a. i.i.d. tende alla Normale standard.
 
 > [!info] Commenti
 > - "**Centrale**" $=$ "importante". Poiché $\mathbb{E}[X_{1}+\dots+X_{n}]=n\mu$ e $\text{Var}[X_{1}+\dots+X_{n}]=n\sigma^{2}$, la quantità $\frac{X_{1}+\dots+X_{n}-n\mu}{\sigma\sqrt{n}}$ è la **somma standardizzata** (media $0$, varianza $1$).
-> - Compare **sempre** la funzione $\Phi$ (vedi [[04 - Modelli continui#Distribuzione normale|Normale]]), qualunque sia la distribuzione comune.
-> - Se le $X_{n}$ sono già $N(\mu,\sigma^{2})$, per la [[04 - Modelli continui#Combinazioni lineari di normali indipendenti|combinazione lineare di Normali]] il risultato è **esatto per ogni $n$**.
+> - Compare **sempre** la funzione $\Phi$ (vedi [Normale](04%20-%20Modelli%20continui.md#Distribuzione%20normale)), qualunque sia la distribuzione comune.
+> - Se le $X_{n}$ sono già $N(\mu,\sigma^{2})$, per la [combinazione lineare di Normali](04%20-%20Modelli%20continui.md#Combinazioni%20lineari%20di%20normali%20indipendenti) il risultato è **esatto per ogni $n$**.
 ### Formulazione con le medie
-Dividendo numeratore e denominatore per $n$ si ottiene lo stesso evento con la [[05 - Convergenze e approssimazioni#La media campionaria|media campionaria]]: $$\frac{X_{1}+\dots+X_{n}-n\mu}{\sigma\sqrt{n}}=\frac{\overline{X}_{n}-\mu}{\sigma/\sqrt{n}}\qquad\Longrightarrow\qquad \lim_{n\to\infty}P\left( \frac{\overline{X}_{n}-\mu}{\sigma/\sqrt{n}}\leq x \right)=\Phi(x)$$
+Dividendo numeratore e denominatore per $n$ si ottiene lo stesso evento con la [media campionaria](#La%20media%20campionaria): $$\frac{X_{1}+\dots+X_{n}-n\mu}{\sigma\sqrt{n}}=\frac{\overline{X}_{n}-\mu}{\sigma/\sqrt{n}}\qquad\Longrightarrow\qquad \lim_{n\to\infty}P\left( \frac{\overline{X}_{n}-\mu}{\sigma/\sqrt{n}}\leq x \right)=\Phi(x)$$
 
 > [!info] Altre formulazioni
 > $$\lim_{n\to\infty}P\left( \frac{X_{1}+\dots+X_{n}-n\mu}{\sigma\sqrt{n}}\geq x \right)=1-\Phi(x)$$ $$\lim_{n\to\infty}P\left( a\leq \frac{X_{1}+\dots+X_{n}-n\mu}{\sigma\sqrt{n}}\leq b \right)=\Phi(b)-\Phi(a)\qquad(a<b)$$ (le disuguaglianze possono essere strette; ognuna ha la versione "con le medie").
 ### Esercizi (forma limite)
 
 > [!example] $\{X_{n}\}$ i.i.d. $\sim U(0,2a)$: $\lim_{n}P(X_{1}+\dots+X_{n}>na+x\sqrt{n})$
-> Per la [[04 - Modelli continui#Distribuzione uniforme continua|uniforme continua]]: $\mu=a$, $\sigma^{2}=\frac{(2a)^{2}}{12}=\frac{a^{2}}{3}$, $\sigma=\frac{a}{\sqrt{3}}$. Standardizzando: $$P(X_{1}+\dots+X_{n}>na+x\sqrt{n})\xrightarrow[n\to\infty]{}1-\Phi\left( \frac{\sqrt{3}\,x}{a} \right)$$Per averlo uguale a $1-\Phi\left( \frac{1}{2} \right)$ si impone $\frac{\sqrt{3}\,x}{a}=\frac{1}{2}$, cioè $\begin{bmatrix}x=\frac{a}{2\sqrt{3}}\end{bmatrix}$.
+> Per la [uniforme continua](04%20-%20Modelli%20continui.md#Distribuzione%20uniforme%20continua): $\mu=a$, $\sigma^{2}=\frac{(2a)^{2}}{12}=\frac{a^{2}}{3}$, $\sigma=\frac{a}{\sqrt{3}}$. Standardizzando: $$P(X_{1}+\dots+X_{n}>na+x\sqrt{n})\xrightarrow[n\to\infty]{}1-\Phi\left( \frac{\sqrt{3}\,x}{a} \right)$$Per averlo uguale a $1-\Phi\left( \frac{1}{2} \right)$ si impone $\frac{\sqrt{3}\,x}{a}=\frac{1}{2}$, cioè $\begin{bmatrix}x=\frac{a}{2\sqrt{3}}\end{bmatrix}$.
 
 > [!example] $\{X_{n}\}$ i.i.d. $\sim Exp(\lambda=4)$: valore assoluto e $2\Phi(z)-1$
-> Per la [[04 - Modelli continui#Distribuzione esponenziale|esponenziale]] $\mu=\frac{1}{\lambda}=\frac{1}{4}$, $\sigma=\frac{1}{\lambda}=\frac{1}{4}$. Domanda 2 della slide: trovare $z>0$ con $\lim_{n}P\left( \left| \frac{X_{1}+\dots+X_{n}-n/4}{\sqrt{n}} \right|\leq \frac{2}{3} \right)=2\Phi(z)-1$. Standardizzando (dividendo per $\sigma=\frac{1}{4}$) e usando $|u|\leq c\iff -c\leq u\leq c$: il limite è $\Phi\left( \frac{8}{3} \right)-\Phi\left( -\frac{8}{3} \right)=2\Phi\left( \frac{8}{3} \right)-1$. Per iniettività di $\Phi$: $\begin{bmatrix}z=\frac{8}{3}\end{bmatrix}$.
+> Per la [esponenziale](04%20-%20Modelli%20continui.md#Distribuzione%20esponenziale) $\mu=\frac{1}{\lambda}=\frac{1}{4}$, $\sigma=\frac{1}{\lambda}=\frac{1}{4}$. Domanda 2 della slide: trovare $z>0$ con $\lim_{n}P\left( \left| \frac{X_{1}+\dots+X_{n}-n/4}{\sqrt{n}} \right|\leq \frac{2}{3} \right)=2\Phi(z)-1$. Standardizzando (dividendo per $\sigma=\frac{1}{4}$) e usando $|u|\leq c\iff -c\leq u\leq c$: il limite è $\Phi\left( \frac{8}{3} \right)-\Phi\left( -\frac{8}{3} \right)=2\Phi\left( \frac{8}{3} \right)-1$. Per iniettività di $\Phi$: $\begin{bmatrix}z=\frac{8}{3}\end{bmatrix}$.
 
 > [!example] $Exp(\lambda=4)$, domanda 1: argomenti positivi di $\Phi$ (lezione 22 p. 12)
 > Con $\mu=\sigma=\frac{1}{4}$: $$P\left(-\frac{1}{8}\leq\frac{X_{1}+\dots+X_{n}-\frac{n}{4}}{\sqrt{n}}\leq\frac{1}{16}\right)\xrightarrow[n\to\infty]{}\Phi\left(\frac{1/16}{1/4}\right)-\Phi\left(\frac{-1/8}{1/4}\right)=\Phi\left(\frac{1}{4}\right)-\Phi\left(-\frac{1}{2}\right)=\Phi\left(\frac{1}{4}\right)+\Phi\left(\frac{1}{2}\right)-1$$usando $\Phi(-t)=1-\Phi(t)$ per avere solo argomenti positivi.
@@ -87,7 +87,7 @@ Applicazione del TLC per calcolare in modo approssimato probabilità su somme di
 Sono **approssimazioni**, esatte solo se le $X_{i}$ sono già Normali. In pratica si standardizza e si usa $\Phi$. I valori numerici di $\Phi$ citati in questa sezione (ad esempio $\Phi(2{,}63)=0{,}99573$) sono **presi dalle tavole della Normale standard**, come fa la slide; per argomenti negativi si usa $\Phi(-t)=1-\Phi(t)$.
 
 > [!example] Somma di Gamma
-> $X_{1},\dots,X_{100}$ i.i.d. $\sim Gamma(2,4)$ (vedi [[04 - Modelli continui#Distribuzione Gamma|Gamma]]): $\mu=\frac{\alpha}{\beta}=\frac{1}{2}$, $\sigma^{2}=\frac{\alpha}{\beta^{2}}=\frac{1}{8}$, $\sigma=\frac{1}{2\sqrt{2}}$. Con $n=100$: $$P(X_{1}+\dots+X_{100}>60)\approx 1-\Phi(2\sqrt{2})$$ (analogamente $P(42<\dots<48)\approx\Phi(\tfrac{8}{5}\sqrt{2})-\Phi(\tfrac{2}{5}\sqrt{2})$).
+> $X_{1},\dots,X_{100}$ i.i.d. $\sim Gamma(2,4)$ (vedi [Gamma](04%20-%20Modelli%20continui.md#Distribuzione%20Gamma)): $\mu=\frac{\alpha}{\beta}=\frac{1}{2}$, $\sigma^{2}=\frac{\alpha}{\beta^{2}}=\frac{1}{8}$, $\sigma=\frac{1}{2\sqrt{2}}$. Con $n=100$: $$P(X_{1}+\dots+X_{100}>60)\approx 1-\Phi(2\sqrt{2})$$ (analogamente $P(42<\dots<48)\approx\Phi(\tfrac{8}{5}\sqrt{2})-\Phi(\tfrac{2}{5}\sqrt{2})$).
 
 > [!example] Errore di arrotondamento di un calcolatore (lezione 22 pp. 15-16)
 > Un calcolatore somma $10^{6}$ numeri e a ogni somma genera un errore aleatorio $U(-0{,}5\cdot 10^{-10},0{,}5\cdot 10^{-10})$, con errori indipendenti. Calcolare la probabilità che l'errore totale sia in valore assoluto minore di $0{,}5\cdot 10^{-7}$, con l'approssimazione Normale ($10^{6}$ è il numero degli addendi, grande).
@@ -97,7 +97,7 @@ Quando le $X_{i}$ (con $n$ grande) assumono **valori interi**, al valore intero 
 $$P(k_{1}\leq S\leq k_{2})=P(k_{1}-0{,}5<S<k_{2}+0{,}5)\qquad P(k_{1}<S\leq k_{2})=P(k_{1}+0{,}5<S<k_{2}+0{,}5)$$ $$P(k_{1}\leq S<k_{2})=P(k_{1}-0{,}5<S<k_{2}-0{,}5)\qquad P(k_{1}<S<k_{2})=P(k_{1}+0{,}5<S<k_{2}-0{,}5)$$con $S=X_{1}+\dots+X_{n}$ e $k_{1},k_{2}$ **interi** (le quattro regole della lavagna aggiuntiva della lezione 22).
 
 > [!example] Approssimare una Binomiale (il nome «De Moivre–Laplace» *(extra, non da slide)*)
-> $X\sim Bin(n,p)$ (vedi [[02 - Modelli discreti#Caso 1): distribuzione binomiale|binomiale]]) è somma di $n$ [[02 - Modelli discreti#Distribuzione Bernoulliana|Bernoulli]] i.i.d. ($\mu=p$, $\sigma^{2}=p(1-p)$); per $n$ grande $X\approx N(np,np(1-p))$.
+> $X\sim Bin(n,p)$ (vedi [binomiale](02%20-%20Modelli%20discreti.md#Caso%201%29%20distribuzione%20binomiale)) è somma di $n$ [Bernoulli](02%20-%20Modelli%20discreti.md#Distribuzione%20Bernoulliana) i.i.d. ($\mu=p$, $\sigma^{2}=p(1-p)$); per $n$ grande $X\approx N(np,np(1-p))$.
 > - **Moneta equa, 400 lanci**, $X\sim Bin(400,\frac{1}{2})\approx N(200,100)$: $$P(195\leq X\leq 210)=P(194{,}5<X<210{,}5)\approx\Phi(1{,}05)-\Phi(-0{,}55)\approx0{,}56198$$($\sigma=\sqrt{100}=10$; valore ottenuto dalle tavole: $\Phi(1{,}05)=0{,}85314$, $\Phi(0{,}55)=0{,}70884$ *(extra, non da slide: la slide lascia il risultato in forma di $\Phi$)*).
 > - **Dado equo, 900 lanci**, "almeno 180 volte il 6", $X\sim Bin(900,\frac{1}{6})$: $$P(X\geq 180)=P(X\geq 179{,}5)\approx 1-\Phi(2{,}63)=1-0{,}99573=0{,}00427$$($\frac{179{,}5-150}{\sqrt{5/36}\cdot30}=\frac{29{,}5}{5\sqrt{5}}\approx2{,}63$; $\Phi(2{,}63)$ dalle tavole).
 > - **Dado «troncato»** con $p=\frac{2}{9}$ per il 6 (nel testo la slide p. 20 scrive per refuso $\frac{2}{3}$, lo svolgimento usa $\frac{2}{9}$; stessa domanda, $X\sim Bin(900,\frac{2}{9})\approx N(200,\frac{1400}{9})$): $$P(X\geq180)=P(X\geq179{,}5)\approx 1-\Phi\left(\frac{179{,}5-200}{\sqrt{\frac{14}{81}}\cdot 30}\right)\approx1-\Phi(-1{,}64)=\Phi(1{,}64)\approx0{,}9495$$ Probabilità grande (la campana è centrata in $200$), a differenza del caso $p=\frac{1}{6}$ (campana centrata in $150$, coda destra a partire da $179{,}5$: probabilità piccola). In generale la quantità da calcolare è $\frac{179{,}5-900p}{\sqrt{p(1-p)}\cdot30}$.

@@ -1,14 +1,14 @@
 # Reti Wireless e Mobilita
-Le reti wireless e la gestione della mobilità costituiscono il capitolo conclusivo del modello a strati analizzato in questo modulo. Dopo aver studiato i protocolli dal livello di applicazione ([[02 - Livello di Applicazione]]) fino al livello di collegamento ([[05 - Livello di Collegamento]]), questa nota affronta le peculiarità dei canali radio e la sfida di mantenere la connettività quando un host si sposta tra punti di aggancio diversi — problema che le reti cablate non devono affrontare.
+Le reti wireless e la gestione della mobilità costituiscono il capitolo conclusivo del modello a strati analizzato in questo modulo. Dopo aver studiato i protocolli dal livello di applicazione ([02 - Livello di Applicazione](02%20-%20Livello%20di%20Applicazione.md)) fino al livello di collegamento ([05 - Livello di Collegamento](05%20-%20Livello%20di%20Collegamento.md)), questa nota affronta le peculiarità dei canali radio e la sfida di mantenere la connettività quando un host si sposta tra punti di aggancio diversi — problema che le reti cablate non devono affrontare.
 ## Contesto e componenti di una rete wireless
-Nel 2019 si contavano già 10 abbonati wireless ogni abbonato fisso, e 5 dispositivi a banda larga mobile ogni dispositivo fisso. Le reti 4G/5G abbracciano oggi lo stack Internet completo, compreso l'uso di [[04 - Livello di Rete#Piano di controllo SDN|SDN]].
+Nel 2019 si contavano già 10 abbonati wireless ogni abbonato fisso, e 5 dispositivi a banda larga mobile ogni dispositivo fisso. Le reti 4G/5G abbracciano oggi lo stack Internet completo, compreso l'uso di [SDN](04%20-%20Livello%20di%20Rete.md#Piano%20di%20controllo%20SDN).
 
 > [!quote] Definizione — Wireless e Mobilità
 > **Wireless** indica la comunicazione tramite collegamento radio; **mobilità** indica la gestione dell'utente che cambia punto di aggancio alla rete spostandosi. I due problemi sono distinti: un host può essere wireless senza essere mobile, e un host mobile può temporaneamente non usare un collegamento wireless.
 
 I **componenti fondamentali** di una rete wireless sono:
 - **Host wireless**: laptop, smartphone, dispositivi IoT; possono essere fissi o mobili. *Wireless non implica necessariamente mobilità.*
-- **Collegamento wireless**: connette gli host alla stazione base o ad altri host; regolato da un protocollo di accesso multiplo (vedi [[05 - Livello di Collegamento]]); varia per tasso trasmissivo, distanza e banda di frequenza.
+- **Collegamento wireless**: connette gli host alla stazione base o ad altri host; regolato da un protocollo di accesso multiplo (vedi [05 - Livello di Collegamento](05%20-%20Livello%20di%20Collegamento.md)); varia per tasso trasmissivo, distanza e banda di frequenza.
 - **Stazione base**: elemento chiave dell'infrastruttura, connessa alla rete cablata, fa da relay a livello di collegamento tra rete cablata e host nella propria area (es. torre cellulare, access point).
 
 Le reti wireless si organizzano in due modalità:
@@ -50,7 +50,7 @@ Il livello fisico si adatta **dinamicamente** (cambio di tecnica di modulazione)
 | QAM16 | 4 Mbps |
 | QAM256 | 8 Mbps |
 ### Problema del terminale nascosto
-Due nodi A e C non si "vedono" tra loro ma trasmettono entrambi verso B: l'interferenza avviene presso B senza che A e C lo sappiano. Anche l'attenuazione può causare terminali nascosti: A e C sono fuori raggio l'uno dell'altro ma entrambi nel raggio di B. Questo problema rende impossibile il rilevamento delle collisioni tipico di CSMA/CD (vedi [[05 - Livello di Collegamento#CSMA/CD (CSMA with Collision Detection)|CSMA/CD in Ethernet]]) e motiva l'uso di CSMA/CA nel WiFi.
+Due nodi A e C non si "vedono" tra loro ma trasmettono entrambi verso B: l'interferenza avviene presso B senza che A e C lo sappiano. Anche l'attenuazione può causare terminali nascosti: A e C sono fuori raggio l'uno dell'altro ma entrambi nel raggio di B. Questo problema rende impossibile il rilevamento delle collisioni tipico di CSMA/CD (vedi [CSMA/CD in Ethernet](05%20-%20Livello%20di%20Collegamento.md#CSMA%20CD%20%28CSMA%20with%20Collision%20Detection%29)) e motiva l'uso di CSMA/CA nel WiFi.
 ## WiFi: 802.11 Wireless LAN
 ### Standard 802.11
 Lo standard IEEE 802.11 definisce una famiglia di specifiche per le reti locali wireless. Tutti gli standard usano **CSMA/CA** per l'accesso multiplo e supportano sia la modalità infrastruttura sia quella ad hoc.
@@ -254,7 +254,7 @@ Come WiFi e LTE, i device Bluetooth possono mettere la radio in **sleep mode** p
 ## Impatto della mobilità sui protocolli di livello superiore
 Il modello best effort di Internet rimane inalterato: TCP e UDP funzionano su reti wireless e mobili. L'impatto si avverte sulle prestazioni:
 - Perdita di pacchetti per handover e per BER elevato → ritrasmissioni.
-- **TCP interpreta la perdita wireless come congestione** e riduce inutilmente la finestra di congestione (vedi [[03 - Livello di Trasporto#Controllo della congestione TCP|controllo della congestione TCP]]).
+- **TCP interpreta la perdita wireless come congestione** e riduce inutilmente la finestra di congestione (vedi [controllo della congestione TCP](03%20-%20Livello%20di%20Trasporto.md#Controllo%20della%20congestione%20TCP)).
 - Il traffico in tempo reale è danneggiato dai ritardi da handover.
 - La larghezza di banda wireless è una **risorsa scarsa** (canale condiviso): le applicazioni devono tenerne conto.
 
@@ -265,4 +265,4 @@ Tre approcci per mitigare il problema TCP/wireless:
 
 ---
 
-Questa nota conclude il modulo sulle reti di calcolatori. Per una visione d'insieme della pila di protocolli e delle strutture di Internet, si rimanda a [[01 - Introduzione]].
+Questa nota conclude il modulo sulle reti di calcolatori. Per una visione d'insieme della pila di protocolli e delle strutture di Internet, si rimanda a [01 - Introduzione](01%20-%20Introduzione.md).

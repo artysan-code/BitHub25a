@@ -10,6 +10,7 @@ slide: "Lezioni_Teoria_Dualita.pdf"
 > Ad ogni problema di PL ne è associato un altro, detto **duale**. Risolvere uno equivale a risolvere l'altro: gli ottimi sono lo stesso numero. Soprattutto: il duale fornisce uno strumento elegante per **certificare l'ottimalità** di una soluzione senza ri-eseguire il Simplesso, attraverso le **Condizioni di Ortogonalità** (alias Scarti Complementari).
 ## 4.1 Motivazione: stimare $z^*$ senza risolvere
 Sia $(P)$ un PL di minimo in forma standard:
+
 $$\min\ z = c^T x \quad \text{s.t.} \quad Ax = b,\ x \ge 0$$
 
 Vogliamo stimare $z^*$ senza risolverlo davvero.
@@ -20,13 +21,17 @@ Vogliamo stimare $z^*$ senza risolverlo davvero.
 ## 4.2 Costruzione del Duale (caso forma standard)
 > [!quote] Teorema 7.1 (Dualità Debole) — forma standard
 > Dato $(P) = \min\{c^T x : Ax = b, x \ge 0\}$, **ogni** soluzione ammissibile $\bar{x}$ di $(P)$ soddisfa:
+>
 > $$c^T \bar{x} \ge b^T \bar{y}$$
+>
 > dove $\bar{y}$ è **qualsiasi** soluzione ammissibile del **problema duale** $(D)$:
+>
 > $$\max\ \omega = b^T y \quad \text{s.t.} \quad A^T y \le c$$
 
 **Dimostrazione** (semplice ma utile da memorizzare):
 $\bar{y}$ ammissibile per $(D)$ $\implies A^T \bar{y} \le c \iff c^T \ge \bar{y}^T A$.
 Per $\bar{x}$ ammissibile per $(P)$: $A \bar{x} = b$, $\bar{x} \ge 0$.
+
 $$c^T \bar{x} \ge (\bar{y}^T A) \bar{x} = \bar{y}^T (A \bar{x}) = \bar{y}^T b = b^T \bar{y}$$
 
 > [!info] Significato pratico
@@ -56,8 +61,11 @@ Spesso il primale non è in forma standard. Si applicano le **regole di Tucker**
 > Una variabile libera ha **valore qualunque** in $\mathbb{R}$, non zero. Il suo vincolo duale corrispondente è un'**uguaglianza** ($=$), non l'assenza del vincolo.
 
 > [!example] Esempio numerico — duale di un MIN forma standard
+>
 > $$\begin{array}{rl} \min & 5x_1 + 2x_2 - 3x_3 + 4x_4 \\ \text{s.t.} & x_1 + 2x_2 - 3x_3 - 6x_4 = 16 \\ & x_1 - x_2 + 4x_3 + 12x_4 = 18 \\ & x_{1,2,3,4} \ge 0 \end{array}$$
+>
 > Duale (vincoli $=$ → $y_i$ libere; $x_j \ge 0$ → vincoli $\le c_j$):
+>
 > $$\begin{array}{rl} \max & 16 y_1 + 18 y_2 \\ \text{s.t.} & y_1 + y_2 \le 5 \\ & 2y_1 - y_2 \le 2 \\ & -3 y_1 + 4 y_2 \le -3 \\ & -6 y_1 + 12 y_2 \le 4 \\ & y_1, y_2 \text{ libere} \end{array}$$
 ## 4.4 Dualità Forte e i quattro casi
 > [!quote] Teorema 7.4 (Dualità Forte)
@@ -88,6 +96,7 @@ Il vero strumento operativo nei compiti d'esame.
 > [!quote] Teorema 7.6 — Condizioni di Ortogonalità
 > Sia $\bar{x}$ ammissibile per $(P) = \min\{c^T x : Ax = b, x \ge 0\}$ e $\bar{y}$ ammissibile per $(D) = \max\{b^T y : A^T y \le c\}$.
 > $\bar{x}, \bar{y}$ sono **ottime per i rispettivi problemi** se e solo se:
+>
 > $$\boxed{\quad (c_j - \bar{y}^T A_j) \cdot \bar{x}_j = 0, \quad \forall j = 1, \dots, n \quad}$$
 
 In altre parole, per ogni variabile $\bar{x}_j$:
@@ -95,8 +104,11 @@ In altre parole, per ogni variabile $\bar{x}_j$:
 Almeno una delle due condizioni vale (entrambe ammesse).
 ### 4.5.2 Forma "simmetrica" (più pratica negli esercizi)
 Per un primale di $\min$ con vincoli $\ge$ (forma simmetrica, non standard):
+
 $$\min\ c^T x \quad \text{s.t.} \quad Ax \ge b,\ x \ge 0$$
+
 con duale
+
 $$\max\ b^T y \quad \text{s.t.} \quad A^T y \le c,\ y \ge 0$$
 
 > [!quote] Teorema 7.7 — Ortogonalità (forma simmetrica)
@@ -130,7 +142,7 @@ $$\max\ b^T y \quad \text{s.t.} \quad A^T y \le c,\ y \ge 0$$
    - **No** (es. una $\bar{y}_i$ doveva essere $\ge 0$ ma è negativa) → $\bar{x}$ **non** è ottima.
 
 > [!example] Esempio applicativo
-> Vedi [[05 - Esercizi Dualità e Scarti Complementari|Esempio 4 degli Esercizi]] dove si verifica $\bar{x} = (12, 9)$ per il problema dei profumi e si ricava $\bar{y} = (60, 40, 0)$ con $z^* = w^* = 2460$.
+> Vedi [Esempio 4 degli Esercizi](../Esercizi/05%20-%20Esercizi%20Dualit%C3%A0%20e%20Scarti%20Complementari.md) dove si verifica $\bar{x} = (12, 9)$ per il problema dei profumi e si ricava $\bar{y} = (60, 40, 0)$ con $z^* = w^* = 2460$.
 ### 4.6.2 Trovare l'ottimo del duale conoscendo quello del primale (e viceversa)
 Se $x^*$ è nota e non degenere, si usa il sistema $A_B^T y = c_B$ (dove $B$ è l'insieme degli indici delle variabili in base all'ottimo): è un sistema $m \times m$ con $A_B$ invertibile, quindi $y^* = (A_B^T)^{-1} c_B$, ovvero $y^{*T} = c_B^T A_B^{-1}$.
 

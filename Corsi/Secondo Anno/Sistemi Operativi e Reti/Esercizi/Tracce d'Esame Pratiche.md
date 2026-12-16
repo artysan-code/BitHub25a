@@ -2,12 +2,12 @@
 > [!info] Attribuzione
 > Tracce tratte dalla repository del collega Ionut Zbir — [github.com/IonutZbir/University](https://github.com/IonutZbir/University).
 ## Processi
-Tutte le tracce usano [[03 - Processi e Thread#^fork|fork]] e **pipe anonime** POSIX (`pipe()`, `read()`, `write()`). Il pattern generale è: il padre crea le pipe *prima* del `fork`, i figli chiudono l'estremità che non usano, comunicano tramite le pipe, il padre raccoglie con `wait`/`waitpid`.
+Tutte le tracce usano [fork](../Appunti/Sistemi%20Operativi/03%20-%20Processi%20e%20Thread.md#^fork) e **pipe anonime** POSIX (`pipe()`, `read()`, `write()`). Il pattern generale è: il padre crea le pipe *prima* del `fork`, i figli chiudono l'estremità che non usano, comunicano tramite le pipe, il padre raccoglie con `wait`/`waitpid`.
 ### P1 — Conteggio occorrenze (fork + pipe + file)
 **Consegna.** Due figli leggono ciascuno una metà di un file (`stat` + `lseek`): figlio 1 dalla posizione $0$ alla metà, figlio 2 dalla metà alla fine. Ciascuno conta le occorrenze di una parola e invia il conteggio al padre tramite pipe separate. Il padre somma e stampa.
 **Soluzione svolta:** `Processi/fork_seek_occurrences.c`
 ### P2 — Numeri pari/dispari [0–100], soglia 190
-**Consegna.** Figlio 1 invia al padre numeri pari casuali in $[0, 100]$; figlio 2 invia numeri dispari casuali in $[0, 100]$. Il padre somma i valori ricevuti e, quando la somma supera $190$, invia [[03 - Processi e Thread#I segnali|SIGTERM]] ai figli con `kill()`.
+**Consegna.** Figlio 1 invia al padre numeri pari casuali in $[0, 100]$; figlio 2 invia numeri dispari casuali in $[0, 100]$. Il padre somma i valori ricevuti e, quando la somma supera $190$, invia [SIGTERM](../Appunti/Sistemi%20Operativi/03%20-%20Processi%20e%20Thread.md#I%20segnali) ai figli con `kill()`.
 **Soluzione svolta:** `Processi/fork_pari_dispari_soglia.c`
 ### P3 — Catena padre–figlio1–figlio2 (pipe bidirezionale)
 **Consegna.** Figlio 1 genera un numero casuale e lo invia al padre tramite pipe. Il padre sceglie un fattore $k$ casuale, moltiplica e invia il risultato a figlio 2 tramite una seconda pipe. Figlio 2 stampa il valore ricevuto.
@@ -19,7 +19,7 @@ Tutte le tracce usano [[03 - Processi e Thread#^fork|fork]] e **pipe anonime** P
 **Consegna.** Dati due array $M_1, M_2 \in \mathbb{R}^{3 \times 3}$, figlio 1 calcola la prima colonna di $M_1 \cdot M_2$, figlio 2 la seconda colonna; il padre calcola la terza colonna, riceve le colonne dai figli tramite pipe e compone e stampa la matrice risultante.
 **Soluzione svolta:** `Processi/matrix_fork.c`
 ### P6 — Multipli di 3 e di 2, soglia 130
-**Consegna.** Figlio 1 genera numeri casuali in $[0, 50]$ e invia al padre solo i **multipli di 3**; figlio 2 genera numeri casuali in $[50, 100]$ e invia al padre solo i **multipli di 2**. Il padre stampa i numeri ricevuti e somma la coppia ricevuta ad ogni iterazione; quando la somma $\geq 130$ invia [[03 - Processi e Thread#I segnali|SIGTERM]] ai figli.
+**Consegna.** Figlio 1 genera numeri casuali in $[0, 50]$ e invia al padre solo i **multipli di 3**; figlio 2 genera numeri casuali in $[50, 100]$ e invia al padre solo i **multipli di 2**. Il padre stampa i numeri ricevuti e somma la coppia ricevuta ad ogni iterazione; quando la somma $\geq 130$ invia [SIGTERM](../Appunti/Sistemi%20Operativi/03%20-%20Processi%20e%20Thread.md#I%20segnali) ai figli.
 **Soluzione svolta:** `Processi/fork_sum.c`
 ### P7 — Pipe bidirezionale padre–figlio (quadrato se pari)
 **Consegna.** Il padre invia un numero al figlio tramite una pipe. Il figlio ne calcola il quadrato; se il quadrato è **pari** lo reinvia al padre tramite una seconda pipe (bidirezionale). Il padre stampa il risultato; se non riceve nulla (quadrato dispari) lo segnala.
@@ -31,10 +31,10 @@ Tutte le tracce usano [[03 - Processi e Thread#^fork|fork]] e **pipe anonime** P
 **Consegna.** Figlio 1 scrive $N$ numeri pari in un file condiviso (usando `creat`). Figlio 2 aspetta la terminazione di figlio 1 (coordinazione via pipe), usa `lseek` per posizionarsi subito dopo la sequenza pari e scrive $N$ numeri dispari. Il padre attende figlio 2, apre il file in sola lettura e stampa l'intera sequenza.
 **Soluzione svolta:** `Processi/fork_file_pari_dispari.c`
 ### P10 — I Appello 26/01/2024 — Buffer 11 celle (+1/−1)
-**Consegna.** Il processo crea un **buffer** di $11$ interi inizializzati a $0$. Figlio 1 sceglie casualmente un indice e lo invia al padre tramite pipe; il padre scrive $+1$ in quella posizione. Figlio 2 fa lo stesso e il padre scrive $-1$. Dopo ogni coppia di scritture il padre controlla se ci sono ancora zeri nel buffer; quando non ve ne sono, conta gli $+1$ e i $-1$, stampa il risultato e invia [[03 - Processi e Thread#I segnali|SIGTERM]] ai figli.
+**Consegna.** Il processo crea un **buffer** di $11$ interi inizializzati a $0$. Figlio 1 sceglie casualmente un indice e lo invia al padre tramite pipe; il padre scrive $+1$ in quella posizione. Figlio 2 fa lo stesso e il padre scrive $-1$. Dopo ogni coppia di scritture il padre controlla se ci sono ancora zeri nel buffer; quando non ve ne sono, conta gli $+1$ e i $-1$, stampa il risultato e invia [SIGTERM](../Appunti/Sistemi%20Operativi/03%20-%20Processi%20e%20Thread.md#I%20segnali) ai figli.
 **Soluzione svolta:** `Processi/26_01_24_appello.c`
 ## Thread — Mutex
-Le tracce di questa sezione usano [[04 - Sincronizzazione#Mutex|pthread_mutex_t]] per la **mutua esclusione** e, dove necessario, [[04 - Sincronizzazione#Variabili condizionali (pthread_cond)|pthread_cond_t]] per la sincronizzazione condizionale. Tutti i thread sono creati con `pthread_create` e attesi con `pthread_join`.
+Le tracce di questa sezione usano [pthread_mutex_t](../Appunti/Sistemi%20Operativi/04%20-%20Sincronizzazione.md#Mutex) per la **mutua esclusione** e, dove necessario, [pthread_cond_t](../Appunti/Sistemi%20Operativi/04%20-%20Sincronizzazione.md#Variabili%20condizionali%20%28pthread_cond%29) per la sincronizzazione condizionale. Tutti i thread sono creati con `pthread_create` e attesi con `pthread_join`.
 ### TM1 — Buffer 11 interi (+1/−1/controllo)
 **Consegna.** Tre thread operano su un buffer di $11$ interi inizializzati a $0$:
 - **Thread 1** — sceglie casualmente una cella e vi scrive $+1$.
@@ -50,7 +50,7 @@ Un solo thread alla volta può accedere al buffer (mutex); dopo ogni accesso att
 **Consegna.** Buffer di $N$ interi inizializzato a $-1$:
 - **Thread 1** — riempie le **posizioni pari** con un numero casuale in $[0, 100]$.
 - **Thread 2** — riempie le **posizioni dispari** con un numero casuale in $[100, 200]$.
-- **Thread 3** — attende che il buffer sia completamente inizializzato (nessun $-1$ residuo) tramite [[04 - Sincronizzazione#Variabili condizionali (pthread_cond)|variabile condizione]], poi esegue la **somma progressiva**: $\text{buf}[i] = \text{buf}[i] + \text{buf}[i-1]$ per $i \geq 1$.
+- **Thread 3** — attende che il buffer sia completamente inizializzato (nessun $-1$ residuo) tramite [variabile condizione](../Appunti/Sistemi%20Operativi/04%20-%20Sincronizzazione.md#Variabili%20condizionali%20%28pthread_cond%29), poi esegue la **somma progressiva**: $\text{buf}[i] = \text{buf}[i] + \text{buf}[i-1]$ per $i \geq 1$.
 **Soluzione svolta:** `Thread e Sincronizzazione/pari_dispari_insert_mutex.c`
 ### TM3 — Due array A e B, max e min
 **Consegna.** Tre thread operano su due array $A$ e $B$ di $N$ interi:
@@ -60,7 +60,7 @@ Un solo thread alla volta può accedere al buffer (mutex); dopo ogni accesso att
 La sincronizzazione usa solo il mutex (senza `pthread_cond_t`): i thread di lettura fanno **busy-waiting** sul flag.
 **Soluzione svolta:** `Thread e Sincronizzazione/init_max_min_mutex.c`
 ## Thread — Semafori
-Le tracce di questa sezione usano [[04 - Sincronizzazione#Semafori|sem_t]] (POSIX, `<semaphore.h>`). Il semaforo binario sostituisce il mutex dove specificato; i semafori di conteggio (`full`/`empty`) realizzano lo schema **produttore–consumatore** classico (si veda [[04 - Sincronizzazione#Semafori|04 - Sincronizzazione]]).
+Le tracce di questa sezione usano [sem_t](../Appunti/Sistemi%20Operativi/04%20-%20Sincronizzazione.md#Semafori) (POSIX, `<semaphore.h>`). Il semaforo binario sostituisce il mutex dove specificato; i semafori di conteggio (`full`/`empty`) realizzano lo schema **produttore–consumatore** classico (si veda [04 - Sincronizzazione](../Appunti/Sistemi%20Operativi/04%20-%20Sincronizzazione.md#Semafori)).
 ### TS1 — Produttore–consumatore con semafori (pari/dispari)
 **Consegna.** Buffer di $N$ elementi inizializzato a $-1$. Il **produttore** inserisce:
 - numeri dispari in $[1, 99]$ nelle posizioni dispari,
@@ -76,15 +76,15 @@ Il **consumatore** legge una coppia (posizione dispari, posizione pari), calcola
 - **Cinque lettori** — leggono coppie (posizione dispari, posizione pari), le sommano e stampano. Implementano lo schema **readers–writers**: più lettori possono leggere in contemporanea; il primo lettore acquisisce `arr`, l'ultimo lo rilascia (contatore `r_count` protetto da `mutex`).
 **Soluzione svolta:** `Thread e Sincronizzazione/readers_writers_pari_dispari.c`
 ## Tracce da svolgere (senza soluzione)
-Tracce d'esercitazione **volutamente senza soluzione svolta**, per prepararsi alla prova pratica. Riusano gli stessi pattern delle sezioni precedenti; per il metodo vedi le schede in [[03 - Processi e Thread (Esercizi)#Soluzioni C — Processi (fork, pipe, segnali, file)|Processi]] e [[04 - Sincronizzazione (Esercizi)#Soluzioni C — Thread, mutex, condizioni, semafori|Thread e Sincronizzazione]].
+Tracce d'esercitazione **volutamente senza soluzione svolta**, per prepararsi alla prova pratica. Riusano gli stessi pattern delle sezioni precedenti; per il metodo vedi le schede in [Processi](Sistemi%20Operativi/03%20-%20Processi%20e%20Thread%20%28Esercizi%29.md#Soluzioni%20C%20%E2%80%94%20Processi%20%28fork%20pipe%20segnali%20file%29) e [Thread e Sincronizzazione](Sistemi%20Operativi/04%20-%20Sincronizzazione%20%28Esercizi%29.md#Soluzioni%20C%20%E2%80%94%20Thread%20mutex%20condizioni%20semafori).
 
 > [!todo] Processi (fork, pipe, segnali, file)
 > - **D1 — Minimo parallelo.** Due figli generano numeri casuali in $[0, 100]$ e li inviano al padre tramite pipe separate; il padre tiene traccia del **minimo** ricevuto finora e, quando riceve tre valori consecutivi $\geq 90$, termina i figli con `SIGTERM`. *(Pattern: fork + due pipe + segnali.)*
-> - **D2 — Conteggio parole su file.** Come [[#P1 — Conteggio occorrenze (fork + pipe + file)|P1]], ma i due figli contano il numero **totale di parole** (non di una specifica) in metà file ciascuno (`stat` + `lseek`); il padre somma e stampa. *(Pattern: fork + pipe + lseek + stat.)*
-> - **D3 — Filtro su directory.** Come [[#P4 — Lettura directory (dirent + readdir + permessi)|P4]], ma i figli inviano al padre **solo** i nomi dei file più grandi di $1\,\text{KB}$ (`stat` → `st_size`); il padre stampa l'elenco ordinato. *(Pattern: fork + readdir + stat + pipe.)*
+> - **D2 — Conteggio parole su file.** Come [P1](#P1%20%E2%80%94%20Conteggio%20occorrenze%20%28fork%20pipe%20file%29), ma i due figli contano il numero **totale di parole** (non di una specifica) in metà file ciascuno (`stat` + `lseek`); il padre somma e stampa. *(Pattern: fork + pipe + lseek + stat.)*
+> - **D3 — Filtro su directory.** Come [P4](#P4%20%E2%80%94%20Lettura%20directory%20%28dirent%20readdir%20permessi%29), ma i figli inviano al padre **solo** i nomi dei file più grandi di $1\,\text{KB}$ (`stat` → `st_size`); il padre stampa l'elenco ordinato. *(Pattern: fork + readdir + stat + pipe.)*
 > - **D4 — `fork` + `exec`.** Scrivi una mini-shell: legge una riga da `stdin`, fa `fork`, nel figlio esegue il comando con `execvp`, il padre attende con `waitpid` e stampa il codice di uscita. *(Pattern: fork + exec + wait.)*
 
 > [!todo] Thread (mutex, variabili condizione, semafori)
 > - **D5 — Somma a blocchi (mutex).** $K$ thread sommano ciascuno una **porzione** di un array di $N$ interi in un accumulatore globale protetto da `mutex`; il `main` stampa la somma totale. Verifica che rimuovendo il `mutex` compaia una *race condition*.
-> - **D6 — Produttore–consumatore con `pthread_cond`.** Riscrivi [[#TS1 — Produttore–consumatore con semafori (pari/dispari)|TS1]] usando **mutex + due variabili condizione** (`not_full`, `not_empty`) invece dei semafori `empty`/`full`.
+> - **D6 — Produttore–consumatore con `pthread_cond`.** Riscrivi [TS1](#TS1%20%E2%80%94%20Produttore%E2%80%93consumatore%20con%20semafori%20%28pari%20dispari%29) usando **mutex + due variabili condizione** (`not_full`, `not_empty`) invece dei semafori `empty`/`full`.
 > - **D7 — Barriera.** $N$ thread eseguono una fase 1, si **attendono a vicenda** su una barriera (`pthread_barrier_t` oppure mutex + cond + contatore), poi proseguono con la fase 2 solo quando tutti hanno finito la fase 1.

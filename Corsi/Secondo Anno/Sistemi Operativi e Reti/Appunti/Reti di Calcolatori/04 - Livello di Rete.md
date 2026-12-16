@@ -1,5 +1,5 @@
 # Livello di Rete
-Il livello di rete è responsabile del trasferimento dei **datagrammi** dall'host mittente all'host destinatario attraverso l'intera rete di router. Questa nota copre il **piano dei dati** — architettura dei router, IP, NAT, IPv6 — e il **piano di controllo** — algoritmi di instradamento, OSPF, BGP, SDN, ICMP e gestione della rete. Per il contesto della pila protocollare vedi [[01 - Introduzione]]; per i protocolli di trasporto che consegnano i segmenti al livello di rete vedi [[03 - Livello di Trasporto]].
+Il livello di rete è responsabile del trasferimento dei **datagrammi** dall'host mittente all'host destinatario attraverso l'intera rete di router. Questa nota copre il **piano dei dati** — architettura dei router, IP, NAT, IPv6 — e il **piano di controllo** — algoritmi di instradamento, OSPF, BGP, SDN, ICMP e gestione della rete. Per il contesto della pila protocollare vedi [01 - Introduzione](01%20-%20Introduzione.md); per i protocolli di trasporto che consegnano i segmenti al livello di rete vedi [03 - Livello di Trasporto](03%20-%20Livello%20di%20Trasporto.md).
 ## Piano dei dati e piano di controllo
 Le due funzioni fondamentali del livello di rete sono:
 - **Inoltro (forwarding):** funzione *locale* al singolo router; trasferisce i datagrammi dalla porta di ingresso alla porta di uscita appropriata; opera su scala dei **nanosecondi**, implementata in hardware.
@@ -14,14 +14,16 @@ Rappresenta la *logica della rete*: determina come i datagrammi sono instradati 
 > [!quote] Definizione — Modello di servizio
 > Il **modello di servizio** descrive le caratteristiche del canale di trasporto dei datagrammi dal mittente al destinatario: garanzie di consegna, ordine, ritardo, banda minima, sicurezza.
 
-Internet adotta un unico modello: **best effort** (massimo impegno). Non ci sono garanzie sulla consegna, sull'ordine, sul ritardo end-to-end né su una banda minima. La semplicità del modello ha consentito la massima diffusione di Internet; la banda sufficiente, i protocolli adattativi (TCP, [[03 - Livello di Trasporto]]) e i servizi replicati (CDN, datacenter) compensano la mancanza di garanzie.
+Internet adotta un unico modello: **best effort** (massimo impegno). Non ci sono garanzie sulla consegna, sull'ordine, sul ritardo end-to-end né su una banda minima. La semplicità del modello ha consentito la massima diffusione di Internet; la banda sufficiente, i protocolli adattativi (TCP, [03 - Livello di Trasporto](03%20-%20Livello%20di%20Trasporto.md)) e i servizi replicati (CDN, datacenter) compensano la mancanza di garanzie.
 Altri modelli esistono (ATM con CBR e ABR, Intserv, Diffserv) ma rimangono marginali rispetto al best effort di Internet.
 ## Architettura di un router
 Un router è strutturato in quattro componenti principali.
 
 > [!info] Calcolo di riferimento
 > Collegamento a **100 Gbps**, datagramma da **64 byte**: il prossimo datagramma arriva dopo
+>
 > $$\frac{64 \times 8 \text{ bit}}{100 \times 10^9 \text{ bit/s}} = 5{,}12 \text{ ns}$$
+>
 > Le porte di ingresso e la struttura di commutazione devono completare l'elaborazione entro questo intervallo.
 ### Porte di ingresso
 La **porta di ingresso** svolge una pipeline di tre funzioni:
@@ -61,7 +63,9 @@ Se la struttura di commutazione è più lenta delle porte combinate, si verifica
 
 **Accodamento in uscita:** si verifica quando i datagrammi arrivano dalla struttura di commutazione più velocemente del tasso di trasmissione del collegamento; lo schedulatore di pacchetti decide l'ordine di trasmissione.
 **Dimensionamento del buffer** — RFC 3439 e raccomandazione attuale:
+
 $$\text{buffer} = \text{RTT} \times C \qquad \text{(regola storica, RTT} \approx 250 \text{ ms)}$$
+
 $$\text{buffer} = \frac{\text{RTT} \times C}{\sqrt{N}} \qquad \text{(con } N \text{ flussi TCP)}$$
 
 > [!warning] Bufferbloat
@@ -77,7 +81,9 @@ Lo **schedulatore di pacchetti** determina quale pacchetto trasmettere successiv
 - **Priority queuing:** il traffico è classificato in code; si serve sempre la coda non vuota con priorità più alta (FCFS dentro ogni classe); rischio di **starvation** per le classi a bassa priorità.
 - **Round Robin (RR):** scansione ciclica delle classi, un pacchetto per classe per turno; nessuna starvation.
 - **Weighted Fair Queuing (WFQ):** generalizzazione di RR; ogni classe $i$ ha peso $w_i$; frazione di servizio per ciclo:
+
 $$\frac{w_i}{\sum_j w_j}$$
+
 WFQ garantisce una **larghezza di banda minima** per ogni classe di traffico.
 ## IP: il Protocollo Internet
 ### Formato del datagramma IPv4
@@ -242,6 +248,7 @@ Ciclo (ripeti finché N' = N):
     se aggiornato: p(v) = w
 ```
 Formula di aggiornamento:
+
 $$D(v) = \min\bigl(D(v),\; D(w) + c_{w,v}\bigr)$$
 
 > [!example] Esecuzione su grafo (nodi u, v, w, x, y, z)
@@ -262,14 +269,19 @@ $$D(v) = \min\bigl(D(v),\; D(w) + c_{w,v}\bigr)$$
 ### Instradamento distance-vector: Bellman-Ford
 Nell'instradamento **distance-vector** ogni nodo conosce inizialmente solo i costi verso i vicini diretti; il calcolo del percorso ottimo è **distribuito, iterativo e asincrono**.
 **Equazione di Bellman-Ford (esatta):**
+
 $$d_x(y) = \min_v \bigl\{ c_{x,v} + d_v(y) \bigr\}$$
+
 dove il minimo è su tutti i vicini $v$ di $x$.
 **Versione stimata (algoritmo DV):**
+
 $$D_x(y) \leftarrow \min_v \bigl\{ c_{x,v} + D_v(y) \bigr\} \quad \forall y \in N$$
 
 > [!example] Calcolo BF
 > Con $D_v(z)=5$, $D_x(z)=3$, $D_w(z)=3$ e costi $c_{u,v}=2$, $c_{u,x}=1$, $c_{u,w}=5$:
+>
 > $$D_u(z) = \min\{2+5,\; 1+3,\; 5+3\} = 4$$
+>
 > Il next-hop verso $z$ è $x$ (quello che realizza il minimo).
 
 Funzionamento: ogni nodo mantiene il proprio **vettore delle distanze** verso tutti i destinatari. Periodicamente, o quando qualcosa cambia, invia il proprio DV ai vicini. Alla ricezione, ricalcola con B-F; se cambia, notifica i vicini. Al tempo $t$ l'informazione si propaga a distanza $t$ hop → **diametro della rete** iterazioni per la convergenza.
@@ -447,4 +459,4 @@ Differenza chiave rispetto a SNMP: NETCONF supporta la **configurazione simultan
 
 ---
 
-**Prossimo argomento:** [[05 - Livello di Collegamento]] — Ethernet, switch, VLAN, protocolli di accesso multiplo e rilevazione degli errori.
+**Prossimo argomento:** [05 - Livello di Collegamento](05%20-%20Livello%20di%20Collegamento.md) — Ethernet, switch, VLAN, protocolli di accesso multiplo e rilevazione degli errori.

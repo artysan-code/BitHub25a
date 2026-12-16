@@ -1,4 +1,4 @@
-[[11 - Moto rotazionale|Lezione Precedente]]
+[Lezione Precedente](11%20-%20Moto%20rotazionale.md)
 # Momento di una Forza
 Il **momento di una forza** $\vec{\tau}$ (o momento torcente) è una grandezza vettoriale che descrive la capacità di una forza di far ruotare un corpo rigido attorno a un asse. 
 È definito come il prodotto vettoriale del vettore posizione $Rvec$ e della forza $\vec{F}$:$$\vec{\tau}=\vec{R}\times\vec{F}$$
@@ -22,4 +22,4 @@ Un corpo rigido è in equilibrio statico se due condizioni sono soddisfatte simu
 2. La somma vettoriale di tutti i momenti delle forze esterne rispetto a un polo arbitrario è zero (equilibrio rotazionale):$$\sum\vec{\tau}_{e}​=0$$
 È importante notare che se la prima condizione è soddisfatta, la seconda condizione è valida per qualsiasi polo scelto.
 
-[[13 - Moto rotazionale|Lezione Successiva]]
+[Lezione Successiva](13%20-%20Moto%20rotazionale.md)

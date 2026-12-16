@@ -19,7 +19,7 @@ Secondo DidatticaWEB (A.A. 2025/2026) la valutazione è **orale**; insegnamento 
 - Obiettivi della scheda: processo software e principali metodi di analisi e progettazione; strumenti qualitativi e quantitativi per l'analisi e la progettazione di sistemi software e per la gestione di progetti software.
 ## Programma e Appunti
 Programma del corso ancora da completare. Le note seguono le lezioni:
-1. [[Ingegneria del Software/Appunti/01 - Introduzione|01 - Introduzione]]: software engineering, aspetti accidentali ed essenziali, ciclo di vita del software, ruolo del testing, definizioni fondamentali, affidabilità, difetti, guasti ed errori, confronto tra affidabilità hardware e software, disponibilità e sistemi critici.
+1. [01 - Introduzione](Appunti/01%20-%20Introduzione.md): software engineering, aspetti accidentali ed essenziali, ciclo di vita del software, ruolo del testing, definizioni fondamentali, affidabilità, difetti, guasti ed errori, confronto tra affidabilità hardware e software, disponibilità e sistemi critici.
 ## Materiale di riferimento
 - **Classe virtuale** del corso su Microsoft Teams (link dalla scheda DidatticaWEB).
 - La cartella `Materiale Didattico/` non c'è ancora; testi adottati non indicati nella scheda.

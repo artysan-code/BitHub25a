@@ -1,4 +1,4 @@
-[[20 - Forza elettrica e campo elettrico|Lezione Precedente]]
+[Lezione Precedente](20%20-%20Forza%20elettrica%20e%20campo%20elettrico.md)
 # Potenziale Elettrico
 Il **potenziale elettrico** (V) è una grandezza scalare che rappresenta l'energia potenziale per unità di carica: $$V=\frac{q}{U}​$$
 A differenza del campo, che è un vettore, il potenziale è più semplice da calcolare e sommare. 
@@ -30,4 +30,4 @@ Quando un condensatore viene scaricato, questa energia può essere rilasciata mo
 La **densità di energia elettrica** ($u_E$​) è l'energia per unità di volume immagazzinata nello spazio tra le armature. Per un condensatore piano, si dimostra che:$$u_E​=\frac{1}{2}\epsilon_{0}E^{2}$$Questa relazione è generale e applicabile a qualsiasi regione di spazio in cui è presente un campo elettrico, indipendentemente dal fatto che ci sia un condensatore. 
 Essa lega l'energia immagazzinata direttamente al campo elettrico stesso.
 
-[[22 - Corrente e circuiti in corrente continua|Lezione Successiva]]
+[Lezione Successiva](22%20-%20Corrente%20e%20circuiti%20in%20corrente%20continua.md)

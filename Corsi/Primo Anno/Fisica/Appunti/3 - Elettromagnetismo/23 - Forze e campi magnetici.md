@@ -1,4 +1,4 @@
-[[22 - Corrente e circuiti in corrente continua|Lezione Precedente]]
+[Lezione Precedente](22%20-%20Corrente%20e%20circuiti%20in%20corrente%20continua.md)
 # Campo Magnetico e Forza di Lorentz
 Una carica elettrica in movimento genera un **campo magnetico** ($\vec{B}$). 
 Simile al campo elettrico, anche il campo magnetico è un campo vettoriale. 
@@ -27,4 +27,4 @@ Afferma che l'integrale di linea del campo magnetico lungo un percorso chiuso è
 
 Con questo teorema si può calcolare facilmente il campo magnetico all'interno di un **solenoide** ideale $(B=\mu_{0}​nI$, dove $n$ è il numero di spire per unità di lunghezza) e di un filo lungo e rettilineo ($\displaystyle B=\frac{\mu_{0}I}{2\pi r})$​
 
-[[24 - Legge di Faraday e induttanza|Lezione Successiva]]
+[Lezione Successiva](24%20-%20Legge%20di%20Faraday%20e%20induttanza.md)

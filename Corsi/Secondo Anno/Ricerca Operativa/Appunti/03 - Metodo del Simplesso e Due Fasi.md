@@ -40,7 +40,9 @@ Sia il PL in forma standard $\min\ c^T x$ s.t. $Ax = b, x \ge 0$, e sia $B$ una 
 **Passo 4 — Variabile entrante.** Scegliere $x_h$ fuori base con $\bar{c}_h < 0$. Se ce ne sono più di una si può scegliere (a) la più negativa (regola di Dantzig) o (b) quella con indice minore (regola di Bland, anti-ciclo).
 
 **Passo 5 — Variabile uscente: test del quoziente minimo.** Si calcola
+
 $$\theta = \min_{i : \bar{a}_{ih} > 0} \left\{ \frac{\bar{b}_i}{\bar{a}_{ih}} \right\}$$
+
 La variabile $x_{B_t}$ corrispondente alla riga $t$ del minimo **esce** dalla base. L'elemento $\bar{a}_{th}$ è il **pivot**.
 
 **Passo 6 — Pivot.** Aggiornare la base sostituendo $x_{B_t}$ con $x_h$. Tornare al Passo 1.
@@ -131,7 +133,7 @@ Una volta ottenuta una SBA ammissibile fatta di sole variabili $x$:
 4. **Applicare il Simplesso standard** fino al test di ottimalità.
 
 > [!example] Esempio sintetico — quando serve Fase I
-> $\min\ x_1 + 2x_2$ s.t. $x_1 + x_2 \ge 4$, $x_1 - x_2 \le 2$, $x_{1,2} \ge 0$. Forma standard: $x_1 + x_2 - s_1 = 4$, $x_1 - x_2 + s_2 = 2$. La $s_1$ entra con $-1$, non forma identità $\implies$ aggiungo $y_1$ al primo vincolo, Fase I minimizza $y_1$. (Lo svolgimento completo è in [[04 - Esercizi Simplesso e Due Fasi]] Esempio 2.)
+> $\min\ x_1 + 2x_2$ s.t. $x_1 + x_2 \ge 4$, $x_1 - x_2 \le 2$, $x_{1,2} \ge 0$. Forma standard: $x_1 + x_2 - s_1 = 4$, $x_1 - x_2 + s_2 = 2$. La $s_1$ entra con $-1$, non forma identità $\implies$ aggiungo $y_1$ al primo vincolo, Fase I minimizza $y_1$. (Lo svolgimento completo è in [04 - Esercizi Simplesso e Due Fasi](../Esercizi/04%20-%20Esercizi%20Simplesso%20e%20Due%20Fasi.md) Esempio 2.)
 ## 3.6 Convergenza e complessità
 > [!quote] Teorema — Convergenza
 > Senza basi degeneri: il Simplesso visita ogni SBA al più una volta e termina in al più $\binom{n}{m}$ iterazioni. Con basi degeneri: senza accorgimenti può ciclare; con la **regola di Bland** la convergenza è garantita comunque in al più $\binom{n}{m}$ iterazioni.
@@ -172,4 +174,4 @@ LOOP:
 ```
 
 > [!info] Riferimenti
-> Dispensa `Teoria_Simplesso.pdf`, §6–15 (pp. 20–46). Per esempi numerici svolti vedere `Lez4Simplesso24_marzo_2026.pdf` e [[04 - Esercizi Simplesso e Due Fasi]].
+> Dispensa `Teoria_Simplesso.pdf`, §6–15 (pp. 20–46). Per esempi numerici svolti vedere `Lez4Simplesso24_marzo_2026.pdf` e [04 - Esercizi Simplesso e Due Fasi](../Esercizi/04%20-%20Esercizi%20Simplesso%20e%20Due%20Fasi.md).

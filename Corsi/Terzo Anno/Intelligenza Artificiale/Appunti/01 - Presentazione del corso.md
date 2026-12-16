@@ -7,10 +7,10 @@ slide:
   - "000_From_Intro_AI_Short_For_Lab_25_26_v1.0.pdf"
 ---
 # Presentazione del corso
-Lezione 1 (05/10/2026; slide 000_Intro, pp. 1-19, in gran parte organizzative: vedi [[#Obiettivi e organizzazione del corso]]): che tipo di problemi affronta l'IA e quali sono i suoi ingredienti fondamentali (ricerca, conoscenza, dati, apprendimento, linguaggio).
+Lezione 1 (05/10/2026; slide 000_Intro, pp. 1-19, in gran parte organizzative: vedi [Obiettivi e organizzazione del corso](#Obiettivi%20e%20organizzazione%20del%20corso)): che tipo di problemi affronta l'IA e quali sono i suoi ingredienti fondamentali (ricerca, conoscenza, dati, apprendimento, linguaggio).
 
 > [!info] Fonti di questa nota
-> Le sezioni da «Il paradosso dell'intelligenza» a «Le discipline che confluiscono nell'IA» vengono dalla lezione e non si trovano nelle slide. La sezione [[#Dalla slide «From Intro AI Short For Lab»]] viene invece da una slide dell'anno precedente (a.a. 2025/26, 44 pagine), non da una versione di quest'anno.
+> Le sezioni da «Il paradosso dell'intelligenza» a «Le discipline che confluiscono nell'IA» vengono dalla lezione e non si trovano nelle slide. La sezione [Dalla slide «From Intro AI Short For Lab»](#Dalla%20slide%20%C2%ABFrom%20Intro%20AI%20Short%20For%20Lab%C2%BB) viene invece da una slide dell'anno precedente (a.a. 2025/26, 44 pagine), non da una versione di quest'anno.
 ## Il paradosso dell'intelligenza
 Oggi interagire in linguaggio naturale con un sistema sembra banale, ma non lo è: una macchina che capisce da pochi elementi di un problema *cosa deve fare* non è una cascata di `if`, è un sistema che cambia stato, sceglie una strategia, accede ai dati e sintetizza una risposta che dovrebbe essere pertinente e affidabile.
 
@@ -58,9 +58,9 @@ Il **machine learning** è la base per capire come funzionano i **Transformer** 
 
 Quando si scrive un **prompt** entra in gioco il linguaggio: scrivere un buon prompt significa scrivere bene in italiano, e un prompt sbagliato è un prompt che non ha fatto capire il task.
 ## Obiettivi e organizzazione del corso
-Dalle slide, non visto a lezione (la trascrizione non è disponibile): le slide della Lezione 0 (pp. 2-19) sono in gran parte organizzative; il docente ha detto a lezione che in parte sono dell'anno precedente e non fanno fede (ad es. calendario, orale): il quadro aggiornato è nel [[Intelligenza Artificiale/README#Modalità d'esame]].
+Dalle slide, non visto a lezione (la trascrizione non è disponibile): le slide della Lezione 0 (pp. 2-19) sono in gran parte organizzative; il docente ha detto a lezione che in parte sono dell'anno precedente e non fanno fede (ad es. calendario, orale): il quadro aggiornato è nel [Intelligenza Artificiale/README > Modalità d'esame](../README.md#Modalit%C3%A0%20d%27esame).
 ### Obiettivi (slide 2-3)
-- **Fondamenti**: agenti razionali e algoritmi di ricerca per il problem solving ([[02 - Agenti intelligenti]], [[03 - Risoluzione di problemi mediante ricerca]]); il ruolo della conoscenza, rappresentazione e ragionamento, con la logica per conoscenza e deduzione ([[04 - Agenti basati sulla conoscenza]]); apprendimento automatico, dalle reti neurali multistrato ai Transformer; comunicazione degli agenti, lingue e NLP.
+- **Fondamenti**: agenti razionali e algoritmi di ricerca per il problem solving ([02 - Agenti intelligenti](02%20-%20Agenti%20intelligenti.md), [03 - Risoluzione di problemi mediante ricerca](03%20-%20Risoluzione%20di%20problemi%20mediante%20ricerca.md)); il ruolo della conoscenza, rappresentazione e ragionamento, con la logica per conoscenza e deduzione ([04 - Agenti basati sulla conoscenza](04%20-%20Agenti%20basati%20sulla%20conoscenza.md)); apprendimento automatico, dalle reti neurali multistrato ai Transformer; comunicazione degli agenti, lingue e NLP.
 - **Argomenti avanzati**: ricerca on-line (local search e random search), task e modelli di ML per l'NLP, reti neurali e Large Language Models, encoding dei dati per l'IA generativa.
 - **Workshop ed esercitazioni**: discussioni su problemi specifici, report dell'interazione didattica con LLM; progettazione di agenti in Python (agenti semplici, ricerca euristica, agenti che integrano ML e problem solving), classificazione dei testi e inferenza testuale, sentiment analysis con encoder pre-addestrati, PyTorch, prompt engineering.
 ### Prerequisiti e corsi correlati (slide 5)
@@ -78,7 +78,7 @@ Dalle slide, non visto a lezione (la trascrizione non è disponibile): le slide 
 - **Orale**: obbligatorio per tutti. Discussione di errori dello scritto ed esercizi consegnati (modellazione, formalizzazione matematica, soluzioni algoritmiche, analisi computazionale); può partire dall'interazione con il modello di IA, ma per definizioni, algoritmi e metodi fa fede il **libro di testo**, non il modello.
 - **Progetto facoltativo** (max 2-3 persone): assegnato in stile tesi, con ricevimento dedicato, demo (LLM) e breve relazione; si discute progetto e demo. Esempi: sentiment analysis su Twitter, addestramento di LLM per task specifici, image processing con LLM, information extraction medica (genomica, radiomica, DSS). In alternativa un approfondimento bibliografico su un argomento avanzato.
 > [!warning] Da verificare
-> Le slide indicano "gennaio 2026" e "febbraio 2026" per gli scritti, ma l'anno accademico è 2026-27: è quasi certamente un refuso del docente (gennaio e febbraio 2027). Per ogni differenza (calendario, esonero, orale obbligatorio per tutti) vale quanto detto a lezione, riportato nel [[Intelligenza Artificiale/README#Modalità d'esame]].
+> Le slide indicano "gennaio 2026" e "febbraio 2026" per gli scritti, ma l'anno accademico è 2026-27: è quasi certamente un refuso del docente (gennaio e febbraio 2027). Per ogni differenza (calendario, esonero, orale obbligatorio per tutti) vale quanto detto a lezione, riportato nel [Intelligenza Artificiale/README > Modalità d'esame](../README.md#Modalit%C3%A0%20d%27esame).
 ### Cosa fare subito (slide 17)
 Registrarsi al corso su Delphi, rispondere al questionario preliminare (QR code a slide 18), iscriversi al Team e verificare l'adesione (il docente potrebbe dover accettare la richiesta); verranno pubblicati elenchi degli iscritti, progetti e slide.
 ## Dalla slide «From Intro AI Short For Lab»
@@ -137,7 +137,7 @@ La slide (p. 27) elenca le discipline che stanno alla base dell'IA, con gli ambi
 - **neuroscienze**: brain imaging;
 - **teoria del controllo e cibernetica**.
 
-È un elenco più ampio di quello detto a lezione ([[#Le discipline che confluiscono nell'IA]]: matematica, informatica, intelligenza artificiale in senso proprio, linguistica).
+È un elenco più ampio di quello detto a lezione ([Le discipline che confluiscono nell'IA](#Le%20discipline%20che%20confluiscono%20nell%27IA): matematica, informatica, intelligenza artificiale in senso proprio, linguistica).
 
 A p. 28 la slide propone la figura della «farmacia dell'IA» (*AI pharmacy*): una farmacia i cui scaffali sono intestati ai paradigmi dell'IA, tra cui logica (*logic*), apprendimento (*learning*), reti neurali (*neural nets*), ricerca e risoluzione di problemi (*search/problem solving*), ragionamento con incertezza (*reasoning with uncertainty*) e rimedi applicativi (*application remedies*).
 ### L'effetto IA

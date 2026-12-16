@@ -1,5 +1,5 @@
 # Livello di Applicazione
-Il livello di applicazione è il livello più alto della [[01 - Introduzione#La pila di protocolli Internet — 5 livelli|pila di protocolli Internet]] ed è quello con cui interagisce direttamente lo sviluppatore. Qui vivono HTTP, DNS, SMTP e i protocolli P2P: il progettista scrive il codice dell'applicazione, sceglie l'architettura e l'eventuale protocollo di trasporto, ma non tocca il software dei router intermedi. Questa nota copre i principi delle applicazioni di rete, il protocollo Web HTTP (versioni 1.1, 2 e 3), la posta elettronica con SMTP, il DNS e infine BitTorrent, DASH e le CDN.
+Il livello di applicazione è il livello più alto della [pila di protocolli Internet](01%20-%20Introduzione.md#La%20pila%20di%20protocolli%20Internet%20%E2%80%94%205%20livelli) ed è quello con cui interagisce direttamente lo sviluppatore. Qui vivono HTTP, DNS, SMTP e i protocolli P2P: il progettista scrive il codice dell'applicazione, sceglie l'architettura e l'eventuale protocollo di trasporto, ma non tocca il software dei router intermedi. Questa nota copre i principi delle applicazioni di rete, il protocollo Web HTTP (versioni 1.1, 2 e 3), la posta elettronica con SMTP, il DNS e infine BitTorrent, DASH e le CDN.
 ## Principi delle applicazioni di rete
 ### Architettura delle applicazioni
 La struttura dell'applicazione determina come i processi sono organizzati sugli host. Esistono due paradigmi fondamentali.
@@ -53,7 +53,7 @@ Requisiti di trasporto per applicazione tipica:
 | Giochi interattivi | Sì | Fino a pochi kbps | Sì (centinaia di ms) |
 | Messaggistica istantanea | No | Variabile | Sì e no |
 
-**Servizio TCP** (vedi [[03 - Livello di Trasporto]]):
+**Servizio TCP** (vedi [03 - Livello di Trasporto](03%20-%20Livello%20di%20Trasporto.md)):
 - Trasporto **affidabile** (senza errori, perdite, nell'ordine corretto).
 - **Controllo di flusso**: il mittente non sovraccarica il destinatario.
 - **Controllo della congestione**: strozza il mittente se la rete è congestionata.
@@ -96,7 +96,9 @@ Protocolli di trasporto usati dalle principali applicazioni:
 > **RTT (Round-Trip Time)**: tempo impiegato da un piccolo pacchetto per andare dal client al server e ritornare. Include ritardi di propagazione, accodamento e elaborazione.
 
 **Tempo di risposta con connessioni non persistenti:**
+
 $$T_{non\text{-}pers} = 2\,\text{RTT} + T_{trasmissione}$$
+
 - 1 RTT per inizializzare la connessione TCP (SYN + SYN-ACK).
 - 1 RTT per la richiesta HTTP e i primi byte della risposta.
 - $T_{trasmissione}$ = tempo di trasmissione dell'oggetto sul collegamento.
@@ -232,7 +234,9 @@ Vantaggi del web caching:
 > Opzione 2 — web cache con hit rate $= 0{,}4$:
 > - Tasso sul collegamento d'accesso: $0{,}6 \times 1{,}50 = 0{,}9\ \text{Mbps}$, utilizzazione $\approx 0{,}58$.
 > - Ritardo medio end-to-end:
+>
 > $$\bar{T} = 0{,}6 \times 2{,}01\ \text{s} + 0{,}4 \times (\sim\text{ms}) \approx 1{,}2\ \text{s}$$
+>
 > Risultato: ritardo medio inferiore alla soluzione con collegamento potenziato, a costo nettamente inferiore.
 ### GET condizionale
 **Obiettivo**: non inviare l'oggetto se la cache ha già una copia aggiornata, risparmiando banda e tempo di trasmissione.
@@ -265,7 +269,7 @@ If-Modified-Since: Wed, 9 Sep 2015 09:23:24
 ### HTTP/3
 **Problema residuo di HTTP/2**: la singola connessione TCP causa comunque blocco in caso di perdita di pacchetti; i browser aprono più connessioni TCP parallele per compensare. Assenza di sicurezza nativa su TCP semplice.
 
-**HTTP/3**: aggiunge sicurezza, controllo di errore per oggetto e controllo della congestione (con più pipelining) su **UDP**. I dettagli del livello di trasporto sono trattati in [[03 - Livello di Trasporto]].
+**HTTP/3**: aggiunge sicurezza, controllo di errore per oggetto e controllo della congestione (con più pipelining) su **UDP**. I dettagli del livello di trasporto sono trattati in [03 - Livello di Trasporto](03%20-%20Livello%20di%20Trasporto.md).
 ## Posta elettronica (E-mail)
 ### Tre componenti principali
 > [\!quote] Definizione — Componenti del sistema e-mail
@@ -442,11 +446,15 @@ Esempio: nuova società "Network Utopia":
 Dati: file di dimensione $F$, $N$ peer, banda di upload del server $u_s$, banda di upload del peer $i$: $u_i$, banda di download minima: $d_{min}$.
 
 **Tempo di distribuzione client-server:**
+
 $$D_{c\text{-}s} \geq \max\\!\left\{\frac{NF}{u_s},\, \frac{F}{d_{min}}\right\}$$
+
 Il tempo cresce **linearmente** in $N$: il server deve inviare $N$ copie con banda $u_s$ fissa.
 
 **Tempo di distribuzione P2P:**
+
 $$D_{P2P} \geq \max\\!\left\{\frac{F}{u_s},\, \frac{F}{d_{min}},\, \frac{NF}{u_s + \sum_i u_i}\right\}$$
+
 Anche il denominatore $\sum_i u_i$ cresce con $N$ (ogni nuovo peer porta capacità di upload aggiuntiva) → il tempo P2P cresce molto più lentamente rispetto al client-server all'aumentare di $N$.
 ### BitTorrent
 > [\!quote] Definizione — BitTorrent
@@ -534,4 +542,4 @@ I nodi CDN operano tipicamente come **web cache** (recuperano dall'origin server
 
 ---
 
-**Prossimo argomento:** [[03 - Livello di Trasporto]] — TCP, UDP, controllo di flusso e controllo della congestione.
+**Prossimo argomento:** [03 - Livello di Trasporto](03%20-%20Livello%20di%20Trasporto.md) — TCP, UDP, controllo di flusso e controllo della congestione.

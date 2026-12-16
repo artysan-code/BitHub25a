@@ -8,7 +8,7 @@ slide:
 ---
 # Logica del primo ordine
 ## Sintassi, semantica e inferenza nella logica del primo ordine
-Lezione 11 (09/11/2026): dopo sintassi, semantica e risoluzione della [[04 - Agenti basati sulla conoscenza#Sintassi della logica proposizionale|logica proposizionale]], si introduce la **logica del primo ordine** (*first order logic*, FOL, o calcolo dei predicati): vocabolario, termini e formule, quantificatori e variabili libere e legate, interpretazione e semantica composizionale, uso da parte di un agente (TELL e ASK con sostituzioni) e i due modi di fare inferenza, la proposizionalizzazione e la risoluzione con unificazione (AIMA cap. 8-9). Per buona parte della lezione il docente collega la logica alle rappresentazioni vettoriali dei modelli neurali e al modo in cui un LLM "impara" la logica. Slide: `0042_Logic_CalPredicati_26_27_v1.4.1.pdf`, pp. 1-64 (alcune slide sono di Maria Simi, Università di Pisa).
+Lezione 11 (09/11/2026): dopo sintassi, semantica e risoluzione della [logica proposizionale](04%20-%20Agenti%20basati%20sulla%20conoscenza.md#Sintassi%20della%20logica%20proposizionale), si introduce la **logica del primo ordine** (*first order logic*, FOL, o calcolo dei predicati): vocabolario, termini e formule, quantificatori e variabili libere e legate, interpretazione e semantica composizionale, uso da parte di un agente (TELL e ASK con sostituzioni) e i due modi di fare inferenza, la proposizionalizzazione e la risoluzione con unificazione (AIMA cap. 8-9). Per buona parte della lezione il docente collega la logica alle rappresentazioni vettoriali dei modelli neurali e al modo in cui un LLM "impara" la logica. Slide: `0042_Logic_CalPredicati_26_27_v1.4.1.pdf`, pp. 1-64 (alcune slide sono di Maria Simi, Università di Pisa).
 
 > [!info] Fonti della nota
 > - Le sezioni non indicate come ricostruite dalle slide, e «Logica e LLM», nascono dalla registrazione del 09/11/2026 e sono state confrontate con le slide: dove c'è la pagina è citata («slide p. N»); ciò che è solo nella registrazione è detto «a lezione».
@@ -24,7 +24,7 @@ Nella logica dei predicati si hanno **assunzioni ontologiche** più ricche: ogge
 - le **relazioni** tra oggetti ("Pietro è amico di Paolo").
 
 Il linguaggio ha quattro ingredienti:
-- **costanti**: i nomi degli oggetti del mondo (nel mondo dei blocchi, un nome per ciascuno dei blocchi $A,\dots,E$ del [[04 - Agenti basati sulla conoscenza#Il mondo dei blocchi|mondo dei blocchi]]); ogni costante denota un oggetto del dominio, ma due costanti possono denotare lo stesso oggetto, a meno di assumere i nomi unici (vedi sotto);
+- **costanti**: i nomi degli oggetti del mondo (nel mondo dei blocchi, un nome per ciascuno dei blocchi $A,\dots,E$ del [mondo dei blocchi](04%20-%20Agenti%20basati%20sulla%20conoscenza.md#Il%20mondo%20dei%20blocchi)); ogni costante denota un oggetto del dominio, ma due costanti possono denotare lo stesso oggetto, a meno di assumere i nomi unici (vedi sotto);
 - **variabili**, che stanno per un oggetto non ancora specificato;
 - **funzioni**: da uno o più oggetti del dominio danno un **altro oggetto** del dominio, come $+1$ applicato a 5 dà 6. Ad esempio $\mathit{FratelloDi}(\mathit{Roberto})$ non è Roberto, ma un'altra persona, e $\mathit{Hat}(b)$ è il blocco sopra $b$. Le funzioni non stabiliscono verità, servono a calcolare altri oggetti;
 - **predicati**: da uno o più oggetti danno **vero o falso**. $\mathit{Simpatica}(\mathit{MadreDi}(\mathit{Pietro}))$ predica una proprietà, $\mathit{Amico}(\mathit{Pietro},\mathit{Paolo})$ una relazione.
@@ -109,16 +109,17 @@ La semantica è **composizionale** (slide pp. 16-17): il significato di un termi
 #### Nomi unici e mondo chiuso
 > [!example] I fratelli di Riccardo (slide p. 22)
 > "Riccardo ha due fratelli, Giovanni e Goffredo": $\mathit{Fratello}(\mathit{Riccardo},\mathit{Giovanni})\land\mathit{Fratello}(\mathit{Riccardo},\mathit{Goffredo})$ non basta. In logica bisogna aggiungere che $\mathit{Giovanni}\neq\mathit{Goffredo}$ (due costanti possono denotare lo stesso individuo, come "il Pupone" e "Francesco Totti") e che non ce ne sono altri:
+>
 > $$\forall x\ \mathit{Fratello}(\mathit{Riccardo},x)\Rightarrow(x=\mathit{Giovanni})\lor(x=\mathit{Goffredo})$$
 
 Di solito non lo si scrive perché si adotta la **semantica delle basi di dati** (slide p. 22), con tre ipotesi:
 - **nomi unici**: simboli distinti, oggetti distinti;
-- **mondo chiuso**: tutto ciò di cui non si sa che è vero è falso ([[04 - Agenti basati sulla conoscenza#Differenza con le basi di dati|già visto]]);
+- **mondo chiuso**: tutto ciò di cui non si sa che è vero è falso ([già visto](04%20-%20Agenti%20basati%20sulla%20conoscenza.md#Differenza%20con%20le%20basi%20di%20dati));
 - **chiusura del dominio**: esistono solo gli oggetti di cui si parla.
 
 Una base di dati è in fondo un insieme di formule ground, gestibile in modo molto efficiente; la semantica logica piena è più onerosa, sia nel numero di formule sia nelle dimostrazioni. Nel corso si userà una semantica **intermedia**, quella delle basi di dati dove è possibile.
 ### La logica in un agente: TELL, ASK e sostituzioni
-Un agente usa la FOL con le operazioni di [[04 - Agenti basati sulla conoscenza#L'agente basato sulla conoscenza|TELL e ASK]] (slide p. 23):
+Un agente usa la FOL con le operazioni di [TELL e ASK](04%20-%20Agenti%20basati%20sulla%20conoscenza.md#L%27agente%20basato%20sulla%20conoscenza) (slide p. 23):
 - asserisce **fatti**, da percezioni o conoscenza: $\mathit{TELL}(KB,\mathit{King}(\mathit{John}))$;
 - asserisce **regole**: $\mathit{TELL}(KB,\forall x\ \mathit{King}(x)\Rightarrow\mathit{Person}(x))$ (non siamo in un film Disney, i re sono persone);
 - interroga: $\mathit{ASK}(KB,\mathit{Person}(\mathit{John}))$ risponde sì se $KB\models\mathit{Person}(\mathit{John})$, qui con un passo di modus ponens;
@@ -139,9 +140,9 @@ Per ridurre la base alla logica proposizionale servono due regole (slide pp. 25-
 
 La **proposizionalizzazione** (slide p. 27) consiste nel creare tante istanze delle formule quantificate universalmente quanti sono gli oggetti menzionati, ed eliminare gli esistenziali skolemizzando; poi la base si tratta come proposizionale.
 #### Teorema di Herbrand
-Secondo la slide (p. 28): se $KB\models A$ allora c'è una dimostrazione che coinvolge solo un sottoinsieme **finito** della base proposizionalizzata. Si procede in modo incrementale: prima le istanze con le sole costanti, poi quelle con un livello di annidamento ($\mathit{Padre}(\mathit{John})$, $\mathit{Madre}(\mathit{John})$), poi due livelli ($\mathit{Padre}(\mathit{Padre}(\mathit{John}))$, $\mathit{Padre}(\mathit{Madre}(\mathit{John}))$) e così via. Se $KB\not\models A$ il processo non termina: il problema è quindi **semidecidibile** (come già anticipato a proposito del [[04 - Agenti basati sulla conoscenza#Due linguaggi|calcolo della conseguenza nel primo ordine]]).
+Secondo la slide (p. 28): se $KB\models A$ allora c'è una dimostrazione che coinvolge solo un sottoinsieme **finito** della base proposizionalizzata. Si procede in modo incrementale: prima le istanze con le sole costanti, poi quelle con un livello di annidamento ($\mathit{Padre}(\mathit{John})$, $\mathit{Madre}(\mathit{John})$), poi due livelli ($\mathit{Padre}(\mathit{Padre}(\mathit{John}))$, $\mathit{Padre}(\mathit{Madre}(\mathit{John}))$) e così via. Se $KB\not\models A$ il processo non termina: il problema è quindi **semidecidibile** (come già anticipato a proposito del [calcolo della conseguenza nel primo ordine](04%20-%20Agenti%20basati%20sulla%20conoscenza.md#Due%20linguaggi)).
 #### Verso la risoluzione nel primo ordine
-**Risoluzione** (ripresa dalla [[04 - Agenti basati sulla conoscenza#Deduzione e risoluzione|lezione 9]]). Nel caso proposizionale si mette la base in **forma normale congiuntiva** (CNF), si aggiunge la negazione della formula $\alpha$ da dimostrare e si applica la risoluzione: da $\lnot P\lor M$ e $P$ si ottiene $M$ (un passo di modus ponens); se poi c'è $\lnot M$, la risoluzione dà la **clausola vuota**, cioè un'inconsistenza. È la dimostrazione **per assurdo**: se $KB\land\lnot\alpha$ non ha modelli, allora $KB\models\alpha$. Il metodo è completo per il calcolo proposizionale.
+**Risoluzione** (ripresa dalla [lezione 9](04%20-%20Agenti%20basati%20sulla%20conoscenza.md#Deduzione%20e%20risoluzione)). Nel caso proposizionale si mette la base in **forma normale congiuntiva** (CNF), si aggiunge la negazione della formula $\alpha$ da dimostrare e si applica la risoluzione: da $\lnot P\lor M$ e $P$ si ottiene $M$ (un passo di modus ponens); se poi c'è $\lnot M$, la risoluzione dà la **clausola vuota**, cioè un'inconsistenza. È la dimostrazione **per assurdo**: se $KB\land\lnot\alpha$ non ha modelli, allora $KB\models\alpha$. Il metodo è completo per il calcolo proposizionale.
 
 Nel primo ordine due letterali complementari possono avere **argomenti diversi**, come $P(x,A)$ e $\lnot P(B,z)$ (esempio nostro: a lezione la forma alla lavagna non si ricava con certezza). Perché si possano risolvere:
 - devono essere lo **stesso predicato** con lo stesso numero di argomenti, uno positivo e uno negato;
@@ -162,29 +163,47 @@ Nella forma a clausole (slide p. 30) costanti, funzioni e predicati sono come gi
 
 #### Trasformazione in forma a clausole
 **Teorema** (slide p. 31): per ogni formula chiusa $\alpha$ del FOL si può trovare in modo effettivo un insieme di clausole $FC(\alpha)$ che è soddisfacibile se e solo se $\alpha$ lo era (e insoddisfacibile se e solo se $\alpha$ lo era). Le slide (pp. 31-39) seguono la trasformazione sulla frase «Tutti coloro che amano tutti gli animali sono amati da qualcuno»:
+
 $$\forall x\,\big(\forall y\ \mathit{Animale}(y)\Rightarrow\mathit{Ama}(x,y)\big)\Rightarrow\big(\exists y\ \mathit{Ama}(y,x)\big)$$
 
 1. **Eliminazione delle implicazioni**: $A\Rightarrow B$ diventa $\lnot A\lor B$ e $A\Leftrightarrow B$ diventa $(\lnot A\lor B)\land(\lnot B\lor A)$.
+
    $$\forall x\ \lnot\big(\forall y\ \lnot\mathit{Animale}(y)\lor\mathit{Ama}(x,y)\big)\lor\big(\exists y\ \mathit{Ama}(y,x)\big)$$
+
 2. **Negazioni all'interno**: $\lnot\lnot A$ diventa $A$, $\lnot(A\land B)$ diventa $\lnot A\lor\lnot B$ e $\lnot(A\lor B)$ diventa $\lnot A\land\lnot B$ (De Morgan), $\lnot\forall x\,A$ diventa $\exists x\,\lnot A$ e $\lnot\exists x\,A$ diventa $\forall x\,\lnot A$.
+
    $$\forall x\ \big(\exists y\ \mathit{Animale}(y)\land\lnot\mathit{Ama}(x,y)\big)\lor\big(\exists y\ \mathit{Ama}(y,x)\big)$$
+
 3. **Standardizzazione delle variabili**: ogni quantificatore usa una variabile diversa.
+
    $$\forall x\ \big(\exists y\ \mathit{Animale}(y)\land\lnot\mathit{Ama}(x,y)\big)\lor\big(\exists z\ \mathit{Ama}(z,x)\big)$$
+
 4. **Skolemizzazione**: eliminazione dei quantificatori esistenziali. Ci sono due esistenziali nell'ambito di un universale, quindi servono due funzioni di Skolem $F$ e $G$ di $x$.
+
    $$\forall x\ \big(\mathit{Animale}(F(x))\land\lnot\mathit{Ama}(x,F(x))\big)\lor\mathit{Ama}(G(x),x)$$
+
 5. **Eliminazione dei quantificatori universali**: si portano tutti davanti (forma **prenessa**), con $(\forall x\,A)\lor B$ che diventa $\forall x\,(A\lor B)$ e $(\forall x\,A)\land B$ che diventa $\forall x\,(A\land B)$ (equivalenti se $B$ non contiene $x$); poi si eliminano, con la convenzione che le variabili libere sono quantificate universalmente.
+
    $$\big(\mathit{Animale}(F(x))\land\lnot\mathit{Ama}(x,F(x))\big)\lor\mathit{Ama}(G(x),x)$$
+
 6. **Forma normale congiuntiva** (congiunzione di disgiunzioni di letterali): $A\lor(B\land C)$ diventa $(A\lor B)\land(A\lor C)$.
+
    $$\big(\mathit{Animale}(F(x))\lor\mathit{Ama}(G(x),x)\big)\land\big(\lnot\mathit{Ama}(x,F(x))\lor\mathit{Ama}(G(x),x)\big)$$
+
 7. **Notazione a clausole**:
+
    $$\{\mathit{Animale}(F(x)),\ \mathit{Ama}(G(x),x)\}\qquad\{\lnot\mathit{Ama}(x,F(x)),\ \mathit{Ama}(G(x),x)\}$$
+
 8. **Separazione delle variabili**: clausole diverse, variabili diverse, perché $\forall x\,(P(x)\land Q(x))\Leftrightarrow\forall x_1\,P(x_1)\land\forall x_2\,Q(x_2)$.
+
    $$\{\mathit{Animale}(F(x_1)),\ \mathit{Ama}(G(x_1),x_1)\}\qquad\{\lnot\mathit{Ama}(x_2,F(x_2)),\ \mathit{Ama}(G(x_2),x_2)\}$$
 
 Tutti i passi tranne la skolemizzazione **preservano l'equivalenza** delle formule; la skolemizzazione preserva solo la soddisfacibilità: $P(a)\models\exists x\,P(x)$ ma $\exists x\,P(x)\not\models P(a)$ (slide p. 39).
 #### Forma normale implicativa e clausole di Horn
 La slide (p. 40) presenta la **forma normale implicativa**, "forse più intuitiva": una clausola
+
 $$\lnot P_1\lor\dots\lor\lnot P_k\lor Q_1\lor\dots\lor Q_n\ \equiv\ \lnot(P_1\land\dots\land P_k)\lor Q_1\lor\dots\lor Q_n\ \equiv\ P_1\land\dots\land P_k\Rightarrow Q_1\lor\dots\lor Q_n$$
+
 Il caso particolare con **un solo letterale positivo** sono le **clausole di Horn**, $P_1\land\dots\land P_k\Rightarrow Q$: la **forma a regole** della programmazione logica e delle basi di dati deduttive. La slide non dice altro sulle clausole di Horn.
 ### Unificazione
 > [!warning] Ricostruita dalle sole slide
@@ -260,7 +279,9 @@ Lo stesso procedimento come pseudocodice (scritto da noi dalle sei regole della 
 > Slide pp. 53-62, senza registrazione (vedi il callout di «Forma a clausole»).
 #### La regola di risoluzione
 Date due clausole $\Phi=\{\dots A\dots\}$ e $\Psi=\{\dots\lnot B\dots\}$ con variabili diverse e $\gamma=\mathit{MGU}(A,B)$, il **risolvente** è (slide p. 53)
+
 $$\big((\Phi\setminus\{A\})\cup(\Psi\setminus\{\lnot B\})\big)\gamma$$
+
 dove $\setminus$ è la differenza di insiemi.
 
 > [!example] Esempio di risoluzione (slide p. 54)

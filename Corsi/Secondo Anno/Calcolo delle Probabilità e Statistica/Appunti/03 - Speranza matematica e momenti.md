@@ -1,16 +1,16 @@
 # Speranza matematica e momenti
 Appunti sul secondo blocco del corso (lezioni 12-14) — valore medio, momenti, varianza, covarianza e regressione per variabili aleatorie discrete — organizzati nelle seguenti sezioni:
-1. [[03 - Speranza matematica e momenti#Speranza matematica di una variabile aleatoria discreta|Speranza matematica di una variabile aleatoria discreta]] — definizione di $\mathbb{E}[X]$, condizione di esistenza, linearità e monotonia, speranza di una trasformazione.
-2. [[03 - Speranza matematica e momenti#Speranza matematica delle distribuzioni discrete notevoli|Speranza matematica delle distribuzioni discrete notevoli]] — $\mathbb{E}[X]$ per bernoulliana, binomiale, ipergeometrica, Poisson, geometrica e binomiale negativa.
-3. [[03 - Speranza matematica e momenti#Varianza e momenti di una variabile aleatoria discreta|Varianza e momenti di una variabile aleatoria discreta]] — momenti e momento centrato, varianza, scarto quadratico medio, proprietà, disuguaglianza di Chebyshev e formule di calcolo.
-4. [[03 - Speranza matematica e momenti#Covarianza di variabili aleatorie discrete|Covarianza di variabili aleatorie discrete]] — varianza di una somma, definizione di covarianza, formule, interpretazione geometrica ed esercizio riassuntivo.
-5. [[03 - Speranza matematica e momenti#Indipendenza e covarianza|Indipendenza e covarianza]] — indipendenza $\implies$ covarianza nulla (e varianza di una somma di indipendenti), con controesempio per il viceversa.
-6. [[03 - Speranza matematica e momenti#Varianza delle distribuzioni discrete notevoli|Varianza delle distribuzioni discrete notevoli]] — $\text{Var}[X]$ per bernoulliana, binomiale, ipergeometrica, Poisson, geometrica e binomiale negativa, con confronto tra estrazioni con e senza reinserimento.
-7. [[03 - Speranza matematica e momenti#Coefficiente di correlazione|Coefficiente di correlazione]] — covarianza normalizzata $\rho\in[-1,1]$, disuguaglianza di Cauchy-Schwarz e caratterizzazione di $\rho=\pm 1$.
-8. [[03 - Speranza matematica e momenti#Retta di regressione|Retta di regressione]] — metodo dei minimi quadrati, formule per le due rette di regressione, passaggio per $(\mathbb{E}[X_{1}],\mathbb{E}[X_{2}])$ ed esercizio completo.
-9. [[03 - Speranza matematica e momenti#Esercizi di riepilogo (lezione 23)|Esercizi di riepilogo (lezione 23)]] — esercizi su speranza, varianza, covarianza e retta di regressione.
+1. [Speranza matematica di una variabile aleatoria discreta](#Speranza%20matematica%20di%20una%20variabile%20aleatoria%20discreta) — definizione di $\mathbb{E}[X]$, condizione di esistenza, linearità e monotonia, speranza di una trasformazione.
+2. [Speranza matematica delle distribuzioni discrete notevoli](#Speranza%20matematica%20delle%20distribuzioni%20discrete%20notevoli) — $\mathbb{E}[X]$ per bernoulliana, binomiale, ipergeometrica, Poisson, geometrica e binomiale negativa.
+3. [Varianza e momenti di una variabile aleatoria discreta](#Varianza%20e%20momenti%20di%20una%20variabile%20aleatoria%20discreta) — momenti e momento centrato, varianza, scarto quadratico medio, proprietà, disuguaglianza di Chebyshev e formule di calcolo.
+4. [Covarianza di variabili aleatorie discrete](#Covarianza%20di%20variabili%20aleatorie%20discrete) — varianza di una somma, definizione di covarianza, formule, interpretazione geometrica ed esercizio riassuntivo.
+5. [Indipendenza e covarianza](#Indipendenza%20e%20covarianza) — indipendenza $\implies$ covarianza nulla (e varianza di una somma di indipendenti), con controesempio per il viceversa.
+6. [Varianza delle distribuzioni discrete notevoli](#Varianza%20delle%20distribuzioni%20discrete%20notevoli) — $\text{Var}[X]$ per bernoulliana, binomiale, ipergeometrica, Poisson, geometrica e binomiale negativa, con confronto tra estrazioni con e senza reinserimento.
+7. [Coefficiente di correlazione](#Coefficiente%20di%20correlazione) — covarianza normalizzata $\rho\in[-1,1]$, disuguaglianza di Cauchy-Schwarz e caratterizzazione di $\rho=\pm 1$.
+8. [Retta di regressione](#Retta%20di%20regressione) — metodo dei minimi quadrati, formule per le due rette di regressione, passaggio per $(\mathbb{E}[X_{1}],\mathbb{E}[X_{2}])$ ed esercizio completo.
+9. [Esercizi di riepilogo (lezione 23)](#Esercizi%20di%20riepilogo%20%28lezione%2023%29) — esercizi su speranza, varianza, covarianza e retta di regressione.
 ## Nota sulla struttura
-Blocco successivo a [[02 - Modelli discreti]], che raccoglie i modelli discreti. I marcatori `--- Fine lezione NN ---` conservano la corrispondenza con i PDF in `Materiale Didattico/Slide/6 CFU/`.
+Blocco successivo a [02 - Modelli discreti](02%20-%20Modelli%20discreti.md), che raccoglie i modelli discreti. I marcatori `--- Fine lezione NN ---` conservano la corrispondenza con i PDF in `Materiale Didattico/Slide/6 CFU/`.
 ## Speranza matematica di una variabile aleatoria discreta
 Definizione di $\mathbb{E}[X]$, condizione di esistenza, proprietà (linearità, monotonia) e formula per la speranza di una trasformazione.
 
@@ -33,13 +33,13 @@ Al contrario esistono insiemi limitati non finiti: si pensi a intervalli limitat
 
 - **(Terminologia)** $X$ si dice **centrata** se $\mathbb{E}[X]=0$.
 - **(Linearità)** Siano $X_{1},\dots,X_{n}$ v.a. definite su uno stesso spazio di probabilità, con speranza matematica finita. Siano $a_{1},\dots,a_{n}\in \mathbb{R}$. Allora anche $a_{1}X_{1}+\dots+a_{n}X_{n}$ ha speranza matematica finita e si ha $$\mathbb{E}[a_{1}X_{1}+\dots+a_{n}X_{n}]=a_{1}\mathbb{E}[X_{1}]+\dots+a_{n}\mathbb{E}[X_{n}]$$(come caso particolare possiamo considerare $X_{1}+\dots+X_{n}$ ponendo $a_{1}=\dots=a_{n}=1$).
-- **(Prodotto di v.a. [[02 - Modelli discreti#Indipendenza tra variabili aleatorie|indipendenti]])** Siano $X_{1},\dots,X_{n}$ definite su uno stesso spazio di probabilità, con speranza matematica finita, e **indipendenti**. Allora $X_{1}\cdot\dots\cdot X_{n}$ ha speranza matematica finita e si ha $$\mathbb{E}[X_{1}\cdot\dots\cdot X_{n}]=\mathbb{E}[X_{1}]\cdot\dots\cdot \mathbb{E}[X_{n}]$$
+- **(Prodotto di v.a. [indipendenti](02%20-%20Modelli%20discreti.md#Indipendenza%20tra%20variabili%20aleatorie))** Siano $X_{1},\dots,X_{n}$ definite su uno stesso spazio di probabilità, con speranza matematica finita, e **indipendenti**. Allora $X_{1}\cdot\dots\cdot X_{n}$ ha speranza matematica finita e si ha $$\mathbb{E}[X_{1}\cdot\dots\cdot X_{n}]=\mathbb{E}[X_{1}]\cdot\dots\cdot \mathbb{E}[X_{n}]$$
 - **(Monotonia)** Supponiamo che $X(\omega)\geq Y(\omega)$ per ogni $\omega\in\Omega$. Allora, se $X$ e $Y$ hanno speranza matematica finita, si ha $\mathbb{E}[X]\geq \mathbb{E}[Y]$. (In realtà basta avere $P(X\geq Y)=1$.)
 
 > [!warning] Attenzione
 > La linearità **non** richiede l'indipendenza; la formula del prodotto **sì**.
 ### Proposizione (speranza di una trasformazione)
-Sia $\underline{X}$ una v.a. discreta $m$-dimensionale con [[02 - Modelli discreti#Densità congiunta e densità marginali|densità congiunta]] $p_{\underline{X}}$. Sia $f:\mathbb{R}^{m}\to \mathbb{R}$ e sia $Y=f(\underline{X})$. Allora, se $Y$ ha speranza matematica finita, si ha $$\begin{bmatrix}
+Sia $\underline{X}$ una v.a. discreta $m$-dimensionale con [densità congiunta](02%20-%20Modelli%20discreti.md#Densit%C3%A0%20congiunta%20e%20densit%C3%A0%20marginali) $p_{\underline{X}}$. Sia $f:\mathbb{R}^{m}\to \mathbb{R}$ e sia $Y=f(\underline{X})$. Allora, se $Y$ ha speranza matematica finita, si ha $$\begin{bmatrix}
 \mathbb{E}[Y]=\sum_{\underline{x}_{k}\in S_{\underline{X}}}f(\underline{x}_{k})p_{\underline{X}}(\underline{x}_{k})
 \end{bmatrix}$$(per $m=1$ si ha una densità discreta non congiunta, perché $\underline{X}$ è una v.a. unidimensionale).
 
@@ -57,15 +57,15 @@ Consideriamo una v.a. $X$ con la seguente densità discreta: $$p_{X}(-2)=\frac{1
 La v.a. $Y$ assume valori in un insieme finito, cioè $S_{Y}=\{0,1,4\}$, e $\mathbb{E}[Y]=0\cdot p_{Y}(0)+1\cdot p_{Y}(1)+4\cdot p_{Y}(4)$. Però **non è necessario** calcolare i valori di $p_{Y}(y)$; infatti per la proposizione precedente (con $m=1$) si ha $$\mathbb{E}[Y]=\mathbb{E}[X^{2}]=(-2)^{2}\cdot \frac{1}{10}+(-1)^{2}\cdot \frac{3}{10}+0^{2}\cdot \frac{1}{10}+1^{2}\cdot \frac{4}{10}+2^{2}\cdot \frac{1}{10}=\frac{4}{10}+\frac{3}{10}+0+\frac{4}{10}+\frac{4}{10}=\frac{15}{10}=\frac{3}{2}$$
 #### Esempio (somma di due dadi, in tre modi)
 Consideriamo il lancio di due dadi equi e sia $Y=X_{1}+X_{2}$ la v.a. che indica la somma dei due numeri estratti. Calcolare $\mathbb{E}[Y]$.
-**1° modo (dalla densità di $Y$).** Facendo riferimento alla [[02 - Modelli discreti#Caso specifico 1 (lancio di due dadi equi)|densità discreta di $Y$ vista in passato]]: $$\mathbb{E}[Y]=\sum_{k=2}^{12}kp_{Y}(k)=2\cdot \frac{1}{36}+3\cdot \frac{2}{36}+4\cdot \frac{3}{36}+5\cdot \frac{4}{36}+6\cdot \frac{5}{36}+7\cdot \frac{6}{36}+8\cdot \frac{5}{36}+9\cdot \frac{4}{36}+10\cdot \frac{3}{36}+11\cdot \frac{2}{36}+12\cdot \frac{1}{36}=\frac{252}{36}=7$$
+**1° modo (dalla densità di $Y$).** Facendo riferimento alla [densità discreta di $Y$ vista in passato](02%20-%20Modelli%20discreti.md#Caso%20specifico%201%20%28lancio%20di%20due%20dadi%20equi%29): $$\mathbb{E}[Y]=\sum_{k=2}^{12}kp_{Y}(k)=2\cdot \frac{1}{36}+3\cdot \frac{2}{36}+4\cdot \frac{3}{36}+5\cdot \frac{4}{36}+6\cdot \frac{5}{36}+7\cdot \frac{6}{36}+8\cdot \frac{5}{36}+9\cdot \frac{4}{36}+10\cdot \frac{3}{36}+11\cdot \frac{2}{36}+12\cdot \frac{1}{36}=\frac{252}{36}=7$$
 **2° modo (con la proposizione).** Con $m=2$, $f(x_{1},x_{2})=x_{1}+x_{2}$ e $p_{\underline{X}}(x_{1},x_{2})=\frac{1}{36}$ per $x_{1},x_{2}\in\{1,\dots,6\}$: $$\begin{array}{ll}
 \mathbb{E}[Y] & =\displaystyle\sum_{x_{1},x_{2}=1}^{6}(x_{1}+x_{2})\underset{=1/36}{\underbrace{p_{\underline{X}}(x_{1},x_{2})}}=\frac{1}{36}\sum_{x_{1},x_{2}=1}^{6}(x_{1}+x_{2})=\frac{1}{36}\left\{ \sum_{x_{2}=1}^{6}\sum_{x_{1}=1}^{6}x_{1}+\sum_{x_{1}=1}^{6}\sum_{x_{2}=1}^{6}x_{2} \right\} \\
  & =\frac{1}{36}\left\{ \displaystyle\sum_{x_{2}=1}^{6}\underset{\text{non dipende da }x_{2}}{\underbrace{(1+2+3+4+5+6)}}+\sum_{x_{1}=1}^{6}\underset{\text{non dipende da }x_{1}}{\underbrace{(1+2+3+4+5+6)}} \right\} \\
  & =\frac{1}{36}\{6\cdot 21+6\cdot 21\}=\frac{2\cdot 6\cdot 21}{36}=\frac{252}{36}=7
 \end{array}$$
-**3° modo (con la [[03 - Speranza matematica e momenti#Alcune proprietà della speranza matematica|linearità]]).** In realtà in questo caso $\mathbb{E}[Y]$ si calcola ancora più facilmente con la linearità (con $n=2$ e $a_{1}=a_{2}=1$): $\mathbb{E}[X_{1}+X_{2}]=\mathbb{E}[X_{1}]+\mathbb{E}[X_{2}]$. Infatti entrambe le v.a. $X_{1}$ e $X_{2}$ hanno [[02 - Modelli discreti#Distribuzione uniforme discreta|distribuzione uniforme discreta]] su $\{1,\dots,6\}$ e quindi $$\mathbb{E}[X_{i}]=\sum_{k=1}^{6}k\underset{=1/6}{\underbrace{p_{X_{i}}(k)}}=\frac{1+2+3+4+5+6}{6}=\frac{21}{6}=\frac{7}{2}\quad\text{per }i=1,2$$da cui $\mathbb{E}[X_{1}+X_{2}]=\frac{7}{2}+\frac{7}{2}=7$.
+**3° modo (con la [linearità](#Alcune%20propriet%C3%A0%20della%20speranza%20matematica)).** In realtà in questo caso $\mathbb{E}[Y]$ si calcola ancora più facilmente con la linearità (con $n=2$ e $a_{1}=a_{2}=1$): $\mathbb{E}[X_{1}+X_{2}]=\mathbb{E}[X_{1}]+\mathbb{E}[X_{2}]$. Infatti entrambe le v.a. $X_{1}$ e $X_{2}$ hanno [distribuzione uniforme discreta](02%20-%20Modelli%20discreti.md#Distribuzione%20uniforme%20discreta) su $\{1,\dots,6\}$ e quindi $$\mathbb{E}[X_{i}]=\sum_{k=1}^{6}k\underset{=1/6}{\underbrace{p_{X_{i}}(k)}}=\frac{1+2+3+4+5+6}{6}=\frac{21}{6}=\frac{7}{2}\quad\text{per }i=1,2$$da cui $\mathbb{E}[X_{1}+X_{2}]=\frac{7}{2}+\frac{7}{2}=7$.
 #### Esempio (differenza tra massimo e minimo)
-Un'urna ha 4 palline numerate da 1 a 4. Si estraggono 2 palline a caso, una alla volta e **senza** reinserimento. Siano $X_{1}$ e $X_{2}$ le v.a. che indicano [[02 - Modelli discreti#Massimi e minimi di variabili aleatorie discrete|il massimo e il minimo]] tra i due numeri estratti. Calcolare $\mathbb{E}[Y]$ dove $Y=X_{1}-X_{2}$.
+Un'urna ha 4 palline numerate da 1 a 4. Si estraggono 2 palline a caso, una alla volta e **senza** reinserimento. Siano $X_{1}$ e $X_{2}$ le v.a. che indicano [il massimo e il minimo](02%20-%20Modelli%20discreti.md#Massimi%20e%20minimi%20di%20variabili%20aleatorie%20discrete) tra i due numeri estratti. Calcolare $\mathbb{E}[Y]$ dove $Y=X_{1}-X_{2}$.
 Abbiamo $\Omega=\{\omega=(\omega_{1},\omega_{2}):\omega_{1},\omega_{2}\in\{1,2,3,4\}\text{ con }\omega_{1}\neq \omega_{2}\}$ (le estrazioni sono senza reinserimento), e $$X_{1}(\omega)=\max\{\omega_{1},\omega_{2}\},\quad X_{2}(\omega)=\min\{\omega_{1},\omega_{2}\},\quad Y(\omega)=X_{1}(\omega)-X_{2}(\omega)\quad\quad\forall\ \omega\in\Omega$$Per ogni $\omega=(\omega_{1},\omega_{2})$ abbiamo $$P(\{\omega\})=\underset{=1/4}{\underbrace{P(\text{estrarre }\omega_{1})}}\ \underset{=1/3}{\underbrace{P(\text{estrarre }\omega_{2}|\text{è stato estratto }\omega_{1})}}=\frac{1}{12}$$ed inoltre $\#\Omega=12$. In dettaglio: $$\begin{array}{c|ccc}
 \omega & X_{1}(\omega) & X_{2}(\omega) & Y(\omega) \\
 \hline
@@ -100,9 +100,10 @@ Si consideri la densità congiunta di $\underline{X}=(X_{1},X_{2})$ che vale $\f
 
 --- Fine lezione 12 ---
 ## Speranza matematica delle distribuzioni discrete notevoli
-Calcolo di $\mathbb{E}[X]$ per bernoulliana, binomiale, ipergeometrica, Poisson, geometrica (e traslata), binomiale negativa (e traslata). Le distribuzioni sono quelle definite in [[02 - Modelli discreti]].
+Calcolo di $\mathbb{E}[X]$ per bernoulliana, binomiale, ipergeometrica, Poisson, geometrica (e traslata), binomiale negativa (e traslata). Le distribuzioni sono quelle definite in [02 - Modelli discreti](02%20-%20Modelli%20discreti.md).
 
 > [!quote] Tabella riassuntiva *(extra, non da slide)*
+>
 > $$\begin{array}{ll}
 > X\sim B(p) & \mathbb{E}[X]=p \\
 > X\sim BIN(n,p) & \mathbb{E}[X]=np \\
@@ -114,7 +115,7 @@ Calcolo di $\mathbb{E}[X]$ per bernoulliana, binomiale, ipergeometrica, Poisson,
 > Y\sim BIN\text{-}NEG\text{-}traslata(r,p) & \mathbb{E}[Y]=\frac{r}{p}
 > \end{array}$$
 ### 1) Distribuzione bernoulliana: $X\sim B(p)$
-$S_{X}=\{0,1\}$ è un insieme finito, quindi la [[03 - Speranza matematica e momenti#Definizione|condizione $(*)$]] è verificata. Con $p_{X}(0)=1-p$ e $p_{X}(1)=p$ si ha $$\mathbb{E}[X]=0\cdot p_{X}(0)+1\cdot p_{X}(1)=0\cdot(1-p)+1\cdot p=\begin{bmatrix}p\end{bmatrix}$$
+$S_{X}=\{0,1\}$ è un insieme finito, quindi la [condizione $(*)$](#Definizione) è verificata. Con $p_{X}(0)=1-p$ e $p_{X}(1)=p$ si ha $$\mathbb{E}[X]=0\cdot p_{X}(0)+1\cdot p_{X}(1)=0\cdot(1-p)+1\cdot p=\begin{bmatrix}p\end{bmatrix}$$
 
 > [!quote] Conseguenza importante
 > Se $X=1_{A}$ (funzione indicatrice dell'evento $A\in\mathcal{A}$), allora $$\mathbb{E}[1_{A}]=P(A)$$
@@ -133,17 +134,17 @@ X=X_{1}+\dots+X_{n} & (\text{per costruzione}) \\
 \end{cases}$$Allora, per la [[03 - Speranza matematica e momenti#Alcune proprietà della speranza matematica|linearità]], $$\mathbb{E}[X]=\mathbb{E}[X_{1}+\dots+X_{n}]=\mathbb{E}[X_{1}]+\dots+\mathbb{E}[X_{n}]=\underset{n\text{ volte}}{\underbrace{p+\dots+p}}=np$$
 ### 3) Distribuzione ipergeometrica
 $S_{X}=\{0,1,\dots,n\}$ è un insieme finito, quindi $(*)$ è verificata. La densità è $$p_{X}(k)=\frac{\binom{n_{1}}{k}\binom{n_{2}}{n-k}}{\binom{n_{1}+n_{2}}{n}}\quad\text{per }k\in S_{X},\ \text{con }n<n_{1}+n_{2}$$Per definizione si avrebbe $$\mathbb{E}[X]=\sum_{k=0}^{n}k\frac{\binom{n_{1}}{k}\binom{n_{2}}{n-k}}{\binom{n_{1}+n_{2}}{n}}$$ma anche qui bisognerebbe gestire l'espressione con i fattoriali: **il prof non lo fa**.
-Consideriamo invece il procedimento alternativo visto per la [[02 - Modelli discreti#Caso 1): distribuzione binomiale|binomiale]]. Anche in questo caso (pensando alle estrazioni **senza** reinserimento) si ha $X=X_{1}+\dots+X_{n}$ dove $$X_{i}=\begin{cases}
+Consideriamo invece il procedimento alternativo visto per la [binomiale](02%20-%20Modelli%20discreti.md#Caso%201%29%20distribuzione%20binomiale). Anche in questo caso (pensando alle estrazioni **senza** reinserimento) si ha $X=X_{1}+\dots+X_{n}$ dove $$X_{i}=\begin{cases}
 1 & \text{estratta pallina di tipo 1} \\
 0 & \text{estratta pallina di tipo 2}
 \end{cases}\ \sim B\left( \frac{n_{1}}{n_{1}+n_{2}} \right)\quad\quad\forall\ i\in\{1,\dots,n\}$$Allora, per la linearità, $$\mathbb{E}[X]=\mathbb{E}[X_{1}+\dots+X_{n}]=\mathbb{E}[X_{1}]+\dots+\mathbb{E}[X_{n}]=\underset{n\text{ volte}}{\underbrace{\frac{n_{1}}{n_{1}+n_{2}}+\dots+\frac{n_{1}}{n_{1}+n_{2}}}}=\begin{bmatrix}n\frac{n_{1}}{n_{1}+n_{2}}\end{bmatrix}$$
 #### Commenti
-- C'è una **differenza** tra i due approcci alternativi visti per binomiale e [[02 - Modelli discreti#Caso 2): distribuzione ipergeometrica|ipergeometrica]]: $$\begin{cases}
+- C'è una **differenza** tra i due approcci alternativi visti per binomiale e [ipergeometrica](02%20-%20Modelli%20discreti.md#Caso%202%29%20distribuzione%20ipergeometrica): $$\begin{cases}
 X_{1},\dots,X_{n}\text{ indipendenti nel 1° caso} \\
 X_{1},\dots,X_{n}\ \textbf{non}\text{ indipendenti nel 2° caso}
 \end{cases}$$Questo non ha influenza sui risultati, che coincidono se poniamo $p=\frac{n_{1}}{n_{1}+n_{2}}$. Al contrario ci sarà una differenza nel caso della **varianza**, di cui si parlerà prossimamente.
 - I risultati ottenuti ci dicono che, nel caso di un numero finito di estrazioni casuali, **la media della v.a. che conta il numero di oggetti di un certo tipo estratti non cambia se le estrazioni sono con o senza reinserimento**.
-- In generale $\mathbb{E}[X]$ dipende dalla **distribuzione** di $X$, e non da come è fatta $X:\Omega\to \mathbb{R}$. In effetti, nel caso discreto (l'unico visto finora), $\mathbb{E}[X]$ dipende solo dalla densità discreta $p_{X}$. Quindi quel che abbiamo visto per l'ipergeometrica, con riferimento alle estrazioni casuali senza reinserimento, vale anche per le [[01 - Introduzione alla probabilità#Estrazioni casuali in blocco|estrazioni casuali in blocco]].
+- In generale $\mathbb{E}[X]$ dipende dalla **distribuzione** di $X$, e non da come è fatta $X:\Omega\to \mathbb{R}$. In effetti, nel caso discreto (l'unico visto finora), $\mathbb{E}[X]$ dipende solo dalla densità discreta $p_{X}$. Quindi quel che abbiamo visto per l'ipergeometrica, con riferimento alle estrazioni casuali senza reinserimento, vale anche per le [estrazioni casuali in blocco](01%20-%20Introduzione%20alla%20probabilit%C3%A0.md#Estrazioni%20casuali%20in%20blocco).
 ### 4) Distribuzione di Poisson: $X\sim POISSON(\lambda)$
 $S_{X}=\{0,1,2,\dots\}$ è un insieme **non finito**, quindi la condizione $(*)$ va verificata: $\sum_{k\geq 0}|k|p_{X}(k)<\infty$.
 
@@ -158,7 +159,7 @@ Partiamo dalla condizione di normalizzazione: $$\sum_{k\geq 0}(1-p)^{k}p=1\impli
 Qui, invece di procedere con la definizione (si dovrebbe fare riferimento alla serie $\sum_{k\geq 1}k(1-p)^{k-1}p$, sia per la condizione $(*)$ sia per il calcolo di $\mathbb{E}[Y]$), osserviamo che $$Y=X+1\quad\text{con }X\sim Geo(p)$$Allora, per la linearità, $$\mathbb{E}[Y]=\mathbb{E}[X+1]=\underset{=\frac{1}{p}-1\ (\text{calcolato prima})}{\underbrace{\mathbb{E}[X]}}+\underset{=1}{\underbrace{\mathbb{E}[1]}}=\frac{1}{p}-1+1=\begin{bmatrix}\frac{1}{p}\end{bmatrix}$$
 ### 7) Binomiale negativa e binomiale negativa traslata
 Anche in questo caso non faremo riferimento alla definizione (si dovrebbero considerare le serie $\sum_{k\geq 0}k\binom{k+r-1}{r-1}p^{r}(1-p)^{k}$ e $\sum_{h\geq r}h\binom{h-1}{r-1}p^{r}(1-p)^{h-r}$).
-Al contrario consideriamo le [[02 - Modelli discreti#Un legame tra binomiale negativa (traslata) e geometrica (traslata)|somme di geometriche (e geometriche traslate)]] opportune viste in passato, e usiamo la linearità: $$\begin{array}{ll}
+Al contrario consideriamo le [somme di geometriche (e geometriche traslate)](02%20-%20Modelli%20discreti.md#Un%20legame%20tra%20binomiale%20negativa%20%28traslata%29%20e%20geometrica%20%28traslata%29) opportune viste in passato, e usiamo la linearità: $$\begin{array}{ll}
 X=\underset{Geo(p)\text{ indip.}}{\underbrace{X_{1}+\dots+X_{r}}} & \implies\ \mathbb{E}[X]\overset{\text{lin.}}{=}\mathbb{E}[X_{1}]+\dots+\mathbb{E}[X_{r}]=\underset{r\text{ volte}}{\underbrace{\frac{1}{p}-1+\dots+\frac{1}{p}-1}}=\begin{bmatrix}r\left( \frac{1}{p}-1 \right)\end{bmatrix} \\
 Y=\underset{GeoTraslata(p)\text{ indip.}}{\underbrace{Y_{1}+\dots+Y_{r}}} & \implies\ \mathbb{E}[Y]\overset{\text{lin.}}{=}\mathbb{E}[Y_{1}]+\dots+\mathbb{E}[Y_{r}]=\underset{r\text{ volte}}{\underbrace{\frac{1}{p}+\dots+\frac{1}{p}}}=\begin{bmatrix}\frac{r}{p}\end{bmatrix}
 \end{array}$$
@@ -187,7 +188,7 @@ La **varianza** di $X$ è (se esiste finita) il momento centrato di ordine $2$: 
 > [!info] Terminologia
 > Si usa il termine **scarto quadratico medio** di una v.a. $X$ per $\sqrt{\text{Var}[X]}$.
 ### Proprietà della varianza
-Per la [[03 - Speranza matematica e momenti#Alcune proprietà della speranza matematica|monotonia del valore medio]], ed essendo $(X-\mathbb{E}[X])^{2}\geq 0$, si ha $$\mathbb{E}[(X-\mathbb{E}[X])^{2}]\geq \mathbb{E}[0]\quad\implies\quad \text{Var}[X]\geq 0$$In realtà si può dire di più: $$\text{Var}[X]=0\iff X\text{ è una v.a. costante}\iff X=\mathbb{E}[X]$$dove per "costante" si intende il caso in cui esiste $x_{0}\in \mathbb{R}$ tale che $p_{X}(x_{0})=1$; in corrispondenza si ha $x_{0}=\mathbb{E}[X]$.
+Per la [monotonia del valore medio](#Alcune%20propriet%C3%A0%20della%20speranza%20matematica), ed essendo $(X-\mathbb{E}[X])^{2}\geq 0$, si ha $$\mathbb{E}[(X-\mathbb{E}[X])^{2}]\geq \mathbb{E}[0]\quad\implies\quad \text{Var}[X]\geq 0$$In realtà si può dire di più: $$\text{Var}[X]=0\iff X\text{ è una v.a. costante}\iff X=\mathbb{E}[X]$$dove per "costante" si intende il caso in cui esiste $x_{0}\in \mathbb{R}$ tale che $p_{X}(x_{0})=1$; in corrispondenza si ha $x_{0}=\mathbb{E}[X]$.
 
 > [!info] Minimo ma non massimo
 > La varianza ha un **valore minimo** (cioè $0$); al contrario **non** ammette un valore massimo.
@@ -209,7 +210,7 @@ Per comprendere meglio il legame tra varianza e concentrazione presentiamo il se
 **Osservazione (quando è banale).** Se $\frac{\text{Var}[X]}{a^{2}}\geq 1$ (questo può accadere se $a$ è abbastanza vicino a zero) si ha una disuguaglianza banale, perché il primo membro è comunque in $[0,1]$.
 **Osservazione (lettura dell'evento).** La disuguaglianza dice che l'evento $$\{|X-\mathbb{E}[X]|\geq a\}=\{X-\mathbb{E}[X]\geq a\}\cup\{X-\mathbb{E}[X]\leq -a\}=\{X\geq \mathbb{E}[X]+a\}\cup\{X\leq \mathbb{E}[X]-a\}$$(cioè "$X$ dista da $\mathbb{E}[X]$ almeno $a$") ha una probabilità che non può essere troppo grande, e diventa piccola se $\text{Var}[X]$ è piccola.
 #### Dimostrazione (caso discreto)
-Per il caso generale il procedimento è simile. Partiamo dalla definizione, usando la [[03 - Speranza matematica e momenti#Proposizione (speranza di una trasformazione)|formula per la speranza di una trasformazione di $X$]] e l'osservazione che $z^{2}=|z|^{2}$ per ogni $z\in \mathbb{R}$: $$\text{Var}[X]=\mathbb{E}[(X-\mathbb{E}[X])^{2}]=\sum_{x_{k}\in S_{X}}(x_{k}-\mathbb{E}[X])^{2}p_{X}(x_{k})=\underset{|x_{k}-\mathbb{E}[X]|\geq a}{\sum_{x_{k}\in S_{X}:}}|x_{k}-\mathbb{E}[X]|^{2}p_{X}(x_{k})+\underset{|x_{k}-\mathbb{E}[X]|<a}{\sum_{x_{k}\in S_{X}:}}|x_{k}-\mathbb{E}[X]|^{2}p_{X}(x_{k})$$Essendo le due sommatorie non negative (somme di quadrati), si ottiene una minorazione togliendo la seconda: $$\text{Var}[X]\geq \underset{|x_{k}-\mathbb{E}[X]|\geq a}{\sum_{x_{k}\in S_{X}:}}|x_{k}-\mathbb{E}[X]|^{2}p_{X}(x_{k})\geq \underset{|x_{k}-\mathbb{E}[X]|\geq a}{\sum_{x_{k}\in S_{X}:}}a^{2}p_{X}(x_{k})=a^{2}\underset{|x_{k}-\mathbb{E}[X]|\geq a}{\sum_{x_{k}\in S_{X}:}}p_{X}(x_{k})=a^{2}P(|X-\mathbb{E}[X]|\geq a)$$dove nella seconda disuguaglianza si è usato $|x_{k}-\mathbb{E}[X]|\geq a\implies|x_{k}-\mathbb{E}[X]|^{2}\geq a^{2}$. Dividendo membro a membro per $a^{2}$ si ottiene $$\frac{\text{Var}[X]}{a^{2}}\geq P(|X-\mathbb{E}[X]|\geq a)\qquad\Box$$
+Per il caso generale il procedimento è simile. Partiamo dalla definizione, usando la [formula per la speranza di una trasformazione di $X$](#Proposizione%20%28speranza%20di%20una%20trasformazione%29) e l'osservazione che $z^{2}=|z|^{2}$ per ogni $z\in \mathbb{R}$: $$\text{Var}[X]=\mathbb{E}[(X-\mathbb{E}[X])^{2}]=\sum_{x_{k}\in S_{X}}(x_{k}-\mathbb{E}[X])^{2}p_{X}(x_{k})=\underset{|x_{k}-\mathbb{E}[X]|\geq a}{\sum_{x_{k}\in S_{X}:}}|x_{k}-\mathbb{E}[X]|^{2}p_{X}(x_{k})+\underset{|x_{k}-\mathbb{E}[X]|<a}{\sum_{x_{k}\in S_{X}:}}|x_{k}-\mathbb{E}[X]|^{2}p_{X}(x_{k})$$Essendo le due sommatorie non negative (somme di quadrati), si ottiene una minorazione togliendo la seconda: $$\text{Var}[X]\geq \underset{|x_{k}-\mathbb{E}[X]|\geq a}{\sum_{x_{k}\in S_{X}:}}|x_{k}-\mathbb{E}[X]|^{2}p_{X}(x_{k})\geq \underset{|x_{k}-\mathbb{E}[X]|\geq a}{\sum_{x_{k}\in S_{X}:}}a^{2}p_{X}(x_{k})=a^{2}\underset{|x_{k}-\mathbb{E}[X]|\geq a}{\sum_{x_{k}\in S_{X}:}}p_{X}(x_{k})=a^{2}P(|X-\mathbb{E}[X]|\geq a)$$dove nella seconda disuguaglianza si è usato $|x_{k}-\mathbb{E}[X]|\geq a\implies|x_{k}-\mathbb{E}[X]|^{2}\geq a^{2}$. Dividendo membro a membro per $a^{2}$ si ottiene $$\frac{\text{Var}[X]}{a^{2}}\geq P(|X-\mathbb{E}[X]|\geq a)\qquad\Box$$
 ### Alcune formule per la varianza
 Valgono non solo per il caso discreto.
 
@@ -227,11 +228,11 @@ $$\text{Var}[X+a]=\mathbb{E}[(X+a-\underset{=\mathbb{E}[X]+a}{\underbrace{\mathb
 
 > [!question] Domanda tipica d'esame
 > Enunciare e dimostrare (caso discreto) la disuguaglianza di Chebyshev.
-> **Risposta.** Per ogni v.a. con media e varianza finite, $\forall\ a>0$: $P(|X-\mathbb{E}[X]|\geq a)\leq \frac{\text{Var}[X]}{a^{2}}$. Si spezza $\text{Var}[X]=\sum(x_{k}-\mathbb{E}[X])^{2}p_{X}(x_{k})$ nei termini con $|x_{k}-\mathbb{E}[X]|\geq a$ e con $<a$; si scarta il secondo (non negativo) e nel primo si usa $|x_{k}-\mathbb{E}[X]|^{2}\geq a^{2}$, ottenendo $\text{Var}[X]\geq a^{2}P(|X-\mathbb{E}[X]|\geq a)$ (si veda [[03 - Speranza matematica e momenti#Disuguaglianza di Chebyshev]]).
+> **Risposta.** Per ogni v.a. con media e varianza finite, $\forall\ a>0$: $P(|X-\mathbb{E}[X]|\geq a)\leq \frac{\text{Var}[X]}{a^{2}}$. Si spezza $\text{Var}[X]=\sum(x_{k}-\mathbb{E}[X])^{2}p_{X}(x_{k})$ nei termini con $|x_{k}-\mathbb{E}[X]|\geq a$ e con $<a$; si scarta il secondo (non negativo) e nel primo si usa $|x_{k}-\mathbb{E}[X]|^{2}\geq a^{2}$, ottenendo $\text{Var}[X]\geq a^{2}P(|X-\mathbb{E}[X]|\geq a)$ (si veda [03 - Speranza matematica e momenti > Disuguaglianza di Chebyshev](#Disuguaglianza%20di%20Chebyshev)).
 ## Covarianza di variabili aleatorie discrete
 Varianza di una somma, definizione di covarianza, formule di calcolo, interpretazione geometrica ed esercizio riassuntivo.
 ### Varianza di una somma e introduzione alla covarianza
-Si vuole dare una formula per $\text{Var}[X_{1}+X_{2}]$, dove entrambe le v.a. sono **[[03 - Speranza matematica e momenti#Proprietà della varianza|non costanti]]** (se ad esempio $X_{2}$ fosse costante, per quanto [[03 - Speranza matematica e momenti#3) Invarianza per traslazione della varianza|visto in precedenza]] si avrebbe $\text{Var}[X_{1}]$). Si ha $$\begin{array}{ll}
+Si vuole dare una formula per $\text{Var}[X_{1}+X_{2}]$, dove entrambe le v.a. sono **[non costanti](#Propriet%C3%A0%20della%20varianza)** (se ad esempio $X_{2}$ fosse costante, per quanto [visto in precedenza](#3%29%20Invarianza%20per%20traslazione%20della%20varianza) si avrebbe $\text{Var}[X_{1}]$). Si ha $$\begin{array}{ll}
 \text{Var}[X_{1}+X_{2}] & =\mathbb{E}[(X_{1}+X_{2}-\underset{=\mathbb{E}[X_{1}]+\mathbb{E}[X_{2}]}{\underbrace{\mathbb{E}[X_{1}+X_{2}]}})^{2}]=\mathbb{E}[(\underset{\text{quadrato di binomio}}{\underbrace{(X_{1}-\mathbb{E}[X_{1}])+(X_{2}-\mathbb{E}[X_{2}])}})^{2}] \\
  & \overset{\text{lin.}}{=}\underset{=\text{Var}[X_{1}]}{\underbrace{\mathbb{E}[(X_{1}-\mathbb{E}[X_{1}])^{2}]}}+\underset{=\text{Var}[X_{2}]}{\underbrace{\mathbb{E}[(X_{2}-\mathbb{E}[X_{2}])^{2}]}}+2\underset{\overset{\text{def}}{=}\text{Cov}(X_{1},X_{2})}{\underbrace{\mathbb{E}[(X_{1}-\mathbb{E}[X_{1}])(X_{2}-\mathbb{E}[X_{2}])]}}
 \end{array}$$dove l'ultimo termine è per definizione la **covarianza** tra $X_{1}$ e $X_{2}$. Quindi $$\begin{bmatrix}
@@ -249,10 +250,12 @@ La **covarianza** tra due v.a. $X_{1}$ e $X_{2}$ definite su uno stesso spazio d
 ### Alcune formule per la covarianza
 Valgono non solo per il caso discreto.
 #### 1) Formula alternativa per la covarianza
+
 $$\begin{array}{ll}
 \text{Cov}(X_{1},X_{2}) & =\mathbb{E}[(X_{1}-\mathbb{E}[X_{1}])(X_{2}-\mathbb{E}[X_{2}])]=\mathbb{E}[X_{1}X_{2}-X_{1}\mathbb{E}[X_{2}]-X_{2}\mathbb{E}[X_{1}]+\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]] \\
  & \overset{\text{lin.}}{=}\mathbb{E}[X_{1}X_{2}]-\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]-\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]+\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]=\begin{bmatrix}\mathbb{E}[X_{1}X_{2}]-\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]\end{bmatrix}
 \end{array}$$
+
 #### 2) Simmetria: $\text{Cov}(X_{1},X_{2})=\text{Cov}(X_{2},X_{1})$
 Dalla definizione, essendo il prodotto tra numeri reali commutativo: $$\text{Cov}(X_{1},X_{2})=\mathbb{E}[(X_{1}-\mathbb{E}[X_{1}])(X_{2}-\mathbb{E}[X_{2}])]=\mathbb{E}[(X_{2}-\mathbb{E}[X_{2}])(X_{1}-\mathbb{E}[X_{1}])]=\text{Cov}(X_{2},X_{1})$$oppure, con la formula alternativa: $\text{Cov}(X_{1},X_{2})=\mathbb{E}[X_{1}X_{2}]-\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]=\mathbb{E}[X_{2}X_{1}]-\mathbb{E}[X_{2}]\mathbb{E}[X_{1}]=\text{Cov}(X_{2},X_{1})$.
 #### 3) $\text{Cov}(X,X)=\text{Var}[X]$
@@ -264,7 +267,7 @@ $$\text{Cov}(X,X)=\mathbb{E}[(X-\mathbb{E}[X])(X-\mathbb{E}[X])]=\mathbb{E}[(X-\
 > [!warning] La covarianza può essere negativa
 > A differenza della varianza, la covarianza può assumere **anche valori negativi**.
 ### Interpretazione geometrica (caso discreto)
-Ci limitiamo al caso discreto, anche se ragionamenti simili valgono nel caso generale. Dalla [[03 - Speranza matematica e momenti#Definizione di covarianza|definizione]] si ha $$\text{Cov}(X_{1},X_{2})=\sum_{x_{1},x_{2}}(x_{1}-\mathbb{E}[X_{1}])(x_{2}-\mathbb{E}[X_{2}])\underset{\geq 0}{\underbrace{p_{X_{1},X_{2}}(x_{1},x_{2})}}$$Sul piano $(x_{1},x_{2})$ le rette $x_{1}=\mathbb{E}[X_{1}]$ e $x_{2}=\mathbb{E}[X_{2}]$ individuano quattro quadranti (numerati $\text{I}^{\circ},\text{II}^{\circ},\text{III}^{\circ},\text{IV}^{\circ}$ in senso antiorario a partire da quello in alto a destra *(extra, non da slide)*). Poiché la probabilità è $\geq 0$, il segno di ogni addendo dipende dal prodotto $(x_{1}-\mathbb{E}[X_{1}])(x_{2}-\mathbb{E}[X_{2}])$:
+Ci limitiamo al caso discreto, anche se ragionamenti simili valgono nel caso generale. Dalla [definizione](#Definizione%20di%20covarianza) si ha $$\text{Cov}(X_{1},X_{2})=\sum_{x_{1},x_{2}}(x_{1}-\mathbb{E}[X_{1}])(x_{2}-\mathbb{E}[X_{2}])\underset{\geq 0}{\underbrace{p_{X_{1},X_{2}}(x_{1},x_{2})}}$$Sul piano $(x_{1},x_{2})$ le rette $x_{1}=\mathbb{E}[X_{1}]$ e $x_{2}=\mathbb{E}[X_{2}]$ individuano quattro quadranti (numerati $\text{I}^{\circ},\text{II}^{\circ},\text{III}^{\circ},\text{IV}^{\circ}$ in senso antiorario a partire da quello in alto a destra *(extra, non da slide)*). Poiché la probabilità è $\geq 0$, il segno di ogni addendo dipende dal prodotto $(x_{1}-\mathbb{E}[X_{1}])(x_{2}-\mathbb{E}[X_{2}])$:
 - addendi **positivi** $\to$ punti $(x_{1},x_{2})$ nel $\text{I}^{\circ}$ e nel $\text{III}^{\circ}$ quadrante;
 - addendi **negativi** $\to$ punti nel $\text{II}^{\circ}$ e nel $\text{IV}^{\circ}$ quadrante;
 - addendi **nulli** $\to$ punti sulle due rette.
@@ -287,7 +290,7 @@ p_{X_{2}}(2)=p_{\underline{X}}(0,2)=\frac{1}{5}
 > [!info] Coerenza *(extra, non da slide)*
 > $\text{Var}[X_{2}]<\text{Var}[X_{1}]$ non sorprende: $X_{2}$ assume valori più concentrati ($\{0,1,2\}$) rispetto a $X_{1}$ ($\{0,1,2,3\}$).
 
-**Covarianza.** Con la [[#1) Formula alternativa per la covarianza|formula alternativa]] serve $\mathbb{E}[X_{1}X_{2}]$: $$\mathbb{E}[X_{1}X_{2}]=\sum_{\underline{x}\in S_{\underline{X}}}x_{1}x_{2}p_{\underline{X}}(x_{1},x_{2})=0\cdot 1\cdot \frac{1}{5}+0\cdot 2\cdot \frac{1}{5}+1\cdot 0\cdot \frac{1}{5}+2\cdot 0\cdot \frac{1}{5}+3\cdot 0\cdot \frac{1}{5}=0$$(in ogni coppia con probabilità non nulla almeno una tra $x_{1}$ e $x_{2}$ è zero). Allora $$\text{Cov}(X_{1},X_{2})=\mathbb{E}[X_{1}X_{2}]-\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]=0-\frac{6}{5}\cdot \frac{3}{5}=\begin{bmatrix}-\frac{18}{25}\end{bmatrix}$$
+**Covarianza.** Con la [formula alternativa](#1%29%20Formula%20alternativa%20per%20la%20covarianza) serve $\mathbb{E}[X_{1}X_{2}]$: $$\mathbb{E}[X_{1}X_{2}]=\sum_{\underline{x}\in S_{\underline{X}}}x_{1}x_{2}p_{\underline{X}}(x_{1},x_{2})=0\cdot 1\cdot \frac{1}{5}+0\cdot 2\cdot \frac{1}{5}+1\cdot 0\cdot \frac{1}{5}+2\cdot 0\cdot \frac{1}{5}+3\cdot 0\cdot \frac{1}{5}=0$$(in ogni coppia con probabilità non nulla almeno una tra $x_{1}$ e $x_{2}$ è zero). Allora $$\text{Cov}(X_{1},X_{2})=\mathbb{E}[X_{1}X_{2}]-\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]=0-\frac{6}{5}\cdot \frac{3}{5}=\begin{bmatrix}-\frac{18}{25}\end{bmatrix}$$
 
 > [!info] Anticipazione
 > Quando si parlerà di **rette di regressione** si potrà dire che $\text{Cov}(X_{1},X_{2})<0$ non sorprende.
@@ -304,9 +307,9 @@ Siano $X_{1}$ e $X_{2}$ due v.a. definite su uno stesso spazio di probabilità, 
 X_{1}\text{ e }X_{2}\text{ indipendenti}\implies \text{Cov}(X_{1},X_{2})=0
 \end{bmatrix}$$
 #### Dimostrazione
-Segue da una [[03 - Speranza matematica e momenti#Alcune proprietà della speranza matematica|cosa detta in passato]], cioè $$X_{1}\text{ e }X_{2}\text{ indipendenti}\implies \mathbb{E}[X_{1}X_{2}]=\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]$$e dalla [[03 - Speranza matematica e momenti#1) Formula alternativa per la covarianza|formula alternativa della covarianza]] $$\text{Cov}(X_{1},X_{2})=\mathbb{E}[X_{1}X_{2}]-\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]=0\qquad\Box$$
+Segue da una [cosa detta in passato](#Alcune%20propriet%C3%A0%20della%20speranza%20matematica), cioè $$X_{1}\text{ e }X_{2}\text{ indipendenti}\implies \mathbb{E}[X_{1}X_{2}]=\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]$$e dalla [formula alternativa della covarianza](#1%29%20Formula%20alternativa%20per%20la%20covarianza) $$\text{Cov}(X_{1},X_{2})=\mathbb{E}[X_{1}X_{2}]-\mathbb{E}[X_{1}]\mathbb{E}[X_{2}]=0\qquad\Box$$
 ### Conseguenza (varianza di una somma di v.a. indipendenti)
-Se $X_{1},\dots,X_{m}$ sono **indipendenti**, allora nella [[03 - Speranza matematica e momenti#Varianza di una somma e introduzione alla covarianza|formula generale per la varianza di una somma]] tutti i termini $\text{Cov}(X_{i},X_{j})$ (con $i<j$) si annullano, e quindi $$\begin{bmatrix}
+Se $X_{1},\dots,X_{m}$ sono **indipendenti**, allora nella [formula generale per la varianza di una somma](#Varianza%20di%20una%20somma%20e%20introduzione%20alla%20covarianza) tutti i termini $\text{Cov}(X_{i},X_{j})$ (con $i<j$) si annullano, e quindi $$\begin{bmatrix}
 \text{Var}[X_{1}+\dots+X_{m}]=\sum_{i=1}^{m}\text{Var}[X_{i}]+2\underset{i<j}{\sum_{i,j=1}^{m}}\underset{=0}{\underbrace{\text{Cov}(X_{i},X_{j})}}=\sum_{i=1}^{m}\text{Var}[X_{i}]
 \end{bmatrix}$$
 ### Il viceversa è falso: $\text{Cov}=0\ \not\Rightarrow\ $ indipendenza
@@ -334,6 +337,7 @@ Sia $X$ tale che $$p_{X}(2)=p_{X}(-2)=\frac{1}{10},\quad p_{X}(1)=p_{X}(-1)=\fra
 Calcolo di $\text{Var}[X]$ per bernoulliana, binomiale, ipergeometrica, Poisson, geometrica (e traslata), binomiale negativa (e traslata), con esempio sul confronto tra estrazioni con e senza reinserimento.
 
 > [!quote] Tabella riassuntiva *(extra, non da slide)*
+>
 > $$\begin{array}{ll}
 > X\sim B(p) & \text{Var}[X]=p(1-p) \\
 > X\sim BIN(n,p) & \text{Var}[X]=np(1-p) \\
@@ -345,14 +349,14 @@ Calcolo di $\text{Var}[X]$ per bernoulliana, binomiale, ipergeometrica, Poisson,
 > Y\sim BIN\text{-}NEG\text{-}traslata(r,p) & \text{Var}[Y]=r\frac{1-p}{p^{2}}
 > \end{array}$$
 
-In tutti i calcoli si usa la [[03 - Speranza matematica e momenti#1) Formula alternativa per la varianza|formula alternativa]] $\text{Var}[X]=\mathbb{E}[X^{2}]-\mathbb{E}^{2}[X]$, con le [[03 - Speranza matematica e momenti#Speranza matematica delle distribuzioni discrete notevoli|medie già calcolate]].
+In tutti i calcoli si usa la [formula alternativa](#1%29%20Formula%20alternativa%20per%20la%20varianza) $\text{Var}[X]=\mathbb{E}[X^{2}]-\mathbb{E}^{2}[X]$, con le [medie già calcolate](#Speranza%20matematica%20delle%20distribuzioni%20discrete%20notevoli).
 ### 1) Distribuzione bernoulliana: $X\sim B(p)$
 Con $\mathbb{E}[X]=p$ (già visto) e $\mathbb{E}[X^{2}]=1^{2}\cdot p+0^{2}\cdot(1-p)=p$ si ha $$\text{Var}[X]=\mathbb{E}[X^{2}]-\mathbb{E}^{2}[X]=p-p^{2}=\begin{bmatrix}p(1-p)\end{bmatrix}$$In particolare, se $X=1_{A}$, si ha $\text{Var}[1_{A}]=P(A)(1-P(A))$.
 
 > [!info] Perché $\mathbb{E}[X^{2}]=\mathbb{E}[X]$
 > Si vede che $X^{2}(\omega)=X(\omega)$ per ogni $\omega\in\Omega$, perché l'equazione $y^{2}=y$ ha soluzioni $y=0$ e $y=1$ (i soli valori assunti). Quindi $\mathbb{E}[X^{2}]=\mathbb{E}[X]=p$.
 ### 2) Distribuzione binomiale: $X\sim BIN(n,p)$
-Il calcolo diretto di $\mathbb{E}[X^{2}]=\sum_{k=0}^{n}k^{2}\binom{n}{k}p^{k}(1-p)^{n-k}$ sarebbe un po' complicato. Usiamo invece il **metodo alternativo**: come visto per la media, $X=X_{1}+\dots+X_{n}$ dove $X_{1},\dots,X_{n}$ sono **i.i.d.** (indipendenti e identicamente distribuite) e [[02 - Modelli discreti#Distribuzione Bernoulliana|bernoulliane]] di parametro $p$. Allora, per l'[[03 - Speranza matematica e momenti#Conseguenza (varianza di una somma di v.a. indipendenti)|indipendenza]], $$\text{Var}[X]=\sum_{i=1}^{n}\text{Var}[X_{i}]=\underset{n\text{ volte}}{\underbrace{p(1-p)+\dots+p(1-p)}}=\begin{bmatrix}np(1-p)\end{bmatrix}$$
+Il calcolo diretto di $\mathbb{E}[X^{2}]=\sum_{k=0}^{n}k^{2}\binom{n}{k}p^{k}(1-p)^{n-k}$ sarebbe un po' complicato. Usiamo invece il **metodo alternativo**: come visto per la media, $X=X_{1}+\dots+X_{n}$ dove $X_{1},\dots,X_{n}$ sono **i.i.d.** (indipendenti e identicamente distribuite) e [bernoulliane](02%20-%20Modelli%20discreti.md#Distribuzione%20Bernoulliana) di parametro $p$. Allora, per l'[indipendenza](#Conseguenza%20%28varianza%20di%20una%20somma%20di%20v.a.%20indipendenti%29), $$\text{Var}[X]=\sum_{i=1}^{n}\text{Var}[X_{i}]=\underset{n\text{ volte}}{\underbrace{p(1-p)+\dots+p(1-p)}}=\begin{bmatrix}np(1-p)\end{bmatrix}$$
 ### 3) Distribuzione ipergeometrica
 Ricordiamo lo schema: $n$ estrazioni **senza** reinserimento con $2\leq n<n_{1}+n_{2}$ (per $n=1$ non ha senso parlare di reinserimento), e $X=$ numero di oggetti di tipo 1 estratti. Con $p=\frac{n_{1}}{n_{1}+n_{2}}$ si avrebbe $\text{Var}[X]=\mathbb{E}[X^{2}]-(np)^{2}$, ma il calcolo diretto di $\mathbb{E}[X^{2}]$ è complicato.
 Con il **metodo alternativo** (che non dimostriamo del tutto) si scrive $X=X_{1}+\dots+X_{n}$ con $X_{i}\sim B(p)$ ma **non** indipendenti. Allora $$\text{Var}[X]=\sum_{i=1}^{n}\underset{=p(1-p)}{\underbrace{\text{Var}[X_{i}]}}+2\underset{i<j}{\sum_{i,j=1}^{n}}\underset{\text{tutte uguali tra loro e negative}}{\underbrace{\text{Cov}(X_{i},X_{j})}}<np(1-p)$$Facendo i calcoli si dimostra che $$\begin{bmatrix}\text{Var}[X]=np(1-p)\frac{n_{1}+n_{2}-n}{n_{1}+n_{2}-1}\end{bmatrix}$$(avendo usato $1-p=\frac{n_{2}}{n_{1}+n_{2}}$).
@@ -360,13 +364,13 @@ Con il **metodo alternativo** (che non dimostriamo del tutto) si scrive $X=X_{1}
 > [!info] Confronto con e senza reinserimento
 > Essendo $1<n<n_{1}+n_{2}$, si ha $\frac{n_{1}+n_{2}-n}{n_{1}+n_{2}-1}\in(0,1)$, in accordo con $\text{Var}[X]<np(1-p)$. Se $n_{1}+n_{2}$ è molto più grande di $n$ il rapporto è vicino a 1 ("poca differenza" con il caso con reinserimento). Quindi nel confronto tra estrazioni "con" e "senza" reinserimento si hanno **medie uguali** (valore comune $n\frac{n_{1}}{n_{1}+n_{2}}$) e **varianze diverse** (varianza più piccola nel caso senza reinserimento).
 ### 4) Distribuzione di Poisson: $X\sim POISSON(\lambda)$
-Con $\mathbb{E}[X]=\lambda$ (già visto) e $\mathbb{E}[X^{2}]=\sum_{k\geq 0}k^{2}\frac{\lambda^{k}}{k!}e^{-\lambda}$, il risultato si prende per buono: $$\begin{bmatrix}\text{Var}[X]=\lambda\end{bmatrix}$$(quindi per la [[02 - Modelli discreti#Distribuzione di Poisson|Poisson]] media e varianza coincidono).
+Con $\mathbb{E}[X]=\lambda$ (già visto) e $\mathbb{E}[X^{2}]=\sum_{k\geq 0}k^{2}\frac{\lambda^{k}}{k!}e^{-\lambda}$, il risultato si prende per buono: $$\begin{bmatrix}\text{Var}[X]=\lambda\end{bmatrix}$$(quindi per la [Poisson](02%20-%20Modelli%20discreti.md#Distribuzione%20di%20Poisson) media e varianza coincidono).
 ### 5) Distribuzione geometrica: $X\sim Geo(p)$
 Con $\mathbb{E}[X]=\frac{1}{p}-1$ (già visto) e $\mathbb{E}[X^{2}]=\sum_{k\geq 0}k^{2}(1-p)^{k}p$, il risultato si prende per buono: $$\begin{bmatrix}\text{Var}[X]=\frac{1-p}{p^{2}}\end{bmatrix}$$
 ### 6) Distribuzione geometrica traslata: $Y\sim GeoTraslata(p)$
-Ci riconduciamo al caso precedente: $Y=X+1$ con $X\sim Geo(p)$. Allora, essendo la [[03 - Speranza matematica e momenti#3) Invarianza per traslazione della varianza|varianza invariante per traslazione]], $$\text{Var}[Y]=\text{Var}[X+1]=\text{Var}[X]=\begin{bmatrix}\frac{1-p}{p^{2}}\end{bmatrix}$$
+Ci riconduciamo al caso precedente: $Y=X+1$ con $X\sim Geo(p)$. Allora, essendo la [varianza invariante per traslazione](#3%29%20Invarianza%20per%20traslazione%20della%20varianza), $$\text{Var}[Y]=\text{Var}[X+1]=\text{Var}[X]=\begin{bmatrix}\frac{1-p}{p^{2}}\end{bmatrix}$$
 ### 7) Binomiale negativa e binomiale negativa traslata
-Il calcolo diretto a partire da $\text{Var}[X]=\mathbb{E}[X^{2}]-\mathbb{E}^{2}[X]$ sarebbe complicato. Facciamo invece riferimento alle [[02 - Modelli discreti#Un legame tra binomiale negativa (traslata) e geometrica (traslata)|decomposizioni in somme di $r$ geometriche indipendenti (o $r$ geometriche traslate indipendenti)]] viste in passato. Allora, per l'indipendenza, $$\begin{array}{ll}
+Il calcolo diretto a partire da $\text{Var}[X]=\mathbb{E}[X^{2}]-\mathbb{E}^{2}[X]$ sarebbe complicato. Facciamo invece riferimento alle [decomposizioni in somme di $r$ geometriche indipendenti (o $r$ geometriche traslate indipendenti)](02%20-%20Modelli%20discreti.md#Un%20legame%20tra%20binomiale%20negativa%20%28traslata%29%20e%20geometrica%20%28traslata%29) viste in passato. Allora, per l'indipendenza, $$\begin{array}{ll}
 X=\underset{\text{i.i.d.}\sim Geo(p)}{\underbrace{X_{1}+\dots+X_{r}}} & \implies\ \text{Var}[X]=\sum_{i=1}^{r}\text{Var}[X_{i}]=\underset{r\text{ volte}}{\underbrace{\frac{1-p}{p^{2}}+\dots+\frac{1-p}{p^{2}}}}=\begin{bmatrix}r\frac{1-p}{p^{2}}\end{bmatrix} \\
 Y=\underset{\text{i.i.d.}\sim GeoTraslata(p)}{\underbrace{Y_{1}+\dots+Y_{r}}} & \implies\ \text{Var}[Y]=\sum_{i=1}^{r}\text{Var}[Y_{i}]=\underset{r\text{ volte}}{\underbrace{\frac{1-p}{p^{2}}+\dots+\frac{1-p}{p^{2}}}}=\begin{bmatrix}r\frac{1-p}{p^{2}}\end{bmatrix}
 \end{array}$$
@@ -418,7 +422,7 @@ Quindi $|\rho|=1$ corrisponde al caso di **perfetta relazione affine** tra $X_{1
 > - tutti su una retta orizzontale: $\text{Var}[X_{1}]>0$ e $\text{Var}[X_{2}]=0$;
 > - un solo punto: $\text{Var}[X_{1}]=\text{Var}[X_{2}]=0$.
 
-Quanto $\rho$ è vicino a $\pm 1$ è una misura di quanto la nube dei punti è vicina a una situazione di allineamento perfetto su una retta (crescente o decrescente); si veda [[03 - Speranza matematica e momenti#Commenti conclusivi sull'esercizio|l'esercizio sulle rette di regressione]] per un caso con $\rho$ vicino a $+1$.
+Quanto $\rho$ è vicino a $\pm 1$ è una misura di quanto la nube dei punti è vicina a una situazione di allineamento perfetto su una retta (crescente o decrescente); si veda [l'esercizio sulle rette di regressione](#Commenti%20conclusivi%20sull%27esercizio) per un caso con $\rho$ vicino a $+1$.
 
 > [!question] Domanda tipica d'esame
 > Quali proprietà ha il coefficiente di correlazione e cosa significa $|\rho|=1$?
@@ -439,7 +443,7 @@ Si cercano $\alpha,\beta\in \mathbb{R}$ tali che $$\min_{\alpha,\beta\in \mathbb
 > [!info] Interpretazione geometrica
 > Nel caso discreto i "punti" $(x_{1},x_{2})$ con densità $p_{X_{1},X_{2}}(x_{1},x_{2})>0$ formano una nube. Per ciascuno si considera lo scarto verticale dalla retta $x_{2}=\alpha x_{1}+\beta$: si vuole **minimizzare la media dei quadrati** di questi scarti.
 
-Sviluppando con la [[03 - Speranza matematica e momenti#Alcune proprietà della speranza matematica|linearità]]: $$\begin{array}{ll}
+Sviluppando con la [linearità](#Alcune%20propriet%C3%A0%20della%20speranza%20matematica): $$\begin{array}{ll}
 \mathbb{E}[(X_{2}-(\alpha X_{1}+\beta))^{2}] & =\mathbb{E}[X_{2}^{2}]+\mathbb{E}[(\alpha X_{1}+\beta)^{2}]-2\mathbb{E}[X_{2}(\alpha X_{1}+\beta)] \\
  & =\mathbb{E}[X_{2}^{2}]+\alpha^{2}\mathbb{E}[X_{1}^{2}]+2\alpha\beta\mathbb{E}[X_{1}]+\beta^{2}-2\alpha\mathbb{E}[X_{1}X_{2}]-2\beta\mathbb{E}[X_{2}]
 \end{array}$$Si impone che le **derivate parziali** rispetto ad $\alpha$ e $\beta$ siano uguali a zero, ottenendo un sistema di due equazioni nelle due incognite.
@@ -463,7 +467,7 @@ I coefficienti angolari $a=\frac{\text{Cov}(X_{1},X_{2})}{\text{Var}[X_{1}]}$ e 
 
 In ogni caso entrambe le rette passano per $(\mathbb{E}[X_{1}],\mathbb{E}[X_{2}])$. Nelle slide $r_{21}$ è disegnata in verde e $r_{12}$ in rosso.
 ### Esempio con covarianza nulla
-Riprendiamo il caso [[03 - Speranza matematica e momenti#Esempio numerico|già visto]] dove la covarianza è nulla: $X_{1}=X$, $X_{2}=X^{2}$ con $$p_{X}(-2)=p_{X}(2)=\frac{1}{10},\quad p_{X}(-1)=p_{X}(1)=\frac{3}{10},\quad p_{X}(0)=\frac{2}{10}$$Si ha $\mathbb{E}[X]=0$ e $\mathbb{E}[X^{2}]=(-2)^{2}\cdot \frac{1}{10}+(-1)^{2}\cdot \frac{3}{10}+0^{2}\cdot \frac{2}{10}+1^{2}\cdot \frac{3}{10}+2^{2}\cdot \frac{1}{10}=\frac{14}{10}=\frac{7}{5}$. Essendo $\text{Cov}(X,X^{2})=0$, le rette di regressione sono parallele agli assi: $$\begin{cases}
+Riprendiamo il caso [già visto](#Esempio%20numerico) dove la covarianza è nulla: $X_{1}=X$, $X_{2}=X^{2}$ con $$p_{X}(-2)=p_{X}(2)=\frac{1}{10},\quad p_{X}(-1)=p_{X}(1)=\frac{3}{10},\quad p_{X}(0)=\frac{2}{10}$$Si ha $\mathbb{E}[X]=0$ e $\mathbb{E}[X^{2}]=(-2)^{2}\cdot \frac{1}{10}+(-1)^{2}\cdot \frac{3}{10}+0^{2}\cdot \frac{2}{10}+1^{2}\cdot \frac{3}{10}+2^{2}\cdot \frac{1}{10}=\frac{14}{10}=\frac{7}{5}$. Essendo $\text{Cov}(X,X^{2})=0$, le rette di regressione sono parallele agli assi: $$\begin{cases}
 x_{2}=\mathbb{E}[X^{2}]=\frac{7}{5} \\
 x_{1}=\mathbb{E}[X]=0\quad(\text{coincide con l'asse delle ordinate})
 \end{cases}$$I punti $(x,x^{2})$ stanno sulla parabola $x_{2}=x_{1}^{2}$, ma la retta di regressione di $X_{2}$ rispetto a $X_{1}$ è orizzontale: la covarianza misura solo il legame **lineare**. *(extra, non da slide)*
@@ -491,7 +495,7 @@ p_{X_{2}}(2)=p_{\underline{X}}(3,2)=\frac{1}{6}
 **Retta $r_{12}$.** $$c=\frac{\text{Cov}(X_{1},X_{2})}{\text{Var}[X_{2}]}=\frac{1/2}{1/3}=\frac{3}{2},\qquad d=\mathbb{E}[X_{1}]-c\mathbb{E}[X_{2}]=\frac{3}{2}-\frac{3}{2}\cdot 1=0$$da cui $r_{12}:\ x_{1}=\frac{3}{2}x_{2}$.
 ### Commenti conclusivi sull'esercizio
 Le due rette ottenute non coincidono, ma passano entrambe per $(\mathbb{E}[X_{1}],\mathbb{E}[X_{2}])=\left( \frac{3}{2},1 \right)$. Le due rette **coincidono se e solo se i punti sono tutti allineati** sulla stessa retta; qui i punti non lo sono, quindi ci si aspetta due rette diverse.
-Però in qualche senso i punti sono "abbastanza vicini" a una situazione di allineamento perfetto su una retta crescente, quindi ci si aspetta il [[03 - Speranza matematica e momenti#Coefficiente di correlazione|coefficiente di correlazione]] $\rho$ vicino a $+1$. In effetti $$\rho=\frac{\text{Cov}(X_{1},X_{2})}{\sqrt{\text{Var}[X_{1}]\text{Var}[X_{2}]}}=\frac{1/2}{\sqrt{\frac{11}{12}\cdot \frac{1}{3}}}=\frac{1/2}{\sqrt{\frac{11}{36}}}=\frac{1/2}{\sqrt{11}/6}=\frac{3}{\sqrt{11}}=0{,}9045\dots$$
+Però in qualche senso i punti sono "abbastanza vicini" a una situazione di allineamento perfetto su una retta crescente, quindi ci si aspetta il [coefficiente di correlazione](#Coefficiente%20di%20correlazione) $\rho$ vicino a $+1$. In effetti $$\rho=\frac{\text{Cov}(X_{1},X_{2})}{\sqrt{\text{Var}[X_{1}]\text{Var}[X_{2}]}}=\frac{1/2}{\sqrt{\frac{11}{12}\cdot \frac{1}{3}}}=\frac{1/2}{\sqrt{\frac{11}{36}}}=\frac{1/2}{\sqrt{11}/6}=\frac{3}{\sqrt{11}}=0{,}9045\dots$$
 
 > [!question] Domanda tipica d'esame
 > Scrivere le rette di regressione di $X_{2}$ rispetto a $X_{1}$ e di $X_{1}$ rispetto a $X_{2}$ e dire in quale punto si incontrano.

@@ -1,9 +1,9 @@
 # Concetti di Base e Strutture
-Il sistema operativo offre le proprie funzionalità — i **servizi** (es. *File System Service*, *Process Management Service*) — alle applicazioni attraverso le **chiamate di sistema**. Questa nota copre l'interfaccia (system call), le astrazioni fondamentali che il SO espone (processo, file) e le architetture interne con cui può essere costruito. Prerequisito: [[01 - Introduzione ai Sistemi Operativi]].
+Il sistema operativo offre le proprie funzionalità — i **servizi** (es. *File System Service*, *Process Management Service*) — alle applicazioni attraverso le **chiamate di sistema**. Questa nota copre l'interfaccia (system call), le astrazioni fondamentali che il SO espone (processo, file) e le architetture interne con cui può essere costruito. Prerequisito: [01 - Introduzione ai Sistemi Operativi](01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md).
 ## System call (chiamate di sistema)
-Le **system call** sono l'interfaccia con cui un processo in [[01 - Introduzione ai Sistemi Operativi#Modalità kernel e modalità utente|modalità utente]] richiede un servizio al kernel. Il meccanismo è **specifico** del SO e dell'hardware, perciò viene **incapsulato** in una libreria: in UNIX la **libreria C** (`libc`, basata su POSIX) esporta una procedura per ogni chiamata di sistema *(slide 2025-2026)*. La slide 2026-2027 presenta così il ruolo delle librerie (es. `libc`): forniscono funzioni utilizzabili dai programmi C; alcune invocano direttamente una system call, altre offrono funzionalità di livello più alto, eventualmente con più system call. Esempio: `printf()` è una funzione di libreria che, per scrivere sul terminale, può utilizzare la system call `write()`. **POSIX** definisce interfacce standard che favoriscono la portabilità dei programmi tra sistemi compatibili. La `libc` fornisce anche funzioni di più alto livello (es. `printf`, `fopen`, `malloc`) che internamente possono invocare le system call. Non esiste una sola `libc`: su Linux ci sono ad esempio **glibc**, **musl** e **uclibc**, che implementano tutte lo standard ma con differenze *(slide 2025-2026)*.
+Le **system call** sono l'interfaccia con cui un processo in [modalità utente](01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md#Modalit%C3%A0%20kernel%20e%20modalit%C3%A0%20utente) richiede un servizio al kernel. Il meccanismo è **specifico** del SO e dell'hardware, perciò viene **incapsulato** in una libreria: in UNIX la **libreria C** (`libc`, basata su POSIX) esporta una procedura per ogni chiamata di sistema *(slide 2025-2026)*. La slide 2026-2027 presenta così il ruolo delle librerie (es. `libc`): forniscono funzioni utilizzabili dai programmi C; alcune invocano direttamente una system call, altre offrono funzionalità di livello più alto, eventualmente con più system call. Esempio: `printf()` è una funzione di libreria che, per scrivere sul terminale, può utilizzare la system call `write()`. **POSIX** definisce interfacce standard che favoriscono la portabilità dei programmi tra sistemi compatibili. La `libc` fornisce anche funzioni di più alto livello (es. `printf`, `fopen`, `malloc`) che internamente possono invocare le system call. Non esiste una sola `libc`: su Linux ci sono ad esempio **glibc**, **musl** e **uclibc**, che implementano tutte lo standard ma con differenze *(slide 2025-2026)*.
 ### Meccanismo: i passi di una system call
-Dal punto di vista del programmatore una system call **sembra** una normale chiamata di funzione (`read(...)`), ma sotto c'è un passaggio in più: la funzione di libreria è solo un **involucro sottile** che prepara i dati ed esegue una **TRAP**, un'istruzione che porta la CPU in [[01 - Introduzione ai Sistemi Operativi#Modalità kernel e modalità utente|modalità kernel]] saltando solo a indirizzi specifici. Il codice utente non può "saltare" nel kernel di sua iniziativa: deve passare per la trap, che entra solo in punti controllati.
+Dal punto di vista del programmatore una system call **sembra** una normale chiamata di funzione (`read(...)`), ma sotto c'è un passaggio in più: la funzione di libreria è solo un **involucro sottile** che prepara i dati ed esegue una **TRAP**, un'istruzione che porta la CPU in [modalità kernel](01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md#Modalit%C3%A0%20kernel%20e%20modalit%C3%A0%20utente) saltando solo a indirizzi specifici. Il codice utente non può "saltare" nel kernel di sua iniziativa: deve passare per la trap, che entra solo in punti controllati.
 
 > [!info] I tre livelli attraversati
 > **Applicazione** → *function call* → **libreria (`libc`)** → *system call / TRAP* → **kernel (SO)** → **hardware** (CPU, memoria, periferiche).
@@ -24,15 +24,15 @@ Esempio: `read(fd, buffer, nbytes)`. Il diagramma del corso (figura di Tanenbaum
 | 11 | Il programma prosegue con l'**istruzione successiva** alla chiamata (figura); l'eventuale pulizia dello stack (incremento dello Stack Pointer) è *(extra, non da slide)* | utente |
 
 > [!warning] La chiamata può bloccare
-> Se il dato richiesto non è disponibile, la system call **blocca** il processo: il SO ne esegue altri e riprende il chiamato quando la condizione è soddisfatta. Lo stato di blocco è gestito dallo [[05 - Scheduling|scheduler]].
+> Se il dato richiesto non è disponibile, la system call **blocca** il processo: il SO ne esegue altri e riprende il chiamato quando la condizione è soddisfatta. Lo stato di blocco è gestito dallo [scheduler](05%20-%20Scheduling.md).
 
 > [!info] Approfondimento — Architettura dei Sistemi di Elaborazione
-> L'istruzione TRAP, il cambio di modalità e la gestione di interrupt sono il punto di contatto con l'hardware: vedi il livello ISA in [[05 - Livello di architettura dell'insieme d'istruzioni]].
+> L'istruzione TRAP, il cambio di modalità e la gestione di interrupt sono il punto di contatto con l'hardware: vedi il livello ISA in [05 - Livello di architettura dell'insieme d'istruzioni](../../../../Primo%20Anno/Architettura%20dei%20Sistemi%20di%20Elaborazione/Appunti/Architettura%20dei%20Calcolatori/05%20-%20Livello%20di%20architettura%20dell%27insieme%20d%27istruzioni.md).
 
 > [!info] Approfondimento — dalla libc al kernel
-> La catena completa da `read()` (user space) fino a `ksys_read()` (kernel) — `glibc` → istruzione `syscall` → `entry_SYSCALL_64` → `do_syscall_64` → `__x64_sys_read` — è ricostruita passo-passo in [[10 - Programmazione C e Concorrente#Dalla libreria alla system call]].
+> La catena completa da `read()` (user space) fino a `ksys_read()` (kernel) — `glibc` → istruzione `syscall` → `entry_SYSCALL_64` → `do_syscall_64` → `__x64_sys_read` — è ricostruita passo-passo in [10 - Programmazione C e Concorrente > Dalla libreria alla system call](10%20-%20Programmazione%20C%20e%20Concorrente.md#Dalla%20libreria%20alla%20system%20call).
 ### Categorie principali di system call POSIX
-**Gestione dei processi** (vedi [[03 - Processi e Thread]]):
+**Gestione dei processi** (vedi [03 - Processi e Thread](03%20-%20Processi%20e%20Thread.md)):
 
 | Call                                    | Descrizione                                  |
 | --------------------------------------- | -------------------------------------------- |
@@ -58,9 +58,9 @@ Esempio: `read(fd, buffer, nbytes)`. Il diagramma del corso (figura di Tanenbaum
 >     /* errore: fork fallita */
 > }
 > ```
-> Quindi `pid` non è "il proprio identificatore", ma il modo per sapere **in quale dei due processi mi trovo**. Per il PID vero ci sono `getpid()` (il proprio) e `getppid()` (quello del padre). *(extra, non da slide)* Il flusso completo padre-figlio è in [[03 - Processi e Thread]] e, lato programmazione C, in [[10 - Programmazione C e Concorrente]].
+> Quindi `pid` non è "il proprio identificatore", ma il modo per sapere **in quale dei due processi mi trovo**. Per il PID vero ci sono `getpid()` (il proprio) e `getppid()` (quello del padre). *(extra, non da slide)* Il flusso completo padre-figlio è in [03 - Processi e Thread](03%20-%20Processi%20e%20Thread.md) e, lato programmazione C, in [10 - Programmazione C e Concorrente](10%20-%20Programmazione%20C%20e%20Concorrente.md).
 
-**Gestione dei file** (vedi [[07 - File System]]):
+**Gestione dei file** (vedi [07 - File System](07%20-%20File%20System.md)):
 
 | Call | Descrizione |
 |------|-------------|
@@ -124,19 +124,19 @@ Una system call è **costosa**: comporta il passaggio da user space a kernel spa
 > - **D:** Descrivi i passi di una system call (es. `read`). **R:** (1) i parametri vanno nei **registri** (`RDI`, `RSI`, `RDX`); (2) si chiama la funzione di libreria `read()`; (3) il **numero** della syscall va in `RAX`; (4) l'istruzione **TRAP** (`SYSCALL`) commuta in **modalità kernel**; (5) il kernel identifica la chiamata da `RAX`, esegue il gestore (validando i parametri *(extra, non da slide)*); (6) ritorno alla libreria e al programma. La chiamata può **bloccare** il processo (gestione affidata allo scheduler).
 
 > [!info] Mettiti alla prova
-> - **C — processi** (`fork`/`waitpid`/`execve`/`exit`): [[Indice degli Esercizi#Processi|fork_pari_dispari_soglia.c]] e [[Indice degli Esercizi#Processi|26_01_24_appello.c]] · tracce [[Tracce d'Esame Pratiche#Processi|P2]], [[Tracce d'Esame Pratiche#Processi|P6]], [[Tracce d'Esame Pratiche#Processi|P10]].
-> - **C — file** (`open`/`read`/`lseek`/`stat`): [[Indice degli Esercizi#Processi|fork_seek_occurrences.c]] · tracce [[Tracce d'Esame Pratiche#Processi|P1]], [[Tracce d'Esame Pratiche#Processi|P9]].
+> - **C — processi** (`fork`/`waitpid`/`execve`/`exit`): [fork_pari_dispari_soglia.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) e [26_01_24_appello.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) · tracce [P2](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P6](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P10](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi).
+> - **C — file** (`open`/`read`/`lseek`/`stat`): [fork_seek_occurrences.c](../../Esercizi/Indice%20degli%20Esercizi.md#Processi) · tracce [P1](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi), [P9](../../Esercizi/Tracce%20d%27Esame%20Pratiche.md#Processi).
 ## L'astrazione di processo
-Un **processo** è l'astrazione di un programma in esecuzione per conto di un utente. È un *contenitore* con tutto il necessario all'esecuzione. Trattazione completa in [[03 - Processi e Thread]]; qui i concetti base.
+Un **processo** è l'astrazione di un programma in esecuzione per conto di un utente. È un *contenitore* con tutto il necessario all'esecuzione. Trattazione completa in [03 - Processi e Thread](03%20-%20Processi%20e%20Thread.md); qui i concetti base.
 
 > [!quote] Definizione — Processo
-> Programma in esecuzione, a cui sono associati uno **spazio di indirizzi** (vedi [[06 - Gestione della Memoria]]) e un insieme di **risorse** (registri, file aperti, allarmi, …).
+> Programma in esecuzione, a cui sono associati uno **spazio di indirizzi** (vedi [06 - Gestione della Memoria](06%20-%20Gestione%20della%20Memoria.md)) e un insieme di **risorse** (registri, file aperti, allarmi, …).
 
 Ogni processo ha un **layout** in memoria (segmenti **Text**, **Data**, **Stack**) che dipende da SO, architettura e programma. I file **persistono** oltre la vita dei processi.
 
 I processi sono registrati in una **tabella dei processi** del SO. Ogni processo può essere **creato**, **terminato**, **sospeso** e **ripreso**, e può creare **processi figli** (formando una gerarchia). Ogni processo appartiene a un **utente** identificato da uno **UID** (i gruppi da un **GID**; la slide 2025-2026 scriveva «GUID», la slide 2026-2027 scrive «GID»). Nella slide 2026-2027 ogni processo è associato a un utente e a uno o più gruppi; UID e GID contribuiscono a determinare quali risorse il processo può utilizzare; su UNIX il figlio eredita normalmente le credenziali del padre (nella slide 2025-2026: eredita lo UID del padre). L'utente **root/superuser** ha permessi speciali: nella slide 2026-2027 root ha UID 0 e dispone di privilegi amministrativi, per cui i suoi processi possono compiere operazioni normalmente non consentite agli altri utenti.
 ## File e file system: concetti base
-Trattazione completa in [[07 - File System]]; qui le basi necessarie a capire l'interfaccia.
+Trattazione completa in [07 - File System](07%20-%20File%20System.md); qui le basi necessarie a capire l'interfaccia.
 
 > [!quote] Definizione — File
 > Astrazione di un dispositivo di memorizzazione: si leggono/scrivono dati indicando posizione e quantità, senza conoscere i dettagli fisici del disco.
@@ -173,7 +173,7 @@ In **notazione ottale** ogni tupla è la somma dei suoi bit — **`r`=4, `w`=2, 
 
 > [!info] Mettiti alla prova
 > - **Comando:** crea un file di test e prova `chmod`, `ls -l`, `stat` nel terminale, verificando i bit `rwx` ↔ notazione ottale (`755`, `644`).
-> - **Teorico:** permessi e comandi sono svolti in [[09 - Linux e BASH (Esercizi)]] e approfonditi in [[09 - Linux e BASH]].
+> - **Teorico:** permessi e comandi sono svolti in [09 - Linux e BASH (Esercizi)](../../Esercizi/Sistemi%20Operativi/09%20-%20Linux%20e%20BASH%20%28Esercizi%29.md) e approfonditi in [09 - Linux e BASH](09%20-%20Linux%20e%20BASH.md).
 ### File speciali e pipe
 In UNIX i dispositivi sono astratti come file:
 - **Block special files**: dispositivi a blocchi (dischi), es. `/dev/sda2`.
@@ -195,7 +195,7 @@ Una **pipe** è un canale di comunicazione **FIFO**: un processo scrive dati e u
 La **protezione** è il meccanismo con cui il SO controlla l'accesso a risorse e dati (i bit `rwx`, gli UID/GID, la separazione kernel/user). La **shell** non è il SO ma il suo principale programma di interfaccia: legge comandi e li esegue creando processi.
 
 > [!info] Anticipazione — qui è la prospettiva concettuale (cap. 1)
-> Shell, redirezione e permessi sono introdotti qui solo per capire *l'interfaccia* del SO. La trattazione **pratica** di Linux e BASH — comandi, permessi con `chmod`, redirezione e pipe in dettaglio, file descriptor, processi e job control, scripting — è nella nota [[09 - Linux e BASH]].
+> Shell, redirezione e permessi sono introdotti qui solo per capire *l'interfaccia* del SO. La trattazione **pratica** di Linux e BASH — comandi, permessi con `chmod`, redirezione e pipe in dettaglio, file descriptor, processi e job control, scripting — è nella nota [09 - Linux e BASH](09%20-%20Linux%20e%20BASH.md).
 
 > [!example] La shell in poche righe
 > ```c
@@ -210,12 +210,12 @@ La **protezione** è il meccanismo con cui il SO controlla l'accesso a risorse e
 > }
 > ```
 
-Ogni processo eredita dalla shell tre **stream standard** (i canali di I/O predefiniti), ciascuno identificato da un **file descriptor** intero — lo stesso tipo di numero restituito da `open()` e usato da `read()`/`write()` (vedi [[#Categorie principali di system call POSIX|system call POSIX]]):
+Ogni processo eredita dalla shell tre **stream standard** (i canali di I/O predefiniti), ciascuno identificato da un **file descriptor** intero — lo stesso tipo di numero restituito da `open()` e usato da `read()`/`write()` (vedi [system call POSIX](#Categorie%20principali%20di%20system%20call%20POSIX)):
 - **stdin** — *standard input*, **fd 0**: da dove il programma **legge** (di default la tastiera);
 - **stdout** — *standard output*, **fd 1**: dove scrive l'**output** normale (di default lo schermo);
 - **stderr** — *standard error*, **fd 2**: dove scrive i **messaggi d'errore** (di default lo schermo, ma separabile dall'output).
 
-Su questi tre fd la shell costruisce la **redirezione** (`>`, `2>`, `|`): tra `fork` ed `execve` cambia *dove puntano* prima di avviare il programma, in modo trasparente al programma stesso. Il meccanismo completo, con tabelle ed esempi, è in [[09 - Linux e BASH#Redirezione e pipe|Redirezione e pipe]].
+Su questi tre fd la shell costruisce la **redirezione** (`>`, `2>`, `|`): tra `fork` ed `execve` cambia *dove puntano* prima di avviare il programma, in modo trasparente al programma stesso. Il meccanismo completo, con tabelle ed esempi, è in [Redirezione e pipe](09%20-%20Linux%20e%20BASH.md#Redirezione%20e%20pipe).
 ## Strutture del sistema operativo
 Come è organizzato *internamente* il SO. Ogni struttura ha un compromesso fra prestazioni, robustezza e manutenibilità. La slide 2026-2027 introduce exokernel, unikernel e microkernel con la domanda «dove conviene implementare le funzionalità del sistema operativo?»: la scelta comporta compromessi tra prestazioni, isolamento, flessibilità e complessità.
 ### Sistemi monolitici
@@ -236,7 +236,7 @@ Idea (slide 2026-2027): organizzare il SO in **livelli** con responsabilità ben
 ### Microkernel (client-server)
 Solo le funzioni **essenziali** restano nel kernel (**microkernel**); i servizi (file system, gestione processi, driver) girano come **processi in user mode** che comunicano tramite **scambio di messaggi**. È il modello **client-server** *(slide 2025-2026)*: un client invia un messaggio al server competente, che risponde *(extra, non da slide: la descrizione dello scambio)*.
 
-Nel microkernel restano (slide 2026-2027): gestione delle interruzioni e delle operazioni privilegiate, meccanismi fondamentali di [[05 - Scheduling|scheduling]] e di gestione della memoria, comunicazione tra processi (**IPC**, *Inter-Process Communication*). Fuori dal microkernel: file system, numerosi driver e altri servizi del SO, eseguiti come processi separati. Differenza rispetto al monolitico: molti servizi non condividono lo stesso spazio di indirizzamento privilegiato. In **MINIX** (figura) programmi utente (es. Shell, Make), server (es. FS) e driver (es. Disk, TTY) sono processi in modalità utente distinti; il microkernel gestisce interrupt, processi, scheduling e comunicazione tra processi.
+Nel microkernel restano (slide 2026-2027): gestione delle interruzioni e delle operazioni privilegiate, meccanismi fondamentali di [scheduling](05%20-%20Scheduling.md) e di gestione della memoria, comunicazione tra processi (**IPC**, *Inter-Process Communication*). Fuori dal microkernel: file system, numerosi driver e altri servizi del SO, eseguiti come processi separati. Differenza rispetto al monolitico: molti servizi non condividono lo stesso spazio di indirizzamento privilegiato. In **MINIX** (figura) programmi utente (es. Shell, Make), server (es. FS) e driver (es. Disk, TTY) sono processi in modalità utente distinti; il microkernel gestisce interrupt, processi, scheduling e comunicazione tra processi.
 - **Pro**: aderisce al **Principle of Least Authority** (POLA: ogni componente ha solo i privilegi che gli servono, così la **Trusted Computing Base** — TCB, l'insieme di codice di cui ci si deve necessariamente fidare *(extra, non da slide)* — resta ridotta: un kernel più piccolo può essere più facile da analizzare e verificare); **isolamento** (un errore in un driver può essere contenuto senza compromettere necessariamente l'intero sistema; nella slide 2025-2026: un server che cade non blocca il sistema), **sicurezza** e **manutenibilità** (servizi e driver sviluppati e aggiornati in modo più indipendente); portabilità ed estensibilità *(extra, non da slide)*.
 - **Contro**: lo **scambio di messaggi** e i cambi di contesto introducono **overhead** rispetto alle chiamate dirette tra componenti del kernel → prestazioni inferiori al monolitico. Compromesso (slide 2026-2027): maggiore isolamento e modularità a fronte di una possibile perdita di prestazioni.
 
@@ -310,4 +310,4 @@ Idea (slide 2026-2027): integrare un'applicazione e le funzionalità del SO nece
 > - **D:** Confronta exokernel, unikernel e microkernel. **R:** **Exokernel**: il kernel assegna e protegge le risorse hardware e le applicazioni costruiscono le astrazioni con librerie a livello utente (LibOS); punto di forza flessibilità, compromesso complessità delle LibOS. **Unikernel**: applicazione e componenti di sistema necessari in un'unica immagine specializzata, eseguibile su un hypervisor; punto di forza leggerezza, compromesso scarsa generalità. **Microkernel**: kernel minimo, servizi (file system, driver) come processi separati che comunicano via messaggi; punto di forza isolamento, compromesso overhead IPC. Non esiste un'architettura migliore in assoluto: dipende da prestazioni, protezione, flessibilità e manutenzione.
 
 ---
-**Argomento precedente:** [[01 - Introduzione ai Sistemi Operativi]] · **Prossimo:** [[03 - Processi e Thread]] — modello di processo, thread, e implementazione della multiprogrammazione.
+**Argomento precedente:** [01 - Introduzione ai Sistemi Operativi](01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md) · **Prossimo:** [03 - Processi e Thread](03%20-%20Processi%20e%20Thread.md) — modello di processo, thread, e implementazione della multiprogrammazione.

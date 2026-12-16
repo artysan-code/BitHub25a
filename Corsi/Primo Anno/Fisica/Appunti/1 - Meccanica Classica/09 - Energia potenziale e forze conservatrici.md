@@ -1,4 +1,4 @@
-[[08 - Lavoro ed energia|Lezione Precedente]]
+[Lezione Precedente](08%20-%20Lavoro%20ed%20energia.md)
 # Energia Potenziale e Forze Conservative
 Una forza è **conservativa** se il lavoro che compie su un corpo che si sposta da un punto A a un punto B è indipendente dal percorso seguito e dipende solo dai punti iniziale e finale. 
 Questo ha una conseguenza fondamentale: il lavoro compiuto da una forza conservativa su un qualsiasi percorso chiuso è nullo. 
@@ -50,4 +50,4 @@ In questi punti, il corpo si ferma momentaneamente e inverte il suo senso di mar
 Tutta l'energia meccanica totale del sistema è stata convertita in energia potenziale. 
 Per un sistema in cui l'energia meccanica si conserva, il corpo non può muoversi in regioni dove la sua energia potenziale sarebbe maggiore dell'energia meccanica totale, creando dei "confini" al suo movimento.
 
-[[10 - Quantità di moto e sistemi|Lezione Successiva]]
+[Lezione Successiva](../2%20-%20Meccanica%20Avanzata/10%20-%20Quantit%C3%A0%20di%20moto%20e%20sistemi.md)

@@ -1,4 +1,4 @@
-[[09 - Energia potenziale e forze conservatrici|Lezione Precedente]]
+[Lezione Precedente](../1%20-%20Meccanica%20Classica/09%20-%20Energia%20potenziale%20e%20forze%20conservatrici.md)
 # Quantità di Moto e Conservazione
 La **quantità di moto** $\vec{p}$​ di un corpo è una grandezza vettoriale definita come il prodotto della sua massa $m$ e della sua velocità istantanea $\vec{v}$:$$\vec{p}​=m\vec{v}$$
 L'unità di misura è $kg\cdot m/s$.
@@ -53,6 +53,6 @@ Questo fenomeno è descritto dall'equazione del razzo di Tsiolkovsky, che lega l
 La variazione di velocità di un razzo è descritta dalla legge:$$V_{f}-V_{i}​=V_{e}​\ln\left(​\frac{M_{i}}{M_{f}}​​\right)$$dove $V_{e}$​ è la velocità di espulsione del propellente, $M_{i}​$ è la massa iniziale totale del razzo e $M_{f}$​ è la massa finale dopo che una certa quantità di propellente è stata espulsa. 
 Questo dimostra come un sistema possa cambiare la propria velocità anche in assenza di forze esterne, semplicemente variando la propria massa.
 
-[[11 - Moto rotazionale|Lezione Successiva]]
-[[Eserciziario#^68fa33|Esercizi svolti sul capitolo]]
-[[20 - Forza elettrica e campo elettrico|Prossimo Macro Argomento]]
+[Lezione Successiva](11%20-%20Moto%20rotazionale.md)
+[Esercizi svolti sul capitolo](../../Esercizi/Eserciziario.md#^68fa33)
+[Prossimo Macro Argomento](../3%20-%20Elettromagnetismo/20%20-%20Forza%20elettrica%20e%20campo%20elettrico.md)

@@ -1,6 +1,6 @@
 ## Es. (isomorfismo)
 I grafi $G$ e $H$ sono isomorfi?
-![[Es_Grafi.png|400]]
+![Es Grafi|400](Es_Grafi.png)
 
 No perché $G$ ha cicli di lunghezza 4, mentre $H$ no.
 Alternativamente, $G$ ha 2 cicli di lunghezza 5, $H$ ha (almeno) 7 cicli di lunghezza 5.

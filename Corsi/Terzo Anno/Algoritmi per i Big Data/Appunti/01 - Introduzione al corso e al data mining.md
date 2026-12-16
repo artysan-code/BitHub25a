@@ -45,7 +45,7 @@ La parte difficile è la **prima**, la seconda è quella già sviluppata ad ASD.
 ## Esempio: email di phishing
 Non è un problema formulato come *dato un grafo, trova il cammino minimo*: bisogna prima chiedersi **cos'è una mail** per un informatico (una stringa di caratteri, un file) e **cos'è una mail di phishing**.
 1. **Caratterizzazione**: nelle mail di phishing ricorrono in modo ossessivo certe parole o frasi (il "principe africano", "dammi la password", "il tuo account è scaduto, clicca qui"). Se ne scelgono circa 500.
-2. **Sketch** (un riassunto compatto del dato, definito più avanti in [[#Data stream]]): ogni mail diventa un **vettore booleano** di 500 (o 100) bit, con 1 se la sequenza compare e 0 altrimenti. Un testo di un mega è ridotto a pochi bit che ne catturano l'essenza *per questo scopo*: si risparmia memoria e si passa da dati grezzi a informazione.
+2. **Sketch** (un riassunto compatto del dato, definito più avanti in [Data stream](#Data%20stream)): ogni mail diventa un **vettore booleano** di 500 (o 100) bit, con 1 se la sequenza compare e 0 altrimenti. Un testo di un mega è ridotto a pochi bit che ne catturano l'essenza *per questo scopo*: si risparmia memoria e si passa da dati grezzi a informazione.
 3. **Pesi**: a ogni parola chiave si dà un peso positivo proporzionale a quanto, se presente, aumenta la probabilità di phishing (ad es. 50 per il principe, 500 per la richiesta di password).
 4. **Soglia**: si somma il peso delle parole presenti; se la somma supera una soglia $\gamma$ la mail è phishing, altrimenti no.
 
@@ -100,11 +100,17 @@ Una regione urbana con $h$ luoghi pubblici (aeroporti, stazioni, hotel, centri c
 - **arco** tra $u$ e $v$ se esiste almeno un giorno in cui sono stati nella **stessa location** (si trascura l'ora).
 Di tutto il dataset enorme (nomi di tutti i partecipanti a ogni location, ogni giorno) interessa solo il **grafo**: è il data mining. Ordini di grandezza (slide, p. 14): $n\approx 10^7$, $h\approx 10^4$, $T\approx 10^3$. Cosa segnalerebbe un'analista? Una **clique** (un insieme di cittadini il cui sottografo indotto è completo): potrebbe essere una coalizione.
 **Modello random**: ogni giorno ogni agente sceglie una location uniformemente a caso (passeggiata "da ubriaco"), quindi $\Pr[\text{agente in } \ell]\approx 1/h$. Per $T\ll h$ la probabilità che esista l'arco $\{u,v\}$ è circa
+
 $$p\approx \frac{T}{h}$$
+
 Fissato un sottoinsieme $S$ con $|S|=s$, tutte le $\binom{s}{2}$ coppie devono avere l'arco; essendo **eventi indipendenti** (si moltiplicano le probabilità):
+
 $$\Pr[S \text{ clique}]\approx p^{\binom{s}{2}}\approx p^{s^2/2}$$
+
 Ma la domanda dell'analista non riguarda un $S$ fissato: è *quante clique di dimensione $s$ ci sono in tutto il grafo*. Il **numero atteso** è
+
 $$\mathbb{E}[\#\text{clique di dim. } s]=\binom{n}{s}\,p^{\binom{s}{2}}\approx\binom{n}{s}\,p^{s^2/2}$$
+
 dove $\binom{n}{s}$ si approssima con **Stirling**: la slide (p. 14) scrive "$(n/e*s)^s$", che va letto $\binom{n}{s}\approx\left(\frac{e\,n}{s}\right)^s$, quindi il numero atteso è $\approx\left(\frac{e\,n}{s}\right)^s p^{s^2/2}$. Le slide richiedono l'ipotesi $h\gg T$ e che le visite degli agenti siano abbastanza casuali e uniformi; con $n\approx 10^7$, $h\approx 10^4$, $T\approx 10^3$ si ha $p\approx 1/10$. Se questo numero è circa 0, trovare una clique è significativo; se è grande, è un fenomeno naturale.
 - Con $n\approx 10^7$ e $p\approx 1/10$, per $s=10$ il valore atteso è enorme (centinaia di migliaia di clique secondo il docente): **non indica nulla**.
 - Per $s=30$ è invece trascurabile: una clique di 30 persone è un'anomalia vera, da indagare.

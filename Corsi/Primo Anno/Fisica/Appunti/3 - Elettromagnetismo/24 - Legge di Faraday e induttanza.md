@@ -1,4 +1,4 @@
-[[23 - Forze e campi magnetici|Lezione Precedente]]
+[Lezione Precedente](23%20-%20Forze%20e%20campi%20magnetici.md)
 # Induzione Elettromagnetica
 La **Legge di Faraday-Neumann** è un principio fondamentale che descrive come un campo magnetico variabile nel tempo possa indurre una forza elettromotrice (f.e.m.) e una corrente in un circuito. 
 Gli esperimenti di Faraday dimostrarono che una corrente indotta si genera in una spira solo quando c'è un movimento relativo tra la spira e un magnete, o quando il campo magnetico stesso varia nel tempo.

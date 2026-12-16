@@ -1,4 +1,4 @@
-[[06 - Leggi del moto|Lezione Precedente]]
+[Lezione Precedente](06%20-%20Leggi%20del%20moto.md)
 # Forze di Attrito
 L'**attrito** è una forza che si oppone al movimento relativo tra due superfici a contatto. Esistono due tipi principali di attrito:
 - *Forza di attrito statico* ($F_s$​): 
@@ -30,5 +30,5 @@ Esempi di forze apparenti includono:
 - **Forza di Coriolis**:
   Agisce su un corpo in movimento all'interno di un sistema di riferimento rotante e ne devia la traiettoria.
 
-[[07A - Equazioni differenziali attrito viscoso|Lezione Successiva]]
-[[Eserciziario#^4a3424|Esercizi svolti sul capitolo]]
+[Lezione Successiva](07A%20-%20Equazioni%20differenziali%20attrito%20viscoso.md)
+[Esercizi svolti sul capitolo](../../Esercizi/Eserciziario.md#^4a3424)

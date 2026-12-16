@@ -95,6 +95,7 @@ Il DBMS gestisce i blocchi dei file allocati come se fossero un unico grande spa
 I blocchi (componenti "fisici" di un file) e i record (componenti "logici") hanno dimensioni in generale diverse: la dimensione del blocco dipende dal file system, mentre la dimensione del record (semplificando un po') dipende dalle esigenze dell'applicazione, e può anche variare nell'ambito di un file.
 ### Fattore di blocco
 Il **fattore di blocco** è il numero di record in un blocco. Detta $L_R$ la dimensione di un record (per semplicità costante nel file: "record a lunghezza fissa") e $L_B$ la dimensione di un blocco, se $L_B > L_R$ possiamo avere più record in un blocco:
+
 $$\left\lfloor \frac{L_B}{L_R} \right\rfloor$$
 
 Lo spazio residuo può essere:
@@ -233,7 +234,7 @@ create [unique] index IndexName on TableName(AttributeList)
 drop index IndexName
 ```
 ## Esecuzione e ottimizzazione delle interrogazioni
-> Per il dettaglio completo del processo di ottimizzazione (analisi lessicale/sintattica/semantica, ottimizzazione algebrica con "push selections/projections down", procedura euristica, profili delle relazioni e ottimizzazione basata sui costi) si veda [[15 - Indici e Progettazione Fisica]], che tratta lo stesso argomento in dettaglio.
+> Per il dettaglio completo del processo di ottimizzazione (analisi lessicale/sintattica/semantica, ottimizzazione algebrica con "push selections/projections down", procedura euristica, profili delle relazioni e ottimizzazione basata sui costi) si veda [15 - Indici e Progettazione Fisica](15%20-%20Indici%20e%20Progettazione%20Fisica.md), che tratta lo stesso argomento in dettaglio.
 
 Qui si aggiungono alcuni approfondimenti sull'esecuzione fisica delle operazioni.
 ### Rappresentazione interna delle interrogazioni

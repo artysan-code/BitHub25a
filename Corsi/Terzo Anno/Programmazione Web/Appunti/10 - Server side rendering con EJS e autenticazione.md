@@ -7,9 +7,9 @@ slide:
   - "PW48-Auth-login-token.pdf"
 ---
 # Server side rendering con EJS e autenticazione
-Questa nota copre due argomenti che nel progetto d'esame sono **extra facoltativi** (non obbligatori per la sufficienza, ma da documentare bene se implementati): il **server side rendering** con il motore di template **EJS**, e l'**autenticazione** (login, sessioni, token e JWT, definiti nelle sezioni dedicate). Il resto del corso — le rotte REST che rispondono in JSON viste in [[09 - Express e API REST]] — resta l'architettura di base richiesta dal progetto; qui si aggiungono due modi per estenderla: generare HTML già pronto lato server invece di JSON, e proteggere alcune rotte dietro un login.
+Questa nota copre due argomenti che nel progetto d'esame sono **extra facoltativi** (non obbligatori per la sufficienza, ma da documentare bene se implementati): il **server side rendering** con il motore di template **EJS**, e l'**autenticazione** (login, sessioni, token e JWT, definiti nelle sezioni dedicate). Il resto del corso — le rotte REST che rispondono in JSON viste in [09 - Express e API REST](09%20-%20Express%20e%20API%20REST.md) — resta l'architettura di base richiesta dal progetto; qui si aggiungono due modi per estenderla: generare HTML già pronto lato server invece di JSON, e proteggere alcune rotte dietro un login.
 ## SSR vs CSR: due modi di generare l'HTML
-Finora, nel flusso visto in [[07 - JavaScript asincrono, Promise, fetch e CORS]], il server rispondeva con **JSON** e il browser costruiva l'HTML dinamicamente via `fetch` e manipolazione del DOM: questo si chiama **CSR (Client Side Rendering)**. Esiste un approccio alternativo, il **SSR (Server Side Rendering)**: il server genera l'**HTML completo** e lo invia già pronto al browser.
+Finora, nel flusso visto in [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md), il server rispondeva con **JSON** e il browser costruiva l'HTML dinamicamente via `fetch` e manipolazione del DOM: questo si chiama **CSR (Client Side Rendering)**. Esiste un approccio alternativo, il **SSR (Server Side Rendering)**: il server genera l'**HTML completo** e lo invia già pronto al browser.
 
 > [!quote] Definizione — SSR vs CSR
 > **CSR**: JavaScript nel browser modifica dinamicamente il DOM a partire da dati (tipicamente JSON) ricevuti dal server. **SSR**: il server produce direttamente il documento HTML finale, prima di inviarlo al client.
@@ -177,7 +177,7 @@ Per evitare di ripetere header, footer o menu di navigazione identici in più pa
 ## Autenticazione vs autorizzazione
 Con EJS si possono già costruire pagine dinamiche; per costruire un'area riservata (es. un profilo utente) serve anche sapere **chi** sta facendo la richiesta, ed è qui che entra l'autenticazione.
 
-L'obiettivo della lezione (PW48 p. 1-2) è capire il giro completo **login → token → fetch → middleware**: (1) l'utente invia email e password a Express da un form; (2) `POST /login`: il backend verifica e risponde con `{ token }` se le credenziali sono valide; (3) il client usa `Authorization: Bearer <token>` ([[#Token, API key e Bearer]]), e le route protette controllano il token prima di rispondere ([[#Il middleware che protegge le rotte]]).
+L'obiettivo della lezione (PW48 p. 1-2) è capire il giro completo **login → token → fetch → middleware**: (1) l'utente invia email e password a Express da un form; (2) `POST /login`: il backend verifica e risponde con `{ token }` se le credenziali sono valide; (3) il client usa `Authorization: Bearer <token>` ([Token, API key e Bearer](#Token%20API%20key%20e%20Bearer)), e le route protette controllano il token prima di rispondere ([Il middleware che protegge le rotte](#Il%20middleware%20che%20protegge%20le%20rotte)).
 
 > [!quote] Definizione — Autenticazione vs Autorizzazione
 > **Autenticazione (Authentication)**: risponde alla domanda *"chi sei?"*. Esempio: email e password dimostrano che sei `mario@example.com`. **Autorizzazione (Authorization)**: risponde alla domanda *"cosa puoi fare?"*. Esempio: puoi leggere `/api/profile`, ma non i dati di altri utenti.
@@ -188,7 +188,7 @@ In sintesi: il **login** è autenticazione; l'**accesso** (concesso o negato) a 
 > Qual è la differenza tra autenticazione e autorizzazione? — L'autenticazione risponde a «chi sei?» (email e password dimostrano che sei `mario@example.com`; il login è autenticazione); l'autorizzazione risponde a «cosa puoi fare?» (puoi leggere `/api/profile`, ma non i dati di altri utenti; l'accesso alle API è autorizzazione).
 ## HTTP è stateless: il problema da risolvere
 > [!info] HTTP è stateless
-> Come già visto in [[01 - Internet, Web e HTTP]], ogni richiesta HTTP è indipendente dalle altre: il server **non ricorda automaticamente** chi ha effettuato il login in una richiesta precedente. Se un client fa `GET /api/profile`, il server (Express) non ha di per sé modo di sapere chi sta chiedendo: ogni richiesta deve portare con sé una **prova** di chi la sta facendo.
+> Come già visto in [01 - Internet, Web e HTTP](01%20-%20Internet,%20Web%20e%20HTTP.md), ogni richiesta HTTP è indipendente dalle altre: il server **non ricorda automaticamente** chi ha effettuato il login in una richiesta precedente. Se un client fa `GET /api/profile`, il server (Express) non ha di per sé modo di sapere chi sta chiedendo: ogni richiesta deve portare con sé una **prova** di chi la sta facendo.
 
 Questa prova può essere di due tipi: una **sessione** (identificata da un cookie) oppure un **token**. Le prossime sezioni coprono entrambi.
 ## Sessioni e cookie
@@ -196,7 +196,7 @@ Con l'approccio a **sessione**, il server crea e mantiene uno stato lato server 
 
 > [!info] Sessione, API key, token: tre meccanismi diversi
 >
-> | | Sessione + cookie | API key | Bearer token (vedi [[#Token, API key e Bearer]]) |
+> | | Sessione + cookie | API key | Bearer token (vedi [Token, API key e Bearer](#Token%20API%20key%20e%20Bearer)) |
 > |---|---|---|---|
 > | Cosa fa | il server crea una sessione, il browser rimanda automaticamente il cookie | identifica un'app o un progetto | il server lo emette dopo il login |
 > | Identifica un utente? | sì, tramite la sessione *(extra, non da slide)* | non bene, non identifica un singolo utente | sì *(extra, non da slide)*, viene usato per proteggere le API |
@@ -280,7 +280,7 @@ Un'**API key** è un meccanismo diverso: identifica un'applicazione o un progett
 > [!question] Domanda tipica d'esame
 > Bearer e JWT sono la stessa cosa? — No: Bearer è lo schema con cui il token viaggia nell'header `Authorization`; JWT è un formato specifico di token, auto-descrittivo e verificabile senza consultare una sessione salvata sul server.
 ## Il middleware che protegge le rotte
-Il login da solo non "apre" tutte le API: ogni rotta protetta deve verificare il token ad ogni richiesta. In Express questo si fa con un **middleware** dedicato (il concetto di middleware è introdotto in [[09 - Express e API REST]]), applicato a tutte le rotte che richiedono autenticazione.
+Il login da solo non "apre" tutte le API: ogni rotta protetta deve verificare il token ad ogni richiesta. In Express questo si fa con un **middleware** dedicato (il concetto di middleware è introdotto in [09 - Express e API REST](09%20-%20Express%20e%20API%20REST.md)), applicato a tutte le rotte che richiedono autenticazione.
 
 > [!example] Login e middleware `verifyToken`
 > ```js
@@ -309,7 +309,7 @@ Il login da solo non "apre" tutte le API: ogni rotta protetta deve verificare il
 > *(extra, non da slide)* Il blocco riproduce le slide (PW48 p. 17-19) ma usa nomi mai definiti: `findUserByEmail`, `checkPassword`, `createToken`, `jwt` e `SECRET`. Inoltre `jwt.verify` **lancia un'eccezione** se il token è scaduto o alterato: in Express 5 l'errore di un middleware sincrono arriva al gestore di errori predefinito, che risponde `500` e non `401`. Per avere `401` l'eccezione va intercettata con `try/catch`, come nell'esempio seguente.
 
 > [!example] Versione eseguibile con `jsonwebtoken` *(extra, non da slide)*
-> Serve `npm install express jsonwebtoken`. L'utente è tenuto in memoria e la password in chiaro solo per brevità (vedi [[#Hashing delle password]]).
+> Serve `npm install express jsonwebtoken`. L'utente è tenuto in memoria e la password in chiaro solo per brevità (vedi [Hashing delle password](#Hashing%20delle%20password)).
 > ```js
 > const express = require('express');
 > const jwt = require('jsonwebtoken');
@@ -362,9 +362,9 @@ Il client, dal suo lato, chiama l'API protetta allegando il token salvato al log
 ## Logout
 Tra i concetti della mini app finale, le slide citano anche il **logout**, senza mostrare codice.
 
-*(extra, non da slide)* Il logout funziona in modo diverso a seconda del meccanismo di autenticazione. Con le **sessioni** (vedi [[#Sessioni e cookie]]), il server può davvero "dimenticare" l'utente: la rotta di logout distrugge la sessione lato server (es. `req.session.destroy()`), e il cookie associato smette di corrispondere a qualcosa di valido, quindi le richieste successive non sono più riconosciute. Con un **token** stateless come il JWT, invece, il server non ha uno stato da cancellare: il token resta verificabile e valido fino alla sua scadenza (`exp`), quindi il "logout" lato client si riduce a **rimuovere il token salvato** (es. `localStorage.removeItem('token')`). Un token già copiato da un attaccante prima del logout resterebbe però utilizzabile fino alla scadenza naturale, a meno di implementare una lista di revoca lato server — argomento non trattato nelle slide di questo corso.
+*(extra, non da slide)* Il logout funziona in modo diverso a seconda del meccanismo di autenticazione. Con le **sessioni** (vedi [Sessioni e cookie](#Sessioni%20e%20cookie)), il server può davvero "dimenticare" l'utente: la rotta di logout distrugge la sessione lato server (es. `req.session.destroy()`), e il cookie associato smette di corrispondere a qualcosa di valido, quindi le richieste successive non sono più riconosciute. Con un **token** stateless come il JWT, invece, il server non ha uno stato da cancellare: il token resta verificabile e valido fino alla sua scadenza (`exp`), quindi il "logout" lato client si riduce a **rimuovere il token salvato** (es. `localStorage.removeItem('token')`). Un token già copiato da un attaccante prima del logout resterebbe però utilizzabile fino alla scadenza naturale, a meno di implementare una lista di revoca lato server — argomento non trattato nelle slide di questo corso.
 ## 401 vs 403
-Le slide di autenticazione usano solo `res.sendStatus(401)` per credenziali mancanti o non valide; i due codici sono però definiti nelle slide di REST (PW46 p. 13, vedi [[09 - Express e API REST#Status code e formato delle risposte]]) e corrispondono alla distinzione della sezione [[#Autenticazione vs autorizzazione]].
+Le slide di autenticazione usano solo `res.sendStatus(401)` per credenziali mancanti o non valide; i due codici sono però definiti nelle slide di REST (PW46 p. 13, vedi [09 - Express e API REST > Status code e formato delle risposte](09%20-%20Express%20e%20API%20REST.md#Status%20code%20e%20formato%20delle%20risposte)) e corrispondono alla distinzione della sezione [Autenticazione vs autorizzazione](#Autenticazione%20vs%20autorizzazione).
 
 > [!info] 401 Unauthorized vs 403 Forbidden
 >
@@ -390,7 +390,7 @@ Le slide accennano infine a **OAuth** (login tramite Google, GitHub, ecc.) come 
 ## Il flusso di login completo (riepilogo)
 Mettendo insieme tutti i pezzi, il flusso end-to-end di un login con token è:
 1. **Form** di login: una pagina con campi email e password.
-2. **`POST /login`**: il backend verifica le credenziali (confrontando l'**hash** della password, vedi [[#Hashing delle password]]) e, se valide, risponde con `{ token }`.
+2. **`POST /login`**: il backend verifica le credenziali (confrontando l'**hash** della password, vedi [Hashing delle password](#Hashing%20delle%20password)) e, se valide, risponde con `{ token }`.
 3. **Salvataggio del token** sul client (es. `localStorage` per una demo).
 4. **`fetch` verso un'API protetta**, con l'header `Authorization: Bearer <token>`.
 5. **Middleware `verifyToken`** sulla rotta protetta: se il token è valido imposta `req.user` e lascia passare la richiesta, altrimenti risponde `401`.

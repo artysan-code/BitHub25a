@@ -8,9 +8,9 @@ slide:
   - "PW07-CSS-3.pdf"
 ---
 # CSS - selettori, specificità e box model
-Il **CSS** (Cascading Style Sheets) è il linguaggio che descrive come una pagina HTML deve essere *presentata*: colori, font, spaziature, bordi, sfondi. Questa nota copre le basi indispensabili prima del layout vero e proprio (Flexbox, Grid, posizionamento, responsive), trattato in [[04 - CSS - layout, Flexbox, Grid e responsive]]: come si scrive una regola CSS, come si scelgono gli elementi da stilizzare con i **selettori**, come il browser risolve i conflitti tra regole (**cascata**, **ereditarietà**, **specificità**) e come è fatto lo spazio occupato da ogni elemento (il **box model**). Sono argomenti molto presenti nel test a risposta multipla dell'esame, spesso con calcoli numerici precisi da saper rifare a mano.
+Il **CSS** (Cascading Style Sheets) è il linguaggio che descrive come una pagina HTML deve essere *presentata*: colori, font, spaziature, bordi, sfondi. Questa nota copre le basi indispensabili prima del layout vero e proprio (Flexbox, Grid, posizionamento, responsive), trattato in [04 - CSS - layout, Flexbox, Grid e responsive](04%20-%20CSS%20-%20layout,%20Flexbox,%20Grid%20e%20responsive.md): come si scrive una regola CSS, come si scelgono gli elementi da stilizzare con i **selettori**, come il browser risolve i conflitti tra regole (**cascata**, **ereditarietà**, **specificità**) e come è fatto lo spazio occupato da ogni elemento (il **box model**). Sono argomenti molto presenti nel test a risposta multipla dell'esame, spesso con calcoli numerici precisi da saper rifare a mano.
 ## Cos'è il CSS e perché separare contenuto e stile
-Il CSS è uno standard **W3C**, un linguaggio indipendente con una propria sintassi (non è HTML). Esiste per un motivo preciso: **separare il contenuto dalla resa visiva**. L'HTML descrive la struttura e il significato di una pagina (vedi [[02 - HTML semantico e form]]); il CSS descrive come quella struttura viene mostrata. Il browser combina i due documenti — HTML e CSS — per disegnare la pagina finale.
+Il CSS è uno standard **W3C**, un linguaggio indipendente con una propria sintassi (non è HTML). Esiste per un motivo preciso: **separare il contenuto dalla resa visiva**. L'HTML descrive la struttura e il significato di una pagina (vedi [02 - HTML semantico e form](02%20-%20HTML%20semantico%20e%20form.md)); il CSS descrive come quella struttura viene mostrata. Il browser combina i due documenti — HTML e CSS — per disegnare la pagina finale.
 
 Questa separazione ha due conseguenze pratiche:
 - lo **stesso HTML** può avere **presentazioni completamente diverse** cambiando solo il foglio di stile (è l'idea dimostrata dal progetto [CSS Zen Garden](https://csszengarden.com/pages/alldesigns/), dove la stessa pagina appare come decine di siti diversi);
@@ -53,10 +53,10 @@ Lo stile è scritto direttamente sull'elemento con l'attributo `style`; si appli
 <p style="color: red; font-weight: bold;">Testo</p>
 ```
 
-Si usa in casi molto particolari, tipicamente per fare **override mirati** di regole esterne — proprio perché lo stile inline ha una specificità altissima (vedi [[#Specificità]]).
+Si usa in casi molto particolari, tipicamente per fare **override mirati** di regole esterne — proprio perché lo stile inline ha una specificità altissima (vedi [Specificità](#Specificit%C3%A0)).
 
 > [!info] Priorità tra i tre modi
-> External e internal non hanno una priorità intrinseca l'uno sull'altro: quando hanno la stessa specificità, vince quello scritto **dopo** nel documento (vedi [[#Cascata]]). Lo stile **inline** invece ha sempre una specificità superiore a qualunque selettore in un file esterno o interno (a parità di `!important`), quindi normalmente vince sempre.
+> External e internal non hanno una priorità intrinseca l'uno sull'altro: quando hanno la stessa specificità, vince quello scritto **dopo** nel documento (vedi [Cascata](#Cascata)). Lo stile **inline** invece ha sempre una specificità superiore a qualunque selettore in un file esterno o interno (a parità di `!important`), quindi normalmente vince sempre.
 ## Sintassi di una regola CSS
 Una regola CSS è composta da un **selettore** e un **blocco di dichiarazioni** tra graffe:
 
@@ -155,7 +155,7 @@ Esempio dalle slide (PW05 p.13-14): data la struttura seguente, quale selettore 
 >
 > La scelta dipende da quanto deve essere ampio o mirato l'effetto della regola.
 ### Selettore universale
-Il selettore `*` seleziona **tutti gli elementi** della pagina, senza eccezioni. Si usa spesso nei reset CSS (vedi [[#Reset CSS]]) per azzerare margini e padding di default; la proprietà `box-sizing` dell'esempio è spiegata in [[#box-sizing: content-box vs border-box]].
+Il selettore `*` seleziona **tutti gli elementi** della pagina, senza eccezioni. Si usa spesso nei reset CSS (vedi [Reset CSS](#Reset%20CSS)) per azzerare margini e padding di default; la proprietà `box-sizing` dell'esempio è spiegata in [box-sizing: content-box vs border-box](#box-sizing%20content-box%20vs%20border-box).
 
 ```css
 * {
@@ -295,10 +295,10 @@ li:first-child  { font-weight: bold; }   /* solo il primo li */
 li:nth-child(2) { color: darkgreen; }    /* solo il secondo li */
 ```
 
-I link ad altre pagine o a punti precisi di una pagina (ancora `#id`, `target`, `mailto:`, `tel:`, PW07 p.47-51) sono trattati in [[02 - HTML semantico e form#Ancore: link a punti specifici di una pagina]] e [[02 - HTML semantico e form#Attributo target e altri tipi di link]].
+I link ad altre pagine o a punti precisi di una pagina (ancora `#id`, `target`, `mailto:`, `tel:`, PW07 p.47-51) sono trattati in [02 - HTML semantico e form > Ancore: link a punti specifici di una pagina](02%20-%20HTML%20semantico%20e%20form.md#Ancore%20link%20a%20punti%20specifici%20di%20una%20pagina) e [02 - HTML semantico e form > Attributo target e altri tipi di link](02%20-%20HTML%20semantico%20e%20form.md#Attributo%20target%20e%20altri%20tipi%20di%20link).
 
 > [!warning] Ordine delle pseudo-classi sui link
-> Secondo le slide (PW07 p.54) `:hover` deve essere dichiarato **dopo** `:link` e `:visited`, e `:active` **dopo** `:hover` (la slide scrive per errore «:over»). *(Extra, non da slide: il mnemonico comune è "LVHA" — Link, Visited, Hover, Active.)* Se l'ordine è sbagliato, a parità di specificità vince la regola scritta dopo nel CSS (vedi [[#Cascata]]) e lo stato hover o active può non funzionare mai perché sovrascritto da `:link`/`:visited`.
+> Secondo le slide (PW07 p.54) `:hover` deve essere dichiarato **dopo** `:link` e `:visited`, e `:active` **dopo** `:hover` (la slide scrive per errore «:over»). *(Extra, non da slide: il mnemonico comune è "LVHA" — Link, Visited, Hover, Active.)* Se l'ordine è sbagliato, a parità di specificità vince la regola scritta dopo nel CSS (vedi [Cascata](#Cascata)) e lo stato hover o active può non funzionare mai perché sovrascritto da `:link`/`:visited`.
 ### Pseudo-elementi
 Un **pseudo-elemento** permette di stilizzare **una parte** di un elemento (ad esempio la prima lettera o la prima riga), oppure di **inserire contenuto** prima o dopo il contenuto reale dell'elemento. Si scrive con `::` (doppio due punti, per distinguerlo dalle pseudo-classi).
 
@@ -368,8 +368,8 @@ Il **Cascade** ("cascata") è l'algoritmo che decide quale valore vince quando p
 - gli stili **dell'utente**, un foglio di stile personalizzato che l'utente del browser può impostare per la propria esperienza di navigazione.
 
 Il browser confronta le dichiarazioni in conflitto seguendo, in ordine, questi criteri:
-1. **origine e importanza** (vedi [[#Ordine di precedenza (Cascading Order)]] e [[#!important]]): una dichiarazione `!important` dell'autore batte le dichiarazioni normali, ma non quelle `!important` di utente e user-agent;
-2. maggiore **specificità** del selettore (vedi [[#Specificità]]);
+1. **origine e importanza** (vedi [Ordine di precedenza (Cascading Order)](#Ordine%20di%20precedenza%20%28Cascading%20Order%29) e [!important](#%21important)): una dichiarazione `!important` dell'autore batte le dichiarazioni normali, ma non quelle `!important` di utente e user-agent;
+2. maggiore **specificità** del selettore (vedi [Specificità](#Specificit%C3%A0));
 3. a parità di specificità, vince la regola scritta **dopo** nel codice (ultimo dichiarato, ultimo applicato).
 
 > [!example] Chi vince? (PW05 p.36)
@@ -412,7 +412,7 @@ Alcune proprietà CSS, se applicate a un elemento, si **propagano automaticament
 <p style="color: navy;">Testo con <span>una parte</span> in evidenza.</p>
 ```
 
-Non tutte le proprietà sono ereditate: quelle legate al **testo** lo sono quasi sempre (`color`, `font-family`, `font-size`, `font-weight`, `font-style`, `line-height`, `text-align`, `text-indent`, `text-transform`, `letter-spacing`, `word-spacing`, `visibility`, `list-style`, `cursor`...), mentre quelle legate al **box** dell'elemento (`margin`, `padding`, `border`, `width`, `height`, `background`...) **non** si ereditano: ogni elemento ha il proprio box indipendente (vedi [[#Box model]]).
+Non tutte le proprietà sono ereditate: quelle legate al **testo** lo sono quasi sempre (`color`, `font-family`, `font-size`, `font-weight`, `font-style`, `line-height`, `text-align`, `text-indent`, `text-transform`, `letter-spacing`, `word-spacing`, `visibility`, `list-style`, `cursor`...), mentre quelle legate al **box** dell'elemento (`margin`, `padding`, `border`, `width`, `height`, `background`...) **non** si ereditano: ogni elemento ha il proprio box indipendente (vedi [Box model](#Box%20model)).
 
 L'elenco completo delle proprietà ereditate riportato nelle slide (PW05 p.32) è:
 - testo e font: `color`, `font-family`, `font-size`, `font-style`, `font-variant`, `font-weight`, `font`, `letter-spacing`, `line-height`, `text-align`, `text-indent`, `text-transform`, `white-space`, `word-spacing`, `direction`, `quotes`, `orphans`, `widows`;
@@ -559,7 +559,7 @@ Le classi si combinano: entrambi i link ricevono lo stile di `.btn` (stessa form
 .btn.btn-danger { font-weight: bold; }  /* specificità 0,0,2,0 — più specifico di entrambe */
 ```
 
-Riprendiamo l'esempio di [[#Cascata]] (`<p id="intro" class="note">`, con `p`, `.note`, `#intro` che impostano `color` in modo diverso): con la specificità in mano si può ora rispondere senza ambiguità.
+Riprendiamo l'esempio di [Cascata](#Cascata) (`<p id="intro" class="note">`, con `p`, `.note`, `#intro` che impostano `color` in modo diverso): con la specificità in mano si può ora rispondere senza ambiguità.
 
 > [!question] Domanda tipica d'esame
 > Dati `p { color: green }`, `.note { color: blue }`, `#intro { color: red }` applicati allo stesso `<p id="intro" class="note">`, di che colore sarà il testo?
@@ -569,7 +569,7 @@ Riprendiamo l'esempio di [[#Cascata]] (`<p id="intro" class="note">`, con `p`, `
 > Qual è la specificità di `#menu .voce a`, espressa come (ID, classi/attributi/pseudo-classi, elementi)? E quella di `form input[type="email"]`?
 > **Risposta**: `#menu .voce a` vale **(1,1,1)**: un id, una classe, un elemento. `form input[type="email"]` vale **(0,1,2)**: nessun id, **un** selettore di attributo (che conta come una classe) e due elementi (`form`, `input`). Una risposta come `(0,0,3)` dimentica che il selettore di attributo conta come una classe.
 ## !important
-La dichiarazione `!important`, scritta dopo il valore, fa sì che una regola **non venga sovrascritta** da un'altra regola dell'autore con specificità maggiore (ma normale) — batte anche lo stile inline. Resta però sotto gli `!important` di utente e user-agent (vedi [[#Ordine di precedenza (Cascading Order)]]).
+La dichiarazione `!important`, scritta dopo il valore, fa sì che una regola **non venga sovrascritta** da un'altra regola dell'autore con specificità maggiore (ma normale) — batte anche lo stile inline. Resta però sotto gli `!important` di utente e user-agent (vedi [Ordine di precedenza (Cascading Order)](#Ordine%20di%20precedenza%20%28Cascading%20Order%29)).
 
 ```css
 p {
@@ -620,7 +620,7 @@ p { color: rgb(255, 99, 71); }       /* rosso, verde, blu: 0-255 ciascuno */
 p { color: rgba(255, 99, 71, 0.5); } /* rgb + canale alfa (trasparenza, 0-1) */
 ```
 
-I tre valori di `rgb()` sono le quantità di rosso, verde e blu, ciascuna un byte (PW06 p.26). Per ogni colore si può indicare la **percentuale** del colore, oppure un valore numerico **decimale da 0 a 255** o **esadecimale da `0x00` a `0xFF`** (in CSS si scrive `#RRGGBB`, vedi sopra). Esempio con le percentuali *(extra, non da slide)*: `rgb(100%, 0%, 0%)` è il rosso puro, uguale a `rgb(255, 0, 0)` e a `#ff0000`. `rgba()` aggiunge un quarto valore, il **canale alfa**, che controlla la trasparenza: `0` è completamente trasparente, `1` completamente opaco. `color` è una proprietà **ereditata** (vedi [[#Ereditarietà]]), quindi va sempre garantito un buon contrasto con lo sfondo.
+I tre valori di `rgb()` sono le quantità di rosso, verde e blu, ciascuna un byte (PW06 p.26). Per ogni colore si può indicare la **percentuale** del colore, oppure un valore numerico **decimale da 0 a 255** o **esadecimale da `0x00` a `0xFF`** (in CSS si scrive `#RRGGBB`, vedi sopra). Esempio con le percentuali *(extra, non da slide)*: `rgb(100%, 0%, 0%)` è il rosso puro, uguale a `rgb(255, 0, 0)` e a `#ff0000`. `rgba()` aggiunge un quarto valore, il **canale alfa**, che controlla la trasparenza: `0` è completamente trasparente, `1` completamente opaco. `color` è una proprietà **ereditata** (vedi [Ereditarietà](#Ereditariet%C3%A0)), quindi va sempre garantito un buon contrasto con lo sfondo.
 ## Font e testo
 ### font-family
 La proprietà `font-family` specifica il font del testo. Si indica una **lista di font in ordine di preferenza** (un *font stack*): se il primo non è disponibile sul dispositivo dell'utente, il browser prova il successivo, fino all'ultimo, che dovrebbe essere una **famiglia generica** (`serif`, `sans-serif`, `monospace`) sempre disponibile.
@@ -784,7 +784,7 @@ Con due valori in `border-color` (e allo stesso modo in `border-width`) il primo
 }
 ```
 
-L'esempio `Materiale Didattico/Esempi/04-1 - box/box-base.html` mostra lo stesso scenario con valori diversi: un `.card` con `width: 360px`, `border: 2px solid #355c9a`, `padding: 1.25rem` e `margin: 2rem auto`; il `body` ha `padding: 2rem`. I confini sono visibili grazie a un bordo di debug (`* { border: 1px solid #000; }`) applicato a tutti gli elementi della pagina. Nel file una regola separata applica `box-sizing: border-box; margin: 0; padding: 0;` a tutti gli elementi: quindi i `360px` del `.card` comprendono già padding e bordo (vedi [[#box-sizing: content-box vs border-box]]), mentre il calcolo della sezione seguente è quello del `content-box` di default.
+L'esempio `Materiale Didattico/Esempi/04-1 - box/box-base.html` mostra lo stesso scenario con valori diversi: un `.card` con `width: 360px`, `border: 2px solid #355c9a`, `padding: 1.25rem` e `margin: 2rem auto`; il `body` ha `padding: 2rem`. I confini sono visibili grazie a un bordo di debug (`* { border: 1px solid #000; }`) applicato a tutti gli elementi della pagina. Nel file una regola separata applica `box-sizing: border-box; margin: 0; padding: 0;` a tutti gli elementi: quindi i `360px` del `.card` comprendono già padding e bordo (vedi [box-sizing: content-box vs border-box](#box-sizing%20content-box%20vs%20border-box)), mentre il calcolo della sezione seguente è quello del `content-box` di default.
 ### Calcolo della larghezza totale (content-box)
 Per default (valore iniziale di `box-sizing`, vedi sotto), quando si imposta `width` su un elemento si sta fissando **solo la larghezza del content**. Padding e border si **aggiungono** a quella larghezza, allargando il box visibile sulla pagina.
 
@@ -829,10 +829,10 @@ La proprietà `box-sizing` decide **cosa** misura esattamente `width`/`height`.
 ```
 
 > [!warning] Perché quasi tutti i progetti usano border-box
-> Con `content-box` (il default), se si imposta `width: 25%` su quattro box affiancati e poi si aggiunge un `border`, la larghezza reale supera il 25% e i quattro box **non stanno più su una riga**. Con `box-sizing: border-box` il `width: 25%` resta sempre il 25% totale, bordo compreso: è per questo che praticamente ogni foglio di reset (vedi [[#Reset CSS]]) imposta `* { box-sizing: border-box; }` all'inizio del progetto.
+> Con `content-box` (il default), se si imposta `width: 25%` su quattro box affiancati e poi si aggiunge un `border`, la larghezza reale supera il 25% e i quattro box **non stanno più su una riga**. Con `box-sizing: border-box` il `width: 25%` resta sempre il 25% totale, bordo compreso: è per questo che praticamente ogni foglio di reset (vedi [Reset CSS](#Reset%20CSS)) imposta `* { box-sizing: border-box; }` all'inizio del progetto.
 ## Margin collapsing e margini negativi
 ### Margini sugli elementi inline
-Gli elementi **inline** (come `<span>`, `<a>`, `<em>`) **ignorano** il margine `top` e `bottom`: impostarli non ha alcun effetto sulla posizione degli elementi vicini (i margini orizzontali, `margin-left`/`margin-right`, funzionano normalmente). Fanno eccezione gli elementi inline **replaced**, come `<img>`, che rispettano il margine su tutti e quattro i lati. La differenza tra elementi inline e block-level (e come cambiarla con `display`) è trattata in dettaglio in [[04 - CSS - layout, Flexbox, Grid e responsive]].
+Gli elementi **inline** (come `<span>`, `<a>`, `<em>`) **ignorano** il margine `top` e `bottom`: impostarli non ha alcun effetto sulla posizione degli elementi vicini (i margini orizzontali, `margin-left`/`margin-right`, funzionano normalmente). Fanno eccezione gli elementi inline **replaced**, come `<img>`, che rispettano il margine su tutti e quattro i lati. La differenza tra elementi inline e block-level (e come cambiarla con `display`) è trattata in dettaglio in [04 - CSS - layout, Flexbox, Grid e responsive](04%20-%20CSS%20-%20layout,%20Flexbox,%20Grid%20e%20responsive.md).
 ### Margini che collassano
 Quando due elementi **block-level** si susseguono verticalmente, il margine `bottom` del primo e il margine `top` del secondo **non si sommano**: **collassano in un solo margine**, pari al **massimo** dei due.
 
@@ -844,7 +844,7 @@ Quando due elementi **block-level** si susseguono verticalmente, il margine `bot
 .secondo { margin-top: 1em; }
 ```
 
-Lo spazio reale tra `.primo` e `.secondo` non sarà `2em + 1em = 3em`, ma **`2em`** (il massimo tra i due). Il margin collapsing **non avviene** se uno dei due elementi è posizionato con `float` o `position: absolute` (concetti di layout, vedi [[04 - CSS - layout, Flexbox, Grid e responsive]]).
+Lo spazio reale tra `.primo` e `.secondo` non sarà `2em + 1em = 3em`, ma **`2em`** (il massimo tra i due). Il margin collapsing **non avviene** se uno dei due elementi è posizionato con `float` o `position: absolute` (concetti di layout, vedi [04 - CSS - layout, Flexbox, Grid e responsive](04%20-%20CSS%20-%20layout,%20Flexbox,%20Grid%20e%20responsive.md)).
 
 > [!warning] Errore tipico: sommare i margini a mano
 > È un errore comune calcolare lo spazio tra due elementi sommando i loro margini verticali. Bisogna invece prendere il **massimo** dei due, non la somma — e solo per i margini **verticali** tra elementi **block-level** nel normale flusso del documento.
@@ -911,7 +911,7 @@ Lo sfondo di un elemento si controlla con le proprietà `background-*` (o con la
 > [!example] Esempi del docente
 > `Materiale Didattico/Esempi/04-2 - background/ogre-bg.html` usa `background-image`, `background-repeat: no-repeat`, `background-position: center top`, `background-size` e `background-attachment: fixed`. Sul `body` una seconda regola imposta `background-image: none`, mentre i `<p>` hanno un bordo e la stessa immagine con `background-size: 40%` e `background-attachment: fixed`; `p.first` cambia la posizione in `left top`. Il risultato è un'illustrazione ancorata alla viewport mentre il testo scorre. `landing.html` usa `background-image`, `background-position: center center` e `background-size: cover`, con `background-attachment: fixed` in una delle sezioni; le cartelle `es-bg-fisso-1/` e `es-bg-fisso-2/` usano `background-repeat: no-repeat`, `background-size: cover` e `background-position: center center` (con `background-attachment: fixed`) per far riempire lo sfondo al suo contenitore indipendentemente dallo scroll.
 ## Reset CSS
-Ogni browser applica un proprio **user-agent stylesheet** di default: margini su `body`, padding sulle liste, dimensioni diverse per i titoli. Questo rende gli stili leggermente diversi da browser a browser, proprio il problema che il CSS dovrebbe risolvere (vedi [[#Cos'è il CSS e perché separare contenuto e stile]]). Un **reset.css** è un foglio di stile che si collega **per primo**, prima di ogni altra regola, e azzera questi default per partire da una base uniforme.
+Ogni browser applica un proprio **user-agent stylesheet** di default: margini su `body`, padding sulle liste, dimensioni diverse per i titoli. Questo rende gli stili leggermente diversi da browser a browser, proprio il problema che il CSS dovrebbe risolvere (vedi [Cos'è il CSS e perché separare contenuto e stile](#Cos%27%C3%A8%20il%20CSS%20e%20perch%C3%A9%20separare%20contenuto%20e%20stile)). Un **reset.css** è un foglio di stile che si collega **per primo**, prima di ogni altra regola, e azzera questi default per partire da una base uniforme.
 
 `Materiale Didattico/Esempi/reset.css` è un reset tipico: usa il selettore universale per azzerare margini e padding e per impostare `box-sizing: border-box` ovunque, poi normalizza testo e titoli, liste, link, media, form, tabelle, citazioni ed elementi semantici HTML5. Il file è riportato per intero:
 
@@ -1049,7 +1049,7 @@ In sintesi: `html` fissa `font-size: 16px`; `body` imposta `line-height: 1`, `fo
 ## Riferimenti
 - `Materiale Didattico/Slide/PW05-CSS-1.pdf` — cos'è il CSS, i tre modi di inclusione, sintassi della regola, selettori (tipo, classe, id, universale, combinatori, attributo, pseudo-classi, pseudo-elementi, raggruppamento), cascata, ereditarietà, specificità (con gli esempi numerici dello standard CSS § 6.4.3), `!important`.
 - `Materiale Didattico/Slide/PW06-CSS-2.pdf` — font (`font-family`, font stack, web font), unità di misura (`px`, `%`, `em`, `rem`, `vw`/`vh`/`vmin`/`vmax`/`ch`), colori (parole chiave, esadecimale, `rgb()`/`rgba()`), proprietà del testo (`text-align`, `text-decoration`, `text-transform`, `text-indent`, `text-shadow`, `letter-spacing`, `word-spacing`).
-- `Materiale Didattico/Slide/PW07-CSS-3.pdf`, pagine 1-27 e 29-39 — box model (content, padding, border, margin), `box-sizing` (content-box vs border-box), margin collapsing, margini negativi, `overflow`, background e proprietà `background-*`; pagine 47-51 — ancore, `target`, `mailto:` e `tel:` (trattati in [[02 - HTML semantico e form#Ancore: link a punti specifici di una pagina]]); pagine 53-55 — pseudo-classi dei link e loro ordine. Le pagine su `display` e liste non sono trattate qui: il layout è oggetto di [[04 - CSS - layout, Flexbox, Grid e responsive]].
+- `Materiale Didattico/Slide/PW07-CSS-3.pdf`, pagine 1-27 e 29-39 — box model (content, padding, border, margin), `box-sizing` (content-box vs border-box), margin collapsing, margini negativi, `overflow`, background e proprietà `background-*`; pagine 47-51 — ancore, `target`, `mailto:` e `tel:` (trattati in [02 - HTML semantico e form > Ancore: link a punti specifici di una pagina](02%20-%20HTML%20semantico%20e%20form.md#Ancore%20link%20a%20punti%20specifici%20di%20una%20pagina)); pagine 53-55 — pseudo-classi dei link e loro ordine. Le pagine su `display` e liste non sono trattate qui: il layout è oggetto di [04 - CSS - layout, Flexbox, Grid e responsive](04%20-%20CSS%20-%20layout,%20Flexbox,%20Grid%20e%20responsive.md).
 - `Materiale Didattico/Esempi/04-1 - box/box-base.html` — esempio di box model (width, border, padding, margin) con bordo di debug.
 - `Materiale Didattico/Esempi/04-2 - background/ogre-bg.html`, `es-bg-fisso-1/`, `es-bg-fisso-2/` — esempi di background-image, background-attachment: fixed e background-size: cover.
-- `Materiale Didattico/Esempi/reset.css` — reset CSS del docente, riportato per intero nella sezione [[#Reset CSS]].
+- `Materiale Didattico/Esempi/reset.css` — reset CSS del docente, riportato per intero nella sezione [Reset CSS](#Reset%20CSS).

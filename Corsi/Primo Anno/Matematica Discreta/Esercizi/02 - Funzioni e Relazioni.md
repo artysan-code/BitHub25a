@@ -75,10 +75,12 @@ $$\begin{array}{l}
 [2]=\{a\in\mathbb{Z}:aR2\}=\{a\in\mathbb{Z}:3|(a-2)\}=\{a\in\mathbb{Z}:a\cdot2=3\cdot k,\text{per qualche }k\in\mathbb{Z}\}= \\
 =\{3\cdot k+2:k\in\mathbb{Z}\}=\{2,-1,5,-4,8,\dots\}
 \end{array}$$
+
 In generale
 $[i]=\{3\cdot k+i\mathbf{k}\in\mathbb{Z}\}\quad(i\in\mathbb{Z})$
 
 Quindi 
+
 $$\begin{array}{}
 [0]=[3]=[-3]=[6]=[-6]=\dots \\
 [1]=[4]=[-2]=[7]=[-5]=\dots \\

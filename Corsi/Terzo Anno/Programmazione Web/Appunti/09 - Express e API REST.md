@@ -9,16 +9,16 @@ slide:
   - "PW47-Forms-2.pdf"
 ---
 # Express e API REST
-Questa nota copre **Express**, il framework che si appoggia al server di [[08 - Node.js e npm]], e lo stile architetturale **REST** con cui si progettano le sue rotte. È il cuore del backend del progetto d'esame: routing, middleware, parsing del body, file statici, gestione degli errori e le convenzioni per scrivere una API JSON coerente. La parte di rendering lato server con **EJS** e l'**autenticazione** sono trattate in [[10 - Server side rendering con EJS e autenticazione]].
+Questa nota copre **Express**, il framework che si appoggia al server di [08 - Node.js e npm](08%20-%20Node.js%20e%20npm.md), e lo stile architetturale **REST** con cui si progettano le sue rotte. È il cuore del backend del progetto d'esame: routing, middleware, parsing del body, file statici, gestione degli errori e le convenzioni per scrivere una API JSON coerente. La parte di rendering lato server con **EJS** e l'**autenticazione** sono trattate in [10 - Server side rendering con EJS e autenticazione](10%20-%20Server%20side%20rendering%20con%20EJS%20e%20autenticazione.md).
 ## Cos'è Express e perché usarlo
-Con solo il modulo nativo `http` di Node.js (visto in [[08 - Node.js e npm]]) scrivere un server richiede di analizzare manualmente `req.url` e `req.method`, gestire a mano ogni percorso con `if`/`else`, fare il parsing del body a byte e servire i file statici leggendoli da disco. Funziona, ma diventa rapidamente illeggibile appena le rotte crescono.
+Con solo il modulo nativo `http` di Node.js (visto in [08 - Node.js e npm](08%20-%20Node.js%20e%20npm.md)) scrivere un server richiede di analizzare manualmente `req.url` e `req.method`, gestire a mano ogni percorso con `if`/`else`, fare il parsing del body a byte e servire i file statici leggendoli da disco. Funziona, ma diventa rapidamente illeggibile appena le rotte crescono.
 
 > [!quote] Definizione — Express
 > **Express** è un framework **minimale** per Node.js che semplifica la scrittura di applicazioni web e API. Le slide lo riassumono con quattro funzionalità chiave: **routing** complesso, gestione di richiesta e risposta (`req`/`res`), **middleware** e *server side rendering*. Permette uno sviluppo rapido delle applicazioni, tipicamente organizzato secondo l'architettura **MVC** (Model-View-Controller): le **routes** ricevono la richiesta HTTP e la inoltrano al **controller** giusto, che legge/scrive i dati tramite i **models** (che a loro volta accedono al **database**) e restituisce la risposta HTTP, eventualmente passando da una **view** (template) per generare HTML.
 
 Express non sostituisce `http`: lo usa internamente, ma offre un'API dichiarativa sopra di esso.
 ## Installazione e applicazione minima
-Express è un pacchetto **npm** come un altro (vedi [[08 - Node.js e npm]] per `npm install` e `package.json`):
+Express è un pacchetto **npm** come un altro (vedi [08 - Node.js e npm](08%20-%20Node.js%20e%20npm.md) per `npm install` e `package.json`):
 ```bash
 npm install express
 ```
@@ -119,7 +119,7 @@ Una richiesta a `http://localhost:3000/users/34/books/8989` popola `req.params` 
 ```
 *(extra, non da slide)* I valori in `req.params` sono sempre **stringhe**: se servono numeri vanno convertiti esplicitamente (es. `parseInt(req.params.id)`).
 
-La **query string** è invece la parte della URL dopo il `?`, fatta di coppie `chiave=valore` separate da `&` (es. `/search?q=hello&lang=it`, come si vede confrontando GET e POST in [[#Ricevere un form lato server]]).
+La **query string** è invece la parte della URL dopo il `?`, fatta di coppie `chiave=valore` separate da `&` (es. `/search?q=hello&lang=it`, come si vede confrontando GET e POST in [Ricevere un form lato server](#Ricevere%20un%20form%20lato%20server)).
 
 *(extra, non da slide)* Le slide mostrano solo il formato della query string nell'URL, non il codice Express che la legge: Express ne fa automaticamente il parsing e la espone in `req.query`:
 ```js
@@ -156,7 +156,7 @@ app.get('/', (req, res) => {
   res.status(200).sendFile(path.join(__dirname, '/index.html'));
 });
 ```
-Gli **header HTTP** (visti anche in [[01 - Internet, Web e HTTP#Header HTTP]]) specificano il tipo di contenuto e permettono di inviare informazioni extra (token, CORS, cookie); si impostano con `res.set()`:
+Gli **header HTTP** (visti anche in [01 - Internet, Web e HTTP > Header HTTP](01%20-%20Internet,%20Web%20e%20HTTP.md#Header%20HTTP)) specificano il tipo di contenuto e permettono di inviare informazioni extra (token, CORS, cookie); si impostano con `res.set()`:
 ```js
 res.set('Content-Type', 'text/plain');
 res.send('Testo semplice');
@@ -166,7 +166,7 @@ res.send({ msg: 'Ok' });
 ```
 
 > [!warning] Un solo invio per risposta
-> *(extra, non da slide)* Ogni richiesta può ricevere **una sola** risposta: chiamare due volte `res.send()`/`res.json()` sulla stessa `res` genera l'errore `Cannot set headers after they are sent to the client`. È un errore frequente quando si dimentica un `return` dopo un `res.status(400)` dentro un `if` di validazione (vedi [[#Gestione degli errori]]).
+> *(extra, non da slide)* Ogni richiesta può ricevere **una sola** risposta: chiamare due volte `res.send()`/`res.json()` sulla stessa `res` genera l'errore `Cannot set headers after they are sent to the client`. È un errore frequente quando si dimentica un `return` dopo un `res.status(400)` dentro un `if` di validazione (vedi [Gestione degli errori](#Gestione%20degli%20errori)).
 
 > [!question] Domanda tipica d'esame
 > Qual è la differenza tra `res.send()`, `res.json()` e `res.sendFile()`? Risposta: `res.send()` è la risposta generica e si adatta al tipo del dato (testo, HTML, oggetto, buffer); `res.json()` invia la risposta in formato JSON; `res.sendFile()` invia un file (ad esempio una pagina HTML) a partire da un percorso assoluto, costruito con `path.join(__dirname, ...)`.
@@ -208,8 +208,8 @@ app.use(morgan('dev'));
 > Cos'è un middleware in Express e a cosa serve `next()`? Risposta: un middleware è una funzione con accesso a `req`, `res` e `next`; ogni richiesta attraversa lo stack di middleware nell'ordine di dichiarazione, e ciascuno può modificare `req`/`res`, terminare la richiesta inviando una risposta oppure passare il controllo al successivo chiamando `next()`.
 ### express.json() e express.urlencoded()
 *(extra, non da slide)* Per default `req.body` è `undefined`: Express non fa il parsing del corpo della richiesta a meno che non si attivi il middleware adatto al formato dei dati inviati.
-- **`express.json()`**: fa il parsing di un body con `Content-Type: application/json` (il caso tipico di una API REST chiamata da `fetch`, vedi [[07 - JavaScript asincrono, Promise, fetch e CORS]]).
-- **`express.urlencoded({ extended: true })`**: fa il parsing di un body `application/x-www-form-urlencoded`, cioè quello inviato da un `<form>` HTML classico (vedi [[#Ricevere un form lato server]]).
+- **`express.json()`**: fa il parsing di un body con `Content-Type: application/json` (il caso tipico di una API REST chiamata da `fetch`, vedi [07 - JavaScript asincrono, Promise, fetch e CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md)).
+- **`express.urlencoded({ extended: true })`**: fa il parsing di un body `application/x-www-form-urlencoded`, cioè quello inviato da un `<form>` HTML classico (vedi [Ricevere un form lato server](#Ricevere%20un%20form%20lato%20server)).
 ```js
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -334,20 +334,20 @@ const { port, username, password } = require('./config');
 Nelle slide il file `.env` riporta `USERNAME` mentre `config.js` legge `USER_NAME`: i due nomi devono coincidere, altrimenti `username` vale `undefined`; qui sopra il codice è stato provato con `USER_NAME=loreti` nel file `.env`.
 
 > [!warning] Il file .env non va committato
-> *(extra, non da slide)* Il file `.env` contiene tipicamente segreti (password, chiavi API) e va escluso da Git (vedi [[05 - Git e GitHub]]); si versiona invece un file di esempio (es. `.env.example`) senza valori reali.
+> *(extra, non da slide)* Il file `.env` contiene tipicamente segreti (password, chiavi API) e va escluso da Git (vedi [05 - Git e GitHub](05%20-%20Git%20e%20GitHub.md)); si versiona invece un file di esempio (es. `.env.example`) senza valori reali.
 
 > [!question] Domanda tipica d'esame
 > A cosa servono le variabili d'ambiente e come le legge un'applicazione Node.js? Risposta: permettono di cambiare il comportamento dell'applicazione (porta, percorsi, credenziali) a seconda dell'ambiente senza modificare il codice; si leggono da `process.env`, e il pacchetto `dotenv` le carica da un file `.env` con `dotenv.config()`.
 ## Gestione degli errori
-Un'API deve segnalare in modo esplicito, tramite lo **status code**, se una richiesta ha avuto successo o meno (i codici sono descritti in dettaglio in [[#Status code e formato delle risposte]]). Tre casi da gestire sempre in un'API REST *(extra, non da slide: la sezione raccoglie i codici delle slide in un'unica gestione degli errori)*:
-- **404 — rotta o risorsa inesistente**: sia quando nessuna rotta dichiarata corrisponde al path richiesto (come nella richiesta a `/pppp` del `test.http` di `js4`; *(extra, non da slide)* Express di default risponde `404` con una breve pagina HTML che contiene il testo `Cannot GET /pppp`), sia quando la rotta esiste ma l'id cercato non è presente nei dati (vedi il pattern completo in [[#Dal CRUD ai metodi HTTP]]).
+Un'API deve segnalare in modo esplicito, tramite lo **status code**, se una richiesta ha avuto successo o meno (i codici sono descritti in dettaglio in [Status code e formato delle risposte](#Status%20code%20e%20formato%20delle%20risposte)). Tre casi da gestire sempre in un'API REST *(extra, non da slide: la sezione raccoglie i codici delle slide in un'unica gestione degli errori)*:
+- **404 — rotta o risorsa inesistente**: sia quando nessuna rotta dichiarata corrisponde al path richiesto (come nella richiesta a `/pppp` del `test.http` di `js4`; *(extra, non da slide)* Express di default risponde `404` con una breve pagina HTML che contiene il testo `Cannot GET /pppp`), sia quando la rotta esiste ma l'id cercato non è presente nei dati (vedi il pattern completo in [Dal CRUD ai metodi HTTP](#Dal%20CRUD%20ai%20metodi%20HTTP)).
 ```js
 // nessuna rotta precedente ha già risposto: 404 di fallback (extra, non da slide)
 app.use((req, res) => {
   res.status(404).json({ status: 'fail', message: 'Risorsa non trovata' });
 });
 ```
-- **400 — errore di validazione**: dati mancanti o non validi nel body della richiesta (vedi l'esempio in [[#Ricevere un form lato server]] e nella [[#Esempio completo: mini API REST|mini API]] più sotto).
+- **400 — errore di validazione**: dati mancanti o non validi nel body della richiesta (vedi l'esempio in [Ricevere un form lato server](#Ricevere%20un%20form%20lato%20server) e nella [mini API](#Esempio%20completo%20mini%20API%20REST) più sotto).
 - **500 — errore interno del server**: un'eccezione imprevista nel codice del server. Va **evitato** quanto possibile e, se capita, loggato lato server senza esporre lo stack trace al client.
 
 *(extra, non da slide)* Un pattern standard di Express per centralizzare la gestione degli errori è il **middleware di errore a 4 argomenti** `(err, req, res, next)`: se una callback di rotta chiama `next(err)` invece di gestire l'errore da sola, Express salta tutti i middleware normali e passa direttamente al primo middleware con questa firma, che va dichiarato **per ultimo**, dopo tutte le rotte:
@@ -445,7 +445,7 @@ app.delete('/api/v1/products/:id', (req, res) => {
 > [!question] Domanda tipica d'esame
 > Qual è la differenza tra **PUT** e **PATCH**? Risposta: *(extra, non da slide)* **PUT** sostituisce **l'intera risorsa** con quella inviata nel body (se un campo manca, va perso); **PATCH** applica una modifica **parziale**, aggiornando solo i campi presenti nel body.
 ### Status code e formato delle risposte
-Gli status code più usati in un'API REST (ripresi da [[01 - Internet, Web e HTTP#Status code HTTP]]):
+Gli status code più usati in un'API REST (ripresi da [01 - Internet, Web e HTTP > Status code HTTP](01%20-%20Internet,%20Web%20e%20HTTP.md#Status%20code%20HTTP)):
 
 | Codice | Significato |
 |---|---|
@@ -456,7 +456,7 @@ Gli status code più usati in un'API REST (ripresi da [[01 - Internet, Web e HTT
 | 400 | Bad Request — richiesta non valida (l'errore esatto va spiegato nel **payload**, cioè il corpo con i dati della risposta o della richiesta, es. "il JSON non è valido") |
 | 401 | Unauthorized — la richiesta richiede autenticazione |
 | 403 | Forbidden — il server ha capito la richiesta, ma in base ai permessi del richiedente l'accesso non è consentito |
-| 404 | Not Found — nessuna risorsa dietro l'URI ([[01 - Internet, Web e HTTP#URI e URL: anatomia di un indirizzo]]) richiesto |
+| 404 | Not Found — nessuna risorsa dietro l'URI ([01 - Internet, Web e HTTP > URI e URL: anatomia di un indirizzo](01%20-%20Internet,%20Web%20e%20HTTP.md#URI%20e%20URL%20anatomia%20di%20un%20indirizzo)) richiesto |
 | 422 | Unprocessable Entity — il server non può elaborare l'entità (es. un'immagine non formattabile o campi obbligatori mancanti nel payload) |
 | 500 | Internal Server Error — errore lato server, da evitare; se capita, lo stack trace va loggato e mai esposto al client |
 
@@ -511,9 +511,9 @@ Non tutti i metodi HTTP hanno senso a ogni livello di una risorsa: la **collezio
 > // POST /books/145 -> 405 Metodo non consentito
 > ```
 
-REST richiede comunicazione **stateless**: lo stato va mantenuto nel client e il server non deve ricordare richieste precedenti per rispondere a quella corrente. Ogni richiesta deve portare con sé tutta l'informazione necessaria (es. il numero di pagina nella query string, come `https://reqres.in/api/users?page=1` e `?page=nextpage` nelle slide, o il token di autenticazione a ogni chiamata, vedi [[10 - Server side rendering con EJS e autenticazione]]) invece di affidarsi a uno stato conservato lato server tra una richiesta e l'altra.
+REST richiede comunicazione **stateless**: lo stato va mantenuto nel client e il server non deve ricordare richieste precedenti per rispondere a quella corrente. Ogni richiesta deve portare con sé tutta l'informazione necessaria (es. il numero di pagina nella query string, come `https://reqres.in/api/users?page=1` e `?page=nextpage` nelle slide, o il token di autenticazione a ogni chiamata, vedi [10 - Server side rendering con EJS e autenticazione](10%20-%20Server%20side%20rendering%20con%20EJS%20e%20autenticazione.md)) invece di affidarsi a uno stato conservato lato server tra una richiesta e l'altra.
 
-Poiché un'API REST viene tipicamente chiamata via `fetch` da un frontend che gira su un'origine diversa (porta o dominio diverso dal server Express), entra in gioco il **CORS**, spiegato in dettaglio in [[07 - JavaScript asincrono, Promise, fetch e CORS#CORS]]. In Express si abilita con il middleware di terze parti `cors` (usato nell'esempio `js5`, non nelle slide di Express):
+Poiché un'API REST viene tipicamente chiamata via `fetch` da un frontend che gira su un'origine diversa (porta o dominio diverso dal server Express), entra in gioco il **CORS**, spiegato in dettaglio in [07 - JavaScript asincrono, Promise, fetch e CORS > CORS](07%20-%20JavaScript%20asincrono,%20Promise,%20fetch%20e%20CORS.md#CORS). In Express si abilita con il middleware di terze parti `cors` (usato nell'esempio `js5`, non nelle slide di Express):
 ```bash
 npm install cors
 ```
@@ -525,7 +525,7 @@ app.use(cors());
 > [!question] Domanda tipica d'esame
 > Cosa significa che REST è **stateless**? Risposta: che lo stato va mantenuto nel client e il server, per rispondere, non deve ricordare una richiesta precedente: ogni richiesta porta con sé tutta l'informazione necessaria (ad esempio il numero di pagina nella query string, o l'autenticazione a ogni chiamata).
 ## Ricevere un form lato server
-Un `<form>` HTML (costruito come visto in [[02 - HTML semantico e form]]) invia i dati con `method="POST"` codificati come `application/x-www-form-urlencoded` (vedi [[#express.json() e express.urlencoded()]] per il middleware che li legge in `req.body`):
+Un `<form>` HTML (costruito come visto in [02 - HTML semantico e form](02%20-%20HTML%20semantico%20e%20form.md)) invia i dati con `method="POST"` codificati come `application/x-www-form-urlencoded` (vedi [express.json() e express.urlencoded()](#express.json%28%29%20e%20express.urlencoded%28%29) per il middleware che li legge in `req.body`):
 ```js
 app.use(express.urlencoded({ extended: true }));
 
@@ -622,12 +622,12 @@ Content-Type: application/json
 
 { "descrizione": "manca il nome" }
 ```
-L'ultima richiesta deve rispondere **400**, perché `nome` manca: è esattamente il caso di validazione lato server richiesto dal progetto. I `PUT`/`PATCH`/`DELETE` su `/api/corsi/:id` si estendono con lo stesso schema (`find`/`findIndex` + controllo 404) mostrato in [[#Dal CRUD ai metodi HTTP]].
+L'ultima richiesta deve rispondere **400**, perché `nome` manca: è esattamente il caso di validazione lato server richiesto dal progetto. I `PUT`/`PATCH`/`DELETE` su `/api/corsi/:id` si estendono con lo stesso schema (`find`/`findIndex` + controllo 404) mostrato in [Dal CRUD ai metodi HTTP](#Dal%20CRUD%20ai%20metodi%20HTTP).
 ## Riferimenti
 - `Materiale Didattico/Slide/PW35-Express.pdf` — panoramica Express, app minima, routing, parametri, static files, JSON/POST, architettura REST, CRUD, JSend, stateless, middleware, router, MVC, variabili d'ambiente.
 - `Materiale Didattico/Slide/PW45-Express-base.pdf` — routing con stringhe, route parameters, oggetto `res`, header HTTP, middleware, static files, router, variabili d'ambiente (in gran parte sovrapposto a PW35, unito senza ripetizioni).
 - `Materiale Didattico/Slide/PW46-Express-rest-v2.pdf` — architettura REST, elementi della request, status code (incluso 401/403/422), Accept/Content-Type, entry point e struttura delle URL, CRUD in Express.
-- `Materiale Didattico/Slide/PW47-Forms-2.pdf`, pagine 7-10 (confronto GET e POST a p. 7) (parte lato server: `express.urlencoded`, `req.body`, validazione e 400); la parte HTML del form è in [[02 - HTML semantico e form]].
+- `Materiale Didattico/Slide/PW47-Forms-2.pdf`, pagine 7-10 (confronto GET e POST a p. 7) (parte lato server: `express.urlencoded`, `req.body`, validazione e 400); la parte HTML del form è in [02 - HTML semantico e form](02%20-%20HTML%20semantico%20e%20form.md).
 - `Materiale Didattico/Esempi/live/js5` — middleware (`cors`, `morgan`, custom), `express.static`, `express.json`, parametri di rotta, `express.Router` (`userModule.js`); usa la porta 8080.
 - `Materiale Didattico/Esempi/live/js4` — app minima con `app.get`: usa la porta 3000 e risponde `Hello World!` su `/` e `About Page` su `/about`.
 - `Materiale Didattico/Esempi/live/js6` — API su una risorsa (`corsi`) con prefisso `/api/v1` (`basePath`), `express.json`, `morgan`, `dotenv` (porta da `.env`, altrimenti 3000) e persistenza sul file `corsi.json` letto e scritto con `fs`. Le rotte sono `GET /api/v1/corsi`, `GET /api/v1/corsi/:id`, `POST /api/v1/corsi` e `DELETE /api/v1/corsi/:id`: **non ci sono `PUT` né `PATCH`**. Le risposte non usano la busta JSend: `res.json(corsi)` e `res.json(corso)`, `404` con `{ message: 'Corso non trovato' }`, `201` con il corso creato per la `POST`, `204` per la `DELETE`. Il file `test.http` prova le rotte (`GET /api/v1/corsi/10` per il 404, `DELETE .../5`, `DELETE .../pappagallo` per un id non numerico). Due particolarità: l'id del nuovo corso è `corsi.length + 1`, quindi può duplicare un id già presente (nel file gli id sono 0, 2, 3, 4); e `corsi.json` usa i campi `name`/`description` mentre la `POST` salva `nome`/`descrizione`. Lo `204` con corpo (`res.status(204).json(...)`) è accettato da Express, che però non invia il body.

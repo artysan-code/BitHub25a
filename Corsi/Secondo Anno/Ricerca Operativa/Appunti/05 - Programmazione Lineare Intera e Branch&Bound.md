@@ -4,6 +4,7 @@
 ## 5.1 Cos'è la Programmazione Lineare Intera
 > [!quote] Definizione — PLI
 > Un problema di **Programmazione Lineare Intera** (PLI) è un PL con il vincolo aggiuntivo che alcune (PLI Mista, PLIM) o tutte (PLI pura) le variabili siano intere:
+>
 > $$\begin{array}{rl} \min & c^T x \\ \text{s.t.} & A x \le b \\ & x \in \mathbb{Z}^n_+ \quad (\text{oppure } x \in \{0,1\}^n) \end{array}$$
 
 I problemi PLI sono ovunque: localizzazione di impianti (quanti aprire?), turni di personale (quanti operai?), portafoglio di investimenti (quale combinazione di titoli?), pianificazione lotti di produzione, problema dello zaino (knapsack), set covering, ecc.
@@ -137,24 +138,34 @@ FINE: x_best è l'ottimo, con valore UB
 > **Nodo 2.2 ($x_2 \ge 2$)**: dal vincolo $6x_1 + 10 \le 30 \implies x_1 \le 3.33$, ma $x_1 \ge 4$ $\implies$ **infattibile**. Chiudo.
 > Albero esaurito $\implies$ ottimo PLI: $x^* = (3, 2), z^* = 5$.
 
-(Svolgimento completo: [[06 - Esercizi Branch & Bound]])
+(Svolgimento completo: [06 - Esercizi Branch & Bound](../Esercizi/06%20-%20Esercizi%20Branch%20&%20Bound.md))
 ## 5.6 Modelli PLI ricorrenti
 Alcuni problemi riconducibili a PLI si incontrano spesso negli esami:
 ### 5.6.1 Costi di avviamento (setup costs)
 Costo di produzione: $0$ se $x_j = 0$, altrimenti $F_j + c_j x_j$. Linearizzazione:
+
 $$\min\ \sum_j c_j x_j + F_j y_j \quad \text{s.t.} \quad x_j \le M y_j,\ x_j \ge 0,\ y_j \in \{0,1\}$$
+
 ### 5.6.2 Lotti di produzione minimi
 Se si produce, almeno $L_j$ unità: "$x_j = 0$ oppure $x_j \ge L_j$":
+
 $$x_j \le M y_j, \quad x_j \ge L_j y_j, \quad y_j \in \{0,1\}$$
+
 ### 5.6.3 Problema dello zaino (Knapsack)
 Riempire uno zaino di volume $V$ con oggetti $j = 1, \dots, n$, ciascuno di volume $v_j$ e valore $c_j$, massimizzando il valore:
+
 $$\max\ \sum_j c_j x_j \quad \text{s.t.} \quad \sum_j v_j x_j \le V,\ x_j \in \mathbb{Z}_+ \text{ (o } \{0,1\})$$
+
 ### 5.6.4 Set Covering
 Coprire ogni elemento $i$ con almeno un sottoinsieme scelto:
+
 $$\min\ \sum_j c_j x_j \quad \text{s.t.} \quad \sum_j a_{ij} x_j \ge 1 \ \forall i,\ x_j \in \{0,1\}$$
+
 ### 5.6.5 Set Partitioning
 Come Set Covering, ma con uguaglianze: ogni elemento coperto da **esattamente uno**:
+
 $$\min\ \sum_j c_j x_j \quad \text{s.t.} \quad \sum_j a_{ij} x_j = 1 \ \forall i,\ x_j \in \{0,1\}$$
+
 ## 5.7 Scelta del Big-M nei modelli PLI
 Nei modelli con vincoli del tipo $x_j \le M y_j$:
 - $M$ troppo piccolo $\implies$ taglia soluzioni ammissibili (modello errato).

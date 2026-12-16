@@ -31,29 +31,31 @@ Se confrontare due oggetti costa $h$, il metodo banale confronta tutte le coppie
 Le difficoltà per i documenti: come capire se due documenti sono simili, come rappresentarli in memoria, e il fatto che spesso sono troppo grandi per stare interamente in memoria.
 ### Distanza di Jaccard
 La **distanza di Jaccard** (che è anche una metrica *(extra, non da slide)*) è definita sui **sottoinsiemi** di un universo invece che su uno spazio vettoriale:
+
 $$\mathrm{Sim}(C_1,C_2)=\frac{|C_1\cap C_2|}{|C_1\cup C_2|}\qquad d(C_1,C_2)=1-\mathrm{Sim}(C_1,C_2)$$
+
 La similarità è sempre tra 0 (intersezione vuota) e 1 (insiemi coincidenti, unione uguale all'intersezione). Nell'esempio delle slide l'intersezione ha 3 elementi e l'unione 8: similarità $\frac38$, distanza $\frac58$.
 ### La pipeline
 Resta da capire che relazione c'è tra documenti e sottoinsiemi. La soluzione, sviluppata nel mese successivo, ha più passi:
 1. **shingling**: ogni documento viene spezzettato in "mattoncini" (*shingle*), che diventano gli elementi di un sottoinsieme;
 2. **min-hashing**: gli insiemi così ottenuti sono enormi, e vengono **compressi** in oggetti esponenzialmente più piccoli che **preservano** la similarità di Jaccard: se i documenti erano simili, con alta probabilità lo sono anche le loro versioni compresse, e viceversa. Così si passa da $h$ a $h'$, ma restano $N^2$ confronti;
-3. **locality-sensitive hashing**: si mappano i documenti compressi in una **tabella hash** con funzioni hash particolari, tali che nelle **[[04 - Funzioni hash universali#Il problema del dizionario|liste di trabocco]]** finiscano tutti e soli gli elementi simili tra loro. Ogni documento si inserisce una volta sola, con costo lineare, e le liste di trabocco danno direttamente le coppie candidate.
+3. **locality-sensitive hashing**: si mappano i documenti compressi in una **tabella hash** con funzioni hash particolari, tali che nelle **[liste di trabocco](04%20-%20Funzioni%20hash%20universali.md#Il%20problema%20del%20dizionario)** finiscano tutti e soli gli elementi simili tra loro. Ogni documento si inserisce una volta sola, con costo lineare, e le liste di trabocco danno direttamente le coppie candidate.
 
 La figura di p. 20 (dalle slide) riassume i passi e che cosa esce da ciascuno: lo shingling produce l'**insieme di stringhe di lunghezza $k$** che compaiono nel documento; il min-hashing produce le **firme**, vettori brevi di interi che rappresentano gli insiemi e ne riflettono la similarità di Jaccard; il locality-sensitive hashing produce le **coppie candidate**, cioè le coppie di firme da sottoporre a un test di similarità.
 
-Il dettaglio di shingling e min-hashing è nella [[03 - Ricerca di oggetti simili#Shingling e min-hashing|lezione successiva]].
+Il dettaglio di shingling e min-hashing è nella [lezione successiva](#Shingling%20e%20min-hashing).
 
 > [!info] Output sensitive
 > Rispondendo a una domanda a fine lezione: per essere confidenti si usano molte funzioni hash (ad esempio 100), quindi un documento compare in più bucket. Il costo è comunque sotto $N^2$, ma l'algoritmo è **output sensitive**: se le coppie simili fossero dell'ordine di $N^2$, bisognerebbe comunque restituirle tutte. Nelle applicazioni pratiche le coppie simili sono molte meno di tutte le coppie. Per trovare gli oggetti simili a un dato oggetto basta calcolarne l'hash e leggere la lista di trabocco corrispondente.
 ### Note organizzative
 La lezione del martedì finisce di solito un po' prima perché alle 11 il docente ha un altro impegno istituzionale a cui deve essere presente; come compromesso si può iniziare alle 9:05, non prima.
 ## Shingling e min-hashing
-Lezione 7 (27/10/2026), slide Ch03-ABD-Andy_SLIDES 3 (capitolo 3 *Finding Similar Items in Large Data Sets*), pp. 11-41 del PDF (le pp. 11-20 riprendono e ripetono quanto visto alla fine della lezione 6; il materiale nuovo va da p. 21, shingling, a p. 41; adattamento del docente delle slide di Leskovec, Rajaraman e Ullman, *Mining of Massive Datasets*, mmds.org): dopo un riepilogo dell'ingresso nel data mining ([[#Trovare oggetti simili]]), si affronta il primo passo concreto per il problema della **similarità tra documenti**: trasformare un testo in un insieme con lo **shingling**, confrontare gli insiemi con la **similarità di Jaccard**, e comprimere la rappresentazione con il **min-hashing**, uno sketch randomizzato che preserva la similarità di Jaccard. Qui comincia a servire tutta la parte di probabilità vista nelle lezioni precedenti ([[02 - Algoritmi randomizzati e probabilità#Concentrazione attorno al valore atteso]]).
+Lezione 7 (27/10/2026), slide Ch03-ABD-Andy_SLIDES 3 (capitolo 3 *Finding Similar Items in Large Data Sets*), pp. 11-41 del PDF (le pp. 11-20 riprendono e ripetono quanto visto alla fine della lezione 6; il materiale nuovo va da p. 21, shingling, a p. 41; adattamento del docente delle slide di Leskovec, Rajaraman e Ullman, *Mining of Massive Datasets*, mmds.org): dopo un riepilogo dell'ingresso nel data mining ([Trovare oggetti simili](#Trovare%20oggetti%20simili)), si affronta il primo passo concreto per il problema della **similarità tra documenti**: trasformare un testo in un insieme con lo **shingling**, confrontare gli insiemi con la **similarità di Jaccard**, e comprimere la rappresentazione con il **min-hashing**, uno sketch randomizzato che preserva la similarità di Jaccard. Qui comincia a servire tutta la parte di probabilità vista nelle lezioni precedenti ([02 - Algoritmi randomizzati e probabilità > Concentrazione attorno al valore atteso](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Concentrazione%20attorno%20al%20valore%20atteso)).
 ### Dove ci collochiamo nel data mining
 Il data mining comprende moltissimi problemi, che si possono organizzare per **tipo di dati** da gestire o per **metodologia** applicata. Il corso si colloca soprattutto su:
 - **dati ad alta dimensionalità** (*high dimensional data*): ogni oggetto è un vettore in uno spazio metrico con moltissime dimensioni. In geometria computazionale nel piano la dimensione $d=2$ è una costante e si analizza l'algoritmo solo rispetto al numero di punti $n$ (come per il minimo albero ricoprente su punti del piano). Qui invece anche $d$ è un parametro rilevante: un'immagine, ad esempio, è un vettore con tante componenti quanti sono i pixel di uno schermo 4K, e un film è una sequenza enorme di questi vettori;
 - **grafi**, quando bisogna modellare anche le connessioni tra i dati;
-- **data stream**, in cui i dati sono potenzialmente infiniti, arrivano come un flusso, non si possono memorizzare tutti e bisogna rispondere alle query man mano ([[01 - Introduzione al corso e al data mining#Data stream]]).
+- **data stream**, in cui i dati sono potenzialmente infiniti, arrivano come un flusso, non si possono memorizzare tutti e bisogna rispondere alle query man mano ([01 - Introduzione al corso e al data mining > Data stream](01%20-%20Introduzione%20al%20corso%20e%20al%20data%20mining.md#Data%20stream)).
 
 Il **machine learning** (algoritmi che imparano da dati di addestramento per rispondere su input con una distribuzione statistica simile, reti neurali, LLM) non è trattato: è materia di corsi della magistrale. Di ogni argomento il corso fa vedere "l'ABC": le basi e le prime applicazioni.
 ### Il problema della similarità
@@ -69,7 +71,9 @@ In generale l'input sono punti $x_1,\dots,x_N$ ad alta dimensionalità (un'immag
 Chi sa risolvere una delle due di solito sa risolvere anche l'altra.
 #### La barriera quadratica sulle coppie
 Con $N$ oggetti e un costo $h$ per confrontare una coppia, il metodo banale (ricerca esaustiva su tutte le coppie, con una matrice di bit $N\times N$ o con un vettore degli oggetti) costa tempo e/o spazio
+
 $$O(N^2\,h)$$
+
 Entrambi i fattori sono inaccettabili:
 - con un miliardo di oggetti, $N^2$ è insostenibile;
 - $h$ è enorme, perché ogni oggetto è un vettore con moltissime dimensioni (vedremo ordini come $27^{10}$).
@@ -95,12 +99,15 @@ Questa lezione copre i passi 2 e 3.
 Siano $C_1,C_2$ due sottoinsiemi di uno stesso universo finito, tipicamente molto grande: per i documenti, l'insieme $U^k$ di tutti i $k$-shingle possibili, con $U$ l'alfabeto dei token (notazione delle slide, pp. 18-24).
 
 > [!quote] Similarità e distanza di Jaccard
+>
 > $$\mathrm{Sim}(C_1,C_2)=\frac{|C_1\cap C_2|}{|C_1\cup C_2|}\qquad d(C_1,C_2)=1-\mathrm{Sim}(C_1,C_2)$$
 
 Per ogni applicazione bisogna prima decidere cosa significa "distanza": la scelta del corso è la distanza di Jaccard su una famiglia di sottoinsiemi. Esempio delle slide: due insiemi con 3 elementi nell'intersezione e 8 nell'unione hanno similarità $\frac38$ e distanza $\frac58$.
 
-Con la distribuzione uniforme sui punti dell'universo, la similarità di Jaccard è la **[[02 - Algoritmi randomizzati e probabilità#Richiami di probabilità|probabilità condizionata]]** di pescare un punto dell'intersezione sapendo di averlo pescato nell'unione:
+Con la distribuzione uniforme sui punti dell'universo, la similarità di Jaccard è la **[probabilità condizionata](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Richiami%20di%20probabilit%C3%A0)** di pescare un punto dell'intersezione sapendo di averlo pescato nell'unione:
+
 $$\mathrm{Sim}(C_1,C_2)=\Pr[x\in C_1\cap C_2\mid x\in C_1\cup C_2]$$
+
 (esercizio: basta applicare la definizione di probabilità condizionata). Restringendosi ai casi possibili dentro l'unione, si misura quanta "area" occupa l'intersezione.
 
 Il passaggio fondamentale è da **oggetti concreti** (testi in Word) a **oggetti matematici** (sottoinsiemi di un universo), su cui la distanza è ben definita.
@@ -119,6 +126,7 @@ Rappresentare un documento come l'insieme delle sue parole, o delle sue parole "
 
 > [!example] Esempio
 > Con $U=\{a,b,c\}$ e $D_1=abcab$, scorrendo il testo da sinistra a destra si incontrano $ab$, $bc$, $ca$ e di nuovo $ab$, che è già nell'insieme. Il 2-shingle di $D_1$ è
+>
 > $$\{ab,\ bc,\ ca\}$$
 
 Si calcola con una scansione lineare del testo: nessun problema computazionale.
@@ -137,7 +145,9 @@ Fissati $U$ e $k$, gli shingle possibili sono $m=|U|^k$. Ogni documento $D$ è r
 
 > [!example] Esempio
 > Con $U=\{a,b,c\}$ e $k=2$ i possibili shingle sono $3^2=9$: $aa,ab,ac,ba,bb,bc,ca,cb,cc$. Per $D=abcab$:
+>
 > $$C(D)=(0,1,0,0,0,1,1,0,0)$$
+>
 > Con $|U|=27$ e $k=10$ il vettore di una sola email ha $27^{10}$ componenti.
 
 Mettendo i vettori dei documenti $1,\dots,N$ come colonne si ottiene la **matrice** (la "matriciona"): $m$ righe, una per ogni shingle possibile, e $N$ colonne, una per ogni documento.
@@ -152,6 +162,7 @@ Codificando gli insiemi come vettori binari, l'intersezione diventa l'**AND** bi
 > Con $C_1=10111$ e $C_2=10011$: intersezione 3, unione 4, similarità $\frac34$, distanza $\frac14$.
 >
 > Nell'esempio della lezione, con 7 shingle e 4 documenti:
+>
 > $$\begin{array}{cccc}
 > 1&1&1&0\\
 > 1&1&0&1\\
@@ -161,6 +172,7 @@ Codificando gli insiemi come vettori binari, l'intersezione diventa l'**AND** bi
 > 1&1&1&0\\
 > 1&0&1&0
 > \end{array}$$
+>
 > (matrice di p. 30 delle slide) le prime due colonne hanno 1 in entrambe in 3 righe (la 1, la 2 e la 6) e in almeno una in 6 righe, quindi $\mathrm{Sim}(C_1,C_2)=\frac36=\frac12$ e $d(C_1,C_2)=\frac12$: con una soglia $s=0{,}7$ quella coppia non va restituita.
 
 Il calcolo esatto per una coppia costa $O(m)$ (si scorrono tutte le righe), e per tutte le coppie $O(N^2m)$. Con $m=27^{10}$ anche un solo confronto è proibitivo.
@@ -194,13 +206,15 @@ L'unica componente casuale è una **permutazione $\pi$ delle righe** della matri
 
 > [!quote] Min-hash
 > Fissata una permutazione $\pi$ delle righe, il **min-hash** di una colonna $C$ è
+>
 > $$h_\pi(C)=\text{l'indice, nell'ordine permutato da }\pi\text{, della prima riga in cui }C\text{ ha un }1$$
 
-Una volta fissata $\pi$, $h_\pi$ è deterministica; al variare di $\pi$ casuale, $h_\pi(C)$ è una [[02 - Algoritmi randomizzati e probabilità#Variabili aleatorie|variabile aleatoria]]. Nelle slide si scrive anche $h_\pi(C)=\min(\pi(C))$. La strategia pratica è usare **più** permutazioni casuali indipendenti (ad esempio 100) per costruire la firma di $C$.
+Una volta fissata $\pi$, $h_\pi$ è deterministica; al variare di $\pi$ casuale, $h_\pi(C)$ è una [variabile aleatoria](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Variabili%20aleatorie). Nelle slide si scrive anche $h_\pi(C)=\min(\pi(C))$. La strategia pratica è usare **più** permutazioni casuali indipendenti (ad esempio 100) per costruire la firma di $C$.
 
 Rappresentare una colonna richiede $m$ bit, rappresentarne il min-hash solo $O(\log m)$ bit, perché è soltanto un indice di riga della matrice: con $m=27^{10}$ si passa da $27^{10}$ bit a circa $10\log_227\approx48$ bit.
 #### Esempio
 L'esempio della lezione (slide 37 e 41) ha 4 documenti e 7 shingle:
+
 $$\begin{array}{c|cccc}
  & C_1 & C_2 & C_3 & C_4\\\hline
 1 & 1 & 0 & 1 & 0\\
@@ -211,17 +225,20 @@ $$\begin{array}{c|cccc}
 6 & 1 & 0 & 1 & 0\\
 7 & 1 & 0 & 1 & 0
 \end{array}$$
+
 Le permutazioni si scrivono indicando per ogni riga la posizione in cui finisce. Ad esempio la prima (marrone alla lavagna), $\pi_1=(2,3,7,6,1,5,4)$, manda la riga 1 in posizione 2, la riga 2 in posizione 3, la riga 3 in posizione 7, e così via. Il min-hash di una colonna è allora la **più piccola posizione** tra le righe in cui la colonna ha 1.
 - $C_1$ ha 1 nelle righe 1, 2, 6, 7, che finiscono nelle posizioni 2, 3, 5, 4: $h_{\pi_1}(C_1)=2$.
 - $C_2$ ha 1 nelle righe 3, 4, 5, che finiscono nelle posizioni 7, 6, 1: $h_{\pi_1}(C_2)=1$.
 
 Con le altre due permutazioni $\pi_2=(4,2,1,3,6,7,5)$ e $\pi_3=(3,4,7,2,6,1,5)$ si ottiene la **matrice delle firme** (una riga per permutazione, una colonna per documento):
+
 $$\begin{array}{c|cccc}
  & C_1 & C_2 & C_3 & C_4\\\hline
 \pi_1 & 2 & 1 & 2 & 1\\
 \pi_2 & 2 & 1 & 4 & 1\\
 \pi_3 & 1 & 2 & 1 & 2
 \end{array}$$
+
 Ad esempio $h_{\pi_2}(C_3)=4$ e $h_{\pi_3}(C_4)=2$, come verificato a lezione.
 
 > [!warning] Refusi nelle slide dell'esempio
@@ -232,26 +249,32 @@ Ad esempio $h_{\pi_2}(C_3)=4$ e $h_{\pi_3}(C_4)=2$, come verificato a lezione.
 ### Il teorema del min-hashing
 > [!quote] Teorema
 > Per ogni coppia di colonne $C_1,C_2\in\{0,1\}^m$, scegliendo $\pi$ uniformemente tra le permutazioni delle righe,
+>
 > $$\Pr_\pi\big[h_\pi(C_1)=h_\pi(C_2)\big]=\mathrm{Sim}(C_1,C_2)$$
 
 Le due colonne sono arbitrarie, anche le peggiori; lo spazio di probabilità è dato solo dalla scelta di $\pi$. L'evento non è che le colonne siano uguali, ma che i loro **min-hash** coincidano, cioè che finiscano nello stesso bucket. La probabilità di collisione cresce **linearmente** con la similarità: proprio quello che si voleva.
 #### Dimostrazione
-A lezione il docente ha detto di "lasciar perdere la dimostrazione" per concentrarsi sull'uso del teorema: la dimostrazione (slide, pagina 39) è stata fatta nella lezione successiva, ed è in [[03 - Ricerca di oggetti simili#Dimostrazione del teorema del min-hashing]].
+A lezione il docente ha detto di "lasciar perdere la dimostrazione" per concentrarsi sull'uso del teorema: la dimostrazione (slide, pagina 39) è stata fatta nella lezione successiva, ed è in [03 - Ricerca di oggetti simili > Dimostrazione del teorema del min-hashing](#Dimostrazione%20del%20teorema%20del%20min-hashing).
 #### Uno stimatore non distorto
 Per una coppia di colonne $i,j$ sia
+
 $$Z_{ij}=\begin{cases}1&\text{se }h_\pi(C_i)=h_\pi(C_j)\\0&\text{altrimenti}\end{cases}$$
-È una variabile [[02 - Algoritmi randomizzati e probabilità#Bernoulliana e binomiale|bernoulliana]] e per il teorema
+
+È una variabile [bernoulliana](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Bernoulliana%20e%20binomiale) e per il teorema
+
 $$\mathbb{E}[Z_{ij}]=\Pr[Z_{ij}=1]=\mathrm{Sim}(C_i,C_j)$$
+
 Per questo il min-hashing si chiama uno **stimatore non distorto** (*unbiased*) della similarità di Jaccard.
 #### Stimare la similarità con più permutazioni
 Il teorema non dà da solo un metodo per **stimare** la similarità, ad esempio per decidere se supera $0{,}7$. Con una sola permutazione l'esito è solo "stesso bucket o no": è come una moneta truccata che fa testa con probabilità ignota $0{,}7$, e dopo un solo lancio non si sa nulla di quel valore. Per aumentare la **confidenza** si usano più firme min-hash, mutuamente indipendenti: la firma di $C$ diventa il vettore $\mathrm{SIG}(C)=\langle h_{\pi_1}(C),\dots,h_{\pi_t}(C)\rangle$.
 
 > [!quote] Similarità tra firme
 > La similarità $\text{Sign-Sim}(C_1,C_2)$ di due firme $\mathrm{SIG}(C_1)$ e $\mathrm{SIG}(C_2)$ è la frazione delle funzioni min-hash scelte su cui le due firme coincidono:
+>
 > $$\text{Sign-Sim}(C_1,C_2)=\frac{\big|\{\ell: h_{\pi_\ell}(C_1)=h_{\pi_\ell}(C_2)\}\big|}{t}$$
 
 È una media delle $t$ variabili $Z$, il cui valore atteso è la similarità di Jaccard: l'obiettivo è stimare $\Pr[Z=1]$.
-Per la [[02 - Algoritmi randomizzati e probabilità#Media di più campioni e legge dei grandi numeri|legge dei grandi numeri]] e per le disuguaglianze di concentrazione ([[02 - Algoritmi randomizzati e probabilità#Disuguaglianza di Chebyshev|Chebyshev]], con la varianza di una somma di variabili binarie indipendenti, e i bound di Chernoff) questa frazione converge al valore atteso, cioè alla similarità vera, e si può quantificare la probabilità di errore in funzione di $t$.
+Per la [legge dei grandi numeri](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Media%20di%20pi%C3%B9%20campioni%20e%20legge%20dei%20grandi%20numeri) e per le disuguaglianze di concentrazione ([Chebyshev](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Disuguaglianza%20di%20Chebyshev), con la varianza di una somma di variabili binarie indipendenti, e i bound di Chernoff) questa frazione converge al valore atteso, cioè alla similarità vera, e si può quantificare la probabilità di errore in funzione di $t$.
 
 L'algoritmo lavora sulla **matrice delle firme**, non sulla matrice originale: stesse $N$ colonne, ma $t$ righe invece di $27^{10}$. Questo è il punto decisivo: una tecnica di sketching serve solo se le query si possono rispondere **usando soltanto gli sketch**, senza tornare a leggere i dati originali.
 
@@ -263,18 +286,19 @@ L'algoritmo lavora sulla **matrice delle firme**, non sulla matrice originale: s
 ### Prossimi passi
 La lezione si interrompe qui, a pagina 41 delle slide: la discussione sulla stima con più permutazioni continua giovedì (dalla pagina 42: l'algoritmo randomizzato che restituisce $\text{Sign-Sim}$ con $t$ permutazioni, la concentrazione, lo spazio $\Theta(t\log m)$ della firma e il trucco di sostituire le permutazioni con funzioni hash sulle righe). Il min-hashing riduce il costo del singolo confronto, ma non il fattore $N^2$ delle coppie: è il compito del locality-sensitive hashing.
 ## Locality-sensitive hashing
-Lezione 8 (29/10/2026), slide Ch03-ABD-Andy_SLIDES 3, pp. 42-63 del PDF (più la dimostrazione di p. 39 e, dalla tecnica delle bande, i valori di pp. 61 e 65; le pp. 64-69, algoritmo, S-curve e riepilogo, sono riassunte in fondo come "dalle slide"): si dimostra il [[03 - Ricerca di oggetti simili#Il teorema del min-hashing|teorema del min-hashing]], si discute il costo di generare permutazioni casuali e come le si sostituisce in pratica con funzioni hash, e si affronta l'ultimo passo della pipeline: il **locality-sensitive hashing** (LSH) con la tecnica delle **bande**, che supera la barriera quadratica.
+Lezione 8 (29/10/2026), slide Ch03-ABD-Andy_SLIDES 3, pp. 42-63 del PDF (più la dimostrazione di p. 39 e, dalla tecnica delle bande, i valori di pp. 61 e 65; le pp. 64-69, algoritmo, S-curve e riepilogo, sono riassunte in fondo come "dalle slide"): si dimostra il [teorema del min-hashing](#Il%20teorema%20del%20min-hashing), si discute il costo di generare permutazioni casuali e come le si sostituisce in pratica con funzioni hash, e si affronta l'ultimo passo della pipeline: il **locality-sensitive hashing** (LSH) con la tecnica delle **bande**, che supera la barriera quadratica.
 ### Ripresa: una funzione hash con località
 Si riparte dalla matrice shingle × documenti: $m=|U|^k$ righe, una per ogni $k$-shingle possibile, e $N$ colonne, una per documento, con 1 nella riga $i$ e colonna $j$ se l'$i$-esimo shingle compare nel $j$-esimo documento. La matrice è sparsa, e calcolare la similarità di Jaccard di due colonne è banale (righe con 1 in entrambe diviso righe con 1 in almeno una), ma la matrice è enorme: già con $k$ tra 5 e 10 il numero di righe è impresentabile.
 
 > [!info] Due idee di hashing opposte
-> Nelle funzioni hash dei **dizionari** ([[04 - Funzioni hash universali#Il problema del dizionario|il problema del dizionario]]) si vuole che, **qualunque** sia la coppia di chiavi, la probabilità che finiscano nello stesso slot sia bassa: la collisione non deve dipendere da come si chiamano le chiavi. Qui serve una proprietà di **località**: se due colonne si assomigliano (hanno molti 1 in comune) la probabilità di collisione deve **aumentare**, se sono distanti deve diminuire. Le funzioni hash dei dizionari serviranno comunque, più avanti.
+> Nelle funzioni hash dei **dizionari** ([il problema del dizionario](04%20-%20Funzioni%20hash%20universali.md#Il%20problema%20del%20dizionario)) si vuole che, **qualunque** sia la coppia di chiavi, la probabilità che finiscano nello stesso slot sia bassa: la collisione non deve dipendere da come si chiamano le chiavi. Qui serve una proprietà di **località**: se due colonne si assomigliano (hanno molti 1 in comune) la probabilità di collisione deve **aumentare**, se sono distanti deve diminuire. Le funzioni hash dei dizionari serviranno comunque, più avanti.
 ### Dimostrazione del teorema del min-hashing
 La dimostrazione, saltata nella lezione precedente, è quella delle slide (pagina 39).
 - Sia $X$ una colonna (l'insieme dei suoi shingle) e $y\in X$ una riga in cui $X$ ha 1. Con una permutazione uniforme, $y$ è la prima riga con 1 nell'ordine permutato con probabilità $\Pr[\pi(y)=\min(\pi(X))]=\frac1{|X|}$, dove $|X|$ è il **numero di 1** della colonna: tra tutti gli 1 di $X$ c'è un solo caso favorevole, che $y$ venga prima di tutti gli altri, e la permutazione non favorisce nessuno. Gli 0 non contano, possono finire dove vogliono.
 - Per due colonne $C_1,C_2$, i casi possibili per la posizione del primo 1 dell'**unione** sono le righe con 1 in almeno una delle due colonne, tutti equiprobabili: sia $y$ la riga tale che $\pi(y)=\min(\pi(C_1\cup C_2))$, uniforme su $C_1\cup C_2$ per il punto precedente. Le righe con 0 in entrambe le colonne non contano.
 - Allora $\pi(y)=\min(\pi(C_1))$ se $y\in C_1$, oppure $\pi(y)=\min(\pi(C_2))$ se $y\in C_2$: una delle due colonne deve avere 1 nella riga $y$.
 - Se $y\in C_1\cap C_2$ valgono entrambe e i due min-hash coincidono (valgono entrambi $\pi(y)$). Se invece $y$ appartiene a una sola delle due colonne, ad esempio solo a $C_1$, allora $\min(\pi(C_1))=\pi(y)<\min(\pi(C_2))$, perché $\pi$ è iniettiva e $y$ ha la posizione minima in $C_1\cup C_2$: i due min-hash sono diversi. I due min-hash coincidono quindi se e solo se $y\in C_1\cap C_2$, e i casi favorevoli sono le righe di $C_1\cap C_2$.
+
 $$\Pr[\min(\pi(C_1))=\min(\pi(C_2))]=\frac{|C_1\cap C_2|}{|C_1\cup C_2|}=\mathrm{Sim}(C_1,C_2)\qquad\blacksquare$$
 
 Tutto si basa sul fatto che la permutazione sia scelta **uniformemente**: se alcuni indici fossero privilegiati, ogni posizione avrebbe una probabilità diversa e non basterebbe contare casi favorevoli su casi possibili.
@@ -294,17 +318,21 @@ Con una sola permutazione la stima è 1 o 0: se la similarità vera è $0{,}7$ s
 \end{algorithm}
 ```
 
-$\text{Sign-Sim}(C_1,C_2)$ non è uguale a $\mathrm{Sim}(C_1,C_2)$, ma per il teorema ne è il valore atteso, quindi converge a $\mathrm{Sim}(C_1,C_2)$ per $t\to\infty$ (corollario del teorema). Le $t$ variabili binarie "le due colonne collidono con la permutazione $j$" sono indipendenti, quindi valgono i risultati di concentrazione (Chebyshev, [[02 - Algoritmi randomizzati e probabilità#I bound di Chernoff|Chernoff]]) e la convergenza è esponenziale *(extra, non da slide: segue dai bound di Chernoff; le slide, p. 42, parlano solo di "concentration results")*.
+$\text{Sign-Sim}(C_1,C_2)$ non è uguale a $\mathrm{Sim}(C_1,C_2)$, ma per il teorema ne è il valore atteso, quindi converge a $\mathrm{Sim}(C_1,C_2)$ per $t\to\infty$ (corollario del teorema). Le $t$ variabili binarie "le due colonne collidono con la permutazione $j$" sono indipendenti, quindi valgono i risultati di concentrazione (Chebyshev, [Chernoff](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#I%20bound%20di%20Chernoff)) e la convergenza è esponenziale *(extra, non da slide: segue dai bound di Chernoff; le slide, p. 42, parlano solo di "concentration results")*.
 
 Nella pratica bastano circa **100** permutazioni. Ogni elemento della firma è un indice di riga, quindi occupa $\Theta(\log m)$ bit, e la firma di una colonna $\Theta(t\log m)$ bit: con $t=100$ e indici da 4 byte, circa 400 byte (come nelle slide, p. 43). Il passaggio da $m$ a $\log m$ ha quindi una costante davanti, $t\approx100$, del tutto accettabile visto che $m$ è dell'ordine dei miliardi. La matrice originale $M$ con $m$ righe diventa la **matrice delle firme** $\mathrm{SIG}$ con $t$ righe da $\log m$ bit.
 ### Il costo delle permutazioni casuali
 Per calcolare i min-hash bisogna generare e tenere in memoria le permutazioni (le slide, p. 44, dicono solo che permutare le $m$ righe, anche una volta sola, è troppo costoso). Le permutazioni di $m$ elementi sono $m!$; numerandole (ad esempio per numero di inversioni) e mettendole in corrispondenza biunivoca con stringhe binarie, il modo migliore per sceglierne una uniformemente è generare a caso, bit per bit, una stringa di
+
 $$\log_2(m!)\approx m\log m\ \text{bit}$$
+
 (con l'approssimazione di Stirling), cioè un costo **superlineare** in $m$. Con $m=27^{10}$ anche generare e memorizzare una sola permutazione è un problema, e ne servono $t$ indipendenti.
 
 In pratica si sostituiscono le $t$ permutazioni delle righe con $t$ **funzioni hash** sulle righe: ordinare le righe secondo $f_i(j)$ dà una permutazione "quasi" casuale. Una funzione hash casuale classica è
+
 $$h_{a,b}(x)=\big((a\cdot x+b)\bmod p\big)\bmod m$$
-con $a,b$ interi casuali e $p$ un numero primo maggiore di $m$ (è una [[04 - Funzioni hash universali#Seconda costruzione: una retta casuale|famiglia universale]], slide p. 45; attenzione: nella nota 04 $p\geq N$ e $m$ è il numero di bucket, qui, come nelle slide, $p>m$ con $m$ numero di righe): per rappresentarla bastano $O(\log m)$ bit invece di $m\log m$.
+
+con $a,b$ interi casuali e $p$ un numero primo maggiore di $m$ (è una [famiglia universale](04%20-%20Funzioni%20hash%20universali.md#Seconda%20costruzione%20una%20retta%20casuale), slide p. 45; attenzione: nella nota 04 $p\geq N$ e $m$ è il numero di bucket, qui, come nelle slide, $p>m$ con $m$ numero di righe): per rappresentarla bastano $O(\log m)$ bit invece di $m\log m$.
 
 ```pseudo
 \begin{algorithm}
@@ -331,7 +359,7 @@ con $a,b$ interi casuali e $p$ un numero primo maggiore di $m$ (è una [[04 - Fu
 Le iterazioni sono $\Theta(mN)$, ma i $t$ hash si calcolano solo dove $M(j,C)=1$, che in una matrice sparsa capita raramente.
 
 > [!warning] Teoria e pratica
-> Una permutazione non crea **collisioni**: indici diversi finiscono sempre in posizioni diverse. Una funzione hash che manda $m$ indici in circa $m$ bucket con probabilità uniforme (lo stesso esperimento delle [[02 - Algoritmi randomizzati e probabilità#Bilanciamento del carico|palline nelle scatole]]) invece ne crea qualcuna: due righe possono avere lo stesso valore, e due colonne possono risultare con lo stesso min-hash non perché sono simili ma per una collisione. In pratica questi errori si trascurano: con un centinaio di funzioni hash sono rari e la media funziona bene. Il min-hashing è progettato e analizzato con le permutazioni, ed è usato con funzioni hash che minimizzano le collisioni, molto più efficienti; empiricamente funziona bene.
+> Una permutazione non crea **collisioni**: indici diversi finiscono sempre in posizioni diverse. Una funzione hash che manda $m$ indici in circa $m$ bucket con probabilità uniforme (lo stesso esperimento delle [palline nelle scatole](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Bilanciamento%20del%20carico)) invece ne crea qualcuna: due righe possono avere lo stesso valore, e due colonne possono risultare con lo stesso min-hash non perché sono simili ma per una collisione. In pratica questi errori si trascurano: con un centinaio di funzioni hash sono rari e la media funziona bene. Il min-hashing è progettato e analizzato con le permutazioni, ed è usato con funzioni hash che minimizzano le collisioni, molto più efficienti; empiricamente funziona bene.
 ### Perché serve il locality-sensitive hashing
 Il quadro: documenti → $k$-shingle → matrice $M$ di $m$ righe → matrice delle firme $\mathrm{SIG}$ di $t$ righe, ciascuna da $\log m$ bit (in tutto $t\log m$ bit per colonna; la slide p. 47 scrive "$t\log m$ rows", intendendo i bit). Il min-hashing ha reso efficiente il confronto di **una** coppia fissata, ma per rispondere alla domanda originale, tutte le coppie candidate con similarità almeno $s$, bisogna ancora confrontare tutte le coppie: il fattore $N^2$ resta.
 
@@ -342,11 +370,12 @@ L'obiettivo dell'LSH: data una soglia $s$ (ad esempio $0{,}8$, un parametro di i
 
 > [!quote] Coppia candidata
 > Fissata una soglia $0<s<1$, le colonne $x$ e $y$ di $\mathrm{SIG}$ sono una coppia candidata se
+>
 > $$\frac{|\{i\in[t]:\mathrm{SIG}(i,x)=\mathrm{SIG}(i,y)\}|}{t}\geq s$$
 
 L'ipotesi di lavoro è che due documenti abbiano la stessa similarità delle loro firme (grazie al corollario del teorema). La similarità di due firme non viene da piccole differenze nei valori: la distanza tra due indici non ha alcun significato. Contano solo i valori **identici**.
 ### Hashing delle firme intere
-L'idea più semplice: si considera la firma di un documento (ad esempio $(2,1,2)$) come la sua **chiave** e la si manda, con una normale funzione hash dei dizionari ([[04 - Funzioni hash universali#Il problema del dizionario|il problema del dizionario]]), in una tabella con abbastanza bucket da rendere improbabili le collisioni tra chiavi diverse. Firme identiche finiscono sicuramente nello stesso bucket, firme diverse con alta probabilità in bucket diversi. Le coppie candidate si leggono dalle **liste di trabocco**: il costo è lineare per inserire i documenti, e poi **proporzionale all'output**, cioè al numero di coppie simili, che in un dataset grande sono molte meno di $N^2$.
+L'idea più semplice: si considera la firma di un documento (ad esempio $(2,1,2)$) come la sua **chiave** e la si manda, con una normale funzione hash dei dizionari ([il problema del dizionario](04%20-%20Funzioni%20hash%20universali.md#Il%20problema%20del%20dizionario)), in una tabella con abbastanza bucket da rendere improbabili le collisioni tra chiavi diverse. Firme identiche finiscono sicuramente nello stesso bucket, firme diverse con alta probabilità in bucket diversi. Le coppie candidate si leggono dalle **liste di trabocco**: il costo è lineare per inserire i documenti, e poi **proporzionale all'output**, cioè al numero di coppie simili, che in un dataset grande sono molte meno di $N^2$.
 
 Il problema è che il criterio è troppo forte: due firme sono considerate uguali solo se coincidono in **tutte** le $t$ componenti (un AND). Due colonne con similarità $0{,}75$ superano il test con probabilità $0{,}75^{100}\approx3\cdot10^{-13}$ *(extra, non da slide)*, e anche due firme uguali in 99 componenti su 100 finiscono quasi certamente in bucket diversi.
 
@@ -366,10 +395,15 @@ Nella figura di p. 54 ogni banda è mandata in una propria tabella di bucket: le
 > - **Coppia dissimile**, $\mathrm{Sim}(C_1,C_2)=0{,}3$: si vuole che non sia candidata. La probabilità che sia identica in una banda è $0{,}3^5=0{,}00243$; che lo sia in almeno una banda è $1-(1-0{,}00243)^{20}\approx0{,}0474$. Circa il 4,75% di queste coppie diventa candidato (le slide scrivono 0,0474, troncando $0{,}04749$): sono **falsi positivi**, da esaminare per scoprire che sono sotto la soglia.
 ### La curva a S
 In generale, se due documenti hanno similarità $x$:
+
 $$\Pr[\text{tutte le righe di una banda uguali}]=x^r\qquad\Pr[\text{nessuna banda identica}]=(1-x^r)^b$$
+
 $$\Pr[\text{coppia candidata}]=1-(1-x^r)^b$$
+
 Questa funzione di $x$ non è un gradino, ma ha una forma a **S** con un flesso vicino alla soglia
+
 $$s\approx\left(\frac1b\right)^{1/r}$$
+
 Con $b=20$ e $r=5$ la soglia è circa $0{,}55$, e il salto è netto: la probabilità di essere candidata passa da circa $0{,}19$ con similarità $0{,}4$ a circa $0{,}80$ con similarità $0{,}6$. Con una sola banda di una sola riga ($r=1$) si torna alla retta del min-hashing, un pessimo comportamento a soglia.
 
 > [!example] Tabella per $b=20$, $r=5$ (dalle slide, p. 65)
@@ -400,7 +434,7 @@ Con $b=20$ e $r=5$ la soglia è circa $0{,}55$, e il salto è netto: la probabil
 > [!question] Domanda tipica d'esame
 > Perché il min-hashing da solo non basta a trovare tutte le coppie simili? Descrivi la tecnica delle bande e calcola la probabilità che due documenti con similarità $x$ diventino una coppia candidata. Come scegli $b$ e $r$ per una soglia $s$, e come influiscono su falsi positivi e falsi negativi? Traccia: il fattore $N^2$ resta; $b$ bande di $r$ righe, AND dentro la banda e OR tra le bande; $\Pr=1-(1-x^r)^b$, curva a S con soglia $\approx(1/b)^{1/r}$; esempio $b=20$, $r=5$; aumentare $b$ riduce i falsi negativi, aumentare $r$ riduce i falsi positivi.
 ### Dalle slide, non visto a lezione
-Pagine 64-69 delle slide, riassunte in modo sintetico (la tecnica è quella di [[#La tecnica delle bande]]).
+Pagine 64-69 delle slide, riassunte in modo sintetico (la tecnica è quella di [La tecnica delle bande](#La%20tecnica%20delle%20bande)).
 - **Obiettivo algoritmico** (p. 64). Dati le colonne della matrice delle firme $\mathrm{SIG}$ e la soglia $s$ ($0<s\leq1$), trovare le coppie con similarità delle firme almeno $s$: si applica la tecnica delle bande scegliendo $b$ e $r$ con $b\cdot r\leq t$ (le slide scrivono $\leq$, mentre sopra si è usato $b\cdot r=t$, il caso in cui si usano tutte le righe) e $(1/b)^{1/r}\approx s$. L'output sono le coppie con le $r$ righe identiche in **almeno una** banda. Taratura: aumentare $b$ diminuisce i falsi negativi, aumentare $r$ diminuisce i falsi positivi.
 - **Scelta di $r$ e $b$: la S-curve** (p. 66). Con $t=50$ ($r=5$, $b=10$) la curva è quella a S, con soglia $(1/10)^{1/5}\approx0{,}63$ (nella figura il gradino ideale è tracciato a $0{,}6$); l'**area blu** (a destra della soglia, tra la curva a S e il valore 1 del gradino ideale) è il tasso di falsi negativi, l'**area verde** (a sinistra della soglia, tra il valore 0 del gradino ideale e la curva a S) è il tasso di falsi positivi.
 - **Riepilogo LSH** (p. 67). Si tarano $b$ e $r$ per prendere quasi tutte le coppie con firme simili ed eliminare la maggior parte delle altre, scelta più bilanciata $s\approx(1/b)^{1/r}$. Poi si controlla in memoria centrale che le coppie candidate abbiano davvero firme simili (stessi valori in molte righe) e, facoltativamente, con un ulteriore passaggio sui dati, che i documenti siano davvero simili, per evitare i falsi positivi.

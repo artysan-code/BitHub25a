@@ -1,4 +1,4 @@
-Per un riferimento teorico sugli **algoritmi di scheduling** andare[[02 - Processi e Thread#^311407| a questa pagina]].
+Per un riferimento teorico sugli **algoritmi di scheduling** andare[a questa pagina](../../Appunti/Sistemi%20Operativi/02%20-%20Processi%20e%20Thread.md#^311407).
 ## Batch
 Generalmente dobbiamo fissare i seguenti concetti, che sono:
 - Tempo di Turnaround $T_T$, intervallo del processo dall'ingresso in coda fino al termine dell'esecuzione.

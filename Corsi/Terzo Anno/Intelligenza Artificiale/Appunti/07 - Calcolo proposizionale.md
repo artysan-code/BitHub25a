@@ -7,7 +7,7 @@ slide:
   - "0041_Logic_CalProposizionale_26_27_v1.4.pdf"
 ---
 # Calcolo proposizionale
-Slide `0041_Logic_CalProposizionale_26_27_v1.4.pdf` (81 pagine; R&N 4ª ed., capitoli 7.4-7.8, 9.1, 9.5; alcune slide sono di Maria Simi, Università di Pisa), che sul sito del corso è la **Lezione 7**: «Agenti Logici: il ruolo del Calcolo Proposizionale: sintassi e semantica del CProp, algoritmi di inferenza, risoluzione per il CProp, applicazione al planning». Nell'ordine del corso questa nota viene **tra la [[04 - Agenti basati sulla conoscenza]] e la [[05 - Logica del primo ordine]]**; ha il numero 07 solo per non rinumerare le note esistenti e non rompere i rimandi. Il file `0041` è la versione 26_27 presa dai File del canale «Lezioni» di Teams.
+Slide `0041_Logic_CalProposizionale_26_27_v1.4.pdf` (81 pagine; R&N 4ª ed., capitoli 7.4-7.8, 9.1, 9.5; alcune slide sono di Maria Simi, Università di Pisa), che sul sito del corso è la **Lezione 7**: «Agenti Logici: il ruolo del Calcolo Proposizionale: sintassi e semantica del CProp, algoritmi di inferenza, risoluzione per il CProp, applicazione al planning». Nell'ordine del corso questa nota viene **tra la [04 - Agenti basati sulla conoscenza](04%20-%20Agenti%20basati%20sulla%20conoscenza.md) e la [05 - Logica del primo ordine](05%20-%20Logica%20del%20primo%20ordine.md)**; ha il numero 07 solo per non rinumerare le note esistenti e non rompere i rimandi. Il file `0041` è la versione 26_27 presa dai File del canale «Lezioni» di Teams.
 
 > [!warning] Ricostruita dalle sole slide
 > Di questa lezione non c'è registrazione (la lezione del 4/11/2026 non ha né registrazione né nota): la nota è ricostruita dalle sole slide. Manca quindi tutto ciò che il professore ha detto a voce: spiegazioni, esempi, indicazioni su cosa è richiesto all'esame. Ciò che nella parte sul calcolo proposizionale della nota 04 è stato detto a lezione (2/11/2026) è rimasto lì, e di volta in volta rimanda a questa nota.
@@ -53,6 +53,7 @@ Le regole della semantica composizionale (p. 6) a parole:
 ## Conseguenza logica
 > [!quote] Conseguenza logica (p. 7)
 > Una formula $A$ è **conseguenza logica** di un insieme di formule $KB$ se e solo se in ogni modello di $KB$ anche $A$ è vera ($KB\models A$). Indicando con $M(\alpha)$ l'insieme delle interpretazioni che rendono $\alpha$ vera, cioè i modelli di $\alpha$, e con $M(KB)$ i modelli di un insieme di formule $KB$:
+>
 > $$KB\models\alpha\quad\text{sse}\quad M(KB)\subseteq M(\alpha)$$
 
 > [!example] Esempio dal mondo del Wumpus (pp. 8-9)
@@ -314,11 +315,15 @@ Le regole sono schemi deduttivi del tipo «premesse su conclusione» (p. 52):
 ### La regola di risoluzione
 > [!quote] Regola di risoluzione per PROP (p. 63)
 > E se avessimo un'**unica** regola di inferenza (senza rinunciare alla completezza)? La regola di risoluzione presuppone la forma a clausole:
+>
 > $$\frac{\{P,Q\}\qquad\{\lnot P,R\}}{\{Q,R\}}\qquad\text{ossia}\qquad\frac{P\lor Q,\ \ \lnot P\lor R}{Q\lor R}$$
+>
 > È **corretta**: basta pensare ai modelli. È preferita la notazione insiemistica delle clausole. Gli eventuali duplicati si eliminano.
 
 **La regola in generale** (p. 64): date le clausole $\{l_1,l_2,\dots,l_i,\dots,l_k\}$ e $\{m_1,m_2,\dots,m_j,\dots,m_n\}$, si ottiene
+
 $$\{l_1,\dots,l_{i-1},l_{i+1},\dots,l_k,\ m_1,\dots,m_{j-1},m_{j+1},\dots,m_n\}$$
+
 dove gli $l$ e gli $m$ sono **letterali** (simboli di proposizione positivi o negativi) e $l_i$ e $m_j$ sono uguali e in opposizione logica (uno è la negazione dell'altro). **Caso particolare**: da $\{P\}$ e $\{\lnot P\}$ si ottiene $\{\ \}$, la **clausola vuota**.
 
 > [!example] Il grafo di risoluzione (p. 65)
@@ -361,6 +366,7 @@ La slide di p. 72: per tenere traccia della locazione, $L_{1,1}\land\mathit{Faci
 **La rappresentazione del tempo** (p. 73):
 - **fluenti** (fatti che variano nel tempo): $L^t_{x,y}\Rightarrow(\mathit{Breeze}^t\Leftrightarrow B_{x,y})$ e $L^t_{x,y}\Rightarrow(\mathit{Stench}^t\Leftrightarrow S_{x,y})$; un esempio di effetto di un'azione: $L^0_{1,1}\land\mathit{FacingEast}^0\land\mathit{Forward}^0\Rightarrow(L^1_{2,1}\land\lnot L^1_{1,1})$;
 - **assiomi di stato**: $F^{t+1}\Leftrightarrow\mathit{ActionCausesF}^t\lor(F^t\land\lnot\mathit{ActionCausesNotF}^t)$. Esempi: $\mathit{HaveArrow}^{t+1}\Leftrightarrow(\mathit{HaveArrow}^t\land\lnot\mathit{Shoot}^t)$ e
+
 $$L^{t+1}_{1,1}\Leftrightarrow\big(L^t_{1,1}\land(\lnot\mathit{Forward}^t\lor\mathit{Bump}^{t+1})\big)\lor\big(L^t_{1,2}\land(\mathit{South}^t\land\mathit{Forward}^t)\big)\lor\big(L^t_{2,1}\land(\mathit{West}^t\land\mathit{Forward}^t)\big)$$
 
 ### Sicurezza e limiti del CPROP
@@ -369,7 +375,7 @@ $$L^{t+1}_{1,1}\Leftrightarrow\big(L^t_{1,1}\land(\lnot\mathit{Forward}^t\lor\ma
 > - Una casella $[i,j]$ **potrebbe essere considerata sicura** se $KB\cup\{P_{i,j},W_{i,j}\}$ è insoddisfacibile (nella slide la base di conoscenza è unita all'insieme delle due formule, con il simbolo $\cup$).
 > - Con tutti questi simboli di proposizione: $n$ fluenti $\Rightarrow$ $2^n$ stati fisici al tempo $t$, quindi $2^{2^n}$ credenze possibili.
 > - Servono procedure di inferenza **efficienti** (TT-Entails e DPLL non sono praticabili).
-> - **Serve un linguaggio più espressivo!** (la slide non dice quale: il linguaggio più espressivo che si usa dopo è quello della [[05 - Logica del primo ordine]]; il collegamento non è scritto nella slide).
+> - **Serve un linguaggio più espressivo!** (la slide non dice quale: il linguaggio più espressivo che si usa dopo è quello della [05 - Logica del primo ordine](05%20-%20Logica%20del%20primo%20ordine.md); il collegamento non è scritto nella slide).
 
 ### Planning come ricerca
 Le pp. 75-77 riportano la figura 7.20 del libro, un **agente ibrido** per il Wumpus: usa una base di conoscenza proposizionale per inferire lo stato del mondo, e una combinazione di ricerca (problem solving) e codice specifico del dominio per decidere le azioni.

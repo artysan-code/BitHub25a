@@ -40,6 +40,7 @@ $$A = \begin{bmatrix}
 b = \begin{bmatrix}
 2 \\ -1 \\ 0 \\ 0 \\ 0
 \end{bmatrix}$$
+
 ### Passo 2 — Identifico i vincoli attivi in $x^{\prime} = [1, 1, 0]^T$
 Sostituisco e controllo se vale $a_i^T x^{\prime} = b_i$:
 
@@ -153,4 +154,4 @@ La soluzione $\bar x = (0,5,-6,0)$ **non è ammissibile** (componente negativa) 
 
 ---
 
-[[03 - Esercizi Forma Standard|Prossimo Argomento]]
+[Prossimo Argomento](03%20-%20Esercizi%20Forma%20Standard.md)

@@ -8,7 +8,7 @@ In questo approccio trascuriamo la struttura interna dei corpi considerati e con
 Questo è il primo esempio di *modello* di un sistema fisico.
 
 Il **moto unidimensionale**, o **moto rettilineo**, si svolge lungo una direzione fissata. è quindi possibile associare alla retta lungo la quale si svolge il moto un sistema di *coordinate spaziali* rappresentato da un asse orientato.
-![[l21.png]]
+![l21](assets/l21.png)
 
 Un corpo in moto lungo la retta considerata, a ogni istante si trova in una certa posizione individuata dalle coordinate $x(t)$.
 
@@ -23,7 +23,7 @@ La velocità media cosi definita non dipende dal percorso seguito tra gli istant
 >Si può definire una **velocità scalare media** dividendo la distanza percorsa per l'intervallo di tempo impiegato a percorrerla e può non coincidere con la velocità media.
 
 Il grafico della posizione $x$ al variare del tempo $t$ si dice **legge oraria** del moto del corpo considerato.
-![[Primo Anno/Fisica/Appunti/assets/l22.png]]
+![l22](assets/l22.png)
 
 Cosa accade alla velocità media di un corpo quando si prendono intervalli sempre più piccoli?
 
@@ -73,6 +73,7 @@ per $n$ molto grande gli intervallini $\Delta t$ diventano molto piccoli, per cu
 
 Visto che $v_{x,med}=v_{x}$ possiamo scrivere $$\displaystyle\frac{x_{f}-x_{i}}{t_{f}-t_{i}}=v_{x}\implies x_{f}-x_{i}=v_{x}(t_{f}-t_{i})\implies x_{f}=x_{i}+v_{x}(t_{f}-t_{i})$$preso  $t_{i}=0$ e $t_{f}=t$, possiamo scrivere 
 >Legge oraria del moto rettilineo uniforme
+>
 >$$x_{f}(t)=x_{i}+v_{x}t$$
 
 In definitiva il moto rettilineo uniforme è descritto dalle seguenti leggi: $$\begin{cases}
@@ -81,7 +82,7 @@ x(t)=x_{0}+v_{x}t &  & x_{i}=x(t=0)=x_{0}
 \end{cases}$$
 
 è essenziale considerare l'"interpretazione geometrica" del moto rettilineo uniforme. Consideriamo il grafico della funzione $v_{x}(t)=v_{x}$ costante nel piano cartesiano $(t,v_{x})$:
-![[Primo Anno/Fisica/Appunti/assets/l23.png]]
+![l23](assets/l23.png)
 L'area del rettangolo avente per lati i due intervalli $[0,t]$ e $[0,v_{x}]$ è chiaramente uguale a $v_{x}\cdot t$.
 Ma abbiamo visto che risulta $v_{x}t=x(t)-x_{0}$ ; dunque nel piano cartesiano $(t,v_x)$ l'area delimitata tra l'asse dei tempi e il grafico di $v_{x}(t)$ tra gli istanti $0$ e $t$ è uguale allo spostamento $x(t)-x_{0}$ del corpo tra questi due istanti. Questo è ovviamente vero anche se $v_{x}<0$
 ###### Esempio
@@ -104,13 +105,13 @@ Analogamente poniamo $V_{x}(t_{f})=V_{x,f}$
 che evidentemente si misura con $\displaystyle\frac{m}{s^{2}}$ oppure $m\cdot s^{-2}$ 
 
 Per come è definita l'accelerazione media di un corpo nell'intervallo $[t_{i},t_{f}]$ è uguale al coefficiente angolare della retta che passa per i punti $(t_{i},v_{x,i})$ e $(t_{f},v_{x,f})$ nel piano cartesiano $(t,v)_{x}$:
-![[Primo Anno/Fisica/Appunti/assets/l24.png|600]]
+![l24|600](assets/l24.png)
 
 Cosa accade all'accelerazione media quando si considerano intervalli di tempo sempre più piccoli?
 Supponiamo che la velocità istantanea del corpo venga misurata a istanti molto vicini tra loro, in modo che il grafico sia rappresentato di fatto da una funzione continua.
 
 A questo punto manteniamo fisso il punto $(t_{i},v_{x,i})$ e consideriamo $(t_{f},v_{x,f})$ in punti sempre più vicini a $(t_{i},v_{x,i})$
-![[Primo Anno/Fisica/Appunti/assets/l25.png|500]]
+![l25|500](assets/l25.png)
 Man mano che $(t_{f},v_{x,f})$ si avvicina a $(t_{i},v_{x,i})$, la direzione della retta che congiunge i due punti tende a coincidere con la direzione della retta tangente al grafico di $v_{x}(t)$ nel punto $(t_{i},v_{x,i})$.
 Come già visto nel caso di $\displaystyle\frac{\Delta x}{\Delta t}$, anche nel caso del rapporto $\displaystyle\frac{\Delta v_{x}}{\Delta t}$ i due intervalli di $\Delta v_{x}$ e $\Delta t$ diventano sempre più piccoli al tendere di $(t_{f},v_{x,f})$ a $(t_{i},v_{x,i})$, ma il rapporto $\displaystyle\frac{\Delta v_{x}}{\Delta t}$ tende ad assumere un valore ben definito.
 
@@ -139,7 +140,7 @@ Occorre risolvere l'equazione nell'incognita $t$: $$\begin{array}{}
 \displaystyle t_{1,2}=\frac{3\pm \sqrt{9+8}}{2}=\frac{3\pm \sqrt{17}}{2}
 \end{array}$$
 La soluzione accettabile è $\displaystyle t_{2}=\frac{3\pm \sqrt{ 17 }}{2}\ s\simeq 3,56\ s$ 
-![[Primo Anno/Fisica/Appunti/assets/l26.png|500]]
+![l26|500](assets/l26.png)
 ## Moto Rettilineo Uniformemente Accelerato
 >Nel caso particolare in cui un corpo si muove con accelerazione istantanea costante, lungo una linea retta, si parla di **moto rettilineo uniformemente accelerato**.
 
@@ -155,16 +156,16 @@ Dunque, poichè $a_{x,med}=a_{x}$ costante, possiamo scrivere: $$\displaystyle\f
  & v_{x,f}(t)=v_{x,i}+a_{x}t & \\ \
 \end{bmatrix}\quad (a_{x}\text{ costante})$$
 Poichè $t_{i}=0$, eliminando l'indice $f$ possiamo scrivere, in generale, per il moto rettilineo uniformemente accelerato: $$v_{x}(t)=v_{x,0}+a_{x}t$$Anche in questo caso è possibile dare un interpretazione geometrica. Consideriamo il grafico della funzione $a_{x}(t)=a_{x}$ costante nel piano cartesiano $(t,a_{x})$:
-![[Primo Anno/Fisica/Appunti/assets/l27.png| 400]]
+![l27|400](assets/l27.png)
 L'area del rettangolo avente per lati i due intervalli $[0,t]$ e $[0,a_{x}]$ è chiaramente uguale a $a_{x}\cdot t$.
 Ma abbiamo visto che risulta $a_{x}t=v_{x}(t)-v_{x,0}$; 
 dunque, nel piano cartesiano $(t,a_{x})$, l'area delimitata tra l'asse dei tempi e il grafico di $a_{x}(t)$ tra gli istanti $0$ e $t$ è uguale alla variazione $v_{x}(t)-v_{x,0}$ della velocità istantanea del corpo tra questi due istanti. Questo è ovviamente vero anche se $a_{x}<0$
 
 Ma quale è la legge oraria del moto uniformemente accelerato?
 Consideriamo il grafico della funzione $v_{x}(t)$. Risulta $$v_{x}(t)=v_{x,0}+a_{x}t$$Ad esempio, nel caso $a_{x}>0$, l'andamento del grafico di $v_{x}(t)$ può essere di questo tipo:
-![[Primo Anno/Fisica/Appunti/assets/l28.png|400]]
+![l28|400](assets/l28.png)
 è necessario procedere in questo modo: suddividiamo l'intervallo $[0,t]$ in $n$ rettangolini aventi tutti base $\Delta t$ sull'asse dei tempi, e ciascuno altezza pari al valore di $v_{x}(t)$ nell'estremo inferiore del corrispondente "intervallino" $\Delta t$: 
-![[Primo Anno/Fisica/Appunti/assets/l29.png|400]]
+![l29|400](assets/l29.png)
 Poniamo $t_{0}=0$, risulterà $t_{n-1}=t-\Delta t$ e $t_{n}=t$
 Per $\Delta t\to 0$, la somma delle aree dei rettangolini tende all'area della regione compresa (nel piano cartesiano ($t,v_{x}$)) tra l'asse dei tempi e il grafico di $v_{x}(t)$ nell'intervallo $[0,t]$.
 Questa regione piana è chiaramente un trapezio rettangolo, e la sua area (che coincide con lo spostamento del corpo lungo l'asse $x$ tra gli istanti $0$ e $t$ dato che questo è vero per ogni intervallino $\Delta t$) è facilmente calcolabile: $$x(t)-x_{0}=\frac{[v_{x}(t)+v_{x,0}]\cdot t}{2}=\frac{[(v_{x,0}+a_{x}t)+v_{x,0}]\cdot t}{2}=\frac{(2v_{x,0}+a_{x}t)\cdot t}{2}=v_{x,0}t+\frac{1}{2}a_{x}t^{2}$$Riordiniamo i termini, otteniamo infine:
@@ -179,7 +180,7 @@ v_{x}(t)=v_{x,0}+a_{x}t \\
 \end{cases}$$
 
 Ad esempio per $a_{x}>0$:
-![[l210.png|400]]
+![l210|400](assets/l210.png)
 
 Dalle equazioni $v_{x}(t)$ e $x(t)$ è possibile ricavare un equazione che lega $v_{x}$ direttamente a $x$ nel moto rettilineo uniformemente accelerato.
 Da $v_{x}(t)=v_{x,0}+a_{x}(t)$ possiamo ricavare: $$t=\frac{v_{x}(t)-v_{x,0}}{a_{x}}\quad\quad(\text{se }a_{x}=0\text{, ovviamente})$$Sostituiamo questa espressione al posto di $t$ nell'espressione della legge oraria: $$\begin{array}{l}
@@ -221,10 +222,10 @@ b) a partire dall'istante $t=0$ dopo quanto tempo il corpo torna alla quota $x=0
 ###### Problema (da fare)
 ## Moto rettilineo vario
 Nel caso più generale, la funzione $v_{x}(t)$ nel moto rettilineo potrebbe non essere costante ne avere un andamento lineare al variare del tempo. Ad esempio:
-![[l211.png|400]]
+![l211|400](assets/l211.png)
 Tuttavia, è possibile ripetere lo stesso ragionamento fatto nel moto rettilineo uniformemente accelerato. La conclusione è la stessa: lo spostamento del corpo tra l'istante $t_i$ e l'istante $t_{f}$ è dato dall'area della regione compresa (nel piano cartesiano $(t,v_{x})$) tra l'asse dei tempi e il grafico di $v_{x}(t)$ matematicamente possiamo quindi scrivere $$\displaystyle x_{f}-x_{i}=\int_{t_{i}}^{t_{f}}v_{x}(t)dt$$nei casi $v_{x}(t)=v_{x} \text{ costante}$ e $v_{x}(t)=v_{x,0}+a_{x}t$, con $a_{x}\text{ costante}$, questa formula fornisce i risultati già ottenuti in precedenza per altre vie. 
 Sempre nel caso più generale, la funzione $a_{x}(t)$ nel moto rettilineo potrebbe non essere costante. Ad esempio: 
-![[l212.png|400]]
+![l212|400](assets/l212.png)
 Tuttavia, è possibile ripetere lo stesso ragionamento fatto nel moto rettilineo uniformemente accelerato.
 La conclusione è la stessa: la variazione della velocità istantanea del corpo tra l'istante $t_i$ e l'istante $t_{f}$ è data dall'area della regione compresa (nel piano cartesiano $(t,a_{x})$) tra l'asse dei tempi e il grafico di $a_{x}(t)$. Quindi vale la legge: $$\displaystyle v_{x,f}-v_{x,i}=\int_{t_{i}}^{t_{f}}a_{x}(t)dt$$
 Il caso $a_{x}(t)=a_{x}=\text{costanti}$ cioè il caso del moto rettilineo uniformemente accelerato e il caso $a_{x}(t)=0$, cioè il caso del moto rettilineo uniforme si ritrovano subito come casi particolari di questa legge.

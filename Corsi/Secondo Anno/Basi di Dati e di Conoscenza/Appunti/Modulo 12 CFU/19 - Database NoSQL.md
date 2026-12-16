@@ -36,7 +36,7 @@ Altre caratteristiche comuni:
 - linguaggi per dati semi-strutturati: **JSON**, **XML**;
 - linguaggi di interrogazione **meno potenti** di SQL, basati su operazioni **CRUD** (Create, Read, Update, Delete) o **SCRUD**.
 ## Transazionalità? No, grazie
-I sistemi NoSQL, in generale, **non offrono le proprietà ACID** (si veda [[18 - Gestione delle Transazioni]] per il confronto), ma seguono il principio **BASE**:
+I sistemi NoSQL, in generale, **non offrono le proprietà ACID** (si veda [18 - Gestione delle Transazioni](18%20-%20Gestione%20delle%20Transazioni.md) per il confronto), ma seguono il principio **BASE**:
 
 > [!quote] Definizione — BASE
 > **B**asically **A**vailable, **S**oft state, **E**ventually consistent: il sistema è fondamentalmente disponibile, il suo stato può essere "morbido" (temporaneamente incoerente), ma diventa consistente col tempo.
@@ -103,7 +103,7 @@ dbcreateCollection("worker",  {capped:true, size:5242880, max:2000})
 
 Ogni documento ha un solo campo obbligatorio, l'identificatore **`Object_id`**. Le collezioni **non hanno uno schema** fisso: documenti diversi nella stessa collezione possono avere strutture diverse.
 ### Strutture dei dati: tre approcci
-Dato lo schema logico "Progetto — Lavoratori" (un progetto ha più lavoratori, con relative ore lavorate), MongoDB permette diverse strategie di modellazione, con un compromesso fra ridondanza e numero di accessi (analogo, concettualmente, alle scelte di ridondanza discusse in [[07 - Progettazione Logica]] per lo schema E-R):
+Dato lo schema logico "Progetto — Lavoratori" (un progetto ha più lavoratori, con relative ore lavorate), MongoDB permette diverse strategie di modellazione, con un compromesso fra ridondanza e numero di accessi (analogo, concettualmente, alle scelte di ridondanza discusse in [07 - Progettazione Logica](../07%20-%20Progettazione%20Logica.md) per lo schema E-R):
 
 **(1) Documento denormalizzato** — i lavoratori sono annidati direttamente dentro il documento del progetto:
 
@@ -175,7 +175,7 @@ db.Project.find({}, {Ename:1, Hours:1});
 | `select * from users where age=33 order by name;` | `db.users.find({age:33}).sort({name:1});` |
 | `create index myind on users(name);` | `db.users.ensureIndex({name:1});` |
 ### Caratteristiche del sistema distribuito
-- **Two-Phase Commit Protocol** (analogo, per lo scopo, al protocollo di commit a due fasi delle transazioni distribuite — non da confondere con il *Two Phase Locking* del controllo di concorrenza, si veda [[18 - Gestione delle Transazioni]]).
+- **Two-Phase Commit Protocol** (analogo, per lo scopo, al protocollo di commit a due fasi delle transazioni distribuite — non da confondere con il *Two Phase Locking* del controllo di concorrenza, si veda [18 - Gestione delle Transazioni](18%20-%20Gestione%20delle%20Transazioni.md)).
 - **Replicazione** tramite *Replica Set*.
 - **Sharding** (partizionamento orizzontale) e scalabilità orizzontale (*load balancing*):
   - **Range partitioning**

@@ -5,6 +5,7 @@
 ---
 # Esercizio 1 — Branch & Bound (Massimizzazione)
 ## Traccia
+
 $$\begin{array}{}
 \max \quad x_1 + x_2 \\
 2x_1 + 5x_2 \leq 16 \\
@@ -66,6 +67,7 @@ Nodo 0: z_RL = 5.3 (x1=3.5, x2=1.8)
 
 ---
 ### Soluzione ottima
+
 $$x_1^* = 3,\ x_2^* = 2,\quad z^* = 5$$
 
 *(Anche $(4,1)$ e $(5,0)$ sono ottime con $z=5$; la prima trovata diventa l'incumbent.)*

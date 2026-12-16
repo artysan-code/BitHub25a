@@ -1,5 +1,5 @@
 > [!info] Stato — Fase 1 (assegnazione)
-> Alla docente (Paola Vocca — `paola.vocca@uniroma2.it`) viene inviata **via email una versione ridotta** della proposta: solo dominio applicativo e funzionalità principali. Questo documento resta la visione completa del gruppo. Ciò che è stato effettivamente presentato — e che quindi va mantenuto anche se cambiamo idea nelle fasi successive — è fissato in fondo, in [[#Nucleo vincolante e margine di manovra]]. Una volta approvato si procede con la Fase 2 (progettazione concettuale).
+> Alla docente (Paola Vocca — `paola.vocca@uniroma2.it`) viene inviata **via email una versione ridotta** della proposta: solo dominio applicativo e funzionalità principali. Questo documento resta la visione completa del gruppo. Ciò che è stato effettivamente presentato — e che quindi va mantenuto anche se cambiamo idea nelle fasi successive — è fissato in fondo, in [Nucleo vincolante e margine di manovra](#Nucleo%20vincolante%20e%20margine%20di%20manovra). Una volta approvato si procede con la Fase 2 (progettazione concettuale).
 ## Componenti del gruppo
 - Samuel Tagliacozzo
 - Marius Craciun

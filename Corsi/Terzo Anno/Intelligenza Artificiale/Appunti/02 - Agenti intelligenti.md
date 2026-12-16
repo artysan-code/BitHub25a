@@ -41,7 +41,9 @@ La visione "moderna" degli agenti (Russell e Norvig, dal 1995):
 
 > [!quote] Funzione agente
 > La **funzione agente** è la funzione matematica che associa a ogni **sequenza di percezioni** (insieme a ciò che l'agente ha interiorizzato) un'**azione**:
+>
 > $$f: \mathcal{P}^* \to \mathcal{A}$$
+>
 > Il **programma agente** (o *agente software*) è la sua implementazione concreta su un'architettura.
 
 > [!warning] Differenza con le slide
@@ -177,7 +179,7 @@ La realizzazione più ingenua è l'**agente basato su tabella**: una tabella ass
 4. aggiornarla e apprendere è complesso (dalle slide, p. 40: la tabella associa un'azione a ogni possibile sequenza di percezioni).
 
 > [!example] Tabella dell'aspirapolvere (dalle slide, p. 39)
-> Nel mondo dell'aspirapolvere a due stanze la funzione agente si può tabulare (parzialmente) per sequenze di percezioni: $[A,\text{Clean}] \to \text{Right}$, $[A,\text{Dirty}] \to \text{Suck}$, $[B,\text{Clean}] \to \text{Left}$, $[B,\text{Dirty}] \to \text{Suck}$; per sequenze più lunghe, come $[A,\text{Clean}],[A,\text{Clean}] \to \text{Right}$, la tabella cresce senza limite. Lo stesso ambiente è formulato come problema di ricerca in [[03 - Risoluzione di problemi mediante ricerca#Problemi giocattolo#Il mondo dell'aspirapolvere]].
+> Nel mondo dell'aspirapolvere a due stanze la funzione agente si può tabulare (parzialmente) per sequenze di percezioni: $[A,\text{Clean}] \to \text{Right}$, $[A,\text{Dirty}] \to \text{Suck}$, $[B,\text{Clean}] \to \text{Left}$, $[B,\text{Dirty}] \to \text{Suck}$; per sequenze più lunghe, come $[A,\text{Clean}],[A,\text{Clean}] \to \text{Right}$, la tabella cresce senza limite. Lo stesso ambiente è formulato come problema di ricerca in [03 - Risoluzione di problemi mediante ricerca > Problemi giocattolo > Il mondo dell'aspirapolvere](03%20-%20Risoluzione%20di%20problemi%20mediante%20ricerca.md#Problemi%20giocattolo#Il%20mondo%20dell%27aspirapolvere).
 ## Tipi di agente
 In ordine di complessità crescente.
 ### Agente reattivo semplice
@@ -196,7 +198,7 @@ Mantiene uno **stato interno** che descrive il mondo anche nelle parti che non v
 > Una griglia $4 \times 4$; il cavaliere parte dalla cella $(1,1)$ e deve trovare l'**oro**. Nelle celle ci sono **buche** (*pit*) e il **Wumpus**, l'antagonista. Le buche emettono una **brezza** (*breeze*) nelle celle adiacenti, il Wumpus un **puzzo** (*stench*). Il cavaliere deve dare un senso alle percezioni e trarne conseguenze: se sente una brezza in una cella, una buca può essere in una delle celle vicine non ancora visitate; se in una cella non c'è puzzo, il Wumpus non può essere in nessuna cella adiacente, quindi ci si può muovere lì in sicurezza. Nel corso il mondo del Wumpus si simula anche in Prolog.
 
 > [!example] La mappa delle slide (p. 43)
-> Nella figura delle slide, con coordinate (colonna, riga) e partenza in $(1,1)$: il Wumpus è in $(1,3)$, l'oro in $(2,3)$, le buche in $(3,1)$, $(3,3)$ e $(4,4)$. Puzzo nelle celle adiacenti al Wumpus (e nella cella dell'oro, che confina con esso), brezza nelle celle adiacenti alle buche. Il simulatore Prolog (p. 44, dalle slide, non visto a lezione) ha lo stesso ciclo del simulatore generale: acquisire la percezione, `update_KB` per aggiornare le credenze, `ask_KB` per scegliere l'azione, aggiornare l'ambiente, controllare la terminazione (vittoria se l'agente è sull'oro, sconfitta se è sulla cella del Wumpus). Vedi [[04 - Agenti basati sulla conoscenza]].
+> Nella figura delle slide, con coordinate (colonna, riga) e partenza in $(1,1)$: il Wumpus è in $(1,3)$, l'oro in $(2,3)$, le buche in $(3,1)$, $(3,3)$ e $(4,4)$. Puzzo nelle celle adiacenti al Wumpus (e nella cella dell'oro, che confina con esso), brezza nelle celle adiacenti alle buche. Il simulatore Prolog (p. 44, dalle slide, non visto a lezione) ha lo stesso ciclo del simulatore generale: acquisire la percezione, `update_KB` per aggiornare le credenze, `ask_KB` per scegliere l'azione, aggiornare l'ambiente, controllare la terminazione (vittoria se l'agente è sull'oro, sconfitta se è sulla cella del Wumpus). Vedi [04 - Agenti basati sulla conoscenza](04%20-%20Agenti%20basati%20sulla%20conoscenza.md).
 
 ```pseudo
 \begin{algorithm}
@@ -231,11 +233,13 @@ Ambienti e agenti si implementano con rappresentazioni di espressività crescent
 3. **strutturate**: oggetti e relazioni, come nel modello relazionale o nelle espressioni ricorsive della logica, che formano grafi.
 
 Le rappresentazioni vettoriali sono esse stesse oggetto di apprendimento delle reti neurali: nello spazio dei vettori parole simili hanno vettori vicini (*mela*, *arancia*, *banana* in un cluster, *Roma* e *Parigi* in un altro), e la loro similarità si misura con la **similarità del coseno**:
+
 $$\text{sim}(A, B) = \cos\theta = \frac{A \cdot B}{\|A\|\,\|B\|}$$
+
 ### Desiderata ed esercizi (dalle slide, non visto a lezione)
 - Slide 56-59: rappresentazione di pattern linguistici con il machine learning (*encoder-decoder* per il linguaggio naturale), semantica lessicale nello spazio dei vettori e **WordSpace**, cioè *embedding* semantici costruiti da corpora di dominio (esempio: i termini bancari vicini a "libro al portatore").
 - Slide 60: i sistemi di IA sono complessi e il loro rilascio è costoso e ad alto impatto sui processi delle organizzazioni; le sfide principali sono **accuratezza** (prestazioni vicine a quelle degli esperti), **generalità** (portabilità a domini e task diversi), **sostenibilità** nel tempo (bassi costi di manutenzione ed evoluzione), **modularità** (componenti riusabili), **trasparenza** (perché il sistema decide in un certo modo), **scalabilità** (rispetto a dati e numero di utenti).
-- Slide 62-63 ("AI making"): esercizi di formulazione di problemi (perché la formulazione del problema segue quella dell'obiettivo; stato iniziale, test obiettivo, operatori e costo del cammino per la colorazione di una mappa con quattro colori, per il ritorno al mare dalla giungla, per un problema di Analisi; il robot nel labirinto con diverse astrazioni: movimenti elementari, decisioni solo alle intersezioni, movimento fino al punto di svolta, e se serve tenere traccia dell'orientazione). Si ricollegano a [[03 - Risoluzione di problemi mediante ricerca#Problemi come ricerca nello spazio degli stati#Formulazione di un problema]].
+- Slide 62-63 ("AI making"): esercizi di formulazione di problemi (perché la formulazione del problema segue quella dell'obiettivo; stato iniziale, test obiettivo, operatori e costo del cammino per la colorazione di una mappa con quattro colori, per il ritorno al mare dalla giungla, per un problema di Analisi; il robot nel labirinto con diverse astrazioni: movimenti elementari, decisioni solo alle intersezioni, movimento fino al punto di svolta, e se serve tenere traccia dell'orientazione). Si ricollegano a [03 - Risoluzione di problemi mediante ricerca > Problemi come ricerca nello spazio degli stati > Formulazione di un problema](03%20-%20Risoluzione%20di%20problemi%20mediante%20ricerca.md#Problemi%20come%20ricerca%20nello%20spazio%20degli%20stati#Formulazione%20di%20un%20problema).
 
 > [!question] Domanda tipica d'esame
 > Quali tipi di agente conosciamo (slide 61: riflessi semplici, regole statiche, modello del mondo, modello del task, utilità, che apprendono)? Descrivi la struttura di ciascuno, dall'agente reattivo semplice all'agente che apprende, e spiega cosa aggiunge ognuno rispetto al precedente.

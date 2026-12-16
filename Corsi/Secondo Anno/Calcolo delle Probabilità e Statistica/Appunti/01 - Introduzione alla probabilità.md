@@ -2,11 +2,13 @@
 ## Fenomeni aleatori e spazio di probabilità
 Un fenomeno è detto "fenomeno aleatorio" se il suo esito è incerto.
 L'insieme dei possibili esiti (in genere "numerico", eventualmente multidimensionale) viene indicato con $\Omega$ 
+
 $$\begin{array}{}
  & \nearrow \text{DISCRETO se }\Omega \text{ è finito o numerabile}\\
 \text{fenomeno aleatorio} &  \\
  & \searrow\text{CONTINUO se }\Omega \text{ è più che numerabile}
 \end{array}$$
+
 Esempi:
 - discreti: $\Omega$ finito (possibili risultati del lancio di un dado, $\Omega=\{1,\dots,6\}$); $\Omega$ numerabile (numero di telefonate ricevute da un centralino in un intervallo di tempo, $\Omega=\{0,1,2,\dots\}$);
 - continuo: tempo di funzionamento di una lampadina rispetto a una certa unità di misura, $\Omega=(0,\infty)$.
@@ -36,7 +38,7 @@ La richiesta della numerabilità viene fatta per semplificare alcune cose succes
 #### Osservazione
 Si può prendere $\mathcal{A}=\mathcal{P}(\Omega)$. Questa scelta dà altri problemi se $\Omega$ è *più che numerabile* (non trattato nel corso). Per questo motivo il caso di $\Omega$ *discreto* viene trattato più diffusamente nel corso.
 ### Definizione (Misure di Probabilità)
-Sia $\Omega$ un insieme non vuoto e $\mathcal{A}$ una $\sigma$-[[01 - Introduzione alla probabilità#Definizione ($\sigma$-algebra)|algebra di eventi]] allora una funzione $P:\mathcal{A}\to[0,\infty)$ è una **misura di probabilità** se:
+Sia $\Omega$ un insieme non vuoto e $\mathcal{A}$ una $\sigma$-[algebra di eventi](#Definizione%20%28%20%5Csigma%20-algebra%29) allora una funzione $P:\mathcal{A}\to[0,\infty)$ è una **misura di probabilità** se:
 1) $P(\Omega)=1$
 2) $$\begin{matrix} 
 \forall\{A_{n}\}_{n\geq 1}\subset\mathcal{A}\quad \text{tale che}\\ \\
@@ -70,7 +72,7 @@ B\cap C\neq\varnothing &
 \end{cases}\implies P(\varnothing)=\sum_{n\geq 1}P(\varnothing)$$Questa condizione non può essere vera se $P(\varnothing)>0$; infatti il secondo membro sarebbe infinito ( e il primo finito).
 
 2) Sia $h\geq 1$ intero e $B_{1},\dots,B_{h}\in\mathcal{A}$ con $B_{m}\cap B_{n}=\varnothing$ per $m\not=n$ allora $P(\overset{h}{\underset{n=1}{\cup}}B_{n})=\displaystyle\sum_{n=1}^{h}P(B_{n})$.
-   Infatti basta fare riferimento alla condizione [[#^c9a1d2|2)]] nella definizione di misura di probabilità con $A_{1}=B_{1},\dots,A_{h}=B_{h},A_{h+1}=A_{h+2}=\dots=\varnothing$. 
+   Infatti basta fare riferimento alla condizione [2)](#^c9a1d2) nella definizione di misura di probabilità con $A_{1}=B_{1},\dots,A_{h}=B_{h},A_{h+1}=A_{h+2}=\dots=\varnothing$. 
    Infatti con queste scelte (e per ipotesi), si ha $A_{m}\cap A_{n}=\varnothing$ per $m\not=n$ e si ha $P(\underset{n\geq1}{\cup}A_{n})=\displaystyle\sum_{n\geq 1}P(A_{n})$ da cui segue: $$\begin{cases}
 \underset{n\geq 1}{\cup}A_{n}=B_{1}\cup\dots \cup B_{h}\cup\varnothing\cup \varnothing\cup\varnothing\dots= \overset{h}{\underset{n= 1}{\cup}B_{n}}\implies P(\underset{n\geq 1}{\cup}A_{n})=P(\overset{h}{\underset{n= 1}{\cup}}B_{n}) \\ \\
 \displaystyle\sum_{n\geq 1}P(A_{n})=P(B_{1})+\dots+P(B_{h})+P(\varnothing)+\dots=\sum_{n=1}^{h}P(B_{n})
@@ -95,7 +97,7 @@ P(F^{c})=1-P(F)
    da questo segue che $P(A)\leq P(\Omega)=1\quad\forall\ A\in \mathcal{A}$
 
 3) .3
-   Specializzando la formula al punto [[#^95909c|2)]] con $E,F\in\mathcal{A},h=3$,$B_{1}=E\cap F^{c},B_{2}=E\cap F,B_{3}=F\cap E^{c}$
+   Specializzando la formula al punto [2)](#^95909c) con $E,F\in\mathcal{A},h=3$,$B_{1}=E\cap F^{c},B_{2}=E\cap F,B_{3}=F\cap E^{c}$
    ovviamente $B_{1}\cup B_{2}\cup B_{3}=E\cup F$ e quindi $$\begin{array}{l}
 P(E\cup F)=P(B_{1})+P(B_{2})+P(B_{3})= \\
 \quad\quad\quad\quad\ =P(E\cap F^{c})+P(E\cap F)+P(F\cap E^{c})= \\
@@ -105,13 +107,13 @@ P(E\cup F)=P(B_{1})+P(B_{2})+P(B_{3})= \\
 #### Osservazione
 L'uguaglianza ottenuta ha un'interpretazione naturale.
 Prendendo $P(E)+P(F)$ si ha che $P(E\cap F)$ viene "preso due volte" e quindi dobbiamo sottrarre la stessa quantità.
-Se $E\cap F=\varnothing$ ritroviamo la [[#^95909c|2)]] con $h=2,B_{1}=E,B_{2}=F$.
+Se $E\cap F=\varnothing$ ritroviamo la [2)](#^95909c) con $h=2,B_{1}=E,B_{2}=F$.
 
-La formula ottenuta nella [[#^813f60|3).3]] si estende al caso di più di due eventi (**Identità di Bonferroni**).
+La formula ottenuta nella [3).3](#^813f60) si estende al caso di più di due eventi (**Identità di Bonferroni**).
 Qui richiamo quella per $n=3$; $\quad\forall\ E,F,G\in \mathcal{A}$
 $P(E\cup F\cup G)=P(E)+P(F)+P(G)-P(E\cap F)-P(E\cap G)-P(F\cap G)+P(E\cap F\cap G)$
 #### Commento generale
-Le proprietà della [[01 - Introduzione alla probabilità#Definizione (Misure di Probabilità)|misura di probabilità]] sono svincolate dalla costruzione del modello, e quindi da come si definisce la misura di probabilità in questione per descrivere il [[01 - Introduzione alla probabilità#Fenomeni aleatori e spazio di probabilità|fenomeno aleatorio]] (tale definizione può dipendere dallo stato di conoscenza dell'osservatore).
+Le proprietà della [misura di probabilità](#Definizione%20%28Misure%20di%20Probabilit%C3%A0%29) sono svincolate dalla costruzione del modello, e quindi da come si definisce la misura di probabilità in questione per descrivere il [fenomeno aleatorio](#Fenomeni%20aleatori%20e%20spazio%20di%20probabilit%C3%A0) (tale definizione può dipendere dallo stato di conoscenza dell'osservatore).
 
 > [!question] Domanda tipica d'esame
 > Dimostrare che $P(\varnothing)=0$ e che $P(E\cup F)=P(E)+P(F)-P(E\cap F)$.
@@ -135,7 +137,7 @@ $P(A)=P(\underset{\omega\in A}{\cup}\{\omega\})=\displaystyle\sum_{\omega\in A} 
    In altri termini non si riesce a modellare il caso di estrazioni a caso da un insieme infinito numerabile di oggetti.
 4) Questo modello si può usare nel caso del lancio di un dado equo con $n=6$ e $\Omega=\{1,2,3,4,5,6\}$
 ### Definizione
-Sia $\Omega,\mathcal{A},P$ uno [[01 - Introduzione alla probabilità#Definizione (Misure di Probabilità)|spazio di probabilità]]. Siano $A,B\in\mathcal{A}$ con $P(B)\not=0$ allora si definisce "probabilità condizionata di $A$ dato $B$" (oppure sapendo che si è verificato l'evento $B$) la seguente quantità: $$P(A|B)=\frac{P(A\cap B)}{P(B)}$$
+Sia $\Omega,\mathcal{A},P$ uno [spazio di probabilità](#Definizione%20%28Misure%20di%20Probabilit%C3%A0%29). Siano $A,B\in\mathcal{A}$ con $P(B)\not=0$ allora si definisce "probabilità condizionata di $A$ dato $B$" (oppure sapendo che si è verificato l'evento $B$) la seguente quantità: $$P(A|B)=\frac{P(A\cap B)}{P(B)}$$
 #### Motivazione
 Nel voler definire $P(A|B)$ è naturale considerare una quantità che dipende da $P(A\cap B)$ proporzionalmente, con una costante di proporzionalità che non dipende da $A$ (ma da $B$): $$P(A|B)=c_{B}\cdot P(A\cap B)$$
 Inoltre si vuole fare in modo che ($\Omega,\mathcal{A},P(\cdot|B)$) sia uno spazio di probabilità. Quindi per $A=\Omega$ si ha $$\underset{=1}{\underbrace{P(\Omega|B)}}=c_{B}\underset{=P(B)}{\underbrace{P(\Omega\cap B)}}\implies c_{B}=\frac{1}{P(B)}\implies P(A|B)=\frac{P(A\cap B)}{P(B)}$$
@@ -160,7 +162,7 @@ Un urna ha 10 palline numerate da 1 a 10. Si estrae una pallina a caso.
 
 Risposta
 $A=\{6,7,8,9,10\}$ e $B=\{2,4,6,8,10\}\implies A\cap B=\{6,8,10\}$
-1) [[01 - Introduzione alla probabilità#Spazio di Probabilità Uniforme Discreto|Spazio di probabilità discreto]]$\implies P(A|B)=\frac{\#A\cap B}{\#B}=\frac{3}{5}$
+1) [Spazio di probabilità discreto](#Spazio%20di%20Probabilit%C3%A0%20Uniforme%20Discreto)$\implies P(A|B)=\frac{\#A\cap B}{\#B}=\frac{3}{5}$
 2) $P(A|B)=\frac{P(A\cap B)}{P(B)}=\frac{P(\{6,8,10\})}{P(\{2,4,6,8,10\})}=\frac{\frac{1+1+2}{\not{12}}}{\frac{1+1+1+1+2}{\not{12}}}=\frac{4}{6}=\frac{2}{3}$
 
 > [!question] Domanda tipica d'esame
@@ -169,15 +171,15 @@ $A=\{6,7,8,9,10\}$ e $B=\{2,4,6,8,10\}\implies A\cap B=\{6,8,10\}$
 
 <----- Fine lezione 1 ----->
 ## Formule legate alle probabilità condizionate
-1) [[01 - Introduzione alla probabilità#Regola del Prodotto|Regola del prodotto]] (o Formula Inversa)
-2) [[01 - Introduzione alla probabilità#Formula delle Probabilità Totali|Formula delle Probabilità Totali]]
-3) [[01 - Introduzione alla probabilità#Formula di Bayes|Formula di Bayes]]
+1) [Regola del prodotto](#Regola%20del%20Prodotto) (o Formula Inversa)
+2) [Formula delle Probabilità Totali](#Formula%20delle%20Probabilit%C3%A0%20Totali)
+3) [Formula di Bayes](#Formula%20di%20Bayes)
 ### Regola del Prodotto
 A partire da $P(A|B)=\frac{P(A\cap B)}{P(B)}$ si ottiene $$P(A\cap B)=P(A|B)P(B)$$
 #### Osservazione
 Vale anche su $P(B)=0$ perché $A\cap B\subset B\implies P(A\cap B)=0$ e quindi $0=0$ anche se $P(A|B)$ è indeterminato
 
-Questa formula è utile quando la [[01 - Introduzione alla probabilità#Motivazione|probabilità condizionata]] segue dal testo dell'esercizio e la probabilità dell'intersezione è la grandezza da calcolare. Questa formula può essere usata anche per l'intersezione di più di due eventi. Ad esempio, nel caso di 3 eventi, si ha $P(A\cap B\cap C)=P(A|B\cap C)P(B\cap C)$ e quindi $$P(A\cap B\cap C)=P(A|B\cap C)P(B|C)P(C)$$
+Questa formula è utile quando la [probabilità condizionata](#Motivazione) segue dal testo dell'esercizio e la probabilità dell'intersezione è la grandezza da calcolare. Questa formula può essere usata anche per l'intersezione di più di due eventi. Ad esempio, nel caso di 3 eventi, si ha $P(A\cap B\cap C)=P(A|B\cap C)P(B\cap C)$ e quindi $$P(A\cap B\cap C)=P(A|B\cap C)P(B|C)P(C)$$
 ##### Esempio
 Un urna contiene 2 palline bianche, 3 rosse e 4 nere.
 Si estraggono 3 palline a caso, una alla volta e senza reinserimento.
@@ -220,7 +222,7 @@ E_{1}=E \\
 E_{2}=E^{c}
 \end{cases}\quad \text{ allora } P(A)=P(A|E)P(E)+P(A|E^{c})P(E^{c})$$
 ### Diagramma ad albero associato alla formula delle Prob. Totali
-Si può costruire un diagramma ad albero associato dove ogni diagramma fa riferimento ad una [[01 - Introduzione alla probabilità#Formula delle Probabilità Totali|partizione]] (ogni diagramma considera tutti i casi possibili). Ad ogni arco si associa una probabilità. Per fissare le idee consideriamo il caso $I=\{1,2,3\}$ $$\begin{matrix}
+Si può costruire un diagramma ad albero associato dove ogni diagramma fa riferimento ad una [partizione](#Formula%20delle%20Probabilit%C3%A0%20Totali) (ogni diagramma considera tutti i casi possibili). Ad ogni arco si associa una probabilità. Per fissare le idee consideriamo il caso $I=\{1,2,3\}$ $$\begin{matrix}
  &  &  &  &  & A \\
  &  &  &  & \ \ \ / & \leftarrow P(A|E_{1}) \\
  & \ulcorner & - & E_{1} & \langle &  \\
@@ -279,16 +281,16 @@ B & N \\
 In conclusione $P(B|E_{1})P(E_{1})+P(B|E_{2})P(E_{2})+P(B|E_{3})P(E_{3})=\frac{4}{5}\cdot \frac{1}{6}+\frac{3}{5}\cdot \frac{2}{6}+\frac{2}{5}\cdot \frac{3}{6}=\frac{8}{15}$
 #### Osservazione
 Sappiamo che la probabilità di estrarre nera è $P(B^{c})=1-P(B)=1-\frac{8}{15}=\frac{7}{15}$
-Questo risultato si ottiene anche con la [[01 - Introduzione alla probabilità#Formula delle Probabilità Totali|formula delle probabilità totali]]: 
+Questo risultato si ottiene anche con la [formula delle probabilità totali](#Formula%20delle%20Probabilit%C3%A0%20Totali): 
 $P(B^{c})=P(B^{c}|E_{1})P(E_{1})+P(B^{c}|E_{2})P(E_{2})+P(B^{c}|E_{3})P(E_{3})=\frac{1}{5}\cdot \frac{1}{6}+\frac{2}{5}\cdot \frac{2}{6}+\frac{3}{5}\cdot \frac{3}{6}=\frac{1+4+9}{30}=\frac{14}{30}=\frac{7}{15}$
 ### Formula di Bayes
 Sappiamo che $P(A|B)=\frac{P(A\cap B)}{P(B)}$ con l'ipotesi $P(B)\neq 0$
 Inoltre $A\cap B$ e $B\cap A$ sono lo stesso evento; quindi $P(A\cap B)=P(B\cap A)=P(B|A)P(A)$
 Quindi, sostituendo nella formula iniziale, si ha $$P(A|B)=\frac{P(B|A)P(A)}{P(B)}$$
-Questa formula si usa quando viene chiesta una *[[01 - Introduzione alla probabilità#Motivazione|probabilità condizionata]]* $P(A|B)$ e la probabilità condizionata $P(B|A)$(cioè quella in cui $A$ e $B$ si scambiano) si calcola facilmente, e comunque questo è più agevole rispetto a valutare l'evento intersezione $A\cap B$.
+Questa formula si usa quando viene chiesta una *[probabilità condizionata](#Motivazione)* $P(A|B)$ e la probabilità condizionata $P(B|A)$(cioè quella in cui $A$ e $B$ si scambiano) si calcola facilmente, e comunque questo è più agevole rispetto a valutare l'evento intersezione $A\cap B$.
 
-Prima degli esempi, si vuole sottolineare che negli esercizi questa formula si usa combinandola con la [[01 - Introduzione alla probabilità#Formula delle Probabilità Totali|formula delle probabilità totali]] per calcolare il denominatore $P(B)$.
-In altri termini negli esercizi si potrà fare riferimento ad una [[01 - Introduzione alla probabilità#Formula delle Probabilità Totali|partizione]] $\{E_{n}\}_{n\in I}$ per cui si sa calcolare $P(B|E_{n})$, e verrà chiesto di calcolare la probabilità condizionale del tipo $P(E_{n}|B)_{n\in I}$.
+Prima degli esempi, si vuole sottolineare che negli esercizi questa formula si usa combinandola con la [formula delle probabilità totali](#Formula%20delle%20Probabilit%C3%A0%20Totali) per calcolare il denominatore $P(B)$.
+In altri termini negli esercizi si potrà fare riferimento ad una [partizione](#Formula%20delle%20Probabilit%C3%A0%20Totali) $\{E_{n}\}_{n\in I}$ per cui si sa calcolare $P(B|E_{n})$, e verrà chiesto di calcolare la probabilità condizionale del tipo $P(E_{n}|B)_{n\in I}$.
 Quindi tipicamente si avrà $$P(E_{n}|B)=\frac{P(B|E_{n})P(E_{n})}{\displaystyle\sum_{i\in I}P(B|E_{i})P(E_{i})}\quad\quad\text{ per }n\in I$$
 #### Esempio
 Consideriamo l'esempio visto per la formula delle probabilità totali $$\begin{matrix}
@@ -335,7 +337,7 @@ Abbiamo ottenuto che $$P(E_{i}|B)=\begin{cases}
 \frac{3}{8}\quad i=3
 \end{cases}$$
 Quindi $P(E_{1}|B)+P(E_{2}|B)+P(E_{3}|B)=1$.
-Questo è in accordo con il fatto che la somma delle probabilità degli eventi di una partizione è sempre uguale a 1 e che $P(\cdot|B)$ è una [[01 - Introduzione alla probabilità#Definizione (Misure di Probabilità)|misura di probabilità]].
+Questo è in accordo con il fatto che la somma delle probabilità degli eventi di una partizione è sempre uguale a 1 e che $P(\cdot|B)$ è una [misura di probabilità](#Definizione%20%28Misure%20di%20Probabilit%C3%A0%29).
 
 "Calcolare la probabilità che sia uscito $[2]$ o $[3]$ sapendo di aver estratto una nera"
 "Calcolare la probabilità che esca un numero dispari nel lancio sapendo di aver estratto una bianca"
@@ -417,11 +419,13 @@ P(A_{2}\cap A_{3})=P(A_{2})P(A_{3})
 
 Consideriamo la seguente situazione 
 Una urna ha 4 carte numerate come segue e si estrae una carta a caso.
+
 $$\begin{array}{|c|c|}
 [1] & [2]  \\
 [3] & [123] \\
 \hline
 \end{array}$$
+
 Consideriamo gli eventi $A_{i}=\{$la carta estratta ha il numero $i\}_{i=1,2,3}$, allora $$\begin{array}{l}
 P(A_{1})= P(A_{2})=P(A_{3})\overset{\overset{[i]\ \ [123]}{\downarrow}}{=}\frac{2}{4}=\frac{1}{2}\\
 P(A_{1}\cap A_{2})= P(A_{1}\cap A_{3})=P(A_{2}\cap A_{3})\overset{\overset{[123]}{\downarrow}}{=}\frac{1}{4}\\
@@ -474,12 +478,14 @@ Si ha $C_{n,0}=\{\varnothing\}\implies\#C_{n,0}=1$
 e $C_{n,n}=\{\{1,\dots,n\}\}\implies\#C_{n,n}=1$
 ora consideriamo $k$ con $k\in\{1,\dots,n-1\}$ allora preso un sottoinsieme $\{i_{1},\dots,i_{k}\}$, considerando tutte le permutazioni di $\{i_{1},\dots,i_{k}\}$ danno origine a particolari sequenze ordinate in $D_{n,k}$; poi tutti gli elementi di $D_{n,k}$, possono essere visti come una particolare permutazione di elementi di un certo insieme.
 #### Esempio
+
 $$\begin{array}{}
 n=4\quad k=2 & C_{n,k}= & \{\{1,2\}, & \{1,3\}, & \{1,4\}, & \{2,3\}, & \{2,4\}, & \{3,4\}\} \\
 \text{elementi di }D_{4,2} & \rightarrow &  (1,2) & (1,3) & (1,4) & (2,3) & (2,4) & (3,4) \\
  &  & \underset{\uparrow }{(2,1)} & \underset{}{(3,1)} & \underset{}{(4,1)} & (3,2) & (4,2) & (4,3) \\
  &  & (k!=2!=2 & \underset{\text{permutazioni}}{} & \underset{\text{per ogni}}{} & \underset{\text{elemento di }}{} & C_{4,2})
 \end{array}$$
+
 In effetti $\#D_{4,2}=\frac{4!}{(4-2)!}=\frac{4\cdot 3\cdot 2}{2}=12$
 *(extra, non da slide)* Analogamente per $n=4$, $k=3$: $D_{4,3}$ ha $\frac{4!}{1!}=24$ elementi; ciascun sottoinsieme di $C_{4,3}=\{\{1,2,3\},\{1,2,4\},\{1,3,4\},\{2,3,4\}\}$ dà origine a $3!=6$ sequenze di $D_{4,3}$, quindi $\#C_{4,3}=\frac{4!}{3!\,1!}=4$.
 
@@ -528,6 +534,7 @@ In conclusione il numero di casi favorevoli è dato dal prodotto $\binom{n_{1}}{
 #### Osservazione
 Questa formula vale anche se $k>n_{1}$ oppure $n-k>n_{2}$ usando la convenzione che $\binom{a}{b}=0$ quando $b>a$
 #### Esempio
+
 $$\begin{matrix}
 n_{1}=3,n_{2}=2,n=3 & \binom{n_{1}+n_{2}}{n}=\binom{3+2}{3}=\binom{5}{3}=\frac{5\cdot 4\cdot 3!}{3!\cdot2!}=\frac{5\cdot 4}{2}=10 \\
 \begin{array}{|c|c|}
@@ -539,6 +546,7 @@ n_{1}=3,n_{2}=2,n=3 & \binom{n_{1}+n_{2}}{n}=\binom{3+2}{3}=\binom{5}{3}=\frac{5
 \text{tipo }2 & 4,5
 \end{cases}
 \end{matrix}$$
+
 In quello che segue scrivo i $\binom{5}{3}=10$ sottoinsiemi e indico accanto il numero di elementi del tipo 1 $$\begin{array}{}
 \{1,2,3\}\rightarrow3 & \{1,2,4\}\rightarrow2 & \{1,2,5\}\rightarrow2 \\
 \{1,3,4\}\rightarrow2 & \{1,3,5\}\rightarrow2 & \{1,4,5\}\rightarrow1 \\
@@ -557,7 +565,7 @@ n_{1} & \dots & n_{r} \\
 1 & \dots & r \\
 \hline
 \end{array}$$
-e di estrarre a caso $n$ [[01 - Introduzione alla probabilità#Estrazioni casuali in blocco|oggetti in blocco]] con $n<n_{1}+n_{2}+\dots+n_{r}$
+e di estrarre a caso $n$ [oggetti in blocco](#Estrazioni%20casuali%20in%20blocco) con $n<n_{1}+n_{2}+\dots+n_{r}$
 
 Quanto vale la probabilità di estrarre $k_{1}\text{ oggetti tipo 1},\dots,k_{r}\text{ oggetti tipo }r$, dove $k_{1}+\dots+k_{r}=n$?
 
@@ -583,7 +591,7 @@ $2^{\circ}$ modo (De Morgan): $P(N_{1}\cup N_{2})=1-P(N_{1}^{c}\cap N_{2}^{c})=1
 1) $P(B_{1}\cap B_{2})+P(N_{1}\cap N_{2})=\frac{2}{6}\cdot\frac{3}{7}+\frac{3}{6}\cdot\frac{4}{7}=\frac{3}{7}$.
 2) $P(N_{1}\cup N_{2})=\frac{4}{7}+\frac{4}{7}-\frac{3}{6}\cdot\frac{4}{7}=\frac{8}{7}-\frac{12}{42}=\frac{36}{42}=\frac{6}{7}$ (oppure $1-P(B_{2}|B_{1})P(B_{1})=1-\frac{2}{6}\cdot\frac{3}{7}=\frac{6}{7}$).
 
-*Commento.* La distribuzione ipergeometrica (anticipazione: si vedrà in [[02 - Modelli discreti#Distribuzioni binomiale e ipergeometrica]]) si può usare anche per estrazioni casuali senza reinserimento: $P(B_{1}\cap B_{2})=\frac{\binom{3}{2}\binom{4}{0}}{\binom{7}{2}}=\frac{1}{7}$ e $P(N_{1}\cap N_{2})=\frac{\binom{3}{0}\binom{4}{2}}{\binom{7}{2}}=\frac{2}{7}$, che coincidono con i valori ottenuti sopra.
+*Commento.* La distribuzione ipergeometrica (anticipazione: si vedrà in [02 - Modelli discreti > Distribuzioni binomiale e ipergeometrica](02%20-%20Modelli%20discreti.md#Distribuzioni%20binomiale%20e%20ipergeometrica)) si può usare anche per estrazioni casuali senza reinserimento: $P(B_{1}\cap B_{2})=\frac{\binom{3}{2}\binom{4}{0}}{\binom{7}{2}}=\frac{1}{7}$ e $P(N_{1}\cap N_{2})=\frac{\binom{3}{0}\binom{4}{2}}{\binom{7}{2}}=\frac{2}{7}$, che coincidono con i valori ottenuti sopra.
 
 <----- Fine lezione 3 ----->
 
@@ -607,7 +615,7 @@ Gli elementi prodotti da una fabbrica possono avere due tipi di difetti: il dife
 #### Esercizio (urna con tre tipi di monete)
 Un'urna ha $n_{1}$ monete con due teste, $n_{2}$ con due croci, $n_{3}$ con una testa e una croce. Si sceglie una moneta a caso e si scopre una faccia a caso della moneta ed è testa. Calcolare la probabilità che l'altra faccia (non scoperta) sia testa.
 
-**Svolgimento.** $T_{1}=\{\text{la faccia scoperta è testa}\}$, $T_{2}=\{\text{la faccia non scoperta è testa}\}$, $M_{i}=\{\text{scelta moneta di tipo }i\}$. Si chiede $P(T_{2}|T_{1})=\frac{P(T_{2}\cap T_{1})}{P(T_{1})}$; si ha $M_{1}=T_{1}\cap T_{2}$ e per $P(T_{1})$ si usa la [[#Formula delle Probabilità Totali|formula delle probabilità totali]] sulla partizione $M_{1},M_{2},M_{3}$: $$P(T_{2}|T_{1})=\frac{\frac{n_{1}}{n_{1}+n_{2}+n_{3}}}{1\cdot\frac{n_{1}}{n_{1}+n_{2}+n_{3}}+0\cdot\frac{n_{2}}{n_{1}+n_{2}+n_{3}}+\frac{1}{2}\cdot\frac{n_{3}}{n_{1}+n_{2}+n_{3}}}=\frac{n_{1}}{n_{1}+\frac{n_{3}}{2}}=\frac{2n_{1}}{2n_{1}+n_{3}}.$$
+**Svolgimento.** $T_{1}=\{\text{la faccia scoperta è testa}\}$, $T_{2}=\{\text{la faccia non scoperta è testa}\}$, $M_{i}=\{\text{scelta moneta di tipo }i\}$. Si chiede $P(T_{2}|T_{1})=\frac{P(T_{2}\cap T_{1})}{P(T_{1})}$; si ha $M_{1}=T_{1}\cap T_{2}$ e per $P(T_{1})$ si usa la [formula delle probabilità totali](#Formula%20delle%20Probabilit%C3%A0%20Totali) sulla partizione $M_{1},M_{2},M_{3}$: $$P(T_{2}|T_{1})=\frac{\frac{n_{1}}{n_{1}+n_{2}+n_{3}}}{1\cdot\frac{n_{1}}{n_{1}+n_{2}+n_{3}}+0\cdot\frac{n_{2}}{n_{1}+n_{2}+n_{3}}+\frac{1}{2}\cdot\frac{n_{3}}{n_{1}+n_{2}+n_{3}}}=\frac{n_{1}}{n_{1}+\frac{n_{3}}{2}}=\frac{2n_{1}}{2n_{1}+n_{3}}.$$
 *Interpretazione:* è il rapporto tra il numero di facce testa delle monete di tipo 1 e il numero di facce testa totali.
 
 #### Esercizio (terno al lotto)
@@ -619,7 +627,7 @@ Un'urna ha 90 palline numerate da 1 a 90. Un giocatore gioca il terno $1,2,3$ ne
 **Svolgimento** (si omettono i calcoli dei coefficienti binomiali).
 1) $P(\text{terno senza trucco})=\frac{\binom{3}{3}\binom{87}{2}}{\binom{90}{5}}=\frac{87\cdot43}{\binom{90}{5}}$.
 2) $P(\text{terno con trucco})=\frac{\binom{2}{1}\binom{2}{1}\binom{2}{1}\binom{87}{2}}{\binom{93}{5}}=\frac{2\cdot2\cdot2\cdot87\cdot43}{\binom{93}{5}}$. Dai valori numerici si vede che con l'urna truccata la probabilità aumenta, anche se è comunque piccola. *(extra, non da slide)* La formula, come nella slide, conta solo le cinquine con una sola copia di ciascun numero $1,2,3$; con l'urna truccata si fa terno anche estraendo entrambe le copie di un numero. Il conteggio completo dei casi favorevoli è $8\binom{87}{2}+3\cdot2\cdot2\cdot87+3\cdot2=29928+1044+6=30978$ (una copia per numero; un numero doppio e una pallina qualsiasi; due numeri doppi e il terzo singolo), quindi $P(\text{terno con trucco})=\frac{30978}{\binom{93}{5}}$.
-3) $E_{k}=\{\text{estratte le due palline con il numero }k\}$, $k=1,2,3$. Si chiede $P(E_{1}\cup E_{2}\cup E_{3})=\sum P(E_{i})-\sum P(E_{i}\cap E_{j})+P(E_{1}\cap E_{2}\cap E_{3})$ (identità di Bonferroni, vedi [[#Conseguenze della Definizione di Misura di Probabilità]]). $P(E_{1})=\frac{\binom{2}{2}\binom{91}{3}}{\binom{93}{5}}=P(E_{2})=P(E_{3})$; $P(E_{1}\cap E_{2})=\frac{\binom{4}{4}\binom{89}{1}}{\binom{93}{5}}=\frac{89}{\binom{93}{5}}$ (uguale per le altre coppie); $P(E_{1}\cap E_{2}\cap E_{3})=0$ perché servirebbero 6 palline e ne vengono estratte 5. Quindi $$P(E_{1}\cup E_{2}\cup E_{3})=\frac{3}{\binom{93}{5}}\left[\binom{91}{3}-89\right].$$
+3) $E_{k}=\{\text{estratte le due palline con il numero }k\}$, $k=1,2,3$. Si chiede $P(E_{1}\cup E_{2}\cup E_{3})=\sum P(E_{i})-\sum P(E_{i}\cap E_{j})+P(E_{1}\cap E_{2}\cap E_{3})$ (identità di Bonferroni, vedi [Conseguenze della Definizione di Misura di Probabilità](#Conseguenze%20della%20Definizione%20di%20Misura%20di%20Probabilit%C3%A0)). $P(E_{1})=\frac{\binom{2}{2}\binom{91}{3}}{\binom{93}{5}}=P(E_{2})=P(E_{3})$; $P(E_{1}\cap E_{2})=\frac{\binom{4}{4}\binom{89}{1}}{\binom{93}{5}}=\frac{89}{\binom{93}{5}}$ (uguale per le altre coppie); $P(E_{1}\cap E_{2}\cap E_{3})=0$ perché servirebbero 6 palline e ne vengono estratte 5. Quindi $$P(E_{1}\cup E_{2}\cup E_{3})=\frac{3}{\binom{93}{5}}\left[\binom{91}{3}-89\right].$$
 
 #### Esercizio (tre urne e $n$ palline)
 Tre urne inizialmente vuote e $n$ palline; ogni pallina sceglie a caso una delle tre urne dove andare, indipendentemente dalle altre. Calcolare la probabilità che almeno un'urna resti vuota (dopo che tutte le palline hanno scelto l'urna).
@@ -633,7 +641,7 @@ Un'urna ha 2 palline rosse e 4 nere. Si estraggono a caso palline, una alla volt
 2) Calcolare la probabilità che l'ultima pallina estratta sia rossa sapendo che la prima estratta è rossa.
 3) Calcolare la probabilità che prima e ultima estratte siano rosse.
 
-**Svolgimento.** Conviene fare riferimento allo [[#Spazio di Probabilità Uniforme Discreto|spazio di probabilità uniforme discreto]] $\Omega=D_{6,6}=\{\omega=(\omega_{1},\dots,\omega_{6})\}$ con $P(\{\omega\})=\frac{1}{\#D_{6,6}}=\frac{1}{6!}$; le palline 1,2 sono rosse e 3,4,5,6 sono nere.
+**Svolgimento.** Conviene fare riferimento allo [spazio di probabilità uniforme discreto](#Spazio%20di%20Probabilit%C3%A0%20Uniforme%20Discreto) $\Omega=D_{6,6}=\{\omega=(\omega_{1},\dots,\omega_{6})\}$ con $P(\{\omega\})=\frac{1}{\#D_{6,6}}=\frac{1}{6!}$; le palline 1,2 sono rosse e 3,4,5,6 sono nere.
 1) $P(\{\omega_{6}=1\}\cup\{\omega_{6}=2\})=\frac{5!}{6!}+\frac{5!}{6!}=\frac{1}{6}+\frac{1}{6}=\frac{1}{3}$ (unione disgiunta; coincide con la probabilità che la 1ª estratta sia rossa, $\frac{2}{6}$; in generale la $i$-esima estratta è rossa con probabilità $\frac{1}{3}$).
 2) $P(\text{ultima rossa}|\text{1ª rossa})=\frac{P(\{1^{a}\text{ e ultima rosse}\})}{P(1^{a}\text{ rossa})}$; $P(1^{a}\text{ e ultima rosse})=\frac{4!}{6!}+\frac{4!}{6!}=\frac{2}{30}=\frac{1}{15}$. Quindi $\frac{1/15}{1/3}=\frac{1}{5}$ (dopo la 1ª rossa resta 1 rossa su 5 palline).
 3) $P(1^{a}\text{ e ultima rosse})=\frac{1}{15}$. Interpretazione: le posizioni delle due rosse sono i $\binom{6}{2}=15$ sottoinsiemi equiprobabili di $\{1,\dots,6\}$, e a noi serve $\{1,6\}$.

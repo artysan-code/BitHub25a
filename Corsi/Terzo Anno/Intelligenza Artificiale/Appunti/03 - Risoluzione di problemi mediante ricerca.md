@@ -11,7 +11,7 @@ slide:
 ---
 # Risoluzione di problemi mediante ricerca
 ## Problemi come ricerca nello spazio degli stati
-Lezione 3 (12/10/2026): come si trasforma un problema in un problema di ricerca nello spazio degli stati (obiettivo, formulazione, soluzione come piano), i cinque elementi della formulazione, alcuni problemi giocattolo e reali (Romania, aspirapolvere, gioco dell'8, otto regine, dimostrazione di teoremi) e lo schema generale della ricerca ad albero con la frontiera. Riprende l'[[02 - Agenti intelligenti#Agente con obiettivo|agente con obiettivo]] della lezione precedente e corrisponde alla prima parte del capitolo 3 di AIMA. Slide: 0030_Search, pp. 1-31 e 37 (i lucidi del docente sono intitolati "Problem-solving & Ricerca delle soluzioni").
+Lezione 3 (12/10/2026): come si trasforma un problema in un problema di ricerca nello spazio degli stati (obiettivo, formulazione, soluzione come piano), i cinque elementi della formulazione, alcuni problemi giocattolo e reali (Romania, aspirapolvere, gioco dell'8, otto regine, dimostrazione di teoremi) e lo schema generale della ricerca ad albero con la frontiera. Riprende l'[agente con obiettivo](02%20-%20Agenti%20intelligenti.md#Agente%20con%20obiettivo) della lezione precedente e corrisponde alla prima parte del capitolo 3 di AIMA. Slide: 0030_Search, pp. 1-31 e 37 (i lucidi del docente sono intitolati "Problem-solving & Ricerca delle soluzioni").
 ### Le esercitazioni: il codice non basta
 > [!info] Cosa conta in una consegna
 > Il solo codice dice poco: si può testarlo, ma non spiega **perché** è stato scritto così (copiato, generato da un assistente e accettato dopo due prove, o progettato discutendo con l'IA). Chi rilascia un programma ci mette la firma e deve saperne motivare le scelte. Si chiede quindi di consegnare anche la **discussione** della soluzione, preferibilmente in un **notebook** che alterna codice e commenti, scritto per un "cliente" che conosce la matematica ma non Python; è anche una preparazione all'orale. Secondo il docente, soluzioni corrette senza commenti valgono la sufficienza, notebook ben documentati vanno verso il 27-30 anche con qualche piccolo errore.
@@ -22,7 +22,7 @@ Il cuore del lavoro di un agente è il **problem solving**: costruire la soluzio
 
 Quindi **cercare nei grafi equivale a risolvere problemi**. Il guaio è il costo: le frasi che un LLM può generare crescono esponenzialmente con la lunghezza, con base pari alla dimensione del vocabolario (decine di migliaia di parole). Gran parte dell'IA consiste nel rendere **efficiente** la navigazione di spazi degli stati così grandi.
 
-(Dalle slide, p. 3) Gli agenti risolutori di problemi sono agenti **con modello** che adottano una rappresentazione **atomica** dello stato (vedi [[02 - Agenti intelligenti#Agente con obiettivo|agente con obiettivo]]), e in particolare agenti con obiettivo che **pianificano l'intera sequenza di mosse prima di agire**.
+(Dalle slide, p. 3) Gli agenti risolutori di problemi sono agenti **con modello** che adottano una rappresentazione **atomica** dello stato (vedi [agente con obiettivo](02%20-%20Agenti%20intelligenti.md#Agente%20con%20obiettivo)), e in particolare agenti con obiettivo che **pianificano l'intera sequenza di mosse prima di agire**.
 #### Le fasi del problem solving
 1. **Formulazione dell'obiettivo**: l'obiettivo è un **sottoinsieme di stati** in cui il problema si considera risolto. Il taxi che da Tor Vergata va a Piazza del Popolo ha finito in qualunque punto della piazza (o al Muro Torto, da cui il cliente entra a piedi).
 2. **Formulazione del problema**: si sceglie un linguaggio formale per gli stati (una specifica algebrica, come una tupla relazionale, e una struttura dati in Python o C) e le **azioni**, che portano da uno stato a un altro.
@@ -37,7 +37,7 @@ La concezione del piano è **separata** dalla sua esecuzione: l'agente costruisc
 > [!info] Domanda a lezione: e se un'azione porta in un vicolo cieco?
 > Durante la ricerca l'agente **non si sta muovendo**: allunga un piano immaginario $s_0, \dots, s$ e, se un'aggiunta si rivela un punto senza uscita, la toglie e prova altro. In un **labirinto sconosciuto**, invece, non si può pianificare: si fa un passo, si osserva e si torna indietro fisicamente. È la differenza tra un ambiente **noto e osservabile** e uno che va esplorato.
 #### Le ipotesi sull'ambiente
-Per ora si assume un ambiente (vedi le [[02 - Agenti intelligenti#Proprietà dell'ambiente|proprietà dell'ambiente]]):
+Per ora si assume un ambiente (vedi le [proprietà dell'ambiente](02%20-%20Agenti%20intelligenti.md#Propriet%C3%A0%20dell%27ambiente)):
 - **statico**: mentre l'agente pianifica il mondo non cambia (la rete stradale di Roma resta quella, salvo eccezioni);
 - **osservabile**: l'agente conosce lo stato a ogni passo, quindi sa anche se sta tornando su uno stato già visto (un ciclo);
 - **discreto**: gli stati sono enumerabili $s_0, s_1, \dots, s_n$, cioè indicizzabili con i naturali (sulla mappa, ad esempio, gli incroci), e da ogni stato è possibile un **sottoinsieme finito** di azioni (con il Muro Torto a destra non si può girare a destra);
@@ -78,7 +78,7 @@ Se un'azione costasse zero si potrebbe ripeterla all'infinito: andare avanti e i
 
 Lo spazio degli stati coincide con la rete di collegamenti tra le città (dalle slide). L'esempio mostra che per ragionare sugli stati il grafo non basta: serve un **linguaggio** che dica cosa è vero e cosa è falso nel mondo rispetto a ciascun nodo.
 #### Il mondo dell'aspirapolvere
-È l'[[02 - Agenti intelligenti#Agente reattivo semplice|aspirapolvere]] della lezione precedente, con due stanze. Nelle slide le percezioni sono *Sporco* e *NonSporco* e le azioni Sinistra (L), Destra (R), Aspira (S).
+È l'[aspirapolvere](02%20-%20Agenti%20intelligenti.md#Agente%20reattivo%20semplice) della lezione precedente, con due stanze. Nelle slide le percezioni sono *Sporco* e *NonSporco* e le azioni Sinistra (L), Destra (R), Aspira (S).
 - **Stati**: lo stato è determinato da tre variabili booleane: la posizione dell'aspirapolvere (sinistra o destra) e lo stato di ciascuna stanza (sporca o pulita). Ci sono quindi $2^3 = 8$ stati.
 - **Stato iniziale**: uno qualunque degli otto.
 - **Azioni**: `Left`, `Right`, `Suck`.
@@ -226,9 +226,9 @@ La prossima lezione riprende due idee:
 > [!question] Domanda tipica d'esame
 > Qual è la differenza tra stato e nodo? Descrivi lo schema generale della ricerca ad albero, il ruolo della frontiera e come la struttura dati scelta (FIFO, LIFO, coda con priorità) determina la strategia di ricerca.
 ## Ricerca non informata e ricerca euristica
-Lezione 4 (14/10/2026): i criteri con cui si valuta una strategia di ricerca (completezza, ottimalità, complessità in tempo e spazio), le strategie non informate (ampiezza, costo uniforme, profondità, profondità limitata e approfondimento iterativo, ricerca bidirezionale), la gestione degli stati ripetuti e l'introduzione alla ricerca euristica: best-first, greedy best-first, A\* e le euristiche del gioco dell'8. Prosegue la [[03 - Risoluzione di problemi mediante ricerca#Verso la ricerca euristica|lezione precedente]] e corrisponde al resto del capitolo 3 di AIMA. Slide: 0030_Search, pp. 32-72 (valutazione e strategie non informate, stati ripetuti, esercizi); 0031_InformedSearch, pp. 3-9, 12-18 e 41-42 (introduzione alla ricerca euristica, greedy, A\*, euristiche del gioco dell'8).
+Lezione 4 (14/10/2026): i criteri con cui si valuta una strategia di ricerca (completezza, ottimalità, complessità in tempo e spazio), le strategie non informate (ampiezza, costo uniforme, profondità, profondità limitata e approfondimento iterativo, ricerca bidirezionale), la gestione degli stati ripetuti e l'introduzione alla ricerca euristica: best-first, greedy best-first, A\* e le euristiche del gioco dell'8. Prosegue la [lezione precedente](#Verso%20la%20ricerca%20euristica) e corrisponde al resto del capitolo 3 di AIMA. Slide: 0030_Search, pp. 32-72 (valutazione e strategie non informate, stati ripetuti, esercizi); 0031_InformedSearch, pp. 3-9, 12-18 e 41-42 (introduzione alla ricerca euristica, greedy, A\*, euristiche del gioco dell'8).
 ### Valutare una strategia di ricerca
-Una strategia di ricerca è definita dall'ordine in cui si estraggono i nodi dalla [[03 - Risoluzione di problemi mediante ricerca#La frontiera|frontiera]]. Per confrontare strategie diverse si usano quattro criteri.
+Una strategia di ricerca è definita dall'ordine in cui si estraggono i nodi dalla [frontiera](#La%20frontiera). Per confrontare strategie diverse si usano quattro criteri.
 
 > [!quote] Criteri di valutazione
 > - **Completezza**: se una soluzione esiste, l'algoritmo la trova sempre (disponendo di risorse sufficienti).
@@ -252,7 +252,7 @@ Le complessità si esprimono con tre grandezze:
 ### Strategie di ricerca non informata
 Le strategie **non informate** (o "cieche") usano solo le informazioni della formulazione del problema: sanno generare successori e riconoscere un obiettivo, ma non sanno dire se uno stato non obiettivo è "più promettente" di un altro. Ampiezza e profondità si danno per note dai corsi di algoritmi; qui interessano le loro proprietà come strategie di ricerca.
 #### Ricerca in ampiezza
-La [[03 - Risoluzione di problemi mediante ricerca#Problemi come ricerca nello spazio degli stati#Ricerca in ampiezza|ricerca in ampiezza]] usa una frontiera **FIFO**: espande prima la radice, poi tutti i suoi successori, poi i successori di questi, livello per livello.
+La [ricerca in ampiezza](#Problemi%20come%20ricerca%20nello%20spazio%20degli%20stati#Ricerca%20in%20ampiezza) usa una frontiera **FIFO**: espande prima la radice, poi tutti i suoi successori, poi i successori di questi, livello per livello.
 
 > [!example] Evoluzione della frontiera
 > In un albero binario con radice $A$, figli $B$ e $C$, nipoti $D, E$ (di $B$) e $F, G$ (di $C$): si espande $A$ e la frontiera è $[B, C]$; si estrae $B$ e si accodano $D$ ed $E$ **dopo** $C$, quindi la frontiera è $[C, D, E]$; il nodo estratto dopo è $C$, non $D$.
@@ -340,7 +340,7 @@ La seconda (p. 44, intitolata "Ricerca UC (modified)") è la figura 3.14 di AIMA
 ```
 
 L'insieme $explored$ ricorda gli stati già espansi, per evitare cicli. Il costo $g$ è il **passato**: si usa il cammino già fatto per decidere dove cercare nel futuro.
-- **Completa**: sì, se ogni passo costa almeno $\varepsilon > 0$ (vedi il [[03 - Risoluzione di problemi mediante ricerca#Il costo del cammino|costo del cammino]]).
+- **Completa**: sì, se ogni passo costa almeno $\varepsilon > 0$ (vedi il [costo del cammino](#Il%20costo%20del%20cammino)).
 - **Ottima**: sì. I nodi vengono espansi in ordine di $g$ crescente, quindi il primo obiettivo estratto è quello di costo minimo.
 - **Tempo e spazio**: $O\big(b^{1 + \lfloor C^*/\varepsilon \rfloor}\big)$, dove $C^*$ è il costo della soluzione ottima. Più gli archi costano poco rispetto a $C^*$, più livelli si esplorano. Con costi tutti uguali si riduce a $O(b^{d+1})$.
 
@@ -402,7 +402,7 @@ Un problema si può risolvere **in avanti**, dallo stato iniziale verso l'obiett
 > [!example] Le dimostrazioni per assurdo
 > In analisi, per dimostrare l'unicità del limite si suppone che ci siano due limiti $L_1 \neq L_2$ e si arriva a contraddire un'ipotesi: si parte dalla negazione della tesi e si ragiona all'indietro.
 
-Quale direzione conviene dipende dalla **struttura dello spazio di ricerca**: conviene procedere nella direzione in cui il fattore di ramificazione è **minore** (dalle slide, p. 55). Se attorno all'obiettivo ci sono pochi stati e attorno al punto di partenza moltissimi, andare all'indietro è più rapido. Nella dimostrazione automatica di teoremi (pochi dati, molte regole) si procede di solito all'indietro, come fa l'[[03 - Risoluzione di problemi mediante ricerca#Dimostrazione di teoremi|interprete Prolog]]; nella progettazione di un circuito o nella pianificazione di un robot esploratore si procede in avanti.
+Quale direzione conviene dipende dalla **struttura dello spazio di ricerca**: conviene procedere nella direzione in cui il fattore di ramificazione è **minore** (dalle slide, p. 55). Se attorno all'obiettivo ci sono pochi stati e attorno al punto di partenza moltissimi, andare all'indietro è più rapido. Nella dimostrazione automatica di teoremi (pochi dati, molte regole) si procede di solito all'indietro, come fa l'[interprete Prolog](#Dimostrazione%20di%20teoremi); nella progettazione di un circuito o nella pianificazione di un robot esploratore si procede in avanti.
 
 > [!info] Quando all'indietro e quando in avanti (dalle slide, p. 55)
 > - **All'indietro** quando l'obiettivo è chiaramente definito (ad esempio nel theorem proving) o si può formulare un numero limitato di ipotesi, e quando i dati del problema non sono noti e la loro acquisizione può essere guidata dall'obiettivo.
@@ -427,14 +427,14 @@ Il test di intersezione costa tempo costante con una tabella hash, e in memoria 
 > Il docente ha detto esplicitamente che all'orale chiederà di discutere questa tabella. Per ogni casella si deve saper spiegare il perché: ad esempio, perché la ricerca in profondità non è ottima o non è completa. Per negare una proprietà basta un **controesempio**: un albero in cui la profondità trova prima una soluzione più profonda di un'altra, o un ramo infinito da cui non esce.
 
 > [!info] Esercizi proposti nelle slide (p. 72)
-> Dalle slide, non visti a lezione: formulare come problemi di ricerca (con la quintupla $\langle S, A, T, G, C\rangle$) task tipici dell'IA (guida autonoma, aspirapolvere in più stanze, gioco dell'8, motore di ricerca), calcolare la dimensione dello spazio degli stati, confrontare ampiezza, profondità e approfondimento iterativo e discutere l'origine della complessità; dimostrare le proprietà delle slide 51 e 57 (profondità limitata e ricerca bidirezionale), da soli o discutendole con un LLM e registrando la discussione. Coincide con l'invito del docente a ricostruire le [[03 - Risoluzione di problemi mediante ricerca#Ricerca a costo uniforme|dimostrazioni delle complessità]].
+> Dalle slide, non visti a lezione: formulare come problemi di ricerca (con la quintupla $\langle S, A, T, G, C\rangle$) task tipici dell'IA (guida autonoma, aspirapolvere in più stanze, gioco dell'8, motore di ricerca), calcolare la dimensione dello spazio degli stati, confrontare ampiezza, profondità e approfondimento iterativo e discutere l'origine della complessità; dimostrare le proprietà delle slide 51 e 57 (profondità limitata e ricerca bidirezionale), da soli o discutendole con un LLM e registrando la discussione. Coincide con l'invito del docente a ricostruire le [dimostrazioni delle complessità](#Ricerca%20a%20costo%20uniforme).
 ### Stati ripetuti
 Se lo spazio degli stati non è un albero ma un grafo, la ricerca ad albero può ripetere gli stessi stati: per i cicli (in profondità può non terminare) o semplicemente perché lo stesso stato è raggiungibile con cammini diversi, e l'albero di ricerca si riempie di duplicati. Tre rimedi, dal più economico al più completo:
 1. non tornare nello stato da cui si proviene (non generare il padre come successore);
 2. non generare successori che siano **antenati** del nodo, cioè controllare il cammino dalla radice (evita i cicli);
 3. non generare stati **già visitati**: si ricorda ogni stato espanso in una struttura con accesso rapido, tipicamente una **tabella hash**, e lo si scarta se ricompare. È l'insieme $explored$ della ricerca a costo uniforme. Costa memoria $O(s)$, con $s$ il numero di stati possibili.
 
-Dalle slide (pp. 59-65): i cammini ciclici rendono infiniti gli alberi di ricerca, e le ridondanze compaiono anche senza cicli (ad esempio nelle griglie). C'è un compromesso tra spazio e tempo: ricordare gli stati visitati occupa spazio ma evita lavoro inutile, e "gli algoritmi che dimenticano la propria storia sono destinati a ripeterla". La **ricerca su grafi** mantiene la lista dei nodi visitati (lista chiusa) e non espande un nodo il cui stato è già stato incontrato; è ottima solo se il nuovo cammino non costa più di quello già trovato. Le slide (pp. 67-68) danno le versioni su grafo di ampiezza (il figlio si inserisce solo se il suo stato non è né in $explored$ né in frontiera) e di costo uniforme (la stessa del [[03 - Risoluzione di problemi mediante ricerca#Ricerca a costo uniforme|pseudocodice sopra]]).
+Dalle slide (pp. 59-65): i cammini ciclici rendono infiniti gli alberi di ricerca, e le ridondanze compaiono anche senza cicli (ad esempio nelle griglie). C'è un compromesso tra spazio e tempo: ricordare gli stati visitati occupa spazio ma evita lavoro inutile, e "gli algoritmi che dimenticano la propria storia sono destinati a ripeterla". La **ricerca su grafi** mantiene la lista dei nodi visitati (lista chiusa) e non espande un nodo il cui stato è già stato incontrato; è ottima solo se il nuovo cammino non costa più di quello già trovato. Le slide (pp. 67-68) danno le versioni su grafo di ampiezza (il figlio si inserisce solo se il suo stato non è né in $explored$ né in frontiera) e di costo uniforme (la stessa del [pseudocodice sopra](#Ricerca%20a%20costo%20uniforme)).
 
 ```pseudo
 \begin{algorithm}
@@ -465,7 +465,7 @@ Dalle slide (pp. 59-65): i cammini ciclici rendono infiniti gli alberi di ricerc
 \end{algorithm}
 ```
 
-Questo è lo pseudocodice di p. 67 (*Ricerca-Ampiezza-g*): rispetto alla versione ad albero ([[03 - Risoluzione di problemi mediante ricerca#Problemi come ricerca nello spazio degli stati#Ricerca in ampiezza|sopra]]) il test obiettivo resta alla generazione, ma si applica solo ai figli nuovi. Sulla mappa della Romania (p. 66) la ricerca su grafo esplora uno stato **al più una volta**, e la frontiera separa i nodi esplorati da quelli non esplorati.
+Questo è lo pseudocodice di p. 67 (*Ricerca-Ampiezza-g*): rispetto alla versione ad albero ([sopra](#Problemi%20come%20ricerca%20nello%20spazio%20degli%20stati#Ricerca%20in%20ampiezza)) il test obiettivo resta alla generazione, ma si applica solo ai figli nuovi. Sulla mappa della Romania (p. 66) la ricerca su grafo esplora uno stato **al più una volta**, e la frontiera separa i nodi esplorati da quelli non esplorati.
 
 > [!info] Programma
 > Le varianti per i grafi (*graph search*) sono state presentate come facoltative e non fanno parte del programma d'esame.
@@ -512,7 +512,7 @@ cioè il costo stimato della migliore soluzione che passa per $n$: quanto è cos
 > [!info] Il riconoscimento del parlato come ricerca
 > In un dizionario, i successori di un fonema sono migliaia invece di 4, e una frase di poche decine di parole è fatta di molte decine di fonemi, senza silenzi che separano le parole: bisogna anche decidere dove segmentare. Un assistente vocale che non sa in che lingua si parla combina la probabilità della lingua e quella dei fonemi. È una ricerca in cui l'euristica è la **probabilità di una stringa in una lingua**, stimata ad esempio con i bigrammi di fonemi.
 #### Euristiche per il gioco dell'8
-Per il [[03 - Risoluzione di problemi mediante ricerca#Il gioco dell'8|gioco dell'8]] si usano due euristiche classiche:
+Per il [gioco dell'8](#Il%20gioco%20dell%278) si usano due euristiche classiche:
 - $h_1$, il **numero di tessere fuori posto**. Si calcola facilmente, vale 0 solo nella configurazione obiettivo, e dice almeno quante mosse servono: ogni tessera fuori posto va mossa almeno una volta;
 - $h_2$, la **distanza di Manhattan**: la somma, su tutte le tessere, del numero di righe e colonne che separano ciascuna dalla sua posizione finale.
 
@@ -527,7 +527,7 @@ $h_2$ è sempre maggiore o uguale a $h_1$, quindi stima il costo vero in modo pi
 > [!question] Domanda tipica d'esame
 > Qual è la differenza tra ricerca a costo uniforme, greedy best-first e A\*? Spiega il ruolo di $g(n)$ e di $h(n)$, mostra con l'esempio della Romania perché la greedy best-first non è ottima, e proponi un'euristica per il gioco dell'8.
 ## Algoritmo A* e funzioni euristiche
-Lezione 5 (19/10/2026): si chiude la famiglia di algoritmi di [[03 - Risoluzione di problemi mediante ricerca#Ricerca euristica|ricerca euristica]] con le proprietà di A\*: euristiche ammissibili e consistenti, completezza, ottimalità e consumo di memoria, con le varianti a memoria limitata. Poi si discute come confrontare e come costruire le euristiche (dominanza, fattore di ramificazione effettivo, problemi rilassati, pattern database, apprendimento). Si chiude con un primo esercizio di traduzione di frasi italiane in formule logiche, che prepara la parte del corso sulla conoscenza ([[04 - Agenti basati sulla conoscenza#Dal linguaggio alla logica]]). Slide: 0031_InformedSearch, pp. 22-82 (pp. 46-63 e 84-88 solo in parte o non visti a lezione).
+Lezione 5 (19/10/2026): si chiude la famiglia di algoritmi di [ricerca euristica](#Ricerca%20euristica) con le proprietà di A\*: euristiche ammissibili e consistenti, completezza, ottimalità e consumo di memoria, con le varianti a memoria limitata. Poi si discute come confrontare e come costruire le euristiche (dominanza, fattore di ramificazione effettivo, problemi rilassati, pattern database, apprendimento). Si chiude con un primo esercizio di traduzione di frasi italiane in formule logiche, che prepara la parte del corso sulla conoscenza ([04 - Agenti basati sulla conoscenza > Dal linguaggio alla logica](04%20-%20Agenti%20basati%20sulla%20conoscenza.md#Dal%20linguaggio%20alla%20logica)). Slide: 0031_InformedSearch, pp. 22-82 (pp. 46-63 e 84-88 solo in parte o non visti a lezione).
 ### Le esercitazioni: confrontare le euristiche
 Nell'ultima esercitazione (un labirinto) la prima euristica che viene in mente, la **distanza di Manhattan**, basta già a risolvere il problema. Chi finisce presto è invitato a **confrontare euristiche diverse**: ad esempio la distanza **euclidea**, più vicina al costo vero e applicabile anche in spazi non discreti (su una mappa geografica Manhattan è meno naturale). Il confronto interessante riguarda la **memoria occupata** e il **numero di operazioni** necessarie per arrivare alla soluzione.
 ### A*
@@ -535,7 +535,7 @@ Si riprende l'algoritmo introdotto nella lezione precedente: una ricerca con cod
 
 $$f(n) = g(n) + h(n)$$
 
-dove $g(n)$ è il costo, noto, del cammino dalla radice a $n$ e $h(n) \geq 0$ è la stima del costo da $n$ all'obiettivo. Con $h = 0$ si torna alla [[03 - Risoluzione di problemi mediante ricerca#Ricerca a costo uniforme|ricerca a costo uniforme]]; con $h > 0$ si possono ordinare meglio le alternative. Sugli stati obiettivo deve valere $h = 0$.
+dove $g(n)$ è il costo, noto, del cammino dalla radice a $n$ e $h(n) \geq 0$ è la stima del costo da $n$ all'obiettivo. Con $h = 0$ si torna alla [ricerca a costo uniforme](#Ricerca%20a%20costo%20uniforme); con $h > 0$ si possono ordinare meglio le alternative. Sugli stati obiettivo deve valere $h = 0$.
 
 > [!quote] Algoritmo A (dalle slide, p. 22)
 > Un **algoritmo A** è un algoritmo best-first con funzione di valutazione $f(n) = g(n) + h(n)$, con $h(n) \geq 0$ e $h(\text{goal}) = 0$. Casi particolari: con $h(n) = 0$ si ha la ricerca a costo uniforme, con $g(n) = 0$ la greedy best-first.
@@ -545,7 +545,7 @@ dove $g(n)$ è il costo, noto, del cammino dalla radice a $n$ e $h(n) \geq 0$ è
 
 Perché l'ordinamento della coda abbia senso, $g$ e $h$ devono **significare qualcosa** per il problema: $h$ deve essere un'informazione vera sulla distanza dall'obiettivo, e i costi delle azioni devono essere **non nulli**. Se un'azione sbagliata non costa niente, si possono commettere errori all'infinito senza che la coda lo registri, come chi fa clic mille volte su un sistema bloccato invece di fermarsi.
 #### Completezza
-Serve che il costo degli archi non possa diventare arbitrariamente piccolo: deve esistere $\varepsilon > 0$ con $c(n, a, n') \geq \varepsilon$ (vedi il [[03 - Risoluzione di problemi mediante ricerca#Il costo del cammino|costo del cammino]]). Se i costi si dividessero per 10 a ogni passo, la loro somma convergerebbe a un valore finito anche lungo un cammino infinito, e la coda resterebbe "ferma" su quel cammino. Con il limite $\varepsilon$, invece, $g$ cresce senza limite lungo ogni cammino infinito. Nelle slide (p. 30) il teorema chiede $g(n) \geq d(n) \cdot \varepsilon$, con $d(n)$ profondità del nodo e $\varepsilon > 0$ costo minimo di un arco: sono escluse le situazioni "strane" come costi $0{,}9,\ 0{,}09,\ 0{,}009, \dots$.
+Serve che il costo degli archi non possa diventare arbitrariamente piccolo: deve esistere $\varepsilon > 0$ con $c(n, a, n') \geq \varepsilon$ (vedi il [costo del cammino](#Il%20costo%20del%20cammino)). Se i costi si dividessero per 10 a ogni passo, la loro somma convergerebbe a un valore finito anche lungo un cammino infinito, e la coda resterebbe "ferma" su quel cammino. Con il limite $\varepsilon$, invece, $g$ cresce senza limite lungo ogni cammino infinito. Nelle slide (p. 30) il teorema chiede $g(n) \geq d(n) \cdot \varepsilon$, con $d(n)$ profondità del nodo e $\varepsilon > 0$ costo minimo di un arco: sono escluse le situazioni "strane" come costi $0{,}9,\ 0{,}09,\ 0{,}009, \dots$.
 
 L'idea della dimostrazione: sia $n_0, n_1, \dots, n_k$ un cammino ottimo verso l'obiettivo $n_k$, e sia $n^*$ il primo nodo del cammino che sta in frontiera. I nodi con $f$ minore di quello di $n^*$ sono in numero **finito** (lo garantiscono $\varepsilon$ e un fattore di ramificazione finito), quindi dopo un numero finito di espansioni tocca a $n^*$. Espanderlo mette in frontiera il suo successore sul cammino, e per lo stesso motivo anche quello verrà espanso. Per induzione lungo il cammino si arriva a $n_k$: se una soluzione esiste, A\* la trova. Le slide (p. 36) precisano: completo a meno che non vi sia un numero infinito di nodi con $f \leq f(G)$.
 #### Ammissibilità e ottimalità
@@ -558,7 +558,9 @@ $h^*$ è un'astrazione matematica: se la si conoscesse si avrebbe un algoritmo i
 
 > [!quote] Euristica ammissibile
 > Un'euristica $h$ è **ammissibile** se non sovrastima mai il costo per raggiungere l'obiettivo:
+>
 > $$0 \leq h(n) \leq h^*(n) \quad \text{per ogni } n$$
+>
 > Un algoritmo A con euristica ammissibile si chiama **A\***. Le slide (p. 33) enunciano il teorema "gli algoritmi A\* sono ottimali" e il corollario che ampiezza e costo uniforme lo sono ($h = 0$ è ammissibile).
 
 Le euristiche viste finora sono ammissibili: la distanza in linea d'aria non può superare quella stradale, perché il segmento è il cammino più breve possibile; la distanza di Manhattan su una griglia non può superare il numero di passi effettivi in un labirinto con muri. Con un'euristica ammissibile, il primo nodo obiettivo estratto dalla coda è anche quello di costo minimo.
@@ -575,7 +577,9 @@ L'ammissibilità basta quando lo spazio di ricerca è un **albero**. Su un **gra
 
 > [!quote] Euristica consistente (monotona)
 > Un'euristica $h$ è **consistente** se per ogni nodo $n$ e ogni successore $n'$ generato con l'azione $a$:
+>
 > $$h(n) \leq c(n, a, n') + h(n')$$
+>
 > e $h(G) = 0$ per ogni obiettivo $G$.
 
 È una **disuguaglianza triangolare**: la stima da $n$ non può superare il costo di un passo verso $n'$ più la stima da $n'$, quindi la stima non può "crollare" passando a un nodo intermedio. Ne segue che $f$ è **non decrescente** lungo ogni cammino:
@@ -595,9 +599,9 @@ Poiché $f$ è non decrescente, A\* espande i nodi per **contorni** di $f$ cresc
 
 A\* è un buon compromesso tra l'avidità di chi guarda in avanti ($h$) e la memoria del cammino già fatto ($g$). Il suo problema è la memoria: tiene la frontiera, che in un labirinto $1000 \times 1000$ contiene moltissimi nodi, e anche tutti gli stati già esplorati (i nodi "rossi" delle animazioni).
 #### Varianti a memoria limitata
-- **IDA\*** (*iterative deepening A\**): come l'[[03 - Risoluzione di problemi mediante ricerca#Profondità limitata e approfondimento iterativo|approfondimento iterativo]], ma il limite (*f-limit*) è sul valore di $f$ invece che sulla profondità. A ogni iterazione si espandono i cammini entro la soglia corrente, e la si alza solo quanto serve. Non si memorizza la storia dell'intera ricerca. Dalle slide (pp. 55-58): con costi costanti $k$ il limite cresce di $k$; con costi variabili cresce almeno del costo minimo degli archi $\varepsilon$, oppure si fissa al **minimo $f$ tra i nodi scartati** all'iterazione precedente. È completo e ottimo in questi casi, con memoria $O(b\,d)$ come la profondità.
+- **IDA\*** (*iterative deepening A\**): come l'[approfondimento iterativo](#Profondit%C3%A0%20limitata%20e%20approfondimento%20iterativo), ma il limite (*f-limit*) è sul valore di $f$ invece che sulla profondità. A ogni iterazione si espandono i cammini entro la soglia corrente, e la si alza solo quanto serve. Non si memorizza la storia dell'intera ricerca. Dalle slide (pp. 55-58): con costi costanti $k$ il limite cresce di $k$; con costi variabili cresce almeno del costo minimo degli archi $\varepsilon$, oppure si fissa al **minimo $f$ tra i nodi scartati** all'iterazione precedente. È completo e ottimo in questi casi, con memoria $O(b\,d)$ come la profondità.
 - **A\* a memoria limitata** (*memory-bounded*, ad esempio SMA\*): si esegue A\* finché la memoria basta. Quando la frontiera supera il budget, si **eliminano i nodi peggiori** in fondo alla coda con priorità e si tengono i più promettenti. Nelle slide (p. 62) SMA\* (*Simplified Memory-bounded A\**) dimentica il nodo peggiore **dopo aver aggiornato il valore del padre**; a parità di $f$ sceglie il nodo migliore più recente e dimentica il peggiore più vecchio; è ottimo se il cammino soluzione sta in memoria. La slide la presenta come «versione semplice» e non ne dà lo pseudocodice.
-- **Beam search**: si tiene sempre solo un numero fissato $k$ di nodi migliori. La ricerca diventa guidata dal limite di memoria più che dalla garanzia di ottimalità. Non è completa (slide, p. 47); $k$ è l'ampiezza del raggio (*beam*). La beam search come ricerca locale è ripresa nella [[03 - Risoluzione di problemi mediante ricerca#Beam search locale|lezione 6]].
+- **Beam search**: si tiene sempre solo un numero fissato $k$ di nodi migliori. La ricerca diventa guidata dal limite di memoria più che dalla garanzia di ottimalità. Non è completa (slide, p. 47); $k$ è l'ampiezza del raggio (*beam*). La beam search come ricerca locale è ripresa nella [lezione 6](#Beam%20search%20locale).
 - **Best-first ricorsiva** (RBFS), dalle slide (pp. 59-61), non vista a lezione: simile a una profondità ricorsiva che usa meno memoria facendo più lavoro. Tiene traccia a ogni livello del migliore percorso alternativo e, invece di fare backtracking al fallimento, interrompe l'esplorazione quando trova un nodo meno promettente secondo $f$ (limite $f$ = minimo tra il limite corrente e il valore dell'alternativa); tornando indietro ricorda il miglior nodo trovato nel sottoalbero, per poterci eventualmente ritornare. Pseudocodice ed esempio sono qui sotto.
 
 Le slide (p. 63) avvertono che con memoria limitata (IDA\*, SMA\*) si può compiere molto lavoro inutile, che il tempo effettivo è difficile da stimare e che la limitazione può rendere un problema intrattabile.
@@ -678,7 +682,7 @@ La beam search si applica ai compiti di **trasduzione** (*sequence-to-sequence*,
 - riconoscimento del parlato: dal segnale audio a «he ate an apple»;
 - "qualunque cosa": anche una sequenza di bit in una di altri bit.
 
-La slide mostra anche come si stimano le probabilità dai conteggi di un piccolo corpus («i am from pittsburgh», «i study at a university», «my mother is from utah»): per massima verosimiglianza $P(e_2 = \mathit{am} \mid e_1 = i) = c(e_1 = i, e_2 = \mathit{am}) / c(e_1 = i) = 1/2 = 0{,}5$, e allo stesso modo $P(e_2 = \mathit{study} \mid e_1 = i) = 0{,}5$. È la stessa idea dei modelli a bigrammi dell'[[03 - Risoluzione di problemi mediante ricerca#Beam search locale|esempio sul parlato]].
+La slide mostra anche come si stimano le probabilità dai conteggi di un piccolo corpus («i am from pittsburgh», «i study at a university», «my mother is from utah»): per massima verosimiglianza $P(e_2 = \mathit{am} \mid e_1 = i) = c(e_1 = i, e_2 = \mathit{am}) / c(e_1 = i) = 1/2 = 0{,}5$, e allo stesso modo $P(e_2 = \mathit{study} \mid e_1 = i) = 0{,}5$. È la stessa idea dei modelli a bigrammi dell'[esempio sul parlato](#Beam%20search%20locale).
 
 > [!example] Decodifica di sequenze con beam search (p. 53)
 > Alfabeto $\{A, B, C, D, E\}$, ampiezza del raggio 2, lunghezza massima della sequenza in uscita 3. Al primo passo i candidati migliori sono $A$ e $C$; al secondo, partendo da ciascuno dei due, si tengono $AB$ e $CE$; al terzo $ABD$ e $CED$. Le sequenze candidate sono $A, C, AB, CE, ABD$ e $CED$.
@@ -741,7 +745,7 @@ Con $h = 0$ l'algoritmo guarda solo i cammini già fatti e non guarda avanti; co
 > [!quote] Dominanza
 > Se $h_1$ e $h_2$ sono ammissibili e $h_2(n) \geq h_1(n)$ per ogni $n$, si dice che $h_2$ **domina** $h_1$. A\* con $h_2$ non espande mai più nodi di A\* con $h_1$ (a parità di gestione dei pareggi): i nodi espansi con $h_2$ sono un sottoinsieme di quelli espansi con $h_1$ (teorema delle slide, p. 65). In generale $0 \leq h(n) \leq h^*(n)$, con $h = 0$ minimo di informazione e $h^*$ massimo (oracolo).
 
-Nel [[03 - Risoluzione di problemi mediante ricerca#Euristiche per il gioco dell'8|gioco dell'8]], $h_1$ conta le tessere fuori posto e $h_2$ somma le distanze di Manhattan. Una tessera fuori posto contribuisce 1 a $h_1$ e almeno 1 a $h_2$, quindi $h_2 \geq h_1$ sempre (nell'esempio, 18 contro 8). Scrivere 8 comprime molta conoscenza su come si passa da una configurazione all'altra; 18 viene da verifiche più fini, che distinguono e ordinano meglio gli stati. $h_2$ è **più informata**, resta ammissibile, e quindi è preferibile.
+Nel [gioco dell'8](#Euristiche%20per%20il%20gioco%20dell%278), $h_1$ conta le tessere fuori posto e $h_2$ somma le distanze di Manhattan. Una tessera fuori posto contribuisce 1 a $h_1$ e almeno 1 a $h_2$, quindi $h_2 \geq h_1$ sempre (nell'esempio, 18 contro 8). Scrivere 8 comprime molta conoscenza su come si passa da una configurazione all'altra; 18 viene da verifiche più fini, che distinguono e ordinano meglio gli stati. $h_2$ è **più informata**, resta ammissibile, e quindi è preferibile.
 
 Più l'euristica è informata, più scende il costo della **ricerca**. Il costo complessivo, però, comprende anche il costo di **calcolare** l'euristica e quello di eseguire la soluzione: un'euristica molto informata ma costosissima da calcolare non è necessariamente un affare. Le slide (p. 67, da Nilsson 1980) lo mostrano con due curve in funzione del grado di informazione: il costo della strategia cresce e quello della ricerca scende, e il costo complessivo ha un minimo intermedio. Nella slide 66 lo stato di esempio ha $h_1 = 7$ e $h_2 = 4+2+2+2+2+0+3+3 = 18$ (somma ricalcolata), diverso da quello delle slide 41-42 ($h_1 = 8$).
 #### Fattore di ramificazione effettivo
@@ -818,7 +822,7 @@ Il robot vuole andare dall'**esterno della stanza 103** (cerchio verde sulla pia
 
 Il **grafo di ricerca** (p. 86) è orientato e ha costi sugli archi. Dallo stato iniziale $o103$ escono tre archi: verso $ts$ (costo 8), verso $b3$ (4) e verso $o109$ (12). Gli altri archi letti sulla figura: $ts \to mail$ 6; $b3 \to b1$ 4, $b3 \to b4$ 7; $b1 \to c2$ 3, $b1 \to b2$ 6; $b2 \to b4$ 3; $b4 \to o109$ 7; $c2 \to c1$ 4, $c2 \to c3$ 6; $c1 \to c3$ 8; $o109 \to o111$ 4, $o109 \to o119$ 16; $o119 \to o123$ 9, $o119 \to storage$ 7; $o123 \to r123$ 4, $o123 \to o125$ 4. Il test obiettivo è $r123$.
 
-A p. 87 ("Il grafo: cicli") lo stesso grafo è ridisegnato con quasi tutti gli archi **bidirezionali** (la didascalia dice che un arco $X \longleftrightarrow Y$ sono due archi, $\langle X, Y\rangle$ e $\langle Y, X\rangle$): ci sono quindi cicli, e serve il controllo degli [[03 - Risoluzione di problemi mediante ricerca#Stati ripetuti|stati ripetuti]].
+A p. 87 ("Il grafo: cicli") lo stesso grafo è ridisegnato con quasi tutti gli archi **bidirezionali** (la didascalia dice che un arco $X \longleftrightarrow Y$ sono due archi, $\langle X, Y\rangle$ e $\langle Y, X\rangle$): ci sono quindi cicli, e serve il controllo degli [stati ripetuti](#Stati%20ripetuti).
 
 A p. 88 si dà un'**euristica ammissibile**, la distanza euclidea da $r123$:
 
@@ -831,7 +835,7 @@ A p. 88 si dà un'**euristica ammissibile**, la distanza euclidea da $r123$:
 | $b4$ | 18 | $c1$ | 6 | $c2$ | 10 |
 | $c3$ | 12 | $storage$ | 12 | | |
 
-È la stessa idea della distanza in linea d'aria della Romania e dell'[[03 - Risoluzione di problemi mediante ricerca#Le esercitazioni: confrontare le euristiche|esercitazione sul labirinto]]. Le slide non svolgono la ricerca su questo grafo: danno solo il grafo e i valori di $h$.
+È la stessa idea della distanza in linea d'aria della Romania e dell'[esercitazione sul labirinto](#Le%20esercitazioni%20confrontare%20le%20euristiche). Le slide non svolgono la ricerca su questo grafo: danno solo il grafo e i valori di $h$.
 
 ### Prossimi passi
 La prossima lezione chiude la ricerca con gli algoritmi per **ambienti che cambiano**, in cui il piano non si può decidere una volta per tutte come con A\* e va **ripianificato** dinamicamente. L'esercitazione del venerdì successivo è un labirinto con un oggetto in movimento, che costringe l'agente a cambiare direzione e ripianificare a ogni istante.
@@ -858,7 +862,7 @@ Gli algoritmi di ricerca locale:
 - **non tengono traccia dei cammini**;
 - sono guidati da una **funzione obiettivo**, che dice non solo quando fermarsi ma anche, localmente, come proseguire e quali candidati trascurare.
 
-Dalle slide (pp. 5-6): sono adatti ai problemi in cui la **sequenza di azioni non conta** e importa solo lo stato finale, con tutti gli elementi della soluzione già nello stato ma alcuni vincoli violati (come le regine nella [[03 - Risoluzione di problemi mediante ricerca#Problemi giocattolo#Le otto regine|formulazione a stato completo]]). Non sono sistematici, sono efficienti in memoria e utili per i problemi di **ottimizzazione**: trovare lo stato migliore secondo una funzione obiettivo o lo stato di costo minore.
+Dalle slide (pp. 5-6): sono adatti ai problemi in cui la **sequenza di azioni non conta** e importa solo lo stato finale, con tutti gli elementi della soluzione già nello stato ma alcuni vincoli violati (come le regine nella [formulazione a stato completo](#Problemi%20giocattolo#Le%20otto%20regine)). Non sono sistematici, sono efficienti in memoria e utili per i problemi di **ottimizzazione**: trovare lo stato migliore secondo una funzione obiettivo o lo stato di costo minore.
 
 Lo spazio degli stati si immagina come un **paesaggio**: a ogni stato si associa il valore della funzione obiettivo. Se è un'utilità la si **massimizza**, se è un costo la si **minimizza**. Il problema tipico è il **massimo locale**: uno stato migliore di tutti i suoi vicini ma non il migliore globale (le slide, p. 13, elencano anche gli **altipiani** o *plateau* e i **crinali** o creste, come difficoltà per la salita). Lì ogni mossa peggiora, e una strategia puramente locale si ferma come se avesse raggiunto l'obiettivo: è un vicolo cieco, e il problema non è risolto.
 
@@ -933,11 +937,13 @@ La temperatura **scende** nel tempo secondo un programma (*schedule*). A tempera
 
 È una tecnica euristica che si colloca a metà tra le varianti precedenti: c'è una legge probabilistica per scegliere, ma la scelta è casuale. Anche ChatGPT ha un parametro chiamato temperatura, con lo stesso significato: più è alta, più le continuazioni scelte sono "nuove".
 ### Beam search locale
-Invece di un solo stato si tengono **$k$ stati**: a ogni passo si generano i successori di tutti e $k$ e si tengono i $k$ migliori. Non è come fare $k$ riavvii indipendenti, perché i $k$ stati scelti possono venire tutti dai successori dello stesso stato. È una forma di **taglio con budget** della frontiera, già vista tra le [[03 - Risoluzione di problemi mediante ricerca#Varianti a memoria limitata|varianti a memoria limitata]]: la memoria non supera mai $k$ soluzioni, quindi si possono esplorare problemi con fattori di ramificazione enormi.
+Invece di un solo stato si tengono **$k$ stati**: a ogni passo si generano i successori di tutti e $k$ e si tengono i $k$ migliori. Non è come fare $k$ riavvii indipendenti, perché i $k$ stati scelti possono venire tutti dai successori dello stesso stato. È una forma di **taglio con budget** della frontiera, già vista tra le [varianti a memoria limitata](#Varianti%20a%20memoria%20limitata): la memoria non supera mai $k$ soluzioni, quindi si possono esplorare problemi con fattori di ramificazione enormi.
 
 > [!example] Riconoscimento del parlato
 > Per trascrivere il segnale vocale «ciao mamma sto arrivando» il sistema deve scegliere tra molte segmentazioni del segnale in parole. Procede da sinistra a destra e si porta dietro le $k$ trascrizioni parziali più **probabili** come frase italiana, buttando le altre; quando il segnale finisce, restituisce la più probabile. Le probabilità vengono da collezioni di testi: non si possono conoscere per tutte le frasi possibili, quindi si approssimano con modelli in cui ogni parola dipende solo dalle due precedenti,
+>
 > $$P(w_i\mid w_{i-2},w_{i-1})$$
+>
 > e la probabilità di una frase è il prodotto. Le parti già calcolate si riusano, e serve conoscere molti meno valori; ma con 10.000 parole nel vocabolario le triple sono comunque moltissime. Questi modelli markoviani si usano dalla fine degli anni '80; il limite è che la stessa parola ha significati diversi a seconda del contesto ("l'impresa di Ulisse" e "l'impresa di Musk"), e per modellare il contesto arriveranno le reti neurali.
 
 Dalle slide (pp. 23-24): se tra i successori c'è un obiettivo ci si ferma, altrimenti si prosegue con i $k$ migliori. Nella variante **stocastica** si scelgono $k$ successori a caso, con probabilità maggiore per i migliori, come in un processo di selezione naturale (organismo, progenie, *fitness*).
@@ -947,7 +953,7 @@ Il compromesso: si cerca dentro un "cono" di soluzioni, sperando che il cammino 
 Nella **ricerca online** non si può sfruttare la piena osservabilità né il determinismo: quando l'ambiente cambia non ci si può fidare di quello che succederà, e si è costretti ad alternare **percezione, scelta dell'azione ed esecuzione**. Le strategie di un agente che non ha un piano deterministico, ma azioni condizionate a certe condizioni, si chiamano **piani contingenti**.
 
 > [!example] L'aspirapolvere imprevedibile
-> Nel [[03 - Risoluzione di problemi mediante ricerca#Il mondo dell'aspirapolvere|mondo dell'aspirapolvere]] l'azione $\mathit{Aspira}$ a volte pulisce anche la stanza accanto, e in una stanza pulita a volte rilascia sporco (un pavimento con i peli del cane). Il **modello di transizione** non restituisce più uno stato ma un **insieme di stati** possibili: dopo aver aspirato nello stato 1 ci si può trovare in uno stato in cui è pulita solo la stanza corrente o in uno in cui sono pulite entrambe. Il piano deve allora prevedere entrambi i casi.
+> Nel [mondo dell'aspirapolvere](#Il%20mondo%20dell%27aspirapolvere) l'azione $\mathit{Aspira}$ a volte pulisce anche la stanza accanto, e in una stanza pulita a volte rilascia sporco (un pavimento con i peli del cane). Il **modello di transizione** non restituisce più uno stato ma un **insieme di stati** possibili: dopo aver aspirato nello stato 1 ci si può trovare in uno stato in cui è pulita solo la stanza corrente o in uno in cui sono pulite entrambe. Il piano deve allora prevedere entrambi i casi.
 
 Quando il modello di transizione restituisce insiemi, si ragiona su **insiemi di stati** possibili, cioè sugli stati che l'agente immagina potrebbero verificarsi dopo aver agito: sono gli **stati credenza**. Anche un aspirapolvere **cieco**, senza sensori, se conosce bene il modello del mondo può calcolare una sequenza di azioni (ad esempio aspira, vai a destra, aspira) che lo porta comunque in uno stato obiettivo, partendo dall'insieme di tutti gli stati possibili. Gli insiemi di stati raggiungibili con la stessa sequenza di azioni sono classi di equivalenza.
 
@@ -962,7 +968,9 @@ Un agente che si muove al buio procede con un piano che non è una sequenza di a
 
 > [!example] L'aspirapolvere imprevedibile
 > Nel mondo dell'aspirapolvere con azioni non deterministiche, $\mathit{Aspira}$ in una stanza sporca la pulisce e a volte pulisce anche l'altra; in una stanza pulita a volte la sporca. Partendo dallo stato 1 (aspirapolvere a sinistra, entrambe le stanze sporche), aspirando si può finire nello stato 5 (pulita solo la sinistra) o nello stato 7 (pulite entrambe, un obiettivo). Il piano deve risolvere **entrambi** i casi:
+>
 > $$[\mathit{Aspira},\ \textbf{if } \mathit{Stato}=5 \textbf{ then } [\mathit{Destra},\mathit{Aspira}] \textbf{ else } [\ ]]$$
+>
 > Aspirare di nuovo a sinistra potrebbe risporcare la stanza e riportare allo stato 1: conviene spostarsi a destra e aspirare. Nelle slide (p. 29) $\mathrm{Risultato}(\mathit{Aspira}, 1) = \{5, 7\}$ e il piano è lo stesso.
 
 L'albero di ricerca ha due tipi di nodi:
@@ -1080,7 +1088,9 @@ Le alternative locali hanno problemi: l'hill climbing si blocca nei massimi loca
 L'idea migliore è **A\* con apprendimento durante l'azione**: *learning real-time A\**. L'agente mantiene una stima $H(s)$ del costo per raggiungere l'obiettivo da $s$, che parte dall'euristica $h(s)$ (ammissibile e consistente) e viene **aggiornata con l'esperienza**: $h$ sottostima il cammino reale, e $H$ cerca di stimarlo meglio mentre l'agente agisce. Come le persone, se si ripassa da una situazione già vista si evitano le scelte che hanno portato in vicoli ciechi.
 
 Il costo stimato di un'azione $a$ da $s$ verso $s'$ è
+
 $$\text{LRTA*-Cost}(s,a,s',H)=\begin{cases}h(s)&\text{se }s'\text{ non è ancora noto}\\c(s,a,s')+H(s')&\text{altrimenti}\end{cases}$$
+
 Quando l'agente lascia $s$, aggiorna $H(s)$ al minimo, tra le azioni possibili, di questo costo; poi si sposta verso il vicino che lo minimizza. Gli stati non ancora esplorati sono considerati ottimisticamente vicini all'obiettivo, il che spinge a esplorarli.
 
 ```pseudo

@@ -41,7 +41,9 @@ Una **formula ben formata** è definita ricorsivamente a partire dagli **atomi**
 ### Struttura di un'espressione
 > [!quote] Definizione — Espressione nel calcolo dei domini
 > Un'espressione (query) nel **calcolo relazionale sui domini** ha la forma:
+>
 > $$\{ A_1{:}x_1, \dots, A_k{:}x_k \mid f \}$$
+>
 > dove $A_1, \dots, A_k$ sono attributi distinti, $x_1, \dots, x_k$ sono **variabili di dominio** (la *target list*) e $f$ è una formula ben formata che le variabili devono rendere vera.
 
 Il risultato è l'insieme di tutte le ennuple $(A_1{:}x_1, \dots, A_k{:}x_k)$ tali che esiste un'assegnazione dei valori alle variabili libere $x_1, \dots, x_k$ che rende vera $f$.
@@ -74,6 +76,7 @@ Utilizziamo nel seguito due relazioni:
 ### Esempi di interrogazioni
 > [!example] Matricola, Cognome ed Età degli impiegati con stipendio > 40
 > **Calcolo dei domini:**
+>
 > $$\{ \text{Matricola}{:}m,\ \text{Cognome}{:}n,\ \text{Età}{:}e \mid \exists s\ \text{Impiegati}(\text{Matricola}{:}m, \text{Cognome}{:}n, \text{Età}{:}e, \text{Stipendio}{:}s) \land s > 40 \}$$
 >
 > La variabile $s$ (stipendio) non compare nella target list: è **quantificata esistenzialmente** perché interessa solo come condizione di filtro.
@@ -88,32 +91,45 @@ Utilizziamo nel seguito due relazioni:
 > | 375 | M. Rossi | 50 |
 
 > [!example] Solo il Cognome degli impiegati con stipendio > 40
+>
 > $$\{ \text{Cognome}{:}n \mid \exists m\, \exists e\, \exists s\ \text{Impiegati}(\text{Matricola}{:}m, \text{Cognome}{:}n, \text{Età}{:}e, \text{Stipendio}{:}s) \land s > 40 \}$$
 >
 > Tutte le variabili non proiettate vengono quantificate esistenzialmente.
 
 > [!example] Impiegati che guadagnano più del proprio capo (nome, stipendio dell'impiegato e del capo)
 > **Algebra relazionale** (per confronto):
+>
 > $$\pi_{\text{Nome,Stip,MatrC,NomeC,StipC}}\left(\sigma_{\text{Stipendio} > \text{StipC}}\left(\rho_{\text{MatrC,NomeC,StipC,EtàC} \leftarrow \text{Matr,Nome,Stip,Età}}(\text{Impiegati}) \bowtie_{\text{MatrC}=\text{Capo}} \text{Supervisione} \bowtie_{\text{Impiegato}=\text{Matricola}} \text{Impiegati}\right)\right)$$
 >
 > **Calcolo dei domini:**
+>
 > $$\{ \text{Nome}{:}n,\ \text{Stip}{:}s,\ \text{NomeC}{:}nc,\ \text{StipC}{:}sc \mid$$
+>
 > $$\text{Impiegati}(\text{Matr}{:}m, \text{Nome}{:}n, \text{Età}{:}e, \text{Stipendio}{:}s) \land (s > sc)$$
+>
 > $$\land\ \text{Supervisione}(\text{Impiegato}{:}m, \text{Capo}{:}c)$$
+>
 > $$\land\ \text{Impiegati}(\text{Matr}{:}c, \text{Nome}{:}nc, \text{Età}{:}ec, \text{Stipendio}{:}sc) \}$$
 
 > [!example] Matricole e nomi dei capi i cui impiegati guadagnano TUTTI più di 40
 > L'interrogazione usa la **negazione** del quantificatore esistenziale per simulare il $\forall$:
 >
 > **Versione con negazione dell'esistenziale:**
+>
 > $$\{ \text{Matricola}{:}c,\ \text{Nome}{:}n \mid \text{Impiegati}(\text{Matr}{:}c, \text{Nome}{:}n, \text{Età}{:}e, \text{Stipendio}{:}s)$$
+>
 > $$\land\ \text{Supervisione}(\text{Impiegato}{:}m, \text{Capo}{:}c)$$
+>
 > $$\land\ \lnot(\exists m'(\exists n'(\exists e'(\exists s'\ \text{Impiegati}(\text{Matr}{:}m', \text{Nome}{:}n', \text{Età}{:}e', \text{Stipendio}{:}s')$$
+>
 > $$\land\ \text{Supervisione}(\text{Impiegato}{:}m', \text{Capo}{:}c) \land (s' \leq 40))))) \}$$
 >
 > **Versione con quantificatore universale** (equivalente):
+>
 > $$\{ \text{Matricola}{:}c,\ \text{Nome}{:}n \mid \text{Impiegati}(\text{Matr}{:}c, \text{Nome}{:}n, \text{Età}{:}e, \text{Stipendio}{:}s)$$
+>
 > $$\land\ \forall m'(\forall n'(\forall e'(\forall s'\ \text{Impiegati}(\text{Matr}{:}m', \text{Nome}{:}n', \text{Età}{:}e', \text{Stipendio}{:}s')$$
+>
 > $$\land\ \text{Supervisione}(\text{Impiegato}{:}m', \text{Capo}{:}c) \Rightarrow (s' > 40)))) \}$$
 ## Limiti del calcolo sui domini: espressioni dipendenti dal dominio
 Il calcolo relazionale sui domini ammette espressioni **sintatticamente corrette ma semanticamente problematiche**. Considerare ad esempio:
@@ -136,7 +152,9 @@ Il calcolo relazionale sui domini presenta un difetto pratico ulteriore: **agisc
 ### Struttura di un'espressione
 > [!quote] Definizione — Espressione nel calcolo delle ennuple
 > Un'espressione nel **calcolo relazionale sulle ennuple con dichiarazioni di range** ha la forma:
+>
 > $$\{ \text{Target list} \mid \text{Range list} \mid \text{Formula} \}$$
+>
 > dove:
 > - **Target list**: lista degli obiettivi, con elementi della forma $x.Z$, $x.(Z_1, \dots, Z_k)$ oppure $x.*$ (tutti gli attributi di $x$)
 > - **Range list**: elenco delle variabili libere della formula con i rispettivi *campi di variabilità* (le relazioni su cui rangiano), della forma $x(R)$
@@ -145,9 +163,11 @@ Il calcolo relazionale sui domini presenta un difetto pratico ulteriore: **agisc
 Le variabili non sono più variabili di dominio scalari ma **variabili di ennupla**: ciascuna si riferisce a un'intera ennupla di una relazione, e i suoi attributi si accedono con la notazione $x.A$.
 ### Esempi di interrogazioni
 > [!example] Matricola, Cognome ed Età degli impiegati con stipendio > 40
+>
 > $$\{ i.(\text{Matr, Cognome, Età}) \mid i(\text{Impiegati}) \mid i.\text{Stip} > 40 \}$$
 >
 > oppure, per proiettare tutti gli attributi:
+>
 > $$\{ i.* \mid i(\text{Impiegati}) \mid i.\text{Stip} > 40 \}$$
 >
 > La **range list** $i(\text{Impiegati})$ dichiara che $i$ varia sulle ennuple di Impiegati. Non è necessario elencare gli attributi non proiettati.
@@ -162,11 +182,17 @@ Le variabili non sono più variabili di dominio scalari ma **variabili di ennupl
 > | 375 | M. Rossi | 50 |
 
 > [!example] Impiegati che guadagnano più del proprio capo
+>
 > $$\{ t.[\text{Nome, Stip, NomeCapo, StipCapo}] \mid t(\text{Impiegati}) \mid$$
+>
 > $$(\exists x)(\text{Impiegati})((\exists y)(\text{Supervisione})((\exists z)(\text{Impiegati})($$
+>
 > $$\text{Impiegati}(x) \land \text{Supervisione}(y) \land (y.\text{Impiegato} = x.\text{Matr})$$
+>
 > $$\land\ \text{Impiegati}(z) \land (y.\text{Capo} = z.\text{Matr}) \land (t.\text{Nome} = x.\text{Nome})$$
+>
 > $$\land\ (t.\text{Stip} = x.\text{Stip}) \land (t.\text{NomeCapo} = z.\text{Nome}) \land (t.\text{StipCapo} = z.\text{Stip})$$
+>
 > $$\land\ (x.\text{Stip} > z.\text{Stip}))) \}$$
 ### Confronto con SQL
 Il calcolo sulle ennuple è la base diretta di **SQL**: la clausola `FROM` corrisponde alla range list (dichiara le variabili di ennupla e le relazioni su cui rangiano), la clausola `WHERE` corrisponde alla formula, e la clausola `SELECT` corrisponde alla target list.
@@ -245,6 +271,7 @@ dove *testa* è un predicato atomico intensionale e *corpo* è una congiunzione 
 
 > [!example] Datalog — Esempio -1: impiegati con 30 anni
 > **Calcolo dei domini** equivalente:
+>
 > $$\{ \text{Matricola}{:}m, \text{Nome}{:}n, \text{Età}{:}e, \text{Stipendio}{:}s \mid \text{Impiegati}(\text{Matricola}{:}m, \text{Nome}{:}n, \text{Età}{:}e, \text{Stipendio}{:}s) \land e = 30 \}$$
 >
 > **Datalog** (interrogazione diretta, senza predicato intensionale):

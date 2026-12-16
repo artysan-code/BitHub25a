@@ -24,27 +24,27 @@ Lo scritto del Modulo 1 è formato da un **test a risposta multipla** sull'inter
 ## Programma e Appunti
 ### Modulo 1 — Sistemi Operativi (1° semestre)
 Programma ufficiale: introduzione, classificazione e modelli strutturali dei sistemi operativi; gestione di processi e thread; sincronizzazione; scheduling della CPU; gestione della memoria; file system; I/O; Unix e Linux (caso di studio).
-- [[01 - Introduzione ai Sistemi Operativi]] — cos'è un sistema operativo, storia, analisi dell'hardware, classificazione dei sistemi operativi (lo «zoo»).
-- [[02 - Concetti di Base e Strutture]] — system call, astrazione di processo, file e file system, protezione e shell, principali modelli strutturali.
-- [[03 - Processi e Thread]] — modello di processo, gestione e stati dei processi, multiprogrammazione, segnali e interrupt, thread.
-- [[04 - Sincronizzazione]] — problema della concorrenza, mutua esclusione, semafori, mutex, variabili condizionali, monitor, scambio di messaggi, barriere, problemi classici.
-- [[05 - Scheduling]] — scheduling nei sistemi batch, interattivi e real-time, meccanismo e politica, scheduling dei thread.
-- [[06 - Gestione della Memoria]] — spazi degli indirizzi, swapping, memoria virtuale, algoritmi di sostituzione delle pagine, segmentazione.
-- [[07 - File System]] — file, directory, nomi di percorso, implementazione del file system.
-- [[08 - Input Output]] — hardware di I/O, polling, DMA, interrupt, livelli del software di I/O.
-- [[09 - Linux e BASH]] — shell BASH, variabili, redirezione e pipe, permessi, processi e job control, utility di testo, espressioni regolari.
-- [[10 - Programmazione C e Concorrente]] — programmazione C per il laboratorio: build, system call, `fork`/`exec`/`wait`, segnali, pipe.
+- [01 - Introduzione ai Sistemi Operativi](Appunti/Sistemi%20Operativi/01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md) — cos'è un sistema operativo, storia, analisi dell'hardware, classificazione dei sistemi operativi (lo «zoo»).
+- [02 - Concetti di Base e Strutture](Appunti/Sistemi%20Operativi/02%20-%20Concetti%20di%20Base%20e%20Strutture.md) — system call, astrazione di processo, file e file system, protezione e shell, principali modelli strutturali.
+- [03 - Processi e Thread](Appunti/Sistemi%20Operativi/03%20-%20Processi%20e%20Thread.md) — modello di processo, gestione e stati dei processi, multiprogrammazione, segnali e interrupt, thread.
+- [04 - Sincronizzazione](Appunti/Sistemi%20Operativi/04%20-%20Sincronizzazione.md) — problema della concorrenza, mutua esclusione, semafori, mutex, variabili condizionali, monitor, scambio di messaggi, barriere, problemi classici.
+- [05 - Scheduling](Appunti/Sistemi%20Operativi/05%20-%20Scheduling.md) — scheduling nei sistemi batch, interattivi e real-time, meccanismo e politica, scheduling dei thread.
+- [06 - Gestione della Memoria](Appunti/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria.md) — spazi degli indirizzi, swapping, memoria virtuale, algoritmi di sostituzione delle pagine, segmentazione.
+- [07 - File System](Appunti/Sistemi%20Operativi/07%20-%20File%20System.md) — file, directory, nomi di percorso, implementazione del file system.
+- [08 - Input Output](Appunti/Sistemi%20Operativi/08%20-%20Input%20Output.md) — hardware di I/O, polling, DMA, interrupt, livelli del software di I/O.
+- [09 - Linux e BASH](Appunti/Sistemi%20Operativi/09%20-%20Linux%20e%20BASH.md) — shell BASH, variabili, redirezione e pipe, permessi, processi e job control, utility di testo, espressioni regolari.
+- [10 - Programmazione C e Concorrente](Appunti/Sistemi%20Operativi/10%20-%20Programmazione%20C%20e%20Concorrente.md) — programmazione C per il laboratorio: build, system call, `fork`/`exec`/`wait`, segnali, pipe.
 ### Modulo 2 — Reti di Calcolatori (2° semestre)
-- [[Reti di Calcolatori/01 - Introduzione|01 - Introduzione]] — reti di calcolatori e Internet: edge e core della rete, prestazioni, livelli di protocollo, sicurezza.
-- [[02 - Livello di Applicazione]] — strato di applicazione: Web e HTTP, e-mail, DNS, P2P, streaming video e CDN.
-- [[03 - Livello di Trasporto]] — strato di trasporto: multiplexing, UDP, trasferimento dati affidabile, TCP, controllo della congestione, QUIC.
-- [[04 - Livello di Rete]] — strato di rete, piano dei dati e piano di controllo: router, IP, SDN, ICMP, gestione della rete.
-- [[05 - Livello di Collegamento]] — strato di collegamento e reti di area locale: rilevazione e correzione degli errori, accesso multiplo, LAN.
-- [[06 - Reti Wireless e Mobilita]] — reti wireless e principi di gestione della mobilità: WiFi, reti cellulari 4G/5G, Mobile IP, Bluetooth.
+- [01 - Introduzione](Appunti/Reti%20di%20Calcolatori/01%20-%20Introduzione.md) — reti di calcolatori e Internet: edge e core della rete, prestazioni, livelli di protocollo, sicurezza.
+- [02 - Livello di Applicazione](Appunti/Reti%20di%20Calcolatori/02%20-%20Livello%20di%20Applicazione.md) — strato di applicazione: Web e HTTP, e-mail, DNS, P2P, streaming video e CDN.
+- [03 - Livello di Trasporto](Appunti/Reti%20di%20Calcolatori/03%20-%20Livello%20di%20Trasporto.md) — strato di trasporto: multiplexing, UDP, trasferimento dati affidabile, TCP, controllo della congestione, QUIC.
+- [04 - Livello di Rete](Appunti/Reti%20di%20Calcolatori/04%20-%20Livello%20di%20Rete.md) — strato di rete, piano dei dati e piano di controllo: router, IP, SDN, ICMP, gestione della rete.
+- [05 - Livello di Collegamento](Appunti/Reti%20di%20Calcolatori/05%20-%20Livello%20di%20Collegamento.md) — strato di collegamento e reti di area locale: rilevazione e correzione degli errori, accesso multiplo, LAN.
+- [06 - Reti Wireless e Mobilita](Appunti/Reti%20di%20Calcolatori/06%20-%20Reti%20Wireless%20e%20Mobilita.md) — reti wireless e principi di gestione della mobilità: WiFi, reti cellulari 4G/5G, Mobile IP, Bluetooth.
 ### Esercizi
-- [[Indice degli Esercizi]] — indice degli esercizi C di laboratorio (processi, thread e sincronizzazione).
-- [[Tracce d'Esame Pratiche]] — tracce d'esame pratiche di Sistemi Operativi.
-- Esercizi svolti per argomento: [[03 - Processi e Thread (Esercizi)]], [[04 - Sincronizzazione (Esercizi)]], [[05 - Scheduling (Esercizi)]], [[06 - Gestione della Memoria (Esercizi)]], [[07 - File System (Esercizi)]], [[08 - Input Output (Esercizi)]], [[09 - Linux e BASH (Esercizi)]].
+- [Indice degli Esercizi](Esercizi/Indice%20degli%20Esercizi.md) — indice degli esercizi C di laboratorio (processi, thread e sincronizzazione).
+- [Tracce d'Esame Pratiche](Esercizi/Tracce%20d%27Esame%20Pratiche.md) — tracce d'esame pratiche di Sistemi Operativi.
+- Esercizi svolti per argomento: [03 - Processi e Thread (Esercizi)](Esercizi/Sistemi%20Operativi/03%20-%20Processi%20e%20Thread%20%28Esercizi%29.md), [04 - Sincronizzazione (Esercizi)](Esercizi/Sistemi%20Operativi/04%20-%20Sincronizzazione%20%28Esercizi%29.md), [05 - Scheduling (Esercizi)](Esercizi/Sistemi%20Operativi/05%20-%20Scheduling%20%28Esercizi%29.md), [06 - Gestione della Memoria (Esercizi)](Esercizi/Sistemi%20Operativi/06%20-%20Gestione%20della%20Memoria%20%28Esercizi%29.md), [07 - File System (Esercizi)](Esercizi/Sistemi%20Operativi/07%20-%20File%20System%20%28Esercizi%29.md), [08 - Input Output (Esercizi)](Esercizi/Sistemi%20Operativi/08%20-%20Input%20Output%20%28Esercizi%29.md), [09 - Linux e BASH (Esercizi)](Esercizi/Sistemi%20Operativi/09%20-%20Linux%20e%20BASH%20%28Esercizi%29.md).
 ### Perimetro del Modulo 1 (riferimenti sul Tanenbaum)
 Mappa argomento ↔ slide del corso ↔ capitolo del libro. **In programma tutto ciò che è coperto dalle slide 1–14.**
 
@@ -73,6 +73,6 @@ Mappa argomento ↔ slide del corso ↔ capitolo del libro. **In programma tutto
 - Slide ufficiali del corso (`SOR2025-2026`) in `Materiale Didattico/Sistemi Operativi/Slide/` e `Materiale Didattico/Reti di Calcolatori/Slide/`; esercitazioni, compiti di prova ed esempi di codice nelle cartelle `Esercitazioni/`, `Esami/` ed `Esempi/` di ciascun modulo.
 - `Materiale Didattico/Estratti/`: estratti e OCR delle scansioni del libro (`out_kb/`) e script di supporto.
 ## Crediti e fonti integrate
-La cartella `Esercizi/` raccoglie esercizi C di laboratorio su **processi**, **thread**, **sincronizzazione** e **file I/O**, integrati — con adattamenti — dal repository di Ionut Zbir ([github.com/IonutZbir/University](https://github.com/IonutZbir/University)), che include inoltre le tracce delle prove pratiche d'esame. Alcuni dettagli teorici puntuali confluiti nelle note del [[01 - Introduzione ai Sistemi Operativi|Modulo 1]] traggono origine dallo stesso materiale.
+La cartella `Esercizi/` raccoglie esercizi C di laboratorio su **processi**, **thread**, **sincronizzazione** e **file I/O**, integrati — con adattamenti — dal repository di Ionut Zbir ([github.com/IonutZbir/University](https://github.com/IonutZbir/University)), che include inoltre le tracce delle prove pratiche d'esame. Alcuni dettagli teorici puntuali confluiti nelle note del [Modulo 1](Appunti/Sistemi%20Operativi/01%20-%20Introduzione%20ai%20Sistemi%20Operativi.md) traggono origine dallo stesso materiale.
 
 Le note del **Modulo 2 (Reti)** in `Appunti/Reti di Calcolatori/` sono redatte dando priorità alle slide ufficiali del prof; gli appunti di Reti dello stesso repository del collega sono serviti solo come traccia di prosa, sempre verificata contro le slide.

@@ -40,7 +40,7 @@ La produzione del software è un processo esteso nel tempo che si articola in tr
 2. **Manutenzione (Stadio 2)**: È la fase più lunga e costosa, coprendo circa il 60% dei costi totali del ciclo di vita.
 3. **Dismissione (Stadio 3)**: La fase finale in cui il software viene ritirato dall'uso.
 
-![[l1 - Costo delle modifiche.png]]
+![l1 Costo delle modifiche](assets/l1%20-%20Costo%20delle%20modifiche.png)
 
 È fondamentale comprendere che l'effetto delle modifiche varia drasticamente a seconda della fase in cui vengono introdotte. Una modifica in una fase avanzata può comportare costi enormemente superiori (da 60 a 100 volte) rispetto a una modifica nella fase di definizione.
 ### Il Ruolo del Testing
@@ -74,9 +74,9 @@ La **disponibilità** (Availability) è la percentuale di tempo in cui il softwa
 
 Un esempio drammatico è il fallimento del primo lancio del razzo **Ariane 5**, esploso dopo 30 secondi a causa di un guasto software. Il software di Ariane 4 era stato riutilizzato su un hardware diverso, causando un errore catastrofico da centinaia di milioni di euro. Per sistemi così critici, si punta a livelli di affidabilità altissimi ("Nine Nines", 99,9999999%) e si utilizzano tecniche come lo **Statistical Testing**, un processo molto costoso che usa modelli matematici complessi per stimare l'affidabilità del software prima del rilascio.
 
-![[l2 - Affidabilità hardware.png]]
+![l2 Affidabilità hardware](assets/l2%20-%20Affidabilit%C3%A0%20hardware.png)
 
-![[l3- Affidabilità software.png]]
+![l3 Affidabilità software](assets/l3-%20Affidabilit%C3%A0%20software.png)
 ### Conclusioni e Miti da Sfatare
 La produzione del software è evoluta attraverso tre fasi: una **fase di abilità** (basata sul talento individuale), una **fase artigianale** (piccoli gruppi specializzati) e infine la **fase industriale**, dove lo sviluppo è un processo pianificato, coordinato e misurabile.
 

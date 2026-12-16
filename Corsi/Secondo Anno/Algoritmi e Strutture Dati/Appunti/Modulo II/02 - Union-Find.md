@@ -6,7 +6,7 @@ slide: ["02"]
 capitolo: "Demetrescu cap. 9"
 ---
 # Union-Find
-Il **tipo di dato Union-Find** (o *gestione degli insiemi disgiunti*) mantiene una collezione di insiemi disgiunti su cui è possibile eseguire efficientemente tre operazioni: creazione di un insieme, fusione di due insiemi e ricerca dell'insieme di appartenenza di un elemento. Strutture di questo tipo sono fondamentali nell'algoritmo di [[03 - Minimum Spanning Tree|Kruskal]] e nel calcolo degli antenati comuni minimi. Gli item d'esame su questa struttura stanno nella palestra [[Esercizi 02 - Union-Find]], richiamata sezione per sezione.
+Il **tipo di dato Union-Find** (o *gestione degli insiemi disgiunti*) mantiene una collezione di insiemi disgiunti su cui è possibile eseguire efficientemente tre operazioni: creazione di un insieme, fusione di due insiemi e ricerca dell'insieme di appartenenza di un elemento. Strutture di questo tipo sono fondamentali nell'algoritmo di [Kruskal](03%20-%20Minimum%20Spanning%20Tree.md) e nel calcolo degli antenati comuni minimi. Gli item d'esame su questa struttura stanno nella palestra [Esercizi 02 - Union-Find](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md), richiamata sezione per sezione.
 ## Il problema Union-Find
 Si vuole mantenere una collezione di insiemi disgiunti contenenti elementi distinti (ad esempio interi in $1 \ldots n$) durante l'esecuzione di una sequenza arbitraria delle seguenti operazioni:
 
@@ -28,7 +28,7 @@ L'obiettivo è progettare una struttura dati che sia efficiente su **sequenze ar
 
 Il bound spiega perché **tutte** le implementazioni viste più sotto hanno un termine additivo $n$ o $m$ nella complessità totale: nessuna scende sotto $\Omega(m+n)$, e le migliori vi si avvicinano aggiungendo solo un fattore $\alpha(m,n)$ praticamente costante.
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Lower bound per qualunque struttura Union-Find|lower bound $\Omega(m+n)$ — 16/07/2024, 18/02/2025]]
+→ **Palestra**: [lower bound $\Omega(m+n)$ — 16/07/2024, 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Lower%20bound%20per%20qualunque%20struttura%20Union-Find)
 ## QuickFind
 **Struttura**: una foresta di alberi di **altezza 1**. In ogni albero:
 - la **radice** contiene il nome dell'insieme;
@@ -92,7 +92,7 @@ union(4,2): le foglie di {2} passano a puntare alla radice di {4}
 find(2) -> segue foglia 2 -> radice [4] -> restituisce "4"
 ```
 
-![[uf_quickfind_esempio.png]]
+![uf quickfind esempio](assets/uf_quickfind_esempio.png)
 Stato finale dell'esempio, dalla slide: i cerchi verdi sono gli elementi, il nodo in cima a ogni albero porta il **nome dell'insieme**. Due cose da guardare: dopo `union(4,2)` l'insieme si chiama **4** e non 2 — il nome è sempre il primo argomento — e ogni albero ha **altezza 1**, che è ciò che rende la `find` $O(1)$.
 
 **Complessità**
@@ -105,20 +105,22 @@ Stato finale dell'esempio, dalla slide: i cerchi verdi sono gli elementi, il nod
 
 > [!warning] Sequenze di union inefficienti in QuickFind
 > Particolari sequenze di `union` possono essere molto costose. Considerando le union:
+>
 > $$\text{union}(2,1),\ \text{union}(3,2),\ \ldots,\ \text{union}(n, n-1)$$
+>
 > la prima costa $1$ cambio di puntatore, la seconda $2$, ..., la $(k)$-esima costa $k$. Il costo totale è $1 + 2 + \cdots + (n-1) = \Theta(n^2)$.
 
-![[uf_union_costo_lineare.png]]
+![uf union costo lineare](assets/uf_union_costo_lineare.png)
 La stessa sequenza sulla slide, con il conteggio dei cambi di puntatore affiancato a ciascuna union: 1, 2, 3, … fino a $n-1$. Il punto che il testo da solo non rende è che **il costo non è di una singola union** — ognuna presa da sola è $O(n)$ e sembra innocua — ma della **somma sull'intera sequenza**, che è $\Theta(n^2)$.
 
 > [!info] Regola — il costo di una union lo paga il secondo argomento
 > In QuickFind base `union($A,B$)` rietichetta **sempre e solo** le foglie del **secondo** argomento, qualunque siano le dimensioni relative dei due insiemi. È il fatto strutturale da cui discendono sia le sequenze costose sia i controesempi richiesti all'esame: basta passare come secondo argomento un insieme già grande per pagare $\Theta(n)$ a ogni chiamata. Con la union by size questo non vale più — a essere rietichettato è sempre il più piccolo dei due, indipendentemente dall'ordine degli argomenti.
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Tre union ciascuna di costo Θ(n)|tre union da $\Theta(n)$ — 18/07/2022, max 5 righe]]
+→ **Palestra**: [tre union da $\Theta(n)$ — 18/07/2022, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Tre%20union%20ciascuna%20di%20costo%20%CE%98%28n%29)
 ### Euristica union by size (QuickFind)
 **Idea**: evitare che un nodo cambi padre troppo spesso. Nell'unione di $A$ e $B$, si attaccano gli elementi dell'insieme di **cardinalità minore** a quello di cardinalità maggiore; se necessario si aggiorna la radice per mantenere il nome corretto. Ogni insieme mantiene esplicitamente la propria **size** (numero di elementi).
 
-![[uf_union_by_size_quickfind.png]]
+![uf union by size quickfind](assets/uf_union_by_size_quickfind.png)
 La regola sulla slide: `union(A,B)` con $\text{size}(A) < \text{size}(B)$ sposta gli elementi di $A$ sotto la radice di $B$, non il contrario. Il dettaglio che sfugge è in basso a sinistra nella figura: la radice di arrivo viene **rinominata** $A$ (il tratteggio), perché il nome del risultato resta il **primo argomento** anche quando è l'insieme piccolo. Senza quel passaggio l'euristica cambierebbe il nome dell'insieme, che è un effetto collaterale non ammesso.
 
 ```pseudo
@@ -138,7 +140,7 @@ La regola sulla slide: `union(A,B)` con $\text{size}(A) < \text{size}(B)$ sposta
 \end{algorithm}
 ```
 
-![[uf_union_costo.png]]
+![uf union costo](assets/uf_union_costo.png)
 Il costo di una singola `union`, dalla slide: due insiemi da $n/2$ elementi, e rietichettarne uno costa $\Theta(n)$. Le due domande in fondo alla slide sono l'ossatura dell'analisi ammortizzata — cambiare padre a **un** nodo costa tempo costante, ma **quante volte** un nodo può cambiare padre è al più $\log n$. È da lì che esce il bound $O(m + n\log n)$ sull'intera sequenza, non sulla singola operazione.
 
 > [!quote] Teorema — Analisi ammortizzata QuickFind con union by size
@@ -163,13 +165,13 @@ Il costo di una singola `union`, dalla slide: due insiemi da $n/2$ elementi, e r
 | `union` | $O(n)$ | $O(\log n)$ |
 | Sequenza intera | — | $O(m + n \log n)$ |
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#QuickFind + union by size: altezza degli alberi|l'altezza resta 1 — 16/07/2024]]
+→ **Palestra**: [l'altezza resta 1 — 16/07/2024](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#QuickFind%20union%20by%20size%20altezza%20degli%20alberi)
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Cambi di padre e raddoppio della size|cambi di padre e raddoppio della size — 16/07/2024]]
+→ **Palestra**: [cambi di padre e raddoppio della size — 16/07/2024](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Cambi%20di%20padre%20e%20raddoppio%20della%20size)
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#QuickFind + union by size: costo della sequenza completa|il bound $O(m+n\log n)$ — 16/07/2024, 18/02/2025]]
+→ **Palestra**: [il bound $O(m+n\log n)$ — 16/07/2024, 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#QuickFind%20union%20by%20size%20costo%20della%20sequenza%20completa)
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Enunciare le prestazioni della struttura|enunciato delle prestazioni — 18/07/2022, max 5 righe]]
+→ **Palestra**: [enunciato delle prestazioni — 18/07/2022, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Enunciare%20le%20prestazioni%20della%20struttura)
 ## QuickUnion
 **Struttura**: una foresta di alberi di **altezza anche maggiore di 1**. In ogni albero:
 - la **radice** è l'elemento rappresentativo dell'insieme (il suo nome);
@@ -234,15 +236,17 @@ union(4,1):  union(A=4, B=1) -> radice di {1} punta a radice di {4}
 find(3): 3 -> 2 -> 4 -> (radice) = "4"
 ```
 
-![[uf_quickunion_esempio.png]]
+![uf quickunion esempio](assets/uf_quickunion_esempio.png)
 Lo stesso esempio in QuickUnion, dalla slide: qui gli alberi possono avere **altezza maggiore di 1**, e infatti 3 sta sotto 2 che sta sotto 4. È la differenza che ribalta i costi rispetto a QuickFind — `union` diventa $O(1)$, `find` diventa proporzionale all'altezza.
 
 > [!warning] Sequenze di union che degenerano in lista in QuickUnion
 > Le union:
+>
 > $$\text{union}(2,1),\ \text{union}(3,2),\ \ldots,\ \text{union}(n, n-1)$$
+>
 > producono un albero di altezza $n-1$ (una lista). Se si eseguono poi $m$ `find`, il costo totale è $O(n + (n-1) + mn) = O(mn)$, che può essere $O(n^2)$ se $m = \Theta(n)$.
 
-![[uf_find_costo_lineare.png]]
+![uf find costo lineare](assets/uf_find_costo_lineare.png)
 La catena che ne risulta, dalla slide. Da notare: è **la stessa sequenza di union** della figura in QuickFind qualche sezione più su — cambia solo dove si paga il conto. Lì ogni union rietichettava le foglie e il costo era $\Theta(n^2)$ sulle union; qui ogni union costa $O(1)$ e il prezzo si sposta interamente sulle $m$ `find`, che risalgono una lista lunga $n-1$.
 
 **Complessità**
@@ -255,7 +259,7 @@ La catena che ne risulta, dalla slide. Da notare: è **la stessa sequenza di uni
 ### Euristica union by size (QuickUnion)
 **Idea**: mantenere gli alberi di altezza piccola. Nell'unione di $A$ e $B$, la radice dell'albero con **meno nodi** diventa figlia della radice dell'albero con **più nodi**.
 
-![[uf_bilanciamento_quickunion.png]]
+![uf bilanciamento quickunion](assets/uf_bilanciamento_quickunion.png)
 I tre pannelli della slide: **(a)** `makeSet(x)` crea un nodo isolato; **(b)** `union(A,B)` con $\text{size}(A) < \text{size}(B)$ appende la radice di $A$ sotto quella di $B$; **(c)** `find(x)` risale il cammino. Il riquadro giallo in **(b)** è la cosa da fissare: **il nome di quel nodo diventa $A$** — la radice resta fisicamente quella di $B$, ma l'insieme si chiama $A$. È esattamente ciò che rende `union(a,e)` diverso da `union(a,b)` nell'esempio qui sotto: gli argomenti sono **nomi di insiemi**, non radici di alberi.
 
 ```pseudo
@@ -317,7 +321,7 @@ union(a,e):  size(a)=2 < size(e)=3, la radice di {a} scende sotto la radice di {
       c
 ```
 
-![[uf_ubs_quickunion_sequenza.png]]
+![uf ubs quickunion sequenza](assets/uf_ubs_quickunion_sequenza.png)
 Le quattro tappe della stessa sequenza, dalle slide pp. 58-63 *(composizione di quattro ritagli)*. L'intestazione di ogni riquadro elenca le operazioni già eseguite, quindi si legge da sinistra a destra e dall'alto in basso. Il dettaglio che sfugge è la **scritta rossa sopra la radice**: è il **nome dell'insieme**, che dopo una union puo' essere diverso dal nodo che sta in cima. Nel terzo riquadro la radice e' $b$ ma l'insieme si chiama $e$; nel quarto la radice e' ancora $b$ e l'insieme si chiama $a$. È per questo che l'ultima operazione si scrive `union(a,e)` e non `union(a,b)`: gli argomenti della union sono **nomi di insiemi**, non radici di alberi.
 
 > [!quote] Lemma — Altezza in QuickUnion con union by size
@@ -339,16 +343,16 @@ Sulla slide il lemma è enunciato e lasciato come esercizio («dim: provate a di
 | `find` | $O(\log n)$ |
 | Sequenza ($n$ makeSet, $n-1$ union, $m$ find) | $O(n + m \log n)$ |
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#QuickUnion + union by size: altezza degli alberi|l'altezza non è 1 — 18/02/2025]]
+→ **Palestra**: [l'altezza non è 1 — 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#QuickUnion%20union%20by%20size%20altezza%20degli%20alberi)
 
 > [!warning] È un bound sul caso peggiore, non ammortizzato
 > Il lemma $s \geq 2^h$ vincola l'altezza di **ogni** albero, in **ogni** momento: con la sola union by size la `find` costa $O(\log n)$ nel **caso peggiore**, non «in media» o «ammortizzato». Una singola `find` non può mai costare $\Theta(n)$ finché l'euristica è attiva — quel caso appartiene a QuickUnion **senza** euristiche, dove la sequenza $\text{union}(2,1), \text{union}(3,2), \ldots$ produce una lista. La distinzione fra *caso peggiore* e *ammortizzato* è la coppia di affermazioni su cui le tracce insistono di più.
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#QuickUnion + union by size: find ammortizzato e caso peggiore|caso peggiore contro ammortizzato — 18/02/2025]]
+→ **Palestra**: [caso peggiore contro ammortizzato — 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#QuickUnion%20union%20by%20size%20find%20ammortizzato%20e%20caso%20peggiore)
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Costruire un albero di altezza Θ(log n)|costruire un albero di altezza $\Theta(\log n)$ — 16/07/2024, max 5 righe]]
+→ **Palestra**: [costruire un albero di altezza $\Theta(\log n)$ — 16/07/2024, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Costruire%20un%20albero%20di%20altezza%20%CE%98%28log%20n%29)
 
-![[uf_union_by_size_quickunion.png]]
+![uf union by size quickunion](assets/uf_union_by_size_quickunion.png)
 Union by size in QuickUnion, dalla slide: la radice dell'albero con **meno nodi** diventa figlia della radice dell'altro. È l'euristica che tiene l'altezza a $O(\log n)$ — e si noti che agisce sulla *forma* dell'albero, al contrario di quanto fa in QuickFind, dove l'altezza resta 1 comunque.
 ### Euristica compressione dei cammini (path compression)
 **Idea**: durante l'esecuzione di `find(x)`, mentre si risale il cammino da $x$ alla radice, si **comprimono tutti i nodi del cammino rendendoli figli diretti della radice**. La prima `find(x)` ha lo stesso costo (lineare nella lunghezza del cammino), ma le `find` successive su quegli stessi nodi costeranno $O(1)$.
@@ -367,7 +371,7 @@ Union by size in QuickUnion, dalla slide: la radice dell'albero con **meno nodi*
 \end{algorithm}
 ```
 
-![[uf_path_compression.png]]
+![uf path compression](assets/uf_path_compression.png)
 La compressione dei cammini, dalla slide: a sinistra il cammino da $x$ alla radice $D$ prima della `find`, a destra dopo. **Tutti** i nodi attraversati diventano figli diretti della radice, non solo $x$; i triangoli sono i sottoalberi che restano appesi dove sono. La `find` che comprime costa comunque quanto il cammino percorso: il guadagno è sulle `find` successive.
 ### Euristica union by rank *(extra, non da slide)*
 Le slide nominano la **union by rank** solo dentro l'enunciato del teorema di Tarjan & van Leeuwen, senza definirla. Questa sezione la sviluppa: non serve allo scritto, ma è la domanda che segue naturalmente all'orale.
@@ -396,7 +400,9 @@ Combinando **union by rank (o by size)** e **compressione dei cammini** si ottie
 
 > [!quote] Teorema — Tarjan & van Leeuwen
 > Usando in QuickUnion le euristiche di **union by rank** (o by size) e **compressione dei cammini**, una qualsiasi sequenza di $n$ `makeSet`, $n-1$ `union` e $m$ `find` ha un costo di
+>
 > $$O\bigl(n + m \cdot \alpha(m+n,\ n)\bigr)$$
+>
 > dove $\alpha(x, y)$ è la **funzione inversa della funzione di Ackermann**.
 
 **La funzione di Ackermann** $A(i,j)$ (per interi $i,j \geq 1$) è definita con la ricorrenza $A(1,j)=2^j$, $A(i,1)=A(i-1,2)$ per $i \geq 2$, e $A(i,j)=A(i-1,A(i,j-1))$ per $i,j \geq 2$. Cresce in modo straordinariamente rapido:
@@ -415,6 +421,7 @@ Combinando **union by rank (o by size)** e **compressione dei cammini** si ottie
 > La riga $i=3$ segue $A(3,j)=A(2,A(3,j-1))$: ogni cella è una **torre di due la cui altezza è la cella precedente**. Da $A(3,1)=16$ segue $A(3,2)=A(2,16)$, una torre di **17** due (un $2$ con sopra $16$ esponenti $2$, come nella tabella); poi $A(3,3)=A(2,A(3,2))$, alta quanto quel numero. Non è «più rapida» in senso quantitativo: cambia livello di operazione a ogni riga.
 
 La **funzione inversa** $\alpha(m, n)$ è definita come:
+
 $$\alpha(m, n) = \min\!\left\{i > 0 : A\!\left(i,\, \left\lfloor m/n \right\rfloor\right) > \log_2 n\right\}$$
 
 > [!quote] Proprietà — $\alpha(m,n)$
@@ -425,7 +432,9 @@ $$\alpha(m, n) = \min\!\left\{i > 0 : A\!\left(i,\, \left\lfloor m/n \right\rflo
 > $A(4, 1) = A(3, 2)$, che è già una torre di esponenti $2$ di altezza 16, ben oltre $10^{80}$ (stima del numero di atomi nell'universo). Quindi $\alpha(m,n) \leq 4$ per tutti gli $n < 2^{10^{80}}$: in pratica, $\alpha(m,n)$ si può considerare una **costante**.
 
 La variante $\log^*$ (logaritmo iterato) permette di raffinare il bound. Si definisce:
+
 $$\log^{(1)} n = \log_2 n, \quad \log^{(i)} n = \log_2\!\left(\log^{(i-1)} n\right), \quad \log^* n = \min\!\left\{i > 0 : \log^{(i)} n \leq 1\right\}$$
+
 Per esempio, $\log^* 2^{65536} = 5$. Si può dimostrare che:
 - $\alpha(m,n) \leq 1$ quando $m/n > \log_2 \log_2 n$;
 - $\alpha(m,n) \leq 2$ quando $m/n > \log^* \log_2 n$.
@@ -449,7 +458,7 @@ Per esempio, $\log^* 2^{65536} = 5$. Si può dimostrare che:
 >
 > Nessuna delle due domina l'altra: la scelta dipende dal rapporto fra numero di `union` e numero di `find` nella sequenza.
 ## Applicazione: algoritmo di Kruskal
-Il caso d'uso principale della struttura Union-Find è l'[[03 - Minimum Spanning Tree|algoritmo di Kruskal]] per il **Minimum Spanning Tree**. L'algoritmo ordina gli archi per peso crescente e aggiunge un arco $(u, v)$ all'albero solo se $u$ e $v$ appartengono a componenti connesse distinte — verifica realizzata tramite `find(u) != find(v)` — e poi esegue `union` per fondere le due componenti.
+Il caso d'uso principale della struttura Union-Find è l'[algoritmo di Kruskal](03%20-%20Minimum%20Spanning%20Tree.md) per il **Minimum Spanning Tree**. L'algoritmo ordina gli archi per peso crescente e aggiunge un arco $(u, v)$ all'albero solo se $u$ e $v$ appartengono a componenti connesse distinte — verifica realizzata tramite `find(u) != find(v)` — e poi esegue `union` per fondere le due componenti.
 
 Con $n$ nodi e $m$ archi, Kruskal esegue:
 - $n$ `makeSet`,
@@ -459,7 +468,7 @@ Con $n$ nodi e $m$ archi, Kruskal esegue:
 Con Union-Find ottimale (rank + path compression), il costo totale della gestione degli insiemi è $O(m \cdot \alpha(m, n))$, praticamente lineare.
 
 > [!info] Collegamento — Modulo I
-> La struttura Union-Find è un esempio avanzato di [[05 - Strutture Dati Elementari e Dizionari|struttura dati]] progettata per operazioni specifiche. L'analisi ammortizzata su sequenze di operazioni riprende il tipo di ragionamento visto per le [[07 - Code con Priorità e Heap|code con priorità]].
+> La struttura Union-Find è un esempio avanzato di [struttura dati](../Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md) progettata per operazioni specifiche. L'analisi ammortizzata su sequenze di operazioni riprende il tipo di ragionamento visto per le [code con priorità](../Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md).
 
 > [!info] Regola — la complessità di Kruskal si somma su tre voci, non su una
 > Ogni domanda d'esame su «Kruskal implementato con \<struttura\>» si risolve sommando **tre** addendi e guardando quale domina:
@@ -469,17 +478,17 @@ Con Union-Find ottimale (rank + path compression), il costo totale della gestion
 >
 > L'errore che le tracce cercano è dimenticare il primo addendo: senza euristiche si risponde $O(n^2)$ guardando solo le union, mentre su grafo denso è l'ordinamento a dominare. Il secondo errore è credere che velocizzare la struttura velocizzi Kruskal: finché gli archi vanno ordinati, il costo resta $\Omega(m\log m)$ comunque.
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Quale struttura, quali operazioni, come si usano|struttura, operazioni e uso in Kruskal — 19/02/2024, max 10 righe]]
+→ **Palestra**: [struttura, operazioni e uso in Kruskal — 19/02/2024, max 10 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Quale%20struttura%20quali%20operazioni%20come%20si%20usano)
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Kruskal con QuickFind senza euristica|QuickFind senza euristica — 13/06/2024]]
+→ **Palestra**: [QuickFind senza euristica — 13/06/2024](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20con%20QuickFind%20senza%20euristica)
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Kruskal senza union by size con O(n^{3/2}) archi|$O(n^{3/2})$ archi — 27/09/2023, 1 riga]]
+→ **Palestra**: [$O(n^{3/2})$ archi — 27/09/2023, 1 riga](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20senza%20union%20by%20size%20con%20O%28n%5E%7B3%202%7D%29%20archi)
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Kruskal con QuickFind + union by size, archi già ordinati|QuickFind + ubs, archi ordinati — 18/02/2025]]
+→ **Palestra**: [QuickFind + ubs, archi ordinati — 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20con%20QuickFind%20union%20by%20size%20archi%20gi%C3%A0%20ordinati)
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Kruskal con QuickUnion + union by size, archi già ordinati|QuickUnion + ubs, archi ordinati — 16/07/2024]]
+→ **Palestra**: [QuickUnion + ubs, archi ordinati — 16/07/2024](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20con%20QuickUnion%20union%20by%20size%20archi%20gi%C3%A0%20ordinati)
 
-→ **Palestra**: [[Esercizi 02 - Union-Find#Kruskal con una Union-Find ipotetica|find $O(\log\log n)$ — 28/09/2022, max 5 righe]]
+→ **Palestra**: [find $O(\log\log n)$ — 28/09/2022, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20con%20una%20Union-Find%20ipotetica)
 ## Mappa nota ↔ slide
 Riferimenti a `Materiale Didattico/Modulo II/Slide/02_Union_find_2025.pdf` (72 pagine), per studiare sulla slide tenendo la nota come riscontro. Il deck è **in italiano** e segue il Demetrescu, non Kleinberg-Tardos.
 

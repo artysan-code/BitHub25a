@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # Precalcolo di array ausiliari
-Esercizio di **progettazione** su array: quando la proprietà di ogni posizione dipende da una **scansione direzionale** (run, distanza, occorrenza), si precalcolano uno o più array di supporto con una **ricorrenza locale** (il valore in $i$ deriva dal vicino), poi una passata finale combina. Trasforma un approccio ingenuo $O(n^2)$ in $O(n)$ (o $O(n+k)$ se si indicizza per valore). Ripasso: [[04 - Algoritmi di Ordinamento#Applicazione: Oracolo per Range Counting|somme/array di supporto]].
+Esercizio di **progettazione** su array: quando la proprietà di ogni posizione dipende da una **scansione direzionale** (run, distanza, occorrenza), si precalcolano uno o più array di supporto con una **ricorrenza locale** (il valore in $i$ deriva dal vicino), poi una passata finale combina. Trasforma un approccio ingenuo $O(n^2)$ in $O(n)$ (o $O(n+k)$ se si indicizza per valore). Ripasso: [somme/array di supporto](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Applicazione%20Oracolo%20per%20Range%20Counting).
 ## A · Run crescenti e decrescenti (left[] e right[])
 > [!question] Traccia — 25/07/2023
 > Sia $A[1..n]$ un vettore di $n$ numeri. Un **$k$-picco** in $A$ è un indice $m \in \{k+1, \dots, n-k\}$ tale che la sequenza $A[m-k..m]$ è strettamente crescente e la sequenza $A[m..m+k]$ è strettamente decrescente. Progettare un algoritmo che, dato $A$, calcola il più grande valore di $k$ per cui $A$ contiene un $k$-picco. Complessità $O(n)$.

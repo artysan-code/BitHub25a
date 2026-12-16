@@ -64,7 +64,9 @@ Criteri: earliest start ✗ · **earliest finish ✓** · shortest interval ✗ 
 > - **Misura (min)**: il numero di classi $d$.
 
 > [!quote] Definizione — Profondità (depth)
+>
 > $$\text{depth} = \max_{t}\bigl|\{I_i : s_i < t < f_i\}\bigr|$$
+>
 > Gli intervalli si contano **aperti** (equivalentemente semiaperti $[s_i, f_i)$): due intervalli con $f_i = s_j$ si toccano in un punto ma non contribuiscono mai insieme al conteggio, coerentemente con la compatibilità. È un **picco di contemporaneità in un singolo istante**, non il numero di coppie in conflitto.
 
 > [!quote] Proprietà — Doppio ruolo della depth
@@ -105,12 +107,16 @@ Criterio corretto: **earliest start time** (gli altri tre hanno controesempi).
 
 > [!quote] Teorema — Tarjan & van Leeuwen
 > Con union by rank (o by size) **e** compressione dei cammini, una qualsiasi sequenza di $n$ `makeSet`, $n-1$ `union` e $m$ `find` costa
+>
 > $$O\bigl(n + m\,\alpha(n+m,\,n)\bigr)$$
+>
 > con $\alpha$ inversa della funzione di Ackermann. La slide (p. 66) enuncia **solo il costo della sequenza**, non un costo per operazione.
 
 > [!quote] Definizione — $\alpha(m,n)$ e l'osservazione $\alpha \leq 4$
 > Per interi $m \geq n \geq 0$:
+>
 > $$\alpha(m,n) = \min\bigl\{\,i > 0 \;:\; A\bigl(i,\ \lfloor m/n \rfloor\bigr) > \log_2 n \,\bigr\}$$
+>
 > **Proprietà**: (1) a $n$ fissato è monotonicamente **decrescente** al crescere di $m$; (2) $\alpha(n,n) \to \infty$ per $n \to \infty$.
 > **Osservazione**: $A(4, \lfloor m/n \rfloor) \geq A(4,1) = A(3,2)$, torre di $2$ alta 16, $\gg 10^{80}$ → $\alpha(m,n) \leq 4$ per ogni $n < 2^{10^{80}}$.
 > **Densità** (slide p. 72): $\alpha \leq 1$ se $m/n > \log_2\log_2 n$; $\alpha \leq 2$ se $m/n > \log^*\log_2 n$.
@@ -168,7 +174,9 @@ Criterio corretto: **earliest start time** (gli altri tre hanno controesempi).
 > [!quote] Definizione — Ciclo, taglio, cutset
 > Un **ciclo** è un insieme di archi $a$-$b$, $b$-$c$, …, $z$-$a$ con nodi a due a due distinti.
 > Un **taglio** è un sottoinsieme $S \subseteq V$; il suo **cutset** è
+>
 > $$D = \{\, e = \{u,v\} \in E \;:\; |e \cap S| = 1 \,\}$$
+>
 > cioè gli archi con **esattamente un** estremo in $S$. Significativo solo per $\emptyset \neq S \subset V$; $S$ **non deve essere connesso**, e il cutset non ha verso.
 
 > [!quote] Proprietà — Intersezione ciclo-cutset
@@ -264,7 +272,7 @@ La procedura **è** Kruskal fermato a $k$ componenti; eseguito fino in fondo dà
 ## Programmazione Dinamica
 Tre blocchi: **come si fa** l'Esercizio 3, **le sei forme** di tabella in cui ricade ogni traccia, e **il repertorio** dei problemi del corso da cui quelle forme derivano.
 ### La procedura dell'Esercizio 3
-L'Esercizio 3 è **sempre** progettazione di un algoritmo di programmazione dinamica su un problema inedito, 11 punti, e la tecnica è dichiarata dalla traccia. Questa sezione non è teoria: è **cosa fai, in che ordine**, dal momento in cui giri il foglio. Le forme di tabella stanno in [[#Le sei forme — riconoscere e scrivere|Le sei forme]], i problemi del corso da cui derivano nel [[#Il repertorio — i problemi del corso|Repertorio]].
+L'Esercizio 3 è **sempre** progettazione di un algoritmo di programmazione dinamica su un problema inedito, 11 punti, e la tecnica è dichiarata dalla traccia. Questa sezione non è teoria: è **cosa fai, in che ordine**, dal momento in cui giri il foglio. Le forme di tabella stanno in [Le sei forme](#Le%20sei%20forme%20%E2%80%94%20riconoscere%20e%20scrivere), i problemi del corso da cui derivano nel [Repertorio](#Il%20repertorio%20%E2%80%94%20i%20problemi%20del%20corso).
 #### Il rito dei primi cinque minuti
 Prima di pensare, esegui.
 1. **Leggi il titolo fra parentesi**, se c'è: nelle tracce recenti il prof ci mette il nome accademico del problema. È il suggerimento.
@@ -394,11 +402,15 @@ Non si studiano per essere chiesti: allo scritto la DP compare **solo** come pro
 #### Sequence Alignment
 > [!quote] Definizione — Allineamento e costo
 > Con **gap penalty** $\delta \geq 0$ e **mismatch penalty** $\alpha_{pq} \geq 0$ ($\alpha_{pp}=0$), un **allineamento** $M$ fra $X = x_1\ldots x_m$ e $Y = y_1\ldots y_n$ è un insieme di coppie $(x_i,y_j)$ tale che (1) ogni carattere compare in **al più una** coppia e (2) non ci sono **incroci**: se $(x_i,y_j),(x_{i'},y_{j'}) \in M$ con $i<i'$ allora $j<j'$.
+>
 > $$\text{cost}(M) = \sum_{(x_i,y_j)\in M} \alpha_{x_i y_j} + \delta\,|\{i : x_i \notin M\}| + \delta\,|\{j : y_j \notin M\}|$$
+>
 > La **distanza di edit** è il costo minimo di un allineamento. $\delta$ e $\alpha_{pq}$ sono **dati dell'input**, non si calcolano.
 
 > [!quote] Equazione di Bellman — Sequence Alignment
+>
 > $$\text{OPT}(i,j) = \begin{cases} j\,\delta & i = 0 \\ i\,\delta & j = 0 \\ \min\bigl\{\alpha_{x_i y_j} + \text{OPT}(i-1,j-1),\; \delta + \text{OPT}(i-1,j),\; \delta + \text{OPT}(i,j-1)\bigr\} & \text{altrimenti}\end{cases}$$
+>
 > I tre casi sono esaustivi per la condizione di **non incrocio**: se $x_i$ e $y_j$ non sono accoppiati fra loro, almeno uno dei due non è accoppiato affatto. Sulla matrice: **diagonale** = accoppio $x_i$ con $y_j$, **sopra** = $x_i$ con un gap, **sinistra** = $y_j$ con un gap. **Il cammino sulla griglia è l'allineamento**, e il traceback lo ricostruisce.
 
 Tempo $\Theta(mn)$, spazio $\Theta(mn)$. **Lo spazio quadratico lo chiede il traceback, non il valore**: per la sola distanza bastano due colonne adiacenti, $O(m+n)$.
@@ -417,7 +429,9 @@ Dijkstra fallisce con pesi negativi perché **fissa definitivamente** un nodo qu
 
 > [!quote] Equazione di Bellman — cammini minimi (single-destination verso $t$)
 > $\text{OPT}(i,v)$ = lunghezza del cammino minimo da $v$ a $t$ che usa **al più $i$ archi**.
+>
 > $$\text{OPT}(i,v) = \begin{cases} 0 & i=0,\ v=t \\ +\infty & i=0,\ v \neq t \\ \min\Bigl(\text{OPT}(i-1,v),\; \min_{(v,w)\in E}\bigl\{\ell_{vw} + \text{OPT}(i-1,w)\bigr\}\Bigr) & i>0\end{cases}$$
+>
 > Obiettivo $\text{OPT}(n-1,v)$. Versione tabellare $\Theta(mn)$ tempo, $\Theta(n^2)$ spazio; **BFM** $O(mn)$ tempo, $\Theta(n)$ spazio.
 
 > [!quote] Teorema — Correttezza di Bellman-Ford-Moore
@@ -453,20 +467,26 @@ In pratica BFM termina prima: l'arco $(v,w)$ si riesamina alla passata $i+1$ sol
 
 > [!quote] Definizione — Taglio st e minimo taglio *(forma d'esame)*
 > Sia $G=(V,E,s,t,c)$. Un **taglio st** è una **partizione** $(A,B)$ di $V$ — cioè $A \cup B = V$ e $A \cap B = \emptyset$ — con $s \in A$ e $t \in B$. La sua **capacità** è
+>
 > $$\operatorname{cap}(A,B) = \sum_{e=(u,v)\, \in\, E \;:\; u \in A,\; v \in B} c(e)$$
+>
 > cioè la somma sui **soli archi orientati da $A$ verso $B$**; quelli da $B$ ad $A$ **non contano**.
 > **Problema del minimo taglio**: trovare un taglio st di capacità minima.
 
 > [!quote] Definizione — Rete residua *(forma d'esame)*
 > Siano $G=(V,E,s,t,c)$ e $f$ un flusso in $G$. La **rete residua** è $G_f = (V,E_f,s,t,c_f)$ con
+>
 > $$E_f = \{\, e \in E : f(e) < c(e) \,\} \;\cup\; \{\, e^{\text{rev}} = (v,u) : e=(u,v) \in E,\; f(e) > 0 \,\}$$
+>
 > e **capacità residue** $c_f(e) = c(e) - f(e)$ sugli archi **diretti**, $c_f(e^{\text{rev}}) = f(e)$ sugli **inversi**.
 > **Proprietà chiave**: se $f'$ è un flusso in $G_f$, il flusso **aumentato** $f\uparrow f'$, con $(f\uparrow f')(e)=f(e)+f'(e)-f'(e^{\text{rev}})$ (sugli archi inversi si sottrae), è un flusso in $G$ di valore $\operatorname{val}(f)+\operatorname{val}(f')$.
 > Le due condizioni **non sono alternative**: un arco con $0 < f(e) < c(e)$ mette in $E_f$ **entrambi** gli archi.
 
 > [!quote] Definizione — Cammino aumentante e bottleneck
 > Un **cammino aumentante** rispetto a $f$ è un cammino **semplice** $s \leadsto t$ **nella rete residua $G_f$** (non in $G$). Il suo **bottleneck** è
+>
 > $$\operatorname{bottleneck}(G_f,P) = \min_{e \in P} c_f(e)$$
+>
 > minimo sulle capacità **residue** di **tutti** gli archi di $P$ — non su quelle originali, non su un arco scelto.
 > Dopo $f' \gets \operatorname{AUGMENT}(f,c,P)$: $f'$ è un flusso e $\operatorname{val}(f') = \operatorname{val}(f) + \operatorname{bottleneck}(G_f,P)$.
 
@@ -479,15 +499,20 @@ In pratica BFM termina prima: l'arco $(v,w)$ si riesamina alla passata $i+1$ sol
 ### Teoremi
 > [!quote] Lemma — Valore del flusso su un taglio
 > Per ogni $f$ e ogni taglio $(A,B)$:
+>
 > $$\operatorname{val}(f) = \sum_{e \text{ esce da } A} f(e) - \sum_{e \text{ entra in } A} f(e)$$
 
 > [!quote] Proprietà — Dualità debole e certificato
 > $\operatorname{val}(f) \leq \operatorname{cap}(A,B)$ per ogni $f$ e ogni taglio:
+>
 > $$\operatorname{val}(f) = \sum_{e \text{ esce da } A} f(e) - \sum_{e \text{ entra in } A} f(e) \leq \sum_{e \text{ esce da } A} f(e) \leq \sum_{e \text{ esce da } A} c(e) = \operatorname{cap}(A,B)$$
+>
 > **Corollario (certificato)**: se $\operatorname{val}(f) = \operatorname{cap}(A,B)$ allora $f$ è massimo **e** $(A,B)$ è minimo.
 
 > [!quote] Teorema — Max-Flow Min-Cut e cammini aumentanti
+>
 > $$\max_f \operatorname{val}(f) = \min_{(A,B)} \operatorname{cap}(A,B)$$
+>
 > e $f$ è massimo **se e solo se** non esiste un cammino aumentante in $G_f$.
 > **Dim. — tre condizioni equivalenti**: (1) esiste $(A,B)$ con $\operatorname{cap}(A,B)=\operatorname{val}(f)$; (2) $f$ è massimo; (3) non ci sono cammini aumentanti.
 > - $[1 \Rightarrow 2]$ corollario della dualità debole.
@@ -497,7 +522,7 @@ In pratica BFM termina prima: l'arco $(v,w)$ si riesamina alla passata $i+1$ sol
 > I due passaggi che non possono mancare in $[3 \Rightarrow 1]$: **archi uscenti saturi** e **archi entranti a flusso nullo**.
 
 > [!quote] Teorema — Integralità
-> Con capacità **intere**, ogni $f(e)$ e $c_f(e)$ restano interi durante Ford-Fulkerson, quindi esiste sempre un flusso massimo **intero**. È la proprietà su cui poggiano tutte le riduzioni di [[#Applicazioni dei Flussi di Rete|Applicazioni dei flussi di rete]].
+> Con capacità **intere**, ogni $f(e)$ e $c_f(e)$ restano interi durante Ford-Fulkerson, quindi esiste sempre un flusso massimo **intero**. È la proprietà su cui poggiano tutte le riduzioni di [Applicazioni dei flussi di rete](#Applicazioni%20dei%20Flussi%20di%20Rete).
 
 **Min-cut da un flusso massimo**: una BFS/DFS da $s$ in $G_{f^*}$ dà $A$ in **$O(m)$**, e $B = V \setminus A$.
 ### Algoritmi
@@ -569,6 +594,7 @@ In pratica BFM termina prima: l'arco $(v,w)$ si riesamina alla passata $i+1$ sol
 > Schema: **codifica con gadget** — il triangolo forza «esattamente uno», gli archi di negazione codificano il vincolo logico.
 
 $$\text{3-SAT} \leq_P \text{INDEPENDENT-SET} \leq_P \text{VERTEX-COVER} \leq_P \text{SET-COVER}$$
+
 La radice è sempre 3-SAT. Altre catene del deck: 3-SAT $\leq_P$ Directed Ham Cycle $\leq_P$ Ham Cycle · 3-SAT $\leq_P$ 3-Coloring · 3-SAT $\leq_P$ Subset Sum $\leq_P$ Knapsack.
 
 > [!quote] Teorema — Decisionale, ricerca e ottimizzazione sono polinomialmente equivalenti

@@ -4,7 +4,7 @@ tags:
   - ordinamento
 ---
 # Ordinamento con binary search o merge
-Esercizio di **modellazione**: si **ordina** l'input come preprocessing, poi si usano algoritmi noti — ricerca binaria per le ricerche ripetute, merge a due puntatori per confrontare due insiemi. Ripasso: [[04 - Algoritmi di Ordinamento#Merge Sort|MergeSort]], [[05 - Strutture Dati Elementari e Dizionari#Il Tipo di Dato Dizionario|array ordinato e ricerca binaria]].
+Esercizio di **modellazione**: si **ordina** l'input come preprocessing, poi si usano algoritmi noti — ricerca binaria per le ricerche ripetute, merge a due puntatori per confrontare due insiemi. Ripasso: [MergeSort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Merge%20Sort), [array ordinato e ricerca binaria](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Il%20Tipo%20di%20Dato%20Dizionario).
 ## A · Ricerca ripetuta di un valore derivato
 > [!question] Traccia — 12/09/2023
 > Sia $A[1..n]$ un vettore di interi **positivi**. Un elemento $A[i]$ è **felice al quadrato** se esiste un indice $j$ tale che $A[j]=A[i]^2$. Progettare un algoritmo che, in tempo $O(n\log n)$, dica **se esiste** almeno un elemento felice al quadrato.

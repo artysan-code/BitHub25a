@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # Prefix sums 2D
-Esercizio di **modellazione**: si estende la tecnica dei prefix sum a **due dimensioni** per rispondere in $O(1)$ a somme su sottorettangoli. Ripasso: [[04 - Algoritmi di Ordinamento#Applicazione: Oracolo per Range Counting|prefix sum e oracoli di conteggio]].
+Esercizio di **modellazione**: si estende la tecnica dei prefix sum a **due dimensioni** per rispondere in $O(1)$ a somme su sottorettangoli. Ripasso: [prefix sum e oracoli di conteggio](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Applicazione%20Oracolo%20per%20Range%20Counting).
 ## Traccia
 > [!question] Traccia — 16/02/2026
 > Sia $A$ una matrice $n\times m$ di bit ($A[i,j]\in\{0,1\}$). Progettare un oracolo, costruibile in $O(nm)$, che risponda in tempo **costante** a $\text{UniCoperti}(i,j,h)$: il numero di $1$ coperti da un quadrato di lato $h$ il cui angolo in alto a sinistra coincide con la cella $(i,j)$, cioè nella regione $A[i..i+h-1][j..j+h-1]$.
@@ -12,9 +12,13 @@ Esercizio di **modellazione**: si estende la tecnica dei prefix sum a **due dime
 Serve la somma dei valori in un sottoquadrato, in $O(1)$ per query dopo un preprocessing $O(nm)$. La chiave è precalcolare le somme di tutti i rettangoli-prefisso $[1..i]\times[1..j]$.
 ## Idea risolutiva
 Si costruisce $P[0..n][0..m]$ con riga $0$ e colonna $0$ a zero (sentinelle), dove $P[i][j]$ = somma di $A$ sul rettangolo $[1..i]\times[1..j]$. La ricorrenza per riempirlo in $O(nm)$ è
+
 $$P[i][j] = A[i][j] + P[i-1][j] + P[i][j-1] - P[i-1][j-1],$$
+
 dove il termine $-P[i-1][j-1]$ corregge il doppio conteggio del rettangolo in alto a sinistra. La somma di un rettangolo generico $[r_1..r_2]\times[c_1..c_2]$ si ottiene per **inclusione-esclusione**:
+
 $$P[r_2][c_2] - P[r_1-1][c_2] - P[r_2][c_1-1] + P[r_1-1][c_1-1].$$
+
 Per il quadrato di lato $h$ con angolo $(i,j)$: $r_1=i$, $r_2=i+h-1$, $c_1=j$, $c_2=j+h-1$.
 ## Pseudocodice
 ```pseudo

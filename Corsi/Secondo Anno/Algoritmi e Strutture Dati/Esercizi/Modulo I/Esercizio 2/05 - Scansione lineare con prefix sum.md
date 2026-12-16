@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # Scansione lineare con prefix sum
-Esercizio di **progettazione** su array: la proprietà cercata dipende dalla somma di un prefisso, che si mantiene in **un solo accumulatore** durante una scansione — $O(n)$ tempo e $O(1)$ spazio, senza array ausiliari. Ripasso: [[04 - Algoritmi di Ordinamento#Applicazione: Oracolo per Range Counting|somme di prefisso]].
+Esercizio di **progettazione** su array: la proprietà cercata dipende dalla somma di un prefisso, che si mantiene in **un solo accumulatore** durante una scansione — $O(n)$ tempo e $O(1)$ spazio, senza array ausiliari. Ripasso: [somme di prefisso](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Applicazione%20Oracolo%20per%20Range%20Counting).
 ## Traccia
 > [!question] Traccia — 19/02/2024
 > Sia $A[1..n]$ un vettore di $n$ numeri **positivi**. Progettare un algoritmo che in tempo $O(n)$ e **memoria ausiliaria costante** trova il più piccolo indice $i$ tale che la somma dei primi $i$ elementi di $A$ è maggiore della somma dei restanti elementi in $A[i+1..n]$.

@@ -14,10 +14,10 @@ Colloquio simulato. Domande **generali** («parlami di X») con eventuale approf
 7. **Parlami delle componenti fortemente connesse**. *(perché serve il grafo trasposto?)*
 
 > [!info]- Dove verificare le risposte
-> 1. [[01 - Il Problema di Fibonacci#Riepilogo complessità|riepilogo]] · [[01 - Il Problema di Fibonacci#Albero della ricorsione di fibonacci2|albero di ricorsione]]
-> 2. [[06 - Alberi di Ricerca BST e AVL#Teorema sull'altezza degli AVL|teorema altezza AVL]]
-> 3. [[08 - Grafi e Visite#Rappresentazioni in memoria|rappresentazioni]]
-> 4. [[08 - Grafi e Visite#Visita in profondità — DFS|DFS]]
-> 5. [[07 - Code con Priorità e Heap#Heapify — costruzione in O(n)|Heapify O(n)]] · [[07 - Code con Priorità e Heap#Operazioni e complessità|operazioni]]
-> 6. [[04 - Algoritmi di Ordinamento#Quick Sort|Quick Sort]]
-> 7. [[09 - Applicazioni della DFS#Componenti fortemente connesse|CFC]]
+> 1. [riepilogo](../../../Appunti/Modulo%20I/01%20-%20Il%20Problema%20di%20Fibonacci.md#Riepilogo%20complessit%C3%A0) · [albero di ricorsione](../../../Appunti/Modulo%20I/01%20-%20Il%20Problema%20di%20Fibonacci.md#Albero%20della%20ricorsione%20di%20fibonacci2)
+> 2. [teorema altezza AVL](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Teorema%20sull%27altezza%20degli%20AVL)
+> 3. [rappresentazioni](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Rappresentazioni%20in%20memoria)
+> 4. [DFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20profondit%C3%A0%20%E2%80%94%20DFS)
+> 5. [Heapify O(n)](../../../Appunti/Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md#Heapify%20%E2%80%94%20costruzione%20in%20O%28n%29) · [operazioni](../../../Appunti/Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md#Operazioni%20e%20complessit%C3%A0)
+> 6. [Quick Sort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Quick%20Sort)
+> 7. [CFC](../../../Appunti/Modulo%20I/09%20-%20Applicazioni%20della%20DFS.md#Componenti%20fortemente%20connesse)

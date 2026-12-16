@@ -17,7 +17,7 @@ capitolo: "Kleinberg-Tardos cap. 7"
 
 L'intuizione è quella di una rete di trasporto: il materiale parte da $s$, scorre lungo gli archi nel rispetto delle loro capacità, e arriva a $t$.
 
-![[mf_rete_di_flusso.png]]
+![mf rete di flusso](assets/mf_rete_di_flusso.png)
 La rete di flusso come la definisce la slide: grafo orientato, sorgente $s$, pozzo $t$, una capacità non negativa su ogni arco.
 ## Flusso e problema del massimo flusso
 > [!quote] Definizione — Flusso st
@@ -26,6 +26,7 @@ La rete di flusso come la definisce la slide: grafo orientato, sorgente $s$, poz
 > 2. **Conservazione del flusso**: $\forall v \in V \setminus \{s, t\},\quad \displaystyle\sum_{e \text{ entra in } v} f(e) = \sum_{e \text{ esce da } v} f(e)$
 >
 > Il **valore del flusso** è:
+>
 > $$\operatorname{val}(f) = \sum_{e \text{ esce da } s} f(e) \;-\; \sum_{e \text{ entra in } s} f(e)$$
 
 Il valore misura la quantità netta di materiale che lascia la sorgente (e arriva al pozzo, per conservazione).
@@ -50,17 +51,18 @@ Esempio — rete semplice con flusso f (notazione flusso/capacità)
 ```
 Nell'esempio, $\operatorname{val}(f) = 5$: dalla sorgente $s$ escono 5 unità che raggiungono il pozzo $t$ attraverso due percorsi distinti, rispettando la conservazione del flusso in ogni nodo intermedio.
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Definizione formale del problema del massimo flusso|definizione formale di Max-Flow — 13/06/2024, max 5 righe]]
+→ **Palestra**: [definizione formale di Max-Flow — 13/06/2024, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Definizione%20formale%20del%20problema%20del%20massimo%20flusso)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Definizione formale quando la traccia non nomina il problema|definizione formale quando la traccia non nomina il problema — 23/09/2025]]
+→ **Palestra**: [definizione formale quando la traccia non nomina il problema — 23/09/2025](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Definizione%20formale%20quando%20la%20traccia%20non%20nomina%20il%20problema)
 
-![[mf_flusso_e_valore.png]]
+![mf flusso e valore](assets/mf_flusso_e_valore.png)
 Un flusso con i due vincoli in azione: su ogni arco la notazione è **flusso / capacità**, e il valore $\operatorname{val}(f)$ è quanto esce netto da $s$.
 ## Taglio e problema del minimo taglio
 > [!quote] Definizione — Taglio st (st-cut)
 > Un **taglio st** è una **partizione** $(A, B)$ dell'insieme dei nodi — cioè $A \cup B = V$ e $A \cap B = \emptyset$ — tale che $s \in A$ e $t \in B$.
 >
 > La **capacità del taglio** è la somma delle capacità degli archi che vanno **da $A$ a $B$** (non da $B$ ad $A$):
+>
 > $$\operatorname{cap}(A, B) = \sum_{\substack{e = (u,v) \\ u \in A,\ v \in B}} c(e)$$
 
 > [!quote] Definizione — Problema del minimo taglio (Min-Cut)
@@ -69,9 +71,9 @@ Un flusso con i due vincoli in azione: su ogni arco la notazione è **flusso / c
 > [!example] Taglio — esempio
 > Consideriamo una rete con $s$ collegato a $t$ tramite tre archi uscenti da $s$ di capacità 10, 5, 15. Se $A = \{s\}$ e $B = V \setminus \{s\}$, la capacità del taglio è $10 + 5 + 15 = 30$. Un altro taglio con capacità inferiore può escludere alcuni archi di capacità elevata includendo nodi intermedi in $A$.
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Definizione formale del problema del minimo taglio|definizione formale di Min-Cut — 18/07/2025, max 5 righe]]
+→ **Palestra**: [definizione formale di Min-Cut — 18/07/2025, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Definizione%20formale%20del%20problema%20del%20minimo%20taglio)
 
-![[mf_taglio_esempio.png]]
+![mf taglio esempio](assets/mf_taglio_esempio.png)
 Un taglio st concreto e la sua capacità: si sommano **solo** gli archi che escono da $A$ verso $B$ ($20+25=45$); quelli che rientrano non contano.
 ## Verso l'algoritmo: l'approccio greedy fallisce
 Un approccio greedy naturale è: partire da $f(e) = 0$, trovare un cammino $s \leadsto t$ con capacità residua positiva su ogni arco, aumentare il flusso lungo quel cammino, ripetere. Questo approccio **non è corretto**.
@@ -93,7 +95,7 @@ Un approccio greedy naturale è: partire da $f(e) = 0$, trovare un cammino $s \l
 >
 > **Conclusione**: serve un meccanismo di *undo* per le decisioni sbagliate.
 
-![[mf_greedy_fallisce.png]]
+![mf greedy fallisce](assets/mf_greedy_fallisce.png)
 La slide che diagnostica il fallimento del greedy: una volta che il flusso è stato messo su un arco, non viene mai più tolto.
 ## Grafo residuo
 La **rete residua** è la struttura che permette di "annullare" flusso già inviato, fornendo il meccanismo di correzione necessario.
@@ -106,6 +108,7 @@ La **rete residua** è la struttura che permette di "annullare" flusso già invi
 > - Se $f(e) > 0$: l'arco **inverso** $e^{\text{rev}} = (v, u)$ esiste in $E_f$ con capacità residua $c_f(e^{\text{rev}}) = f(e)$ (posso annullare fino a $f(e)$ unità di flusso).
 >
 > In formule compatte:
+>
 > $$E_f = \{e \in E : f(e) < c(e)\} \;\cup\; \{e^{\text{rev}} : f(e) > 0\}$$
 
 > [!info] Proprietà chiave della rete residua
@@ -124,20 +127,21 @@ Esempio — arco originale e arco residuo
   (arco diretto: 17-6=11 di capacità residua; arco inverso: 6 per l'undo)
 ```
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Definizione formale della rete residua|definizione formale della rete residua — 23/09/2025, max 5 righe]]
+→ **Palestra**: [definizione formale della rete residua — 23/09/2025, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Definizione%20formale%20della%20rete%20residua)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Ruolo dell'arco inverso nel grafo residuo|ruolo dell'arco inverso]]
+→ **Palestra**: [ruolo dell'arco inverso](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Ruolo%20dell%27arco%20inverso%20nel%20grafo%20residuo)
 
-![[mf_rete_residua_definizione.png]]
+![mf rete residua definizione](assets/mf_rete_residua_definizione.png)
 La costruzione arco per arco: dall'arco originale nascono l'arco **diretto** con la capacità ancora libera e l'arco **inverso** con il flusso già inviato.
 
-![[mf_rete_residua_esempio.png]]
+![mf rete residua esempio](assets/mf_rete_residua_esempio.png)
 Sopra la rete $G$ con un flusso, sotto la rete residua $G_f$ che ne deriva. È la figura da tenere davanti finché la costruzione non diventa automatica.
 ## Cammino aumentante
 > [!quote] Definizione — Cammino aumentante
 > Un **cammino aumentante** rispetto al flusso $f$ è un cammino semplice $s \leadsto t$ nella rete residua $G_f$.
 >
 > La **capacità di collo di bottiglia** (*bottleneck*) del cammino $P$ è:
+>
 > $$\operatorname{bottleneck}(G_f, P) = \min_{e \in P} c_f(e)$$
 
 **Procedura AUGMENT.** Dato un cammino aumentante $P$ con bottleneck $\delta$:
@@ -161,13 +165,14 @@ Sopra la rete $G$ con un flusso, sotto la rete residua $G_f$ che ne deriva. È l
 
 > [!quote] Proprietà — Aumento del flusso
 > Sia $f$ un flusso e $P$ un cammino aumentante in $G_f$. Dopo l'esecuzione di $\operatorname{AUGMENT}(f, c, P)$, il risultante $f'$ è un flusso valido in $G$ e:
+>
 > $$\operatorname{val}(f') = \operatorname{val}(f) + \operatorname{bottleneck}(G_f, P)$$
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Aumento lungo P e capacità residua di un singolo arco|aumento lungo P e capacità residua di un singolo arco — 26/06/2025]]
+→ **Palestra**: [aumento lungo P e capacità residua di un singolo arco — 26/06/2025](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Aumento%20lungo%20P%20e%20capacit%C3%A0%20residua%20di%20un%20singolo%20arco)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Capacità originali ≥ β e incremento di ogni augmenting step|capacità originali ≥ β e incremento di ogni step — 02/02/2026]]
+→ **Palestra**: [capacità originali ≥ β e incremento di ogni step — 02/02/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Capacit%C3%A0%20originali%20%E2%89%A5%20%CE%B2%20e%20incremento%20di%20ogni%20augmenting%20step)
 
-![[mf_cammino_aumentante.png]]
+![mf cammino aumentante](assets/mf_cammino_aumentante.png)
 Il cammino aumentante è un cammino $s \leadsto t$ **nella rete residua**, e il suo bottleneck è il minimo delle capacità residue lungo il cammino.
 ## Algoritmo di Ford-Fulkerson
 L'algoritmo di **Ford-Fulkerson** (1955) risolve il problema Max-Flow iterando la ricerca di cammini aumentanti nella rete residua.
@@ -205,25 +210,25 @@ L'algoritmo di **Ford-Fulkerson** (1955) risolve il problema Max-Flow iterando l
 > 2. Secondo aumento: cammino $s \to u \to t$ con bottleneck 2; flusso diventa 11.
 > 3. Nessun altro cammino in $G_f$: algoritmo termina con $\operatorname{val}(f) = 11$.
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Capacità intere e incremento minimo di un aumento|capacità intere e incremento minimo — 09/09/2024]]
+→ **Palestra**: [capacità intere e incremento minimo — 09/09/2024](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Capacit%C3%A0%20intere%20e%20incremento%20minimo%20di%20un%20aumento)
 
-![[mf_ff_demo_inizio.png]]
+![mf ff demo inizio](assets/mf_ff_demo_inizio.png)
 La demo della slide, passo iniziale: flusso nullo su ogni arco.
 
-![[mf_ff_demo_arco_inverso.png]]
+![mf ff demo arco inverso](assets/mf_ff_demo_arco_inverso.png)
 Un passo intermedio in cui il cammino aumentante usa un **arco inverso**: il flusso già piazzato viene in parte ritirato e dirottato.
 
-![[mf_ff_demo_finale.png]]
+![mf ff demo finale](assets/mf_ff_demo_finale.png)
 Lo stato finale: nessun cammino aumentante, e il taglio evidenziato ha capacità uguale al valore del flusso — **max flow = min cut**.
 ### Terminazione e complessità con capacità intere
 > [!quote] Teorema — Terminazione di Ford-Fulkerson (capacità intere)
-> Se tutte le capacità sono **interi** compresi tra $1$ e $C$, Ford-Fulkerson termina dopo al più $\operatorname{val}(f^*) \leq nC$ aumenti. Ogni aumento costa $O(m)$ (per trovare un cammino con BFS o DFS in [[08 - Grafi e Visite]]).
+> Se tutte le capacità sono **interi** compresi tra $1$ e $C$, Ford-Fulkerson termina dopo al più $\operatorname{val}(f^*) \leq nC$ aumenti. Ogni aumento costa $O(m)$ (per trovare un cammino con BFS o DFS in [08 - Grafi e Visite](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md)).
 >
 > **Dimostrazione.** Per l'invariante di integralità ogni aumento porta un bottleneck intero, cioè incrementa il valore del flusso di almeno 1. Per il limite superiore si considera il taglio $A = \{s\}$ (assumendo che non ci siano archi paralleli): da $s$ escono al più $n - 1$ archi, ciascuno di capacità al più $C$, quindi per la dualità debole $\operatorname{val}(f^*) \leq \operatorname{cap}(\{s\}, V \setminus \{s\}) \leq nC$. $\square$
 >
 > **Complessità totale**: $O(m \cdot \operatorname{val}(f^*)) = O(m n C)$
 >
-> Questa complessità è **pseudo-polinomiale**: dipende dai valori delle capacità (non solo da $m$ e $n$). La BFS o DFS per trovare un cammino in $G_f$ costa $O(m)$; vedi [[08 - Grafi e Visite]] e [[09 - Applicazioni della DFS]].
+> Questa complessità è **pseudo-polinomiale**: dipende dai valori delle capacità (non solo da $m$ e $n$). La BFS o DFS per trovare un cammino in $G_f$ costa $O(m)$; vedi [08 - Grafi e Visite](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md) e [09 - Applicazioni della DFS](../Modulo%20I/09%20-%20Applicazioni%20della%20DFS.md).
 
 > [!warning] Caso patologico — esponenziale
 > Con scelta arbitraria del cammino, Ford-Fulkerson può richiedere un numero esponenziale di iterazioni. Si consideri la rete con capacità $C$ su quattro archi e capacità 1 sull'arco centrale:
@@ -240,51 +245,56 @@ Lo stato finale: nessun cammino aumentante, e il taglio evidenziato ha capacità
 >
 > **Patologia con capacità irrazionali**: se le capacità sono numeri irrazionali, Ford-Fulkerson potrebbe non terminare mai né convergere al massimo flusso.
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Terminazione di Ford-Fulkerson al variare delle capacità|terminazione al variare delle capacità]]
+→ **Palestra**: [terminazione al variare delle capacità](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Terminazione%20di%20Ford-Fulkerson%20al%20variare%20delle%20capacit%C3%A0)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Complessità di Ford-Fulkerson e sua polinomialità|complessità e polinomialità — 13/06/2024, max 5 righe]]
+→ **Palestra**: [complessità e polinomialità — 13/06/2024, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Complessit%C3%A0%20di%20Ford-Fulkerson%20e%20sua%20polinomialit%C3%A0)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Capacità intere limitate da n² e polinomialità|capacità intere ≤ n² e polinomialità — 02/02/2026]]
+→ **Palestra**: [capacità intere ≤ n² e polinomialità — 02/02/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Capacit%C3%A0%20intere%20limitate%20da%20n%C2%B2%20e%20polinomialit%C3%A0)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Bound più stretto con grado entrante limitato e capacità ≤ n²|bound più stretto con grado entrante limitato — 26/06/2025, max 5 righe]]
+→ **Palestra**: [bound più stretto con grado entrante limitato — 26/06/2025, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Bound%20pi%C3%B9%20stretto%20con%20grado%20entrante%20limitato%20e%20capacit%C3%A0%20%E2%89%A4%20n%C2%B2)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Capacità unitarie e numero di iterazioni|capacità unitarie e numero di iterazioni — 09/09/2024, max 5 righe]]
+→ **Palestra**: [capacità unitarie e numero di iterazioni — 09/09/2024, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Capacit%C3%A0%20unitarie%20e%20numero%20di%20iterazioni)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Capacità unitarie e complessità di Ford-Fulkerson|capacità unitarie e complessità O(n³) — 30/06/2026]]
+→ **Palestra**: [capacità unitarie e complessità O(n³) — 30/06/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Capacit%C3%A0%20unitarie%20e%20complessit%C3%A0%20di%20Ford-Fulkerson)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Capacità intere e polinomialità in generale|capacità intere e polinomialità in generale — 26/06/2025]]
+→ **Palestra**: [capacità intere e polinomialità in generale — 26/06/2025](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Capacit%C3%A0%20intere%20e%20polinomialit%C3%A0%20in%20generale)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Θ(n√n) archi e capacità al più 2|Θ(n√n) archi e capacità al più 2 — 02/02/2026]]
+→ **Palestra**: [Θ(n√n) archi e capacità al più 2 — 02/02/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#%CE%98%28n%E2%88%9An%29%20archi%20e%20capacit%C3%A0%20al%20pi%C3%B9%202)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Un solo nodo con archi entranti di capacità 1|un solo nodo con archi entranti di capacità 1 — 30/06/2026]]
+→ **Palestra**: [un solo nodo con archi entranti di capacità 1 — 30/06/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Un%20solo%20nodo%20con%20archi%20entranti%20di%20capacit%C3%A0%201)
 
-![[mf_analisi_capacita_intere.png]]
+![mf analisi capacita intere](assets/mf_analisi_capacita_intere.png)
 L'analisi con capacità intere: ogni aumento porta almeno 1 unità, quindi gli aumenti sono al più $\operatorname{val}(f^*) \leq nC$ e il costo totale è $O(mnC)$.
 
-![[mf_esempio_esponenziale.png]]
+![mf esempio esponenziale](assets/mf_esempio_esponenziale.png)
 L'istanza patologica: con l'arco centrale di capacità 1 e scelta sfortunata dei cammini servono $2C$ iterazioni, esponenziali nei bit di $C$.
 ## Relazione tra flussi e tagli
 ### Lemma del valore del flusso
 > [!quote] Lemma — Valore del flusso su un taglio
 > Sia $f$ un flusso qualsiasi e $(A, B)$ un taglio st qualsiasi. Allora:
+>
 > $$\operatorname{val}(f) = \sum_{\substack{e \text{ esce da } A}} f(e) \;-\; \sum_{\substack{e \text{ entra in } A}} f(e)$$
 
 **Dimostrazione.** Poiché $\operatorname{val}(f) = \sum_{e \text{ esce da } s} f(e) - \sum_{e \text{ entra in } s} f(e)$, si estende la somma a tutti i nodi di $A$:
+
 $$\operatorname{val}(f) = \sum_{v \in A} \Bigl(\sum_{e \text{ esce da } v} f(e) - \sum_{e \text{ entra in } v} f(e)\Bigr)$$
+
 Per la conservazione del flusso, ogni termine con $v \neq s$ vale 0. Gli archi interni ad $A$ si cancellano. Rimangono solo gli archi tra $A$ e $B$. $\square$
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Capacità di un taglio e flusso netto attraverso un taglio|capacità di un taglio e flusso netto]]
+→ **Palestra**: [capacità di un taglio e flusso netto](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Capacit%C3%A0%20di%20un%20taglio%20e%20flusso%20netto%20attraverso%20un%20taglio)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Flusso netto attraverso un taglio e valore del flusso|flusso netto attraverso un taglio e val(f) — 09/09/2024]]
+→ **Palestra**: [flusso netto attraverso un taglio e val(f) — 09/09/2024](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Flusso%20netto%20attraverso%20un%20taglio%20e%20valore%20del%20flusso)
 
-![[mf_lemma_del_valore.png]]
+![mf lemma del valore](assets/mf_lemma_del_valore.png)
 Il lemma del valore: **qualunque** taglio si scelga, il flusso netto che lo attraversa è sempre $\operatorname{val}(f)$.
 ### Dualità debole
 > [!quote] Proprietà — Dualità debole
 > Per qualsiasi flusso $f$ e qualsiasi taglio $(A, B)$:
+>
 > $$\operatorname{val}(f) \leq \operatorname{cap}(A, B)$$
 
 **Dimostrazione.**
+
 $$\operatorname{val}(f) = \sum_{e \text{ esce da } A} f(e) - \sum_{e \text{ entra in } A} f(e) \leq \sum_{e \text{ esce da } A} f(e) \leq \sum_{e \text{ esce da } A} c(e) = \operatorname{cap}(A, B) \qquad \square$$
 
 La dualità debole dice che il valore di qualsiasi flusso è limitato superiormente dalla capacità di qualsiasi taglio: un taglio costituisce un **certificato di ottimalità superiore** per il flusso.
@@ -296,24 +306,25 @@ La dualità debole dice che il valore di qualsiasi flusso è limitato superiorme
 - Per ogni flusso $f'$: $\operatorname{val}(f') \leq \operatorname{cap}(A, B) = \operatorname{val}(f)$, quindi $f$ è massimo.
 - Per ogni taglio $(A', B')$: $\operatorname{cap}(A', B') \geq \operatorname{val}(f) = \operatorname{cap}(A, B)$, quindi $(A, B)$ è minimo. $\square$
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Flusso netto attraverso un taglio e capacità del taglio|flusso netto e capacità del taglio — 09/09/2024]]
+→ **Palestra**: [flusso netto e capacità del taglio — 09/09/2024](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Flusso%20netto%20attraverso%20un%20taglio%20e%20capacit%C3%A0%20del%20taglio)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Valore del flusso e capacità di un taglio qualsiasi|val(f) e capacità di un taglio qualsiasi — 26/06/2025]]
+→ **Palestra**: [val(f) e capacità di un taglio qualsiasi — 26/06/2025](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Valore%20del%20flusso%20e%20capacit%C3%A0%20di%20un%20taglio%20qualsiasi)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Esistenza di un taglio di capacità uguale a val(f)|esistenza di un taglio di capacità uguale a val(f) — 02/02/2026]]
+→ **Palestra**: [esistenza di un taglio di capacità uguale a val(f) — 02/02/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Esistenza%20di%20un%20taglio%20di%20capacit%C3%A0%20uguale%20a%20val%28f%29)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Variante: esistenza di un taglio di capacità uguale al valore di f|variante dello stesso item — 30/06/2026]]
+→ **Palestra**: [variante dello stesso item — 30/06/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Variante%20esistenza%20di%20un%20taglio%20di%20capacit%C3%A0%20uguale%20al%20valore%20di%20f)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Esistenza di un taglio di capacità strettamente maggiore di val(f)|taglio di capacità strettamente maggiore — 30/06/2026]]
+→ **Palestra**: [taglio di capacità strettamente maggiore — 30/06/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Esistenza%20di%20un%20taglio%20di%20capacit%C3%A0%20strettamente%20maggiore%20di%20val%28f%29)
 
-![[mf_dualita_debole.png]]
+![mf dualita debole](assets/mf_dualita_debole.png)
 La catena di disuguaglianze della dualità debole: si butta via il flusso entrante in $A$, poi si usa il vincolo di capacità arco per arco.
 
-![[mf_certificato_ottimalita.png]]
+![mf certificato ottimalita](assets/mf_certificato_ottimalita.png)
 Il corollario del certificato: se trovi un flusso e un taglio con lo stesso numero, **entrambi** sono ottimi e la ricerca è finita.
 ## Teorema Max-Flow Min-Cut
 > [!quote] Teorema — Max-Flow Min-Cut
 > In una rete di flusso, il valore del **massimo flusso** è uguale alla capacità del **minimo taglio**:
+>
 > $$\max_f \operatorname{val}(f) = \min_{(A,B)} \operatorname{cap}(A, B)$$
 
 > [!quote] Teorema — Cammini aumentanti (Augmenting Path Theorem)
@@ -334,47 +345,48 @@ Il corollario del certificato: se trovi un flusso e un taglio con lo stesso nume
 - Ogni arco $e = (v, u)$ con $v \in B, u \in A$: se $f(e) > 0$, allora l'arco inverso $e^{\text{rev}}$ esisterebbe in $G_f$ e $v$ sarebbe raggiungibile da $s$, contraddicendo $v \in B$. Quindi $f(e) = 0$.
 
 Per il lemma del valore:
+
 $$\operatorname{val}(f) = \sum_{e \text{ esce da } A} f(e) - \sum_{e \text{ entra in } A} f(e) = \sum_{e \text{ esce da } A} c(e) - 0 = \operatorname{cap}(A, B) \qquad \square$$
 
 > [!info] Come calcolare il taglio minimo da un flusso massimo
-> Dato un flusso massimo $f^*$, il taglio minimo si ottiene in $O(m)$: basta calcolare tutti i nodi raggiungibili da $s$ in $G_{f^*}$ (con una BFS/DFS come in [[08 - Grafi e Visite]]) — questo insieme forma $A$, e $B = V \setminus A$.
+> Dato un flusso massimo $f^*$, il taglio minimo si ottiene in $O(m)$: basta calcolare tutti i nodi raggiungibili da $s$ in $G_{f^*}$ (con una BFS/DFS come in [08 - Grafi e Visite](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md)) — questo insieme forma $A$, e $B = V \setminus A$.
 
 > [!quote] Teorema — Integralità del flusso massimo
 > Se tutte le capacità sono **interi**, esiste sempre un flusso massimo **intero** $f^*$, con $f^*(e) \in \mathbb{Z}$ per ogni $e \in E$.
 >
 > **Dimostrazione**: Ford-Fulkerson termina (per capacità intere), e l'invariante di integralità garantisce che il flusso finale è intero. $\square$
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Enunciato del teorema Max-Flow Min-Cut e certificato di ottimalità|enunciato e certificato di ottimalità]]
+→ **Palestra**: [enunciato e certificato di ottimalità](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Enunciato%20del%20teorema%20Max-Flow%20Min-Cut%20e%20certificato%20di%20ottimalit%C3%A0)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Grafi con taglio minimo di capacità inferiore al massimo flusso|taglio minimo inferiore al massimo flusso — 09/09/2024]]
+→ **Palestra**: [taglio minimo inferiore al massimo flusso — 09/09/2024](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Grafi%20con%20taglio%20minimo%20di%20capacit%C3%A0%20inferiore%20al%20massimo%20flusso)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Flusso massimo e assenza di cammini nella rete residua|f massimo e assenza di cammini — 30/06/2026]]
+→ **Palestra**: [f massimo e assenza di cammini — 30/06/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Flusso%20massimo%20e%20assenza%20di%20cammini%20nella%20rete%20residua)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Assenza di cammino aumentante e massimalità del flusso|assenza di cammino aumentante e massimalità — 26/06/2025]]
+→ **Palestra**: [assenza di cammino aumentante e massimalità — 26/06/2025](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Assenza%20di%20cammino%20aumentante%20e%20massimalit%C3%A0%20del%20flusso)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Presenza di un cammino aumentante e massimalità del flusso|presenza di un cammino aumentante — 02/02/2026]]
+→ **Palestra**: [presenza di un cammino aumentante — 02/02/2026](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Presenza%20di%20un%20cammino%20aumentante%20e%20massimalit%C3%A0%20del%20flusso)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Dimostrazione: assenza di cammino aumentante e flusso massimo|dimostrazione: nessun cammino aumentante ⇒ flusso massimo — 23/09/2025, max 5 righe]]
+→ **Palestra**: [dimostrazione: nessun cammino aumentante ⇒ flusso massimo — 23/09/2025, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Dimostrazione%20assenza%20di%20cammino%20aumentante%20e%20flusso%20massimo)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Taglio minimo costruito dai nodi che raggiungono t|taglio minimo dai nodi che raggiungono t — 26/06/2025]]
+→ **Palestra**: [taglio minimo dai nodi che raggiungono t — 26/06/2025](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Taglio%20minimo%20costruito%20dai%20nodi%20che%20raggiungono%20t)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Calcolo di un taglio di capacità minima in tempo lineare|calcolo del taglio minimo in tempo lineare — 18/07/2025, max 5 righe]]
+→ **Palestra**: [calcolo del taglio minimo in tempo lineare — 18/07/2025, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Calcolo%20di%20un%20taglio%20di%20capacit%C3%A0%20minima%20in%20tempo%20lineare)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Correttezza dell'algoritmo di estrazione del taglio minimo|correttezza dell'algoritmo — 18/07/2025, max 5 righe]]
+→ **Palestra**: [correttezza dell'algoritmo — 18/07/2025, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Correttezza%20dell%27algoritmo%20di%20estrazione%20del%20taglio%20minimo)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Aumentare di 1 la capacità di un arco e valore del flusso massimo|aumentare di 1 la capacità di un arco — 02/02/2026, max 5 righe]]
+→ **Palestra**: [aumentare di 1 la capacità di un arco — 02/02/2026, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Aumentare%20di%201%20la%20capacit%C3%A0%20di%20un%20arco%20e%20valore%20del%20flusso%20massimo)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Taglio minimo dopo l'aumento di 1 su ogni capacità|taglio minimo dopo +1 su ogni capacità — 30/06/2026, max 5 righe]]
+→ **Palestra**: [taglio minimo dopo +1 su ogni capacità — 30/06/2026, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Taglio%20minimo%20dopo%20l%27aumento%20di%201%20su%20ogni%20capacit%C3%A0)
 
-![[mf_teorema_terza_implicazione.png]]
+![mf teorema terza implicazione](assets/mf_teorema_terza_implicazione.png)
 La slide di $[iii \Rightarrow i]$, cioè **la dimostrazione che viene chiesta all'esame**: $A$ sono i nodi raggiungibili da $s$ in $G_f$, gli archi $A \to B$ sono saturi, quelli $B \to A$ hanno flusso nullo.
 
-![[mf_taglio_minimo_da_flusso_massimo.png]]
+![mf taglio minimo da flusso massimo](assets/mf_taglio_minimo_da_flusso_massimo.png)
 Il corollario operativo: da un flusso massimo il taglio minimo esce con **una sola visita** della rete residua.
 ## Scelta dei cammini aumentanti
 La scelta del cammino aumentante determina l'efficienza pratica dell'algoritmo.
 ### Algoritmo di Edmonds-Karp (cammino più corto)
-L'algoritmo di **Edmonds-Karp** (1970, indipendentemente da Dinitz) sceglie sempre il cammino aumentante con il **minor numero di archi**, trovato tramite BFS nella rete residua (vedi [[08 - Grafi e Visite]]).
+L'algoritmo di **Edmonds-Karp** (1970, indipendentemente da Dinitz) sceglie sempre il cammino aumentante con il **minor numero di archi**, trovato tramite BFS nella rete residua (vedi [08 - Grafi e Visite](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md)).
 
 ```pseudo
 \begin{algorithm}
@@ -402,9 +414,9 @@ L'algoritmo di **Edmonds-Karp** (1970, indipendentemente da Dinitz) sceglie semp
 > [!info] Perché la BFS è la scelta giusta *(extra, non da slide)*
 > Scegliere cammini corti riduce la "confusione" nella rete residua: gli archi si saturano in ordine di livello BFS e ogni arco può essere critico (bottleneck) al massimo $O(n)$ volte prima che la sua distanza da $s$ aumenti.
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#Scelta dei cammini aumentanti: Ford-Fulkerson e Edmonds-Karp|Ford-Fulkerson e Edmonds-Karp a confronto]]
+→ **Palestra**: [Ford-Fulkerson e Edmonds-Karp a confronto](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#Scelta%20dei%20cammini%20aumentanti%20Ford-Fulkerson%20e%20Edmonds-Karp)
 
-→ **Palestra**: [[Esercizi 07 - Flussi di Rete (Max-Flow e Min-Cut)#BFS per i cammini aumentanti e polinomialità|BFS e polinomialità — 09/09/2024]]
+→ **Palestra**: [BFS e polinomialità — 09/09/2024](../../Esercizi/Modulo%20II/Esercizi%2007%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md#BFS%20per%20i%20cammini%20aumentanti%20e%20polinomialit%C3%A0)
 ### Capacity Scaling (cammino con bottleneck grande)
 La strategia **capacity scaling** (Edmonds-Karp, 1972; versione migliorata Gabow, 1985) preferisce cammini con **grande bottleneck**, evitando tanti piccoli aumenti.
 
@@ -450,7 +462,7 @@ Algoritmi a cammini aumentanti, con $m$ archi, $n$ nodi e capacità intere tra 1
 | 1970 | Level graph (Dinitz) | $mn$ | $O(mn^2)$ |
 | 1983 | Dynamic trees (Sleator-Tarjan) | $mn$ | $O(mn \log n)$ |
 
-![[mf_tabella_algoritmi.png]]
+![mf tabella algoritmi](assets/mf_tabella_algoritmi.png)
 La tabella della slide sugli algoritmi a cammini aumentanti: cambia la **strategia di scelta del cammino**, e con essa il numero di aumenti.
 
 > [!info] Evoluzione storica degli algoritmi di Max-Flow

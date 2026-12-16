@@ -6,7 +6,7 @@ tags:
 nota: "[[03 - Minimum Spanning Tree]]"
 ---
 # Esercizi — Minimum Spanning Tree
-Palestra della nota [[03 - Minimum Spanning Tree]]. Ogni item riporta la **traccia verbatim** con data, posizione nell'esercizio e limite di righe; la risposta modello sta in un callout **richiudibile**, da aprire solo dopo aver scritto la propria. Un item è chiuso quando la risposta esce senza aprire il callout.
+Palestra della nota [03 - Minimum Spanning Tree](../../Appunti/Modulo%20II/03%20-%20Minimum%20Spanning%20Tree.md). Ogni item riporta la **traccia verbatim** con data, posizione nell'esercizio e limite di righe; la risposta modello sta in un callout **richiudibile**, da aprire solo dopo aver scritto la propria. Un item è chiuso quando la risposta esce senza aprire il callout.
 MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, e ruota sia in Esercizio 1 (vero/falso) sia in Esercizio 2 (teoria). Dei 44 item qui sotto, **41 sono domande d'esame reali**.
 
 > [!info] Come leggere le citazioni delle domande d'esame
@@ -23,7 +23,9 @@ MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, 
 
 > [!info] Regola — le domande di sensitivity sono tutte lo stesso lemma
 > «Alzo il peso di un arco fuori da $T$», «abbasso il peso di un arco dentro $T$», «sommo $+1$ a ogni arco»: sono la stessa domanda travestita. Il criterio unico è
+>
 > $$c'(T) - c(T) \;\le\; c'(U) - c(U) \quad \text{per ogni spanning tree } U \;\Longrightarrow\; T \text{ resta un MST.}$$
+>
 > In parole: $T$ resta ottimo se la perturbazione **non lo penalizza più di quanto penalizzi qualunque concorrente**. Alzare un arco fuori da $T$ non tocca $c(T)$ e non può che alzare i concorrenti; abbassare un arco dentro $T$ abbassa $c(T)$ almeno quanto chiunque altro; il $+1$ uniforme aggiunge $n-1$ a **tutti** gli spanning tree, quindi non cambia nulla. Riconoscere il lemma fa risparmiare il tempo di ragionare da capo ogni volta.
 ## Definizioni e conteggio degli archi
 ### Definizione formale del problema
@@ -365,7 +367,7 @@ MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, 
 > [!info]- Risposta modello
 > Falsa.
 >
-> **Perché.** In generale i due problemi ottimizzano criteri diversi ([[10 - Cammini Minimi e Dijkstra#Il problema SSSP e l'albero dei cammini minimi|SSSP e albero dei cammini minimi]]) — costo totale dell'albero per Prim, distanza dalla sorgente per l'albero dei cammini minimi — e producono alberi diversi.
+> **Perché.** In generale i due problemi ottimizzano criteri diversi ([SSSP e albero dei cammini minimi](../../Appunti/Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md#Il%20problema%20SSSP%20e%20l%27albero%20dei%20cammini%20minimi)) — costo totale dell'albero per Prim, distanza dalla sorgente per l'albero dei cammini minimi — e producono alberi diversi.
 >
 > **Controesempio.** Nodi $s,a,b$ con $sa=2$, $sb=2{,}5$, $ab=1$. Prim da $s$ prende prima $sa$ (peso $2$), poi tra $sb=2{,}5$ e $ab=1$ sceglie $ab$: l'albero è $\{sa, ab\}$, di costo $3$, e in esso $d(s,b)=2+1=3$. Ma in $G$ la distanza è $d(s,b)=2{,}5$ (arco diretto), quindi l'albero di Prim non è un albero dei cammini minimi; quello dei cammini minimi è $\{sa, sb\}$, di costo $4{,}5$. Prim minimizza il peso del singolo arco di attacco, non la distanza cumulativa.
 ### Pesi tutti uguali: SPT e MST
@@ -413,7 +415,7 @@ MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, 
 > [!info]- Risposta modello
 > Vera.
 >
-> **Calcolo.** Con l'[[07 - Code con Priorità e Heap#Array non ordinato|array non ordinato]]: $n$ operazioni di `extractMin`, ciascuna $\Theta(n)$ perché va scandito tutto l'array $\Rightarrow \Theta(n^2)$; le `decreaseKey` costano invece $O(1)$ ciascuna (accesso diretto alla posizione del nodo) e sono al più $m \leq \binom{n}{2}$, quindi $O(n^2)$. Totale $\Theta(n^2)$, e il $\Theta$ regge perché le $n$ estrazioni costano $\Omega(n^2)$ comunque, anche su grafi sparsi.
+> **Calcolo.** Con l'[array non ordinato](../../Appunti/Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md#Array%20non%20ordinato): $n$ operazioni di `extractMin`, ciascuna $\Theta(n)$ perché va scandito tutto l'array $\Rightarrow \Theta(n^2)$; le `decreaseKey` costano invece $O(1)$ ciascuna (accesso diretto alla posizione del nodo) e sono al più $m \leq \binom{n}{2}$, quindi $O(n^2)$. Totale $\Theta(n^2)$, e il $\Theta$ regge perché le $n$ estrazioni costano $\Omega(n^2)$ comunque, anche su grafi sparsi.
 >
 > È il motivo per cui l'array non ordinato **conviene sui grafi densi** ($m = \Theta(n^2)$): lì $\Theta(n^2)$ eguaglia $O(m + n\log n)$ dell'heap di Fibonacci senza il costo costante della struttura. Il confronto fra implementazioni sta nella tabella di riepilogo più avanti.
 ### Bound in funzione del grado massimo
@@ -465,7 +467,7 @@ MST è **l'argomento più testato dello scritto**: 43 item su 116 nel campione, 
 > [!info]- Risposta modello
 > Vera.
 >
-> **Perché.** Con pesi distinti l'MST è **unico**: la dimostrazione completa (argomento di scambio sulla differenza simmetrica $T_1 \triangle T_2$) è nel box [[03 - Minimum Spanning Tree#Unicità dell'MST|Unicità dell'MST]], ed è la parte da esporre per prima se la domanda è aperta.
+> **Perché.** Con pesi distinti l'MST è **unico**: la dimostrazione completa (argomento di scambio sulla differenza simmetrica $T_1 \triangle T_2$) è nel box [Unicità dell'MST](../../Appunti/Modulo%20II/03%20-%20Minimum%20Spanning%20Tree.md#Unicit%C3%A0%20dell%27MST), ed è la parte da esporre per prima se la domanda è aperta.
 >
 > Kruskal e Prim sono **entrambi corretti**, cioè restituiscono un MST. Se l'MST è unico, «un MST» e «l'MST» coincidono: qualunque loro esecuzione dà lo stesso albero, a prescindere dall'ordine di scansione degli archi e dalla sorgente scelta per Prim.
 ## Clustering di massima spaziatura

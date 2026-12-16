@@ -6,7 +6,7 @@ slide: "09_Apx_Algorithms_II_2025.pdf"
 capitolo: "Kleinberg-Tardos cap. 11.2"
 ---
 # Approssimazione II (k-Center)
-Seconda parte dell'approssimazione: dopo il [[09 - NP-Completezza e Riduzioni#Load Balancing — 2-approssimazione|Load Balancing]] si studia il problema del **k-center** (*center selection*), di nuovo con un algoritmo greedy e una garanzia di approssimazione. Per la definizione di $\alpha$-approssimazione vedi [[09 - NP-Completezza e Riduzioni#Algoritmi di approssimazione (cenni)]].
+Seconda parte dell'approssimazione: dopo il [Load Balancing](09%20-%20NP-Completezza%20e%20Riduzioni.md#Load%20Balancing%20%E2%80%94%202-approssimazione) si studia il problema del **k-center** (*center selection*), di nuovo con un algoritmo greedy e una garanzia di approssimazione. Per la definizione di $\alpha$-approssimazione vedi [09 - NP-Completezza e Riduzioni > Algoritmi di approssimazione (cenni)](09%20-%20NP-Completezza%20e%20Riduzioni.md#Algoritmi%20di%20approssimazione%20%28cenni%29).
 ## Il problema k-Center
 > [!quote] Definizione — k-Center (center selection)
 > **Input.** Un insieme di $n$ **siti** $s_1, \dots, s_n$ e un intero $k > 0$.
@@ -29,7 +29,7 @@ La slide segnala anche una **variante**: i centri sono obbligati a stare **sulle
 > - $\text{dist}(x, y) = \text{dist}(y, x)$ *(simmetria)*
 > - $\text{dist}(x, y) \leq \text{dist}(x, z) + \text{dist}(z, y)$ *(disuguaglianza triangolare)*
 >
-> La disuguaglianza triangolare è quella che serve nella dimostrazione del [[#Analisi dell'algoritmo greedy|teorema]].
+> La disuguaglianza triangolare è quella che serve nella dimostrazione del [teorema](#Analisi%20dell%27algoritmo%20greedy).
 
 ### Esempi
 **Punti nel piano.** Ogni sito è un punto del piano, un centro può essere **qualsiasi punto del piano**, $\text{dist}(x, y)$ è la distanza euclidea. Nella figura della slide $r(C)$ è il raggio della palla più grande attorno a un centro.
@@ -37,6 +37,7 @@ La slide segnala anche una **variante**: i centri sono obbligati a stare **sulle
 **Grafo pesato.** Ogni sito è un vertice di un grafo non orientato pesato, un centro può essere **qualsiasi vertice**, $\text{dist}(x, y)$ è la distanza pesata in $G$ tra $x$ e $y$ (cioè il costo del cammino minimo). Nella figura della slide gli archi senza etichetta hanno peso 1, ci sono $k = 4$ centri e il grafo è diviso in quattro gruppi di vertici, ciascuno servito dal suo centro. I raggi dei quattro gruppi sono $r = 2$, $r = 1$, $r = 2$, $r = 3$; il raggio della soluzione è il massimo:
 
 $$r(C) = \max\{2, 1, 2, 3\} = 3.$$
+
 ## L'algoritmo greedy
 Idea della slide: scegliere ripetutamente come nuovo centro il sito **più lontano** da tutti i centri già scelti.
 
@@ -75,7 +76,9 @@ Al primo giro $C$ è vuoto e nessun sito è «più lontano» degli altri: il pri
 >
 >    Si indica con $c_i$ il centro di $C$ abbinato a $c_i^*$.
 > 3. Si prende un sito $s$ qualsiasi e il suo centro più vicino $c_i^*$ in $C^*$. Allora
+>
 >    $$\text{dist}(s, C) \leq \text{dist}(s, c_i) \leq \text{dist}(s, c_i^*) + \text{dist}(c_i^*, c_i) \leq 2\, r(C^*).$$
+>
 >    La seconda disuguaglianza è la disuguaglianza triangolare; per la terza, $\text{dist}(s, c_i^*) \leq r(C^*)$ perché $c_i^*$ è il centro di $C^*$ più vicino a $s$, e $\text{dist}(c_i^*, c_i) \leq r(C^*)$ perché $c_i^*$ è il centro di $C^*$ più vicino al sito $c_i$ *(extra, non da slide: la slide scrive solo «$\leq r(C^*)$ since $c_i^*$ is closest center»; infatti $c_i$ è un sito, quindi $\text{dist}(c_i, C^*) \leq r(C^*) < \tfrac{1}{2} r(C)$, e l'unico centro di $C^*$ a distanza minore di $\tfrac{1}{2} r(C)$ da $c_i$ è $c_i^*$)*.
 > 4. Quindi $r(C) \leq 2\, r(C^*)$, in contraddizione con l'ipotesi $r(C^*) < \tfrac{1}{2} r(C)$. $\square$
 

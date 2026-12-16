@@ -6,7 +6,7 @@ slide: ["07-II"]
 capitolo: "Kleinberg-Tardos cap. 7"
 ---
 # Applicazioni dei Flussi di Rete
-Il **paradigma della riduzione** consiste nel trasformare un problema $P$ in un'istanza di un problema $Q$ già risolto, ricavando la soluzione di $P$ dalla soluzione di $Q$. I problemi di [[07 - Flussi di Rete (Max-Flow e Min-Cut)]] si prestano naturalmente a questo schema: dalla segmentazione di immagini all'eliminazione nel baseball, moltissimi problemi si formulano come ricerca del massimo flusso o del taglio minimo su una rete opportunamente costruita. Questa nota esplora le quattro applicazioni principali del deck (Bipartite Matching, cammini disgiunti, image segmentation, baseball elimination) mostrandone la costruzione della rete e la correttezza della riduzione.
+Il **paradigma della riduzione** consiste nel trasformare un problema $P$ in un'istanza di un problema $Q$ già risolto, ricavando la soluzione di $P$ dalla soluzione di $Q$. I problemi di [07 - Flussi di Rete (Max-Flow e Min-Cut)](07%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md) si prestano naturalmente a questo schema: dalla segmentazione di immagini all'eliminazione nel baseball, moltissimi problemi si formulano come ricerca del massimo flusso o del taglio minimo su una rete opportunamente costruita. Questa nota esplora le quattro applicazioni principali del deck (Bipartite Matching, cammini disgiunti, image segmentation, baseball elimination) mostrandone la costruzione della rete e la correttezza della riduzione.
 ## Schema generale di riduzione al Max-Flow
 > [!info] Tecnica — Riduzione al Max-Flow *(extra, non da slide)*
 > Dato un problema $P$, la riduzione al Max-Flow segue quattro passi canonici:
@@ -29,7 +29,7 @@ Il **problema del matching perfetto** (in grafi bipartiti) chiede di trovare un 
 **Esempio (dalle slide):** con $L = \{1,\dots,5\}$ e $R = \{1',\dots,5'\}$, il matching $1\text{-}1',\ 2\text{-}2',\ 3\text{-}4',\ 4\text{-}5'$ ha cardinalità 4 e lascia scoperti $5$ e $3'$; il grafo della slide **non** ha un matching perfetto, perché il matching massimo ha cardinalità $4 < 5 = |L|$. Si vede anche a occhio: i nodi $2$, $4$, $5$ hanno come vicini solo $2'$ e $5'$, quindi non possono essere accoppiati tutti e tre.
 **Esempio pratico:** $L$ = insieme di studenti, $R$ = insieme di laboratori; un arco $(u, v)$ indica che lo studente $u$ è compatibile con il laboratorio $v$. Un matching massimo assegna il massimo numero di studenti a laboratori compatibili.
 
-![[app_matching_definizione.png]]
+![app matching definizione](assets/app_matching_definizione.png)
 Un matching è un insieme di archi che non condividono estremi: ogni nodo è toccato al più una volta.
 ### Costruzione della rete
 Per risolvere il Bipartite Matching tramite Max-Flow si costruisce il grafo diretto $G' = (L \cup R \cup \{s, t\},\ E')$ come segue:
@@ -46,7 +46,7 @@ Per risolvere il Bipartite Matching tramite Max-Flow si costruisce il grafo dire
                L           R
 ```
 
-![[app_bipartite_riduzione.png]]
+![app bipartite riduzione](assets/app_bipartite_riduzione.png)
 La rete $G'$ della riduzione: capacità 1 sugli archi $s \to L$ e $R \to t$, che è ciò che impedisce a un nodo di essere accoppiato due volte.
 ### Correttezza (corrispondenza biunivoca)
 > [!quote] Teorema — Bipartite Matching = Max-Flow
@@ -57,14 +57,14 @@ La rete $G'$ della riduzione: capacità 1 sugli archi $s \to L$ e $R \to t$, che
 
 **Corollario.** Poiché esiste sempre un flusso massimo intero (Teorema di integralità), il flusso massimo in $G'$ corrisponde al matching massimo in $G$.
 
-![[app_bipartite_correttezza.png]]
+![app bipartite correttezza](assets/app_bipartite_correttezza.png)
 La corrispondenza biunivoca vista sulla slide: da un matching si costruisce il flusso, e dal flusso intero si rilegge il matching.
 ### Complessità
 | Algoritmo | Aumenti | Tempo totale |
 |---|---|---|
 | Ford-Fulkerson | al più $n = \min(|L|, |R|)$ | $O(mn)$ |
 
-Con Ford-Fulkerson ogni aumentazione incrementa il flusso di 1 (le capacità sono unitarie), quindi al più $n$ aumentazioni, ciascuna $O(m)$ con BFS/DFS sul grafo residuo (cfr. [[08 - Grafi e Visite]]).
+Con Ford-Fulkerson ogni aumentazione incrementa il flusso di 1 (le capacità sono unitarie), quindi al più $n$ aumentazioni, ciascuna $O(m)$ con BFS/DFS sul grafo residuo (cfr. [08 - Grafi e Visite](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md)).
 ### Teorema di König e Teorema di Hall
 > [!quote] Teorema — König (1931) *(extra, non da slide)*
 > In un grafo bipartito, la **cardinalità del matching massimo** è uguale alla **dimensione del vertex cover minimo** (minimo insieme di nodi che copre tutti gli archi).
@@ -74,9 +74,9 @@ Questo risultato è una conseguenza diretta del teorema Max-Flow Min-Cut: il tag
 > [!quote] Teorema — Hall (condizione di matrimonio, 1935) *(extra, non da slide)*
 > Un grafo bipartito $G = (L \cup R, E)$ ammette un **matching perfetto** che satura tutti i nodi di $L$ se e solo se, per ogni sottoinsieme $S \subseteq L$, il vicinato $N(S) \subseteq R$ soddisfa $|N(S)| \geq |S|$.
 
-→ **Palestra**: [[Esercizi 08 - Applicazioni dei Flussi di Rete#Riduzione del Bipartite Matching al Max-Flow|riduzione del Bipartite Matching]]
+→ **Palestra**: [riduzione del Bipartite Matching](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Riduzione%20del%20Bipartite%20Matching%20al%20Max-Flow)
 
-→ **Palestra**: [[Esercizi 08 - Applicazioni dei Flussi di Rete#Teorema di König e collegamento col Max-Flow|teorema di König]]
+→ **Palestra**: [teorema di König](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Teorema%20di%20K%C3%B6nig%20e%20collegamento%20col%20Max-Flow)
 ## Cammini Disgiunti (Disjoint Paths)
 ### Definizioni
 > [!quote] Definizione — Cammini arco-disgiunti
@@ -84,17 +84,17 @@ Questo risultato è una conseguenza diretta del teorema Max-Flow Min-Cut: il tag
 
 La motivazione pratica è la **robustezza delle reti di comunicazione**: quanti cammini indipendenti esistono tra $s$ e $t$? Se $k$ cammini sono arco-disgiunti, la rete resiste alla rimozione di $k-1$ archi qualsiasi.
 
-![[app_cammini_disgiunti_definizione.png]]
+![app cammini disgiunti definizione](assets/app_cammini_disgiunti_definizione.png)
 Due cammini sono arco-disgiunti se non condividono alcun arco — possono invece condividere nodi.
 ### Costruzione della rete (grafo diretto)
 La riduzione al Max-Flow è immediata: assegnare **capacità 1 a ogni arco** del grafo $G$, mantenendo la stessa struttura. La rete $G'$ coincide con $G$ con tutte le capacità unitarie.
 
-Il grafo della slide ha 2 cammini arco-disgiunti, $s \to 2 \to 3 \to 7 \to t$ e $s \to 3 \to 4 \to 7 \to 6 \to t$: passano entrambi per i nodi $3$ e $7$, ma non usano mai lo stesso arco ([[07_Network_Flow_II_2025.pdf#page=14|p. 14]]).
+Il grafo della slide ha 2 cammini arco-disgiunti, $s \to 2 \to 3 \to 7 \to t$ e $s \to 3 \to 4 \to 7 \to 6 \to t$: passano entrambi per i nodi $3$ e $7$, ma non usano mai lo stesso arco ([p. 14](../../Materiale%20Didattico/Modulo%20II/Slide/07_Network_Flow_II_2025.pdf#page=14)).
 
-![[app_cammini_disgiunti_esempio.png]]
+![In blu e in rosso i due cammini arco-disgiunti.](assets/app_cammini_disgiunti_esempio.png)
 *In blu e in rosso i due cammini arco-disgiunti.*
 
-![[app_cammini_disgiunti_riduzione.png]]
+![app cammini disgiunti riduzione](assets/app_cammini_disgiunti_riduzione.png)
 La riduzione è la più economica di tutte: si mette capacità 1 su ogni arco e si lascia il grafo com'è.
 ### Correttezza
 > [!quote] Teorema — Cammini disgiunti = Max-Flow
@@ -117,14 +117,14 @@ Questo è direttamente il teorema Max-Flow Min-Cut applicato a $G'$: la capacit�
 > [!warning] Cammini nodo-disgiunti *(extra, non da slide)*
 > Il problema dei **cammini nodo-disgiunti** (vertex-disjoint paths, nessun nodo interno in comune) si riduce al Max-Flow con una tecnica di **node splitting**: ogni nodo $v$ (eccetto $s$ e $t$) viene rimpiazzato da due nodi $v_{in}$ e $v_{out}$ collegati da un arco $(v_{in}, v_{out})$ di capacità 1. Ogni arco $(u,v)$ del grafo originale diventa $(u_{out}, v_{in})$ con capacità $+\infty$. Il massimo flusso nella rete risultante corrisponde al massimo numero di cammini nodo-disgiunti.
 
-→ **Palestra**: [[Esercizi 08 - Applicazioni dei Flussi di Rete#Riduzione dei cammini nodo-disgiunti al Max-Flow|cammini nodo-disgiunti e node splitting]]
+→ **Palestra**: [cammini nodo-disgiunti e node splitting](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Riduzione%20dei%20cammini%20nodo-disgiunti%20al%20Max-Flow)
 
-![[app_cammini_disgiunti_non_orientati.png]]
+![app cammini disgiunti non orientati](assets/app_cammini_disgiunti_non_orientati.png)
 Il caso non orientato, dove ogni arco va sdoppiato nei due versi.
 ### Complessità
 Con Ford-Fulkerson su capacità unitarie: al più $n$ aumentazioni (il flusso massimo non può eccedere il grado di $s$), ciascuna $O(m)$, per un totale di $O(mn)$.
 
-→ **Palestra**: [[Esercizi 08 - Applicazioni dei Flussi di Rete#Massimo numero di cammini arco-disgiunti|cammini arco-disgiunti]]
+→ **Palestra**: [cammini arco-disgiunti](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Massimo%20numero%20di%20cammini%20arco-disgiunti)
 ## Image Segmentation
 ### Il problema
 **Image segmentation** è il problema di dividere un'immagine in regioni coerenti, tipicamente separando oggetti di interesse (primo piano, *foreground*) dallo sfondo (*background*). È un problema centrale nell'elaborazione delle immagini: un'applicazione concreta è la segmentazione di organi in immagini mediche (es. fegato e vascolarizzazione epatica).
@@ -136,16 +136,22 @@ La formulazione di **foreground/background segmentation** è:
 - $p_{ij} \geq 0$: **penalità di separazione** per assegnare i due pixel $i$ e $j$ adiacenti a classi diverse.
 
 L'obiettivo è trovare una partizione $(A, B)$ con $A \cup B = V$, $A \cap B = \emptyset$ che **massimizza**:
+
 $$\sum_{i \in A} a_i + \sum_{j \in B} b_j - \sum_{\substack{(i,j) \in E \\ |A \cap \{i,j\}| = 1}} p_{ij}$$
+
 dove $A$ è il foreground e $B$ il background. La condizione $|A \cap \{i,j\}| = 1$ seleziona le coppie di vicini con esattamente un pixel in $A$, cioè separate dalla partizione: il termine sottratto penalizza ciascuna di esse. Gli obiettivi sono due: *accuratezza* (se $a_i > b_i$ preso da solo, conviene mettere $i$ nel foreground) e *regolarità* (se molti vicini di $i$ sono nel foreground, $i$ tende a starci anch'esso).
 ### Trasformazione in minimizzazione
 Il problema di partenza è una **massimizzazione**, su un grafo **non orientato** e **senza sorgente né pozzo**: va trasformato in una minimizzazione per poterlo vedere come Min-Cut. Passaggi della slide:
 1. Massimizzare $\displaystyle\sum_{i \in A} a_i + \sum_{j \in B} b_j - \sum_{\substack{(i,j) \in E \\ |A \cap \{i,j\}| = 1}} p_{ij}$
 2. è equivalente a minimizzare
+
 $$\Big(\sum_{i \in V} a_i + \sum_{j \in V} b_j\Big) - \sum_{i \in A} a_i - \sum_{j \in B} b_j + \sum_{\substack{(i,j) \in E \\ |A \cap \{i,j\}| = 1}} p_{ij}$$
+
 dove la prima parentesi è una **costante** (non dipende da $(A,B)$): cambiare segno a una quantità e sommarle una costante scambia massimi e minimi.
 3. Poiché $V = A \cup B$ con $A$ e $B$ disgiunti, $\sum_{i \in V} a_i - \sum_{i \in A} a_i = \sum_{j \in B} a_j$ e $\sum_{j \in V} b_j - \sum_{j \in B} b_j = \sum_{i \in A} b_i$. Quindi, in alternativa, si minimizza
+
 $$\sum_{j \in B} a_j + \sum_{i \in A} b_i + \sum_{\substack{(i,j) \in E \\ |A \cap \{i,j\}| = 1}} p_{ij}$$
+
 Questa è la formulazione che diventa **Min-Cut**.
 ### Costruzione della rete
 Si costruisce il grafo $G' = (V', E')$ come segue:
@@ -168,7 +174,7 @@ Si costruisce il grafo $G' = (V', E')$ come segue:
 
 In parole: ogni pixel $i$ riceve un arco da $s$ di capacità $a_i$ (verosimiglianza foreground) e manda un arco a $t$ di capacità $b_i$ (verosimiglianza background). Ogni coppia adiacente $\{i,j\}$ genera due archi antiparalleli $(i \to j)$ e $(j \to i)$ di capacità $p_{ij}$ (penalità di separazione).
 
-![[app_image_segmentation_rete.png]]
+![app image segmentation rete](assets/app_image_segmentation_rete.png)
 La rete costruita sui pixel: $s$ è il foreground, $t$ il background, e fra pixel adiacenti corrono due archi antiparalleli di capacità $p_{ij}$.
 ### Correttezza (interpretazione del taglio)
 > [!quote] Teorema — Image Segmentation = Min-Cut
@@ -180,15 +186,17 @@ La rete costruita sui pixel: $s$ è il foreground, $t$ il background, e fra pixe
 - L'arco $(i, j)$ è nel taglio se $i \in A$ e $j \in B$ (pixel adiacenti su lati diversi): contribuisce $p_{ij}$. Poiché gli archi sono antiparalleli, se $i \in A$ e $j \in B$ si conta solo $(i,j)$; se $j \in A$ e $i \in B$ si conta solo $(j,i)$. In entrambi i casi si paga $p_{ij}$ esattamente una volta.
 
 La capacità del taglio è dunque:
+
 $$\text{cap}(A,B) = \sum_{j \in B} a_j + \sum_{i \in A} b_i + \sum_{\substack{(i,j) \in E \\ i \in A,\, j \in B}} p_{ij}$$
+
 che è esattamente il **costo** da minimizzare.
 
 > [!info] Applicazione reale — GrabCut
 > L'algoritmo **GrabCut** (Rother, Kolmogorov, Blake, 2004) usa ripetutamente Min-Cut per la segmentazione interattiva di immagini. L'utente disegna un rettangolo attorno all'oggetto; l'algoritmo stima iterativamente i modelli di foreground e background (con distribuzioni gaussiane miste) e risolve Min-Cut ad ogni iterazione.
 
-→ **Palestra**: [[Esercizi 08 - Applicazioni dei Flussi di Rete#Riduzione di Image Segmentation al Min-Cut|Image Segmentation e Min-Cut]]
+→ **Palestra**: [Image Segmentation e Min-Cut](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Riduzione%20di%20Image%20Segmentation%20al%20Min-Cut)
 
-![[app_image_segmentation_taglio.png]]
+![app image segmentation taglio](assets/app_image_segmentation_taglio.png)
 La lettura del taglio minimo: $A$ è il foreground, $B$ il background, e si paga $p_{ij}$ solo sulle coppie separate — cioè sulla frontiera.
 ## Baseball Elimination
 ### Il problema
@@ -215,7 +223,7 @@ Se $w_z + r_z < w_x$ per qualche team $x$, allora $z$ è eliminato banalmente: a
 Montreal è eliminato **banalmente**: anche vincendo tutte le 3 restanti arriverebbe a 80, ma Atlanta ha già 83 vittorie.
 Philly è eliminato **non banalmente**: anche vincendo tutte le 3 restanti arriverebbe a 83 ($= w_z + r_z$). Tuttavia ATL e NYM devono ancora giocarsi 6 partite: qualunque sia l'esito, una delle due arriverà ad almeno 84 vittorie totali, superando Philly (la slide dice: «either New York or Atlanta will finish with $\geq 84$ wins»). La rimozione di questo caso richiede Max-Flow.
 
-![[app_baseball_classifica.png]]
+![app baseball classifica](assets/app_baseball_classifica.png)
 La classifica da cui parte l'esempio: vittorie accumulate, partite rimanenti e scontri diretti ancora da giocare.
 ### Costruzione della rete (caso generale)
 Si vuole stabilire se il team $z$ può vincere. Si assume w.l.o.g. che $z$ vinca tutte le partite rimanenti: il suo totale massimo è $W^* = w_z + r_z$. L'obiettivo è distribuire le vittorie delle restanti partite tra i team di $S' = S \setminus \{z\}$ in modo che nessun team superi $W^*$.
@@ -241,7 +249,7 @@ s ────────────┤
 
 Ogni coppia $(x,y)$ con $r_{xy}>0$ contribuisce un nodo-partita $g_{xy}$ con capacità in ingresso $r_{xy}$ e capacità uscenti $\infty$ verso i nodi-team $x$ e $y$. I nodi-team (1, 2, 3, …) sono condivisi tra tutti i nodi-partita che li coinvolgono.
 
-![[app_baseball_rete.png]]
+![app baseball rete](assets/app_baseball_rete.png)
 La rete del caso generale: nodi-partita alimentati da $s$ con capacità $r_{xy}$, nodi-team scaricati su $t$ con capacità $W^* - w_x$.
 ### Correttezza
 > [!quote] Teorema — Baseball Elimination = Max-Flow
@@ -253,13 +261,15 @@ La rete del caso generale: nodi-partita alimentati da $s$ con capacità $r_{xy}$
 - Se il flusso **non** riesce a saturare tutti gli archi uscenti da $s$, significa che non esiste nessun modo di distribuire tutte le partite senza che un team superi $W^*$: $z$ è eliminato.
 
 **Interpretazione del taglio minimo *(extra, non da slide)*:** Il taglio minimo individua un sottoinsieme $T \subseteq S'$ di team che collettivamente "giocheranno troppe partite":
+
 $$w_z + r_z < \frac{1}{|T|}\left(\sum_{x \in T} w_x + \sum_{x,y \in T} r_{xy}\right)$$
+
 Questa disuguaglianza è la **condizione di eliminazione combinatoria**: il numero medio di vittorie che i team in $T$ devono distribuirsi è superiore a $W^*$.
 
 > [!info] Certificato di eliminazione *(extra, non da slide)*
 > Quando $z$ è eliminato, il taglio minimo fornisce un **certificato esplicito**: il sottoinsieme $T$ di team che "dimostrano" l'eliminazione di $z$. Questo è il tipo di spiegazione che, ad esempio, può apparire in un articolo sportivo: "anche se Philly vincesse tutte le partite, Atlanta e New York hanno già vinto 83 + 78 = 161 partite e ne devono ancora giocare 6 tra loro, quindi insieme arriveranno a 167 vittorie: una delle due ne avrà almeno 84, più delle 83 di Philly".
 
-→ **Palestra**: [[Esercizi 08 - Applicazioni dei Flussi di Rete#Eliminazione matematica via Max-Flow|baseball elimination]]
+→ **Palestra**: [baseball elimination](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Eliminazione%20matematica%20via%20Max-Flow)
 ## Riepilogo: costruzioni delle reti
 | Problema | Nodi speciali | Capacità archi | Soluzione letta da |
 |---|---|---|---|
@@ -268,5 +278,5 @@ Questa disuguaglianza è la **condizione di eliminazione combinatoria**: il nume
 | **Image Segmentation** | $s$ (fg), $t$ (bg), pixel | $s \to i$: $a_i$; $i \to t$: $b_i$; $i \to j$: $p_{ij}$ | Taglio: $A$ = foreground, $B$ = background |
 | **Baseball Elimination** | $s$, $t$, nodi-partita, nodi-team | $s \to g_{xy}$: $r_{xy}$; $g_{xy} \to x,y$: $\infty$; $x \to t$: $W^*-w_x$ | Flusso massimo = $\sum r_{xy}$? (no $\Rightarrow$ eliminato) |
 
-> [!info] Collegamento con [[09 - NP-Completezza e Riduzioni]]
-> Le riduzioni studiate in questa nota sono **riduzioni polinomiali** verso Max-Flow, un problema risolvibile in tempo polinomiale. Nella [[09 - NP-Completezza e Riduzioni|teoria della NP-completezza]] si studierà invece come ridurre problemi verso problemi presumibilmente intrattabili (NP-difficili). La struttura della riduzione (costruzione + correttezza + complessità) è identica in entrambi i casi.
+> [!info] Collegamento con [09 - NP-Completezza e Riduzioni](09%20-%20NP-Completezza%20e%20Riduzioni.md)
+> Le riduzioni studiate in questa nota sono **riduzioni polinomiali** verso Max-Flow, un problema risolvibile in tempo polinomiale. Nella [teoria della NP-completezza](09%20-%20NP-Completezza%20e%20Riduzioni.md) si studierà invece come ridurre problemi verso problemi presumibilmente intrattabili (NP-difficili). La struttura della riduzione (costruzione + correttezza + complessità) è identica in entrambi i casi.

@@ -6,7 +6,7 @@ slide: "10"
 capitolo: "Demetrescu cap. 8"
 ---
 # Code con Priorità e Heap
-Una **coda con priorità** è un tipo di dato astratto che generalizza la coda standard: anziché restituire gli elementi nell'ordine di arrivo, estrae sempre quello con **chiave minima** (o massima, a seconda della convenzione). Questa struttura è fondamentale in moltissimi algoritmi — dall'ordinamento ([[04 - Algoritmi di Ordinamento#Heap Sort|Heap Sort]]) al calcolo dei [[10 - Cammini Minimi e Dijkstra|cammini minimi con Dijkstra]] — e studiarne le implementazioni mostra perché le scelte strutturali impattano direttamente sulla complessità degli algoritmi che le usano.
+Una **coda con priorità** è un tipo di dato astratto che generalizza la coda standard: anziché restituire gli elementi nell'ordine di arrivo, estrae sempre quello con **chiave minima** (o massima, a seconda della convenzione). Questa struttura è fondamentale in moltissimi algoritmi — dall'ordinamento ([Heap Sort](04%20-%20Algoritmi%20di%20Ordinamento.md#Heap%20Sort)) al calcolo dei [cammini minimi con Dijkstra](10%20-%20Cammini%20Minimi%20e%20Dijkstra.md) — e studiarne le implementazioni mostra perché le scelte strutturali impattano direttamente sulla complessità degli algoritmi che le usano.
 ## ADT CodaPriorità
 > [!quote] Definizione — Coda con Priorità
 > Una **coda con priorità** è una struttura dati che mantiene un insieme $S$ di $n$ elementi di tipo `elem`, ciascuno associato a una **chiave** presa da un dominio totalmente ordinato. Supporta le seguenti operazioni:
@@ -64,7 +64,7 @@ Nessuna di queste strutture evita costi lineari. L'obiettivo delle implementazio
 > 2. **Contenuto informativo**: ogni nodo $v$ contiene un elemento `elem(v)` e una chiave `chiave(v)` da un dominio totalmente ordinato.
 > 3. **Ordinamento parziale (min-heap)**: $\text{chiave}(v) \ge \text{chiave}(\text{parent}(v))$ per ogni nodo $v$ diverso dalla radice.
 
-Un **heap binario** è il caso $d = 2$. Il concetto di FixHeap usato in [[04 - Algoritmi di Ordinamento|HeapSort]] è esattamente la procedura `muoviBasso` sui 2-heap.
+Un **heap binario** è il caso $d = 2$. Il concetto di FixHeap usato in [HeapSort](04%20-%20Algoritmi%20di%20Ordinamento.md) è esattamente la procedura `muoviBasso` sui 2-heap.
 
 > [!quote] Proprietà — d-Heap
 > 1. Un d-heap con $n$ nodi ha altezza $\Theta(\log_d n)$.
@@ -183,9 +183,12 @@ $T(n) = O(d \log_d n)$.
 ### Heapify — costruzione in O(n)
 L'operazione `heapify` costruisce un heap d-ario da un array disordinato di $n$ elementi in tempo $O(n)$, molto più efficiente dei $n$ inserimenti successivi che costerebbero $O(n \log n)$.
 
-L'idea generalizza `fixHeap` (vedi [[04 - Algoritmi di Ordinamento|HeapSort]]): si rendono heap ricorsivamente i $d$ sottoalberi della radice, poi si chiama `muoviBasso` sulla radice stessa. L'equazione di ricorrenza è:
+L'idea generalizza `fixHeap` (vedi [HeapSort](04%20-%20Algoritmi%20di%20Ordinamento.md)): si rendono heap ricorsivamente i $d$ sottoalberi della radice, poi si chiama `muoviBasso` sulla radice stessa. L'equazione di ricorrenza è:
+
 $$T(n) = d \cdot T(n/d) + O(d \log_d n)$$
-Per il **caso 1 del Teorema Master** ([[03 - Equazioni di Ricorrenza]]):
+
+Per il **caso 1 del Teorema Master** ([03 - Equazioni di Ricorrenza](03%20-%20Equazioni%20di%20Ricorrenza.md)):
+
 $$T(n) = \Theta(n)$$
 
 > [!warning] Heapify vs inserimenti ripetuti
@@ -307,12 +310,13 @@ L'analisi è **ammortizzata**: si divide il costo complessivo di una sequenza di
 
 > [!quote] Teorema — Heap di Fibonacci (Fredman-Tarjan)
 > Usando un heap di Fibonacci, una qualsiasi sequenza di $n$ `insert`, $d$ `delete`, $f$ `findMin`, $m$ `deleteMin`, $\alpha$ `increaseKey`, $\delta$ `decreaseKey`, $\mu$ `merge` richiede tempo (nel caso peggiore):
+>
 > $$O\!\left(n + f + \mu + \delta + (d + m + \alpha)\log n\right)$$
 
 In pratica: `insert`, `findMin`, `merge` e `decreaseKey` costano $O(1)$ ammortizzato; `delete` e `deleteMin` costano $O(\log n)$ ammortizzato.
 
 > [!info] Applicazione — Dijkstra con heap di Fibonacci
-> Nell'algoritmo di [[10 - Cammini Minimi e Dijkstra|Dijkstra]] su un grafo con $n$ nodi e $m$ archi si eseguono $n$ `insert`, $n$ `deleteMin` e fino a $m$ `decreaseKey`.
+> Nell'algoritmo di [Dijkstra](10%20-%20Cammini%20Minimi%20e%20Dijkstra.md) su un grafo con $n$ nodi e $m$ archi si eseguono $n$ `insert`, $n$ `deleteMin` e fino a $m$ `decreaseKey`.
 > - Con heap binario o binomiale: $O((n + m) \log n) = O(m \log n)$
 > - Con heap di Fibonacci: $O(n \log n + m)$ — vantaggio sostanziale su grafi densi dove $m \gg n \log n$
 ## Tabella riassuntiva completa
@@ -336,4 +340,4 @@ Le complessità di d-Heap e Heap Binomiali sono nel **caso peggiore**; quelle co
 > **R:** L'**heap binomiale**, che garantisce `merge` in $O(\log n)$ contro $O(n)$ di d-heap e liste. Se si accettano costi ammortizzati, l'heap di Fibonacci offre `merge` in $O(1)$ ammortizzato.
 >
 > **D:** Si vuole eseguire HeapSort su un array di $n$ elementi. Qual è la struttura e la complessità totale?
-> **R:** Si usa un **2-heap** (heap binario) con `heapify` in $O(n)$ e poi $n$ estrazioni del minimo in $O(\log n)$ ciascuna: costo totale $O(n \log n)$. Vedi [[04 - Algoritmi di Ordinamento|HeapSort]].
+> **R:** Si usa un **2-heap** (heap binario) con `heapify` in $O(n)$ e poi $n$ estrazioni del minimo in $O(\log n)$ ciascuna: costo totale $O(n \log n)$. Vedi [HeapSort](04%20-%20Algoritmi%20di%20Ordinamento.md).

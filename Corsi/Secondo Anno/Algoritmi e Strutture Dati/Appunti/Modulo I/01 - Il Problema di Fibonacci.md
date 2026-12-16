@@ -6,7 +6,7 @@ slide: "1-2"
 capitolo: "Demetrescu cap. 1"
 ---
 # Il Problema di Fibonacci
-Il **problema di Fibonacci** è il caso di studio introduttivo del corso: permette di confrontare diverse strategie algoritmiche per uno stesso problema e di ragionare in modo qualitativo sulla **complessità temporale e spaziale** senza ancora le notazioni formali (trattate in [[02 - Notazioni Asintotiche]]). Il punto centrale non è Fibonacci in sé, ma capire che algoritmi diversi e corretti possono avere costi radicalmente differenti.
+Il **problema di Fibonacci** è il caso di studio introduttivo del corso: permette di confrontare diverse strategie algoritmiche per uno stesso problema e di ragionare in modo qualitativo sulla **complessità temporale e spaziale** senza ancora le notazioni formali (trattate in [02 - Notazioni Asintotiche](02%20-%20Notazioni%20Asintotiche.md)). Il punto centrale non è Fibonacci in sé, ma capire che algoritmi diversi e corretti possono avere costi radicalmente differenti.
 ## L'isola dei conigli
 Leonardo da Pisa (Fibonacci, XIII sec.) si chiese: partendo da una coppia di conigli in un'isola deserta, quante coppie esisterebbero nell'anno $n$, date queste regole?
 - Una coppia genera ogni anno due coniglietti di sesso diverso (una nuova coppia).
@@ -16,7 +16,9 @@ Leonardo da Pisa (Fibonacci, XIII sec.) si chiese: partendo da una coppia di con
 Nell'anno $n$ sono presenti tutte le coppie dell'anno precedente ($F_{n-1}$) più una nuova coppia per ogni coppia presente due anni prima ($F_{n-2}$), da cui la relazione di ricorrenza.
 
 > [!quote] Definizione — Numeri di Fibonacci
+>
 > $$F_n = \begin{cases} F_{n-1} + F_{n-2} & \text{se } n \geq 3 \\ 1 & \text{se } n = 1, 2 \end{cases}$$
+>
 > (Per convenzione si fissa $F_0 = 0$, utile nelle dimostrazioni per induzione.)
 
 I primi valori della sequenza sono: $1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, F_{18}=2584, \ldots$
@@ -65,7 +67,7 @@ Ogni chiamata esegue 2 righe proprie, più le chiamate ricorsive:
 
 $$T(n) = 2 + T(n-1) + T(n-2), \qquad T(1) = T(2) = 1$$
 
-Per risolvere questa ricorrenza (trattata sistematicamente in [[03 - Equazioni di Ricorrenza]]) si usa l'**albero della ricorsione**.
+Per risolvere questa ricorrenza (trattata sistematicamente in [03 - Equazioni di Ricorrenza](03%20-%20Equazioni%20di%20Ricorrenza.md)) si usa l'**albero della ricorsione**.
 #### Albero della ricorsione di fibonacci2
 L'albero ha tanti nodi quante sono le chiamate ricorsive. Etichettando ogni nodo con il numero di righe eseguite nella sua chiamata:
 - ogni **nodo interno** ha etichetta $2$ (esegue la riga `if` e la riga `return`);
@@ -154,7 +156,9 @@ Per $n=45$: $T(45) \leq 93$ righe — contro le $3{,}4$ miliardi di fibonacci2. 
 **Approccio**: si può dimostrare per induzione la seguente proprietà.
 
 > [!quote] Proprietà — Potenza di matrice
+>
 > $$\begin{pmatrix}1 & 1\\1 & 0\end{pmatrix}^n = \begin{pmatrix}F_{n+1} & F_n\\F_n & F_{n-1}\end{pmatrix}$$
+>
 > **Dimostrazione** (per induzione su $n$, con $F_0 = 0$):
 > - Caso base $n=1$: $\begin{pmatrix}1&1\\1&0\end{pmatrix}^1 = \begin{pmatrix}F_2&F_1\\F_1&F_0\end{pmatrix} = \begin{pmatrix}1&1\\1&0\end{pmatrix}$. ✓
 > - Caso induttivo $n>1$: $\begin{pmatrix}1&1\\1&0\end{pmatrix}^n = \begin{pmatrix}1&1\\1&0\end{pmatrix}^{n-1}\begin{pmatrix}1&1\\1&0\end{pmatrix}$. Per ipotesi induttiva il primo fattore vale $\begin{pmatrix}F_n&F_{n-1}\\F_{n-1}&F_{n-2}\end{pmatrix}$. Il prodotto dà $\begin{pmatrix}F_n+F_{n-1}&F_n\\F_{n-1}+F_{n-2}&F_{n-1}\end{pmatrix} = \begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$. ✓
@@ -216,7 +220,7 @@ Esempio: $3^2=9$, $3^4=(9)^2=81$, $3^8=(81)^2=6561$ — solo 3 moltiplicazioni i
 
 $$T(n) \leq T(n/2) + c \qquad (c \text{ costante})$$
 
-Soluzione per iterazione (o [[03 - Equazioni di Ricorrenza]]):
+Soluzione per iterazione (o [03 - Equazioni di Ricorrenza](03%20-%20Equazioni%20di%20Ricorrenza.md)):
 
 $$T(n) \leq c + T(n/2) \leq 2c + T(n/4) \leq \ldots \leq ic + T(n/2^i)$$
 
@@ -253,7 +257,7 @@ Nella tabella del prof le righe riportate sono fibonacci2–fibonacci6 (fibonacc
 > R: fibonacci6 è ricorsivo: le chiamate attive simultaneamente formano un cammino radice-foglia nell'albero della ricorsione di `potenzaDiMatrice`, che ha altezza $O(\log n)$. Ogni chiamata occupa memoria costante (la matrice $P$ è $2\times2$), quindi lo spazio totale è $O(\log n)$. Al contrario, fibonacci4 e fibonacci5 sono iterativi e usano $O(1)$ variabili.
 
 > [!info] Collegamento ad altri argomenti
-> - La notazione $O(\cdot)$ e le sue varianti ($\Omega$, $\Theta$) sono trattate formalmente in [[02 - Notazioni Asintotiche]].
-> - Le tecniche per risolvere equazioni di ricorrenza come $T(n) = T(n/2) + c$ sono in [[03 - Equazioni di Ricorrenza]].
+> - La notazione $O(\cdot)$ e le sue varianti ($\Omega$, $\Theta$) sono trattate formalmente in [02 - Notazioni Asintotiche](02%20-%20Notazioni%20Asintotiche.md).
+> - Le tecniche per risolvere equazioni di ricorrenza come $T(n) = T(n/2) + c$ sono in [03 - Equazioni di Ricorrenza](03%20-%20Equazioni%20di%20Ricorrenza.md).
 > - La tecnica della programmazione dinamica (fibonacci3) sarà ripresa in contesti più complessi nel Modulo II.
 > - Il costo del prodotto di matrici $2\times2$ è considerato $O(1)$ qui perché le dimensioni sono fisse; in generale il prodotto di matrici $k\times k$ ha costo $O(k^3)$.

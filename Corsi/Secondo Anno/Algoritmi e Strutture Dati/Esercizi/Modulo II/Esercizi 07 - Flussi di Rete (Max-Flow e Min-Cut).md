@@ -6,7 +6,7 @@ tags:
 nota: "[[07 - Flussi di Rete (Max-Flow e Min-Cut)]]"
 ---
 # Esercizi — Flussi di Rete (Max-Flow e Min-Cut)
-Palestra della nota [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]: le domande d'esame stanno qui, la trattazione sta lì. Le risposte sono in callout **collassato** — leggi la domanda, rispondi a penna, poi apri.
+Palestra della nota [07 - Flussi di Rete (Max-Flow e Min-Cut)](../../Appunti/Modulo%20II/07%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md): le domande d'esame stanno qui, la trattazione sta lì. Le risposte sono in callout **collassato** — leggi la domanda, rispondi a penna, poi apri.
 > [!info] Come leggere le citazioni delle domande d'esame
 > Ogni callout riporta la **data della traccia** da cui l'item proviene. A differenza della palestra di MST, qui la **posizione esatta** nella traccia (Es. 1.1 n. K, Es. 1.2, Es. 2.x) è riportata solo quando il testo citato la contiene: dove manca, la data resta l'unica provenienza certa e non va integrata a memoria.
 > Gli item marcati **`Domanda costruita`** non vengono da una traccia: sono formulati sulla forma che l'esame usa per quell'argomento, e servono a coprire un pezzo di programma che nelle tracce raccolte non compare.
@@ -17,7 +17,9 @@ Palestra della nota [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]: le domande d'e
 
 > [!info] Regola — le domande di complessità di Ford-Fulkerson sono tutte lo stesso conto
 > «Capacità unitarie», «capacità $\leq n^2$», «$\Theta(n\sqrt n)$ archi e capacità $\leq 2$», «grado entrante limitato»: sono la stessa domanda travestita. Il conto è sempre
+>
 > $$\text{costo totale} \;=\; \underbrace{(\text{numero di aumenti})}_{\leq\ \operatorname{val}(f^*)} \;\times\; \underbrace{O(m)}_{\text{una BFS/DFS per aumento}}$$
+>
 > con $\operatorname{val}(f^*) \leq nC$ dal teorema di terminazione. Le tracce variano **una** delle due voci e chiedono il totale. Due avvertenze che ricorrono:
 > - il bound $\operatorname{val}(f^*)\leq nC$ è spesso **più largo del necessario**: quando la traccia chiede «quanto più stretta possibile», il bound giusto si ottiene dalla **dualità debole su un taglio comodo** (tipicamente quello intorno a $t$);
 > - il costo per iterazione dipende da $m$ e **non va confuso** con il numero di iterazioni: l'errore tipico è moltiplicare quando si doveva sommare, o fermarsi al costo di un singolo aumento.

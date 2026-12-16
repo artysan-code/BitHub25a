@@ -6,18 +6,18 @@ slide: ["05"]
 capitolo: "Kleinberg-Tardos cap. 6"
 ---
 # Programmazione Dinamica II: Weighted Interval Scheduling, Segmented Least Squares, Knapsack e LIS
-La programmazione dinamica consiste nello spezzare un problema in una serie di **sottoproblemi sovrapposti**, risolverli una volta sola e memorizzarne i risultati in una tabella per evitare il ricalcolo. Rispetto al greedy (confronto in [[01 - Greedy e Interval Scheduling]]) non impone scelte irrevocabili: esplora tutte le alternative possibili con costo polinomiale sfruttando la **sottostruttura ottima**. Questa nota copre quattro problemi classici — Weighted Interval Scheduling, Segmented Least Squares, Knapsack 0/1 e Longest Increasing Subsequence — più l'esercizio House Coloring. Per i fondamenti della tecnica si rimanda a [[04 - Programmazione Dinamica I (Weighted Independent Set)]].
+La programmazione dinamica consiste nello spezzare un problema in una serie di **sottoproblemi sovrapposti**, risolverli una volta sola e memorizzarne i risultati in una tabella per evitare il ricalcolo. Rispetto al greedy (confronto in [01 - Greedy e Interval Scheduling](01%20-%20Greedy%20e%20Interval%20Scheduling.md)) non impone scelte irrevocabili: esplora tutte le alternative possibili con costo polinomiale sfruttando la **sottostruttura ottima**. Questa nota copre quattro problemi classici — Weighted Interval Scheduling, Segmented Least Squares, Knapsack 0/1 e Longest Increasing Subsequence — più l'esercizio House Coloring. Per i fondamenti della tecnica si rimanda a [04 - Programmazione Dinamica I (Weighted Independent Set)](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md).
 ## Schema generale della programmazione dinamica *(extra, non da slide)*
-Tutti i problemi di questa nota seguono lo stesso schema, ed è quello che l'Esercizio 3 dello scritto chiede di produrre: il metodo per esteso — i cinque passi, dove si perdono i punti, dove si legge la risposta — sta in [[04 - Programmazione Dinamica I (Weighted Independent Set)#Come si scrive un Esercizio 3]].
+Tutti i problemi di questa nota seguono lo stesso schema, ed è quello che l'Esercizio 3 dello scritto chiede di produrre: il metodo per esteso — i cinque passi, dove si perdono i punti, dove si legge la risposta — sta in [04 - Programmazione Dinamica I (Weighted Independent Set) > Come si scrive un Esercizio 3](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md#Come%20si%20scrive%20un%20Esercizio%203).
 ## Weighted Interval Scheduling
 ### Il problema
 **Input**: $n$ job; il job $j$ inizia in $s_j$, termina in $f_j$ e ha **peso** $w_j > 0$.
 Due job sono **compatibili** se non si sovrappongono. L'obiettivo è trovare il sottoinsieme di peso totale massimo di job mutualmente compatibili.
 
 > [!info] Confronto con la versione unweighted
-> La versione con pesi unitari ($w_j = 1$ per ogni $j$) si risolve in modo ottimo con l'algoritmo greedy *earliest-finish-time first* (vedi [[01 - Greedy e Interval Scheduling]]). Con pesi arbitrari il greedy può fallire drasticamente: un singolo job di peso $999$ viene ignorato a favore di due job di peso $1$ ciascuno.
+> La versione con pesi unitari ($w_j = 1$ per ogni $j$) si risolve in modo ottimo con l'algoritmo greedy *earliest-finish-time first* (vedi [01 - Greedy e Interval Scheduling](01%20-%20Greedy%20e%20Interval%20Scheduling.md)). Con pesi arbitrari il greedy può fallire drasticamente: un singolo job di peso $999$ viene ignorato a favore di due job di peso $1$ ciascuno.
 
-![[dp2_greedy_pesato_che_fallisce.png]]
+![dp2 greedy pesato che fallisce](assets/dp2_greedy_pesato_che_fallisce.png)
 Il caso estremo: earliest-finish-time-first prende $a$ e $h$ perché finiscono presto, e totalizza $1 + 1 = 2$; il job $b$, che da solo vale **999**, viene scartato perché finisce tardi. Il criterio greedy guarda i tempi e ignora i pesi — ed è la ragione per cui qui serve la DP. (slide 8)
 ### Struttura della soluzione ottima
 **Convenzione**: i job sono ordinati in ordine crescente di finish time, $f_1 \le f_2 \le \cdots \le f_n$.
@@ -51,7 +51,7 @@ Sull'asse dei tempi (il peso è tra parentesi):
 > [!warning] $p(j)$ non è $j-1$
 > È l'errore più comune. $p(j)$ **non** è «il job precedente», è **l'ultimo job compatibile**: saltare da $j$ a $p(j)$ scarta in un colpo solo *tutti* i job incompatibili con $j$. Nel WIS su cammino il salto era sempre di due posizioni ($j \to j-2$) perché ogni nodo confligge solo col vicino; qui la lunghezza del salto dipende dall'istanza. È esattamente la stessa idea, generalizzata.
 
-![[dp2_istanza_8jobs.png]]
+![dp2 istanza 8jobs](assets/dp2_istanza_8jobs.png)
 L'istanza a 8 job usata dal prof a lezione (la stessa che ricorre nei compiti d'esame). Verifica i tre valori sulla figura: $p(8) = 1$ perché il job 8 parte in 4 e solo il job 1 finisce entro quel punto; $p(7) = 3$ perché il job 7 parte in 6 e il job 3 finisce in 6; $p(2) = 0$ perché nessun job di indice minore finisce entro $s_2 = 3$ (il job 1 finisce in 4, cioè *dopo*). (slide 9)
 
 > [!quote] Definizione — $\text{OPT}(j)$
@@ -62,9 +62,10 @@ L'istanza a 8 job usata dal prof a lezione (la stessa che ricorre nei compiti d'
 **Caso 2 — job $j$ selezionato**: si raccoglie $w_j$, si escludono i job incompatibili $\{p(j)+1, \ldots, j-1\}$, e si considera la soluzione ottima sui job compatibili rimasti $1, \ldots, p(j)$.
 
 > [!quote] Equazione di Bellman — Weighted Interval Scheduling
+>
 > $$\text{OPT}(j) = \begin{cases} 0 & j = 0 \\ \max\bigl\{\text{OPT}(j-1),\; w_j + \text{OPT}(p(j))\bigr\} & j \ge 1 \end{cases}$$
 
-![[dp2_bellman_wis.png]]
+![dp2 bellman wis](assets/dp2_bellman_wis.png)
 La slide da cui viene tutto il paragrafo. I due casi sono scritti nella forma in cui il prof li vuole sentire: «$\text{OPT}(j)$ **does not select** job $j$» e «$\text{OPT}(j)$ **selects** job $j$ → collect profit $w_j$, can't use $\{p(j)+1, \ldots, j-1\}$, must include optimal solution on $1,\ldots,p(j)$». L'annotazione rossa a lato — *optimal substructure property (proof via exchange argument)* — è la dimostrazione che la slide **non** svolge e che trovi qui sotto per esteso. (slide 10)
 
 La slide etichetta i due casi come *optimal substructure property (proof via exchange argument)* senza svolgere la dimostrazione: la si rende qui esplicita, perché è esattamente il «ponte» che l'Es3 richiede fra la struttura della soluzione e la ricorrenza.
@@ -123,8 +124,8 @@ Vale la pena leggere due righe di questa tabella per capire il meccanismo:
 ### Algoritmo con memoization (top-down)
 Il calcolo ricorsivo senza memoization ha $T(n) = T(n-1) + T(n-2) + O(1)$, che cresce come la sequenza di Fibonacci: **esponenziale**. La memoization elimina i ricalcoli.
 
-![[dp2_ricorsione_esponenziale.png]]
-Perché è esattamente Fibonacci. A sinistra l'istanza «a strati» che realizza il caso peggiore: è costruita in modo che $p(j) = j-2$ per ogni $j$, quindi i due rami della ricorsione sono $j-1$ e $j-2$. A destra l'albero di ricorsione che ne risulta, con i sottoproblemi ripetuti ben visibili — il 3 compare due volte, il 2 tre volte, l'1 cinque volte. È la stessa figura del WIS su cammino in [[04 - Programmazione Dinamica I (Weighted Independent Set)]]: **sovrapposizione dei sottoproblemi**, che è la condizione che rende utile memorizzare. (slide 13)
+![dp2 ricorsione esponenziale](assets/dp2_ricorsione_esponenziale.png)
+Perché è esattamente Fibonacci. A sinistra l'istanza «a strati» che realizza il caso peggiore: è costruita in modo che $p(j) = j-2$ per ogni $j$, quindi i due rami della ricorsione sono $j-1$ e $j-2$. A destra l'albero di ricorsione che ne risulta, con i sottoproblemi ripetuti ben visibili — il 3 compare due volte, il 2 tre volte, l'1 cinque volte. È la stessa figura del WIS su cammino in [04 - Programmazione Dinamica I (Weighted Independent Set)](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md): **sovrapposizione dei sottoproblemi**, che è la condizione che rende utile memorizzare. (slide 13)
 
 ```pseudo
 \begin{algorithm}
@@ -200,16 +201,22 @@ Complessità: $O(n)$ — al più $n$ chiamate ricorsive.
 > | Analisi complessità | Più delicata | Immediata |
 > | Codice | Più intuitivo | Più compatto e cache-efficiente |
 
-→ **Palestra**: [[Palestra - Programmazione Dinamica#Riduzione a WIS|riduzione a WIS — 12/09/2023]]
+→ **Palestra**: [riduzione a WIS — 12/09/2023](../../Esercizi/Modulo%20II/Palestra%20-%20Programmazione%20Dinamica.md#Riduzione%20a%20WIS)
 ## Segmented Least Squares
 ### Il problema
 **Least Squares**: dati $n$ punti $(x_1, y_1), \ldots, (x_n, y_n)$ nel piano, trovare la retta $y = ax + b$ che minimizza la **somma degli scarti quadratici** (SSE):
+
 $$\text{SSE} = \sum_{i=1}^{n} (y_i - ax_i - b)^2$$
+
 La soluzione in forma chiusa si ricava dal calcolo (slide 36):
+
 $$a = \frac{n\sum_i x_i y_i - \bigl(\sum_i x_i\bigr)\bigl(\sum_i y_i\bigr)}{n\sum_i x_i^2 - \bigl(\sum_i x_i\bigr)^2}, \qquad b = \frac{\sum_i y_i - a\sum_i x_i}{n}$$
+
 Una volta noti i quattro accumulatori $\sum x_i$, $\sum y_i$, $\sum x_i^2$, $\sum x_i y_i$, il calcolo costa $O(1)$; leggerli dai punti costa $O(n)$. È questa osservazione che più avanti permette di scendere da $O(n^3)$ a $O(n^2)$.
 **Segmented Least Squares**: i punti **non** sono approssimabili bene da un'unica retta, ma da una **sequenza di segmenti lineari**. Si vuole minimizzare:
+
 $$f = E + c \cdot L$$
+
 dove $E$ è la somma degli SSE di ciascun segmento, $L$ è il numero di rette usate, e $c > 0$ è una costante di penalità per la parsimonia.
 
 > [!info] Bilanciamento accuratezza/parsimonia
@@ -223,11 +230,12 @@ dove $E$ è la somma degli SSE di ciascun segmento, $L$ è il numero di rette us
 **Osservazione chiave**: l'**ultimo segmento** della soluzione ottima per i punti $1, \ldots, j$ copre necessariamente i punti $p_i, \ldots, p_j$ per qualche $1 \le i \le j$. Il suo costo è $e_{ij} + c$ (SSE più penalità per la retta). I punti $p_1, \ldots, p_{i-1}$ devono essere approssimati in modo ottimo con $\text{OPT}(i-1)$: se così non fosse, una segmentazione migliore di $p_1, \ldots, p_{i-1}$ — combinata con lo stesso ultimo segmento — darebbe una soluzione complessiva di costo minore, contraddicendo l'ottimalità di quella di partenza (argomento di scambio). Poiché l'inizio $i$ dell'ultimo segmento non è noto a priori, la ricorrenza prova **tutti** i possibili $i$ e ne tiene il minimo; il caso base è $\text{OPT}(0) = 0$ (nessun punto, costo nullo).
 
 > [!quote] Equazione di Bellman — Segmented Least Squares
+>
 > $$\text{OPT}(j) = \begin{cases} 0 & j = 0 \\ \displaystyle\min_{1 \le i \le j}\bigl\{e_{ij} + c + \text{OPT}(i-1)\bigr\} & j \ge 1 \end{cases}$$
 
 La **scelta multipla** (multiway choice) distingue questo problema da Weighted Interval Scheduling, dove la scelta era binaria.
 
-![[dp2_sls_multiway.png]]
+![dp2 sls multiway](assets/dp2_sls_multiway.png)
 Il titolo della slide è il nome della categoria: *dynamic programming: **multiway choice***, in contrapposizione a *binary choice* della slide 10. Il segnale visivo è il $\min_{1 \le i \le j}$ sotto il segno di minimo: dove WIS confronta due quantità, qui se ne confrontano $j$. Anche qui l'annotazione rossa rimanda all'*exchange argument* senza svolgerlo. (slide 39)
 ### Algoritmo bottom-up
 ```pseudo
@@ -287,6 +295,7 @@ La ricostruzione risale la tabella $M$: partendo da $j = n$, si trova l'indice $
 **Caso 2 — oggetto $i$ selezionato**: si raccoglie $v_i$, la capacità scende a $w - w_i$, e si risolve ottimamente il sottoproblema sui primi $i-1$ oggetti con capacità $w - w_i$.
 
 > [!quote] Equazione di Bellman — Knapsack 0/1
+>
 > $$\text{OPT}(i, w) = \begin{cases} 0 & i = 0 \\ \text{OPT}(i-1, w) & w_i > w \\ \max\bigl\{\text{OPT}(i-1, w),\; v_i + \text{OPT}(i-1, w - w_i)\bigr\} & w_i \le w \end{cases}$$
 
 Anche qui la slide indica *optimal substructure property (proof via exchange argument)* senza svolgerlo. La sottostruttura si prova con lo stesso schema del WIS.
@@ -299,11 +308,11 @@ Il **caso base** è $\text{OPT}(0, w) = 0$ per ogni $w$ (nessun oggetto ⇒ valo
 > Due stanno qui sotto, la terza — «K è in P?» — in coda alla sezione, dopo la pseudo-polinomialità, che le serve da premessa. Sono tutte dell'appello del **14/09/2022**, quando il Modulo II era tenuto dal prof. Clementi e l'Esercizio 1 poteva chiedere *teoria* sulla programmazione dinamica. Nella configurazione attuale la DP compare **solo** nell'Esercizio 3, e sempre come progettazione su un problema inedito.
 > Questo non le rende inutili, ma cambia come allenarle: il **contenuto** — cosa contiene la cella, perché servono due indici, pseudo-polinomialità — resta pienamente esigibile, all'orale e come controllo che la tua definizione di sottoproblema regga. È la **forma** «spiega a parole cosa rappresenta $M(j,w)$» a non essere più comparsa allo scritto.
 >
-> → **Palestra**: le tre risposte a lunghezza d'esame stanno in [[Palestra - Programmazione Dinamica#Knapsack 0/1|Palestra DP — Teoria]].
+> → **Palestra**: le tre risposte a lunghezza d'esame stanno in [Palestra DP — Teoria](../../Esercizi/Modulo%20II/Palestra%20-%20Programmazione%20Dinamica.md#Knapsack%200%201).
 
-→ **Palestra**: [[Palestra - Programmazione Dinamica#Significato di OPT(j-1, w-wj)|significato di OPT(j-1, w-wj) — 14/09/2022, al massimo quattro righe]]
+→ **Palestra**: [significato di OPT(j-1, w-wj) — 14/09/2022, al massimo quattro righe](../../Esercizi/Modulo%20II/Palestra%20-%20Programmazione%20Dinamica.md#Significato%20di%20OPT%28j-1%20w-wj%29)
 
-→ **Palestra**: [[Palestra - Programmazione Dinamica#Cosa rappresenta M(j,w)|cosa rappresenta M(j,w) — 14/09/2022, al massimo quattro righe]]
+→ **Palestra**: [cosa rappresenta M(j,w) — 14/09/2022, al massimo quattro righe](../../Esercizi/Modulo%20II/Palestra%20-%20Programmazione%20Dinamica.md#Cosa%20rappresenta%20M%28j%20w%29)
 ### Algoritmo bottom-up
 ```pseudo
 \begin{algorithm}
@@ -340,7 +349,7 @@ Con gli oggetti $\{(v_1=1,w_1=1),\,(v_2=6,w_2=2),\,(v_3=18,w_3=5),\,(v_4=22,w_4=
 
 La soluzione ottima è $\text{OPT}(5, 11) = 40$ (sottoinsieme $\{3, 4\}$, peso $5+6=11$, valore $18+22=40$).
 
-![[dp2_knapsack_problem.png]]
+![dp2 knapsack problem](assets/dp2_knapsack_problem.png)
 La stessa tabella dalle slide. Tienila accanto quando ti alleni a riempirla a mano: l'errore tipico non è la formula ma la **colonna** da cui si pesca, cioè $w - w_i$ invece di $w$. Esempio da verificare sulla figura: la cella $(\{1,2,3,4\},\ 11) = 40$ nasce da $v_4 + \text{OPT}(3,\ 11-6) = 22 + \text{OPT}(3,5) = 22 + 18$, non da $\text{OPT}(3,11) = 25$. (slide 47)
 ### Ricostruzione della soluzione
 Si risale la tabella dall'angolo in basso a destra: l'oggetto $i$ **è incluso** nella soluzione ottima per $(i, w)$ se e solo se $M[i][w] > M[i-1][w]$ (cioè la selezione ha effettivamente aumentato il valore). In caso affermativo si ricorre su $(i-1, w - w_i)$, altrimenti su $(i-1, w)$.
@@ -357,7 +366,7 @@ Si risale la tabella dall'angolo in basso a destra: l'oggetto $i$ **è incluso**
 >
 > **Nota**: l'integrità dei pesi è essenziale. Con pesi reali arbitrari la tabella non è indicizzabile e l'approccio DP non funziona direttamente. L'integrità dei valori invece **non** è necessaria per la correttezza.
 
-→ **Palestra**: [[Palestra - Programmazione Dinamica#K è in P?|k è in P? — 14/09/2022, al massimo quattro righe]]
+→ **Palestra**: [k è in P? — 14/09/2022, al massimo quattro righe](../../Esercizi/Modulo%20II/Palestra%20-%20Programmazione%20Dinamica.md#K%20%C3%A8%20in%20P)
 ## Longest Increasing Subsequence (LIS)
 ### Il problema
 **Input**: una sequenza $S[1], S[2], \ldots, S[n]$ di $n$ numeri reali. **Obiettivo**: trovare la **sottosequenza crescente più lunga** (LIS), cioè una sequenza di indici $i_1 < i_2 < \cdots < i_k$ tale che $S[i_1] < S[i_2] < \cdots < S[i_k]$, con $k$ massimo.
@@ -367,7 +376,7 @@ Si risale la tabella dall'angolo in basso a destra: l'oggetto $i$ **è incluso**
 >
 > La lunghezza della LIS ottima è $6$. Un esempio di LIS di lunghezza 6: $1, 3, 4, 5, 6, 9$ (indici $2, 4, 5, 9, 10, 11$).
 
-![[dp2_lis_istanza.png]]
+![dp2 lis istanza](assets/dp2_lis_istanza.png)
 La stessa istanza sulle slide, con la sottosequenza evidenziata. Attenzione: la slide evidenzia $1, 3, 4, 5, 6, \mathbf{8}$ (indici $2,4,5,9,10,12$), questa nota usa $1,3,4,5,6,\mathbf{9}$ (indici $2,4,5,9,10,11$). **Non è una discrepanza**: la LIS non è unica, entrambe hanno lunghezza 6, ed è per questo che la ricorrenza calcola una lunghezza e non un insieme. (slide 21)
 ### Primo tentativo fallito
 Se si definisce $\text{OPT}[i]$ = lunghezza della LIS di $S[1], \ldots, S[i]$, non si riesce a scrivere una ricorrenza semplice: non si sa con quale valore termina la LIS di $S[1..i]$, e quindi non si può decidere se $S[i+1]$ può essere aggiunto.
@@ -384,6 +393,7 @@ Se si definisce $\text{OPT}[i]$ = lunghezza della LIS di $S[1], \ldots, S[i]$, n
 **Soluzione**: $\max_{i = 1, \ldots, n} \text{OPT}[i]$ (il massimo su tutti i possibili ultimi elementi).
 
 > [!quote] Equazione di Bellman — LIS
+>
 > $$\text{OPT}[i] = 1 + \max\Bigl(0,\; \max_{\substack{j = 1, \ldots, i-1 \\ S[j] < S[i]}} \text{OPT}[j]\Bigr)$$
 
 **Lettura**: la LIS che termina in $S[i]$ è l'estensione della migliore LIS che termina in qualche $S[j] < S[i]$ con $j < i$. Se non esiste tale $j$, la LIS è di lunghezza $1$ (solo $S[i]$).
@@ -427,7 +437,7 @@ Per ricostruire la LIS, si mantiene un array `prev[i]` che memorizza l'indice $j
 ### Il problema
 **Input**: $n$ case in fila, ognuna va dipinta di rosso (R), verde (G) o blu (B). Il costo di dipingere la casa $i$ del colore $c$ è $\text{cost}(i, c)$. **Vincolo**: nessuna casa adiacente ha lo stesso colore. **Obiettivo**: minimizzare il costo totale.
 
-![[dp2_house_coloring.png]]
+![dp2 house coloring](assets/dp2_house_coloring.png)
 La matrice dei costi è quella usata nell'esempio più sotto: le righe sono rosso, verde, blu nell'ordine dei quadretti colorati a sinistra. Dettaglio che vale una verifica gratis: le sei casette disegnate sopra la tabella sono già colorate **verde, rosso, blu, rosso, blu, verde** — cioè il prof ha disegnato la soluzione ottima. Quando avrai riempito le tre righe $R$, $G$, $B$ a mano, il traceback deve restituire esattamente quella sequenza. (slide 33)
 ### Struttura della soluzione ottima
 > [!quote] Definizione — $R[i]$, $G[i]$, $B[i]$
@@ -438,9 +448,13 @@ La matrice dei costi è quella usata nell'esempio più sotto: le righe sono ross
 La soluzione ottima è $\min\{R[n], G[n], B[n]\}$.
 
 > [!quote] Equazione di Bellman — House Coloring
+>
 > $$R[i] = \text{cost}(i, \text{rosso}) + \min\{G[i-1],\, B[i-1]\}$$
+>
 > $$G[i] = \text{cost}(i, \text{verde}) + \min\{R[i-1],\, B[i-1]\}$$
+>
 > $$B[i] = \text{cost}(i, \text{blu}) + \min\{R[i-1],\, G[i-1]\}$$
+>
 > Casi base: $R[1] = \text{cost}(1, R)$, $G[1] = \text{cost}(1, G)$, $B[1] = \text{cost}(1, B)$.
 ### Algoritmo bottom-up
 ```pseudo
@@ -481,7 +495,7 @@ Il costo minimo è $\min\{R[6], G[6], B[6]\} = \min\{46, 34, 36\} = 34$, realizz
 > [!info] Regola — generalizzare a $k$ stati, e riconoscere quando sei già ottimo *(extra, non da slide)*
 > Con $k$ colori la struttura si generalizza a $k$ array, con $C_i[c] = \text{cost}(i, c) + \min_{c' \ne c} C_{i-1}[c']$.
 > **Il trucco.** Calcolare quel minimo da zero per ogni cella costa $O(k)$, cioè $O(nk^2)$ in totale. Basta invece pre-calcolare i **due** valori più piccoli della riga precedente, in $O(k)$ per riga: se il minimo assoluto cade proprio sul colore $c$ che va escluso, si usa il secondo. Ogni cella torna a $O(1)$ e il totale è $\Theta(nk)$.
-> **Non è teoria.** L'Esercizio 3 del **23/09/2025** è esattamente questo problema con un indice in più: «non hai molta vernice rossa, puoi colorare di rosso al più $k$ case». Un esempio che il prof presenta a lezione è tornato allo scritto con un budget appiccicato sopra — vedi [[Palestra - Programmazione Dinamica#Colorazione di case con budget]] e il [!warning] «Il segnale più importante» in coda alla nota.
+> **Non è teoria.** L'Esercizio 3 del **23/09/2025** è esattamente questo problema con un indice in più: «non hai molta vernice rossa, puoi colorare di rosso al più $k$ case». Un esempio che il prof presenta a lezione è tornato allo scritto con un budget appiccicato sopra — vedi [Palestra - Programmazione Dinamica > Colorazione di case con budget](../../Esercizi/Modulo%20II/Palestra%20-%20Programmazione%20Dinamica.md#Colorazione%20di%20case%20con%20budget) e il [!warning] «Il segnale più importante» in coda alla nota.
 >
 > **Il lower bound — è questa la parte riutilizzabile.** $\Theta(nk)$ **non è migliorabile**: l'input contiene $nk$ costi $\text{cost}(i,c)$, e cambiarne anche uno solo può cambiare l'ottimo, quindi un algoritmo corretto deve leggerli tutti — da cui $\Omega(nk)$. L'argomento in sé («l'input ha già dimensione $X$, quindi $\Omega(X)$») vale su qualunque problema, e all'Esercizio 3 è il modo più rapido per chiudere il punto 6 dicendo non solo *quanto costa* ma *che è ottimo*.
 ## Riepilogo dei problemi trattati *(extra, non da slide)*
@@ -493,7 +507,7 @@ Il costo minimo è $\min\{R[6], G[6], B[6]\} = \min\{46, 34, 36\} = 34$, realizz
 | LIS | $O(n)$ | Multipla (quale predecessore $j$) | $1 + \max_{j<i,\,S[j]<S[i]} \text{OPT}[j]$ | $O(n^2)$ |
 | House Coloring | $O(n)$ | Multipla (3 colori) | $\text{cost}(i,c) + \min_{c' \ne c} C[i-1][c']$ | $O(n)$ |
 
-Per i problemi di sequenza alignment e Bellman-Ford, che usano la stessa tecnica DP con una seconda variabile, si veda [[06 - Programmazione Dinamica III (Sequence Alignment e Bellman-Ford)]].
+Per i problemi di sequenza alignment e Bellman-Ford, che usano la stessa tecnica DP con una seconda variabile, si veda [06 - Programmazione Dinamica III (Sequence Alignment e Bellman-Ford)](06%20-%20Programmazione%20Dinamica%20III%20%28Sequence%20Alignment%20e%20Bellman-Ford%29.md).
 ## Riconoscere il sottoproblema in un problema mai visto *(extra, non da slide)*
 All'Esercizio 3 il problema è **sempre nuovo** — una «storiella» inventata per l'occasione. Non si può averlo già studiato: si può però riconoscere a quale **pattern** appartiene. I problemi di questa nota e della successiva coprono cinque schemi, e quasi ogni traccia ricade in uno di essi.
 

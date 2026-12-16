@@ -4,7 +4,7 @@ tags:
   - heap
 ---
 # Selezione online con max-heap
-Esercizio di **modellazione**: si tiene un **max-heap di taglia fissa $k$** come "filtro" dei $k$ minimi visti in streaming, sfruttando che la radice del max-heap è il peggiore dei candidati correnti. Ripasso: [[07 - Code con Priorità e Heap#Heapify — costruzione in O(n)|Heapify]], [[07 - Code con Priorità e Heap#Operazioni e complessità|muoviBasso (sift-down)]].
+Esercizio di **modellazione**: si tiene un **max-heap di taglia fissa $k$** come "filtro" dei $k$ minimi visti in streaming, sfruttando che la radice del max-heap è il peggiore dei candidati correnti. Ripasso: [Heapify](../../../Appunti/Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md#Heapify%20%E2%80%94%20costruzione%20in%20O%28n%29), [muoviBasso (sift-down)](../../../Appunti/Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md#Operazioni%20e%20complessit%C3%A0).
 ## Traccia
 > [!question] Traccia — 14/09/2022
 > Vengono forniti $n$ numeri $a_1,\dots,a_n$ in modalità **online** (uno alla volta, non memorizzabili tutti); $k$ è un parametro con $k=\Theta(\sqrt n)$. Restituire i $k$ valori più piccoli usando memoria $O(k)$. Il punteggio pieno richiede tempo $o(n\sqrt n)$.

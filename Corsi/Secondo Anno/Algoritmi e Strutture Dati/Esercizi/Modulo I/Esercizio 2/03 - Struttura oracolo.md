@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # Struttura oracolo
-Esercizio di **progettazione**: un **oracolo** separa un **preprocessing** $O(n)$, che costruisce una struttura ausiliaria una volta sola, da **query** ripetute velocissime ($O(1)$ o $O(\log n)$) che leggono quella struttura senza ripercorrere l'input. La domanda guida è: *qual è la più piccola informazione precalcolata che rende ogni query immediata?* Ripasso: [[05 - Strutture Dati Elementari e Dizionari#Rappresentazioni Indicizzate e Collegate|array indicizzati]], [[06 - Alberi di Ricerca BST e AVL#Proprietà chiave: visita in ordine simmetrico|ricerca binaria su ordinato]].
+Esercizio di **progettazione**: un **oracolo** separa un **preprocessing** $O(n)$, che costruisce una struttura ausiliaria una volta sola, da **query** ripetute velocissime ($O(1)$ o $O(\log n)$) che leggono quella struttura senza ripercorrere l'input. La domanda guida è: *qual è la più piccola informazione precalcolata che rende ogni query immediata?* Ripasso: [array indicizzati](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Rappresentazioni%20Indicizzate%20e%20Collegate), [ricerca binaria su ordinato](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Propriet%C3%A0%20chiave%20visita%20in%20ordine%20simmetrico).
 ## A · Array next[] (scansione right-to-left)
 > [!question] Traccia — 20/02/2023
 > Sia $A[1..n]$ un vettore di bit ($A[i]\in\{0,1\}$). Progettare un oracolo costruibile in $O(n)$ che risponda in $O(1)$ a domande $q(i)$: dato $i$, restituire il più piccolo indice $j \geq i$ con $A[j]=1$, oppure $-1$ se non esiste. Fornire lo pseudocodice di costruzione e di query.

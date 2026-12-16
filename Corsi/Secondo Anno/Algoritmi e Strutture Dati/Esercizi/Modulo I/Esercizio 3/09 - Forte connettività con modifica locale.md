@@ -4,7 +4,7 @@ tags:
   - grafi
 ---
 # Forte connettività con modifica locale
-Esercizio di **modellazione**: la proprietà richiesta ("ogni nodo raggiunge ogni altro") è la **forte connessione**, testabile con l'algoritmo delle componenti fortemente connesse; si prova la configurazione base e poi ogni modifica locale ammessa. Ripasso: [[09 - Applicazioni della DFS#Componenti fortemente connesse|componenti fortemente connesse]].
+Esercizio di **modellazione**: la proprietà richiesta ("ogni nodo raggiunge ogni altro") è la **forte connessione**, testabile con l'algoritmo delle componenti fortemente connesse; si prova la configurazione base e poi ogni modifica locale ammessa. Ripasso: [componenti fortemente connesse](../../../Appunti/Modulo%20I/09%20-%20Applicazioni%20della%20DFS.md#Componenti%20fortemente%20connesse).
 ## Traccia
 > [!question] Traccia — 24/09/2024
 > Un sistema di smistamento bagagli è un grafo orientato $G=(V,E)$ con $n$ hub e $m$ nastri; il nastro $e=(u,v)$ sposta un bagaglio da $u$ a $v$. Alcuni hub sono **configurabili** ($C\subseteq V$): configurare $x\in C$ **inverte la direzione di tutti i nastri incidenti a $x$** (sia entranti sia uscenti), ottenendo $G_x$. Si vuole che il sistema sia in grado di recapitare un bagaglio da ogni hub di partenza verso un qualsiasi hub di destinazione. Progettare un algoritmo che decide se, cambiando la configurazione di **al più un** hub configurabile, la proprietà è garantita. Analizzare la complessità.

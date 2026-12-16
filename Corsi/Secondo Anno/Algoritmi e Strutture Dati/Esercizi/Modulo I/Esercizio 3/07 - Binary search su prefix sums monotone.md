@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # Binary search su prefix sums monotone
-Esercizio di **modellazione**: si riconosce una struttura **monotona** (i prefix sum di valori non negativi) e la si interroga con la **ricerca binaria**, algoritmo già noto. Ripasso: [[04 - Algoritmi di Ordinamento#Applicazione: Oracolo per Range Counting|prefix sum]], [[05 - Strutture Dati Elementari e Dizionari#Il Tipo di Dato Dizionario|array ordinato e ricerca binaria]].
+Esercizio di **modellazione**: si riconosce una struttura **monotona** (i prefix sum di valori non negativi) e la si interroga con la **ricerca binaria**, algoritmo già noto. Ripasso: [prefix sum](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Applicazione%20Oracolo%20per%20Range%20Counting), [array ordinato e ricerca binaria](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Il%20Tipo%20di%20Dato%20Dizionario).
 ## Traccia
 > [!question] Traccia — 22/06/2022
 > Sia $A[1..n]$ un vettore di $n$ numeri positivi. Un indice $k\in\{1,\dots,n\}$ è il **taglio bilanciato** di $A$ se è il minimo indice tale che la somma dei primi $k$ elementi è almeno la somma dei restanti. Progettare un oracolo, costruibile in $O(n)$, che risponda in $O(\log n)$ a $\text{TaglioBilanciato}(\alpha)$: il taglio bilanciato del vettore ottenuto da $A$ **aggiungendo $\alpha\geq 0$ al primo elemento**.
@@ -12,7 +12,9 @@ Esercizio di **modellazione**: si riconosce una struttura **monotona** (i prefix
 Il taglio bilanciato è il primo punto in cui il prefisso "pareggia o supera" il suffisso. La query cambia il solo primo elemento ($A[1]\to A[1]+\alpha$) e chiede il nuovo taglio: si vuole rispondere in $O(\log n)$ **senza** ricostruire i prefissi ogni volta.
 ## Idea risolutiva
 Sia $P[k]=\sum_{h=1}^{k}A[h]$ e $S=P[n]$. Aggiungere $\alpha$ ad $A[1]$ significa $A'[1]=A[1]+\alpha$: poiché $A[1]$ compare in **ogni** prefisso, si ha $P'[k]=P[k]+\alpha$ per ogni $k\geq 1$, e la nuova somma totale è $S'=S+\alpha$. Il taglio bilanciato di $A'$ è il minimo $k$ con prefisso $\geq$ suffisso:
+
 $$P'[k]\ \geq\ S'-P'[k] \iff P[k]+\alpha \ \geq\ S-P[k] \iff P[k]\ \geq\ \frac{S-\alpha}{2}.$$
+
 Poiché $A[i]>0$, $P$ è **strettamente crescente**, quindi il predicato $P[k]\geq(S-\alpha)/2$ è **monotono** in $k$: falso per i piccoli $k$, poi vero. Si trova il minimo $k$ che lo soddisfa con una **ricerca binaria** su $P$. Il preprocessing calcola $P$ una volta; ogni query è solo una ricerca binaria con soglia dipendente da $\alpha$ — nessun caso speciale su $k=1$ ($\alpha$ entra in tutti i prefissi, non solo nel primo).
 ## Pseudocodice
 ```pseudo

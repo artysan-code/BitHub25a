@@ -5,7 +5,7 @@ tags:
 slide: "08_Intractability_III_2025.pdf"
 ---
 # Altre Riduzioni (Super Mario, Peg Solitaire, Tetris)
-La nota [[09 - NP-Completezza e Riduzioni]] ha fissato la [[09 - NP-Completezza e Riduzioni#Riduzioni polinomiali|riduzione polinomiale]] e la ricetta per dimostrare la [[09 - NP-Completezza e Riduzioni#NP-completo|NP-completezza]]: scelto un problema NP-completo $X$, si mostra $X \leq_P Y$. Le slide di Intractability III applicano la ricetta a tre giochi: **Super Mario**, **Peg Solitaire** e **Tetris**. Il titolo della slide dice che dimostrare la NP-completezza è divertente. In tutti e tre i casi la tecnica è la **codifica con gadget** già vista nella riduzione 3-SAT $\leq_P$ Independent Set: si costruisce, a partire dall'istanza del problema di partenza, una configurazione di gioco fatta di piccoli pezzi locali (i gadget), ciascuno con un comportamento forzato, e si dimostra che la configurazione è risolvibile **se e solo se** l'istanza di partenza è una istanza yes.
+La nota [09 - NP-Completezza e Riduzioni](09%20-%20NP-Completezza%20e%20Riduzioni.md) ha fissato la [riduzione polinomiale](09%20-%20NP-Completezza%20e%20Riduzioni.md#Riduzioni%20polinomiali) e la ricetta per dimostrare la [NP-completezza](09%20-%20NP-Completezza%20e%20Riduzioni.md#NP-completo): scelto un problema NP-completo $X$, si mostra $X \leq_P Y$. Le slide di Intractability III applicano la ricetta a tre giochi: **Super Mario**, **Peg Solitaire** e **Tetris**. Il titolo della slide dice che dimostrare la NP-completezza è divertente. In tutti e tre i casi la tecnica è la **codifica con gadget** già vista nella riduzione 3-SAT $\leq_P$ Independent Set: si costruisce, a partire dall'istanza del problema di partenza, una configurazione di gioco fatta di piccoli pezzi locali (i gadget), ciascuno con un comportamento forzato, e si dimostra che la configurazione è risolvibile **se e solo se** l'istanza di partenza è una istanza yes.
 
 Le slide presentano la costruzione quasi solo per figure: qui i gadget sono descritti a parole, seguendo l'ordine delle slide. Dove il passaggio è ricostruito e non scritto sulla slide, è marcato *(extra, non da slide)*.
 
@@ -23,7 +23,7 @@ Le slide presentano la costruzione quasi solo per figure: qui i gadget sono desc
 >
 > Esempio di istanza yes dato dalla slide: $x_1 = \text{true}$, $x_2 = \text{true}$, $x_3 = \text{false}$, $x_4 = \text{false}$.
 >
-> 3-SAT è NP-completo (vedi [[09 - NP-Completezza e Riduzioni#SAT e 3-SAT]]).
+> 3-SAT è NP-completo (vedi [09 - NP-Completezza e Riduzioni > SAT e 3-SAT](09%20-%20NP-Completezza%20e%20Riduzioni.md#SAT%20e%203-SAT)).
 
 ### Il risultato e l'idea
 La slide apre con una schermata di Super Mario Bros. (un livello con mattoni, blocchi, un fungo, un goomba e un tubo) e con la copertina dell'articolo **«Classic Nintendo Games are (Computationally) Hard»** di Greg Aloupis, Erik D. Demaine, Alan Guo e Giovanni Viglietta (10 febbraio 2015). L'abstract mostrato nella slide dice che l'articolo dimostra risultati di NP-hardness per cinque grandi franchise di videogiochi Nintendo (Mario, Donkey Kong, Legend of Zelda, Metroid, Pokémon), nelle versioni generalizzate dei giochi.
@@ -134,6 +134,7 @@ La slide ricorda, per curiosità, che nel 1993 il cosmonauta russo Aleksandr Ser
 > [!quote] Definizione — 3-Partition (come nella slide)
 > **Input:** una collezione $A$ di $n$ interi positivi $a_1, \dots, a_n$.
 > **Domanda:** è possibile partizionare $A$ in $n/3$ collezioni $A_1, \dots, A_{n/3}$ di **somma uguale**, cioè
+>
 > $$\sum_{a \in A_1} a = \dots = \sum_{a \in A_{n/3}} a = \frac{\sum_{a \in A} a}{n/3} = t\,?$$
 >
 > - **Fatto 1.** 3-Partition è NP-completo anche se $t/4 < a_i < t/2$.
@@ -191,4 +192,4 @@ La slide chiude con due riferimenti:
 | Tetris | 3-Partition (anche con $t/4 < a_i < t/2$, strongly NP-hard) | scacchiera di Tetris con sequenza offline di pezzi | bucket con $t+3$ tacche; per ogni $a_i$: initiator, $a_i$ filler, terminator | scacchiera svuotabile $\Leftrightarrow$ 3-Partition ha soluzione |
 
 > [!info] Schema di riduzione: codifica con gadget
-> Come in [[09 - NP-Completezza e Riduzioni#La riduzione chiave: 3-SAT $\leq_P$ Independent Set|3-SAT $\leq_P$ Independent Set]], ogni riduzione di questa nota costruisce gadget locali che forzano una scelta (l'uscita di una variabile, l'arco da cancellare in un vertice, il bucket in cui inserire un numero) e collega i gadget in modo che l'unico modo di vincere sia rispettare i vincoli del problema di partenza.
+> Come in [3-SAT $\leq_P$ Independent Set](09%20-%20NP-Completezza%20e%20Riduzioni.md#La%20riduzione%20chiave%203-SAT%20%5Cleq_P%20Independent%20Set), ogni riduzione di questa nota costruisce gadget locali che forzano una scelta (l'uscita di una variabile, l'arco da cancellare in un vertice, il bucket in cui inserire un numero) e collega i gadget in modo che l'unico modo di vincere sia rispettare i vincoli del problema di partenza.

@@ -4,7 +4,7 @@ tags:
   - grafi
 ---
 # BFS su grafo implicito e 0-1 BFS
-Esercizio di **modellazione**: il grafo non è dato esplicitamente ma ha struttura regolare (griglia, retta) con **grado costante**; lo si visita al volo con BFS (pesi unitari) o Dijkstra (pesi $\{0,1\}$) senza costruirlo per intero. Ripasso: [[08 - Grafi e Visite#Visita in ampiezza — BFS|BFS]], [[10 - Cammini Minimi e Dijkstra#Algoritmo di Dijkstra|Dijkstra]].
+Esercizio di **modellazione**: il grafo non è dato esplicitamente ma ha struttura regolare (griglia, retta) con **grado costante**; lo si visita al volo con BFS (pesi unitari) o Dijkstra (pesi $\{0,1\}$) senza costruirlo per intero. Ripasso: [BFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20ampiezza%20%E2%80%94%20BFS), [Dijkstra](../../../Appunti/Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md#Algoritmo%20di%20Dijkstra).
 ## A · Serpentone — annerire il minimo di caselle
 > [!question] Traccia — 18/07/2025
 > Serpentone è una griglia $n\times m$ di celle bianche o nere. Due celle sono **vicine** se adiacenti in verticale o orizzontale; $a$ e $b$ sono **connesse** se esiste un cammino fra celle vicine tutte **nere**. Date $a$ e $b$, annerire il **minimo numero** di caselle per rendere $a$ e $b$ connesse. Progettare un algoritmo efficiente.

@@ -6,7 +6,7 @@ tags:
 nota: "[[01 - Greedy e Interval Scheduling]]"
 ---
 # Esercizi — Greedy e Interval Scheduling
-Palestra della nota [[01 - Greedy e Interval Scheduling]]. Ogni item è una **domanda d'esame reale**, con la traccia di provenienza, la posizione nell'esercizio e il limite di righe verbatim. La risposta modello è in un callout **richiudibile**: si apre *dopo* aver scritto la propria, a penna, dentro il limite.
+Palestra della nota [01 - Greedy e Interval Scheduling](../../Appunti/Modulo%20II/01%20-%20Greedy%20e%20Interval%20Scheduling.md). Ogni item è una **domanda d'esame reale**, con la traccia di provenienza, la posizione nell'esercizio e il limite di righe verbatim. La risposta modello è in un callout **richiudibile**: si apre *dopo* aver scritto la propria, a penna, dentro il limite.
 Nel campione il Greedy sta **sempre in Esercizio 2** (teoria pura), nella tripla *definizione formale → controesempio → dimostrazione di correttezza*.
 ## Interval Scheduling
 ### Definizione formale di IS
@@ -63,7 +63,9 @@ Nel campione il Greedy sta **sempre in Esercizio 2** (teoria pura), nella tripla
 
 > [!info]- Risposta modello
 > **La proprietà** è il *greedy stays ahead*. Siano $i_1, \ldots, i_k$ i job selezionati dall'algoritmo e $j_1, \ldots, j_m$ quelli di una soluzione ottima qualunque, entrambi ordinati per tempo di fine. Allora
+>
 > $$f(i_r) \leq f(j_r) \quad \text{per ogni } r = 1, \ldots, k$$
+>
 > cioè l'$r$-esimo job scelto dal greedy finisce **non più tardi** dell'$r$-esimo job dell'ottimo.
 >
 > **Perché è la proprietà chiave.** Applicata all'ultimo passo, impedisce che l'ottimo abbia un job in più: se fosse $m > k$, il job $j_{k+1}$ inizierebbe dopo $f(j_k) \geq f(i_k)$ e sarebbe compatibile con tutta la soluzione greedy, che quindi lo avrebbe preso.

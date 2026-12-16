@@ -4,7 +4,7 @@ tags:
   - grafi
 ---
 # Multi-run Dijkstra
-Esercizio di **modellazione**: un obiettivo che sembra accoppiare più punti si **fattorizza** in poche esecuzioni di Dijkstra (spesso una da una sorgente e una sul grafo trasposto $G^T$ per le distanze *verso* un nodo), seguite da una scansione che combina i risultati. Ripasso: [[10 - Cammini Minimi e Dijkstra#Algoritmo di Dijkstra|Dijkstra]], [[08 - Grafi e Visite#Rappresentazioni in memoria|grafo trasposto]].
+Esercizio di **modellazione**: un obiettivo che sembra accoppiare più punti si **fattorizza** in poche esecuzioni di Dijkstra (spesso una da una sorgente e una sul grafo trasposto $G^T$ per le distanze *verso* un nodo), seguite da una scansione che combina i risultati. Ripasso: [Dijkstra](../../../Appunti/Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md#Algoritmo%20di%20Dijkstra), [grafo trasposto](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Rappresentazioni%20in%20memoria).
 ## A · Cambio di mezzo in una stazione
 > [!question] Traccia — 20/02/2023
 > La città è un grafo orientato pesato $G=(V,E,w)$; siete in $s$ e dovete raggiungere $t$. In bici attraversare l'arco $e$ costa $w(e)$. In un insieme $X\subseteq V$ di stazioni si può affittare **un solo** mezzo: per $x\in X$ si conoscono il tempo di scambio $\tau_x$ e il fattore di speed-up $\sigma_x\leq 1$ (col mezzo preso in $x$, l'arco $e$ costa $\sigma_x\,w(e)$). Calcolare in tempo $O(m+n\log n)$ la strategia più veloce per arrivare a $t$.

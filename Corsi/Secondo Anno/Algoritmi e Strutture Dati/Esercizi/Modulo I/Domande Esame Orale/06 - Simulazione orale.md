@@ -14,10 +14,10 @@ Colloquio simulato. Domande **generali** («parlami di X») con eventuale approf
 7. **Parlami degli alberi AVL**: perché `insert` richiede al più una rotazione e `delete` fino a $O(\log n)$.
 
 > [!info]- Dove verificare le risposte
-> 1. [[04 - Algoritmi di Ordinamento#La procedura Partition|Partition]] · [[04 - Algoritmi di Ordinamento#Quick Sort|Quick Sort]]
-> 2. [[04 - Algoritmi di Ordinamento#Heap Sort|Heap Sort]]
-> 3. [[06 - Alberi di Ricerca BST e AVL#Insert|insert BST]] · [[06 - Alberi di Ricerca BST e AVL#Delete|delete BST]]
-> 4. [[09 - Applicazioni della DFS#Rilevamento di cicli|rilevamento cicli]] · [[09 - Applicazioni della DFS#Ordinamento topologico|ordinamento topologico]]
-> 5. [[08 - Grafi e Visite#Visita in ampiezza — BFS|BFS]] · [[08 - Grafi e Visite#Visita in profondità — DFS|DFS]]
-> 6. [[10 - Cammini Minimi e Dijkstra#Analisi della complessità|analisi complessità]]
-> 7. [[06 - Alberi di Ricerca BST e AVL#Insert nell'AVL|insert AVL]] · [[06 - Alberi di Ricerca BST e AVL#Delete nell'AVL|delete AVL]]
+> 1. [Partition](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#La%20procedura%20Partition) · [Quick Sort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Quick%20Sort)
+> 2. [Heap Sort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Heap%20Sort)
+> 3. [insert BST](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Insert) · [delete BST](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Delete)
+> 4. [rilevamento cicli](../../../Appunti/Modulo%20I/09%20-%20Applicazioni%20della%20DFS.md#Rilevamento%20di%20cicli) · [ordinamento topologico](../../../Appunti/Modulo%20I/09%20-%20Applicazioni%20della%20DFS.md#Ordinamento%20topologico)
+> 5. [BFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20ampiezza%20%E2%80%94%20BFS) · [DFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20profondit%C3%A0%20%E2%80%94%20DFS)
+> 6. [analisi complessità](../../../Appunti/Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md#Analisi%20della%20complessit%C3%A0)
+> 7. [insert AVL](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Insert%20nell%27AVL) · [delete AVL](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Delete%20nell%27AVL)

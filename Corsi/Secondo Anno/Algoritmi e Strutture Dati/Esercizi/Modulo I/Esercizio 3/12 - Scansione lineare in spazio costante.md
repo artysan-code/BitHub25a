@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # Scansione lineare in spazio costante
-Esercizio di **modellazione**: si riscrive un suffisso come *totale meno prefisso*, così da rispondere in una scansione con **due soli scalari** — $O(n)$ tempo, $O(1)$ spazio. Ripasso: [[04 - Algoritmi di Ordinamento#Applicazione: Oracolo per Range Counting|prefix sum]].
+Esercizio di **modellazione**: si riscrive un suffisso come *totale meno prefisso*, così da rispondere in una scansione con **due soli scalari** — $O(n)$ tempo, $O(1)$ spazio. Ripasso: [prefix sum](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Applicazione%20Oracolo%20per%20Range%20Counting).
 ## Traccia
 > [!question] Traccia — 30/01/2023
 > Dati due vettori $A[1..n]$ e $B[1..n]$ di numeri positivi, calcolare il più piccolo indice $i\in\{1,\dots,n\}$ tale che $\sum_{k=1}^{i}A[k] > \sum_{k=i}^{n}B[k]$. L'algoritmo deve avere complessità $O(n)$; il punteggio pieno richiede anche **memoria ausiliaria costante**.
@@ -12,7 +12,9 @@ Esercizio di **modellazione**: si riscrive un suffisso come *totale meno prefiss
 Si confronta il prefisso di $A$ (fino a $i$ incluso) con il suffisso di $B$ (da $i$ incluso). Ricalcolare il suffisso di $B$ da capo a ogni $i$ costerebbe $O(n^2)$; il vincolo forte è la memoria $O(1)$, che vieta di precalcolare un array di suffissi.
 ## Idea risolutiva
 Il suffisso si scompone tramite la somma totale di $B$, precalcolata una volta:
+
 $$\sum_{k=i}^{n}B[k] = \underbrace{\sum_{k=1}^{n}B[k]}_{\text{total\_B}} - \underbrace{\sum_{k=1}^{i-1}B[k]}_{\text{prefB}}.$$
+
 Una prima passata calcola $\text{total\_B}$ in $O(n)$, $O(1)$ spazio. Nella seconda passata si tengono due scalari: $\text{prefA}=\sum_{k=1}^{i}A[k]$ (aggiornato **prima** del test, con $A[i]$) e $\text{prefB}=\sum_{k=1}^{i-1}B[k]$ (aggiornato **dopo** il test, con $B[i]$). Il confronto diventa $\text{prefA} > \text{total\_B}-\text{prefB}$ in $O(1)$.
 ## Pseudocodice
 ```pseudo

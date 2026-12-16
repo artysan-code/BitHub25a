@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # DFS top-down su albero binario
-Casistica **più frequente** dell'Esercizio 2 (progettazione): una DFS in cui l'informazione **scende** dalla radice nei **parametri** della chiamata (il contesto degli antenati / del cammino) e il conteggio **sale** nel **valore di ritorno** — schema *top-down*. Ripasso: [[08 - Grafi e Visite#Visita in profondità — DFS|DFS]], [[05 - Strutture Dati Elementari e Dizionari#Visite di Alberi|visite di alberi]].
+Casistica **più frequente** dell'Esercizio 2 (progettazione): una DFS in cui l'informazione **scende** dalla radice nei **parametri** della chiamata (il contesto degli antenati / del cammino) e il conteggio **sale** nel **valore di ritorno** — schema *top-down*. Ripasso: [DFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20profondit%C3%A0%20%E2%80%94%20DFS), [visite di alberi](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Visite%20di%20Alberi).
 ## A · Conteggio per soglia sugli antenati
 > [!question] Traccia — 14/09/2022
 > Sia $T$ un albero binario in cui ogni nodo $v$ ha un colore $v.\text{col} \in \{B, G\}$ (Blu o Giallo). Dati due interi $b, g \geq 0$, progettare un algoritmo che restituisca il numero di nodi $v$ di $T$ con **almeno $b$ antenati blu oppure almeno $g$ antenati gialli**. $T$ è rappresentato con record e puntatori (campo $v.\text{col}$, puntatori $v.\text{sx}$ e $v.\text{dx}$). Complessità richiesta $O(n)$.
@@ -42,7 +42,9 @@ Il caso base $v = \text{null}$ (sottoalbero vuoto) restituisce $0$.
 Chiamata iniziale `contaAntenati(T.radice, 0, 0, b, g)`: la radice parte senza antenati. La scrittura $[\,v.\text{col}=B\,]$ è la **parentesi di Iverson** ($1$ se vero, $0$ altrimenti). I contatori aggiornati $ab', ag'$ vanno **ai figli**, mai a $v$ stesso; il ritorno somma il contributo locale $r \in \{0,1\}$ e i due sottoalberi.
 ### Complessità
 Ogni nodo riceve **esattamente una** chiamata e vi svolge lavoro $O(1)$ oltre alle ricorsioni. Detto $k$ il numero di nodi del sottoalbero sinistro:
+
 $$T(n) = T(k) + T(n-k-1) + O(1) = \Theta(n),$$
+
 la somma dei lavori $O(1)$ sugli $n$ nodi (più $\le n+1$ chiamate su `null`, ognuna $O(1)$). Complessità **$O(n)$**; spazio $O(h)$ per la pila di ricorsione ($h$ = altezza).
 ### Correttezza
 > [!quote] Invariante — i parametri sono gli antenati di $v$

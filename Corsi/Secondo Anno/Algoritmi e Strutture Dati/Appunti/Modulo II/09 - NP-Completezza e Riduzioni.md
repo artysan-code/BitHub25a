@@ -6,9 +6,9 @@ slide: "8"
 capitolo: "Kleinberg-Tardos cap. 8"
 ---
 # NP-Completezza e Riduzioni
-La teoria dell'intrattabilità studia quali problemi computazionali non ammettono algoritmi efficienti — cioè polinomiali nel tempo — e perché. Invece di sperare di trovare un algoritmo ottimo per ciascuno, l'idea fondamentale è classificare i problemi rispetto alla loro **difficoltà relativa** tramite le **riduzioni polinomiali**: se so risolvere Y efficientemente, riesco a risolvere anche X? Le nozioni di classe P, NP e NP-completezza nascono da questa domanda e hanno implicazioni concrete per la progettazione di algoritmi. Questa nota è strettamente collegata a [[04 - Programmazione Dinamica I (Weighted Independent Set)]], dove il problema Independent Set su grafi generali emerge come variante intrattabile di quello su un cammino.
+La teoria dell'intrattabilità studia quali problemi computazionali non ammettono algoritmi efficienti — cioè polinomiali nel tempo — e perché. Invece di sperare di trovare un algoritmo ottimo per ciascuno, l'idea fondamentale è classificare i problemi rispetto alla loro **difficoltà relativa** tramite le **riduzioni polinomiali**: se so risolvere Y efficientemente, riesco a risolvere anche X? Le nozioni di classe P, NP e NP-completezza nascono da questa domanda e hanno implicazioni concrete per la progettazione di algoritmi. Questa nota è strettamente collegata a [04 - Programmazione Dinamica I (Weighted Independent Set)](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md), dove il problema Independent Set su grafi generali emerge come variante intrattabile di quello su un cammino.
 ## Pattern e anti-pattern nella progettazione
-Il corso ha presentato vari **pattern** algoritmici: greedy ([[01 - Greedy e Interval Scheduling]]), divide et impera ([[03 - Equazioni di Ricorrenza|equazioni di ricorrenza]]), programmazione dinamica ([[04 - Programmazione Dinamica I (Weighted Independent Set)]], [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]], [[06 - Programmazione Dinamica III (Sequence Alignment e Bellman-Ford)]]), dualità e flussi ([[07 - Flussi di Rete (Max-Flow e Min-Cut)]]), riduzioni e ricerca locale. Accanto ai pattern esistono però degli **anti-pattern**, ovvero famiglie di problemi per le quali certe garanzie sono verosimilmente irraggiungibili:
+Il corso ha presentato vari **pattern** algoritmici: greedy ([01 - Greedy e Interval Scheduling](01%20-%20Greedy%20e%20Interval%20Scheduling.md)), divide et impera ([equazioni di ricorrenza](../Modulo%20I/03%20-%20Equazioni%20di%20Ricorrenza.md)), programmazione dinamica ([04 - Programmazione Dinamica I (Weighted Independent Set)](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md), [05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)](05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md), [06 - Programmazione Dinamica III (Sequence Alignment e Bellman-Ford)](06%20-%20Programmazione%20Dinamica%20III%20%28Sequence%20Alignment%20e%20Bellman-Ford%29.md)), dualità e flussi ([07 - Flussi di Rete (Max-Flow e Min-Cut)](07%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md)), riduzioni e ricerca locale. Accanto ai pattern esistono però degli **anti-pattern**, ovvero famiglie di problemi per le quali certe garanzie sono verosimilmente irraggiungibili:
 
 | Anti-pattern | Significato |
 |---|---|
@@ -26,8 +26,8 @@ La tabella seguente mostra coppie di problemi simili dove uno è trattabile e l'
 
 | Problema trattabile | Problema (probabilmente) intrattabile |
 |---|---|
-| [[10 - Cammini Minimi e Dijkstra\|Cammino minimo (shortest path)]] | Cammino più lungo (longest path) |
-| Min Cut ([[07 - Flussi di Rete (Max-Flow e Min-Cut)]]) | Max Cut |
+| [Cammino minimo (shortest path)](../Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md) | Cammino più lungo (longest path) |
+| Min Cut ([07 - Flussi di Rete (Max-Flow e Min-Cut)](07%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md)) | Max Cut |
 | 2-Soddisfacibilità (2-SAT) | 3-Soddisfacibilità (3-SAT) |
 | 4-Colorabilità planare | 3-Colorabilità planare |
 | Vertex Cover su grafi bipartiti | Vertex Cover su grafi generali |
@@ -214,7 +214,7 @@ Gli $n$ vertici di $S$ sono **indipendenti**: nessuna coppia è collegata da un 
 ```
 Esempio: $\{a, c, d\}$ non è indipendente ($a$–$d$ è un arco); $\{b, d\}$ è indipendente.
 
-Questo problema si collega direttamente a [[04 - Programmazione Dinamica I (Weighted Independent Set)]]: lì il grafo è un **cammino**, il che lo rende risolvibile in tempo polinomiale con DP. Su grafi generali diventa NP-completo.
+Questo problema si collega direttamente a [04 - Programmazione Dinamica I (Weighted Independent Set)](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md): lì il grafo è un **cammino**, il che lo rende risolvibile in tempo polinomiale con DP. Su grafi generali diventa NP-completo.
 ### Vertex Cover
 > [!quote] Definizione — Vertex Cover
 > Dato un grafo $G = (V, E)$ e un intero $k$, il problema **Vertex Cover** chiede: esiste un sottoinsieme $C \subseteq V$ di $|C| \leq k$ vertici tale che ogni arco di $E$ abbia **almeno un** estremo in $C$?
@@ -263,7 +263,9 @@ I vertici in $C$ "coprono" tutti gli archi.
 > **3-SAT**: come SAT, ma ogni clausola contiene **esattamente 3 letterali** (la slide dice solo «exactly 3 literals»; che siano distinti è una precisazione *(extra, non da slide)*).
 
 **Esempio di istanza 3-SAT soddisfacibile:**
+
 $$\Phi = (x_1 \vee x_2 \vee \overline{x_3}) \wedge (\overline{x_1} \vee x_2 \vee x_4) \wedge (\overline{x_2} \vee \overline{x_3} \vee \overline{x_4})$$
+
 Assegnamento soddisfacente: $x_1 = \top, x_2 = \top, x_3 = \bot, x_4 = \bot$.
 
 > [!quote] Ipotesi scientifica — 3-SAT è intrattabile
@@ -321,7 +323,9 @@ Clausola 1       Clausola 2        Clausola 3
 > ⏱️ **Se la traccia dà 5 righe**: enuncia la riduzione con la costruzione del gadget a triangoli (2 righe), la chiamata all'algoritmo ipotetico e come interpretarne l'output (2 righe), chiudi con "tempo totale polinomiale" (1 riga). **Non omettere mai** che anche la costruzione dell'istanza $(G,k)$ deve essere polinomiale: è ciò che rende la riduzione, e non solo l'oracolo, innocua ai fini della complessità.
 ## La catena di riduzioni
 Le riduzioni viste compongono grazie alla transitività in una **catena**:
+
 $$\text{3-SAT} \leq_P \text{INDEPENDENT-SET} \leq_P \text{VERTEX-COVER} \leq_P \text{SET-COVER}$$
+
 Per la ricetta (si veda sopra) un problema $Y$ è NP-completo se (1) $Y \in$ NP e (2) si riduce da un problema NP-completo. Per tutti i problemi della catena vale (2): 3-SAT è NP-completo e, per transitività, si riduce a ciascuno di essi. Per (1) basta un certificato verificabile in tempo polinomiale: l'insieme di vertici scelto per Independent Set e Vertex Cover (già visto sopra), l'elenco dei sottoinsiemi scelti per Set Cover *(i certificati di Independent Set e Set Cover sono extra, non da slide)*. Perciò, come afferma la slide (Intractability II, p. 28), Independent Set, Vertex Cover e Set Cover sono NP-completi.
 
 > [!info] Mappa delle riduzioni (dal deck)
@@ -330,7 +334,7 @@ Per la ricetta (si veda sopra) un problema $Y$ è NP-completo se (1) $Y \in$ NP 
 > - **Packing/Covering**: 3-SAT → Independent Set → Vertex Cover → Set Cover
 > - **Sequencing**: 3-SAT → Directed Ham Cycle → Ham Cycle
 > - **Partitioning**: 3-SAT → 3-Coloring
-> - **Numerical**: 3-SAT → Subset Sum → Knapsack (si veda [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]] per la versione trattabile con DP — ma la versione decisionale su interi arbitrari è NP-completa)
+> - **Numerical**: 3-SAT → Subset Sum → Knapsack (si veda [05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)](05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md) per la versione trattabile con DP — ma la versione decisionale su interi arbitrari è NP-completa)
 >
 > La radice comune è sempre 3-SAT, il problema NP-completo "progenitore" da cui si dipartono tutte le catene.
 ## Problemi decisionali, di ricerca e di ottimizzazione
@@ -343,6 +347,7 @@ I problemi possono essere formulati in tre modi diversi ma equivalenti:
 
 > [!quote] Teorema — Equivalenza polinomiale delle varianti
 > Le tre varianti di Vertex Cover soddisfano:
+>
 > $$\text{VERTEX-COVER (dec)} \equiv_P \text{FIND-VERTEX-COVER (ric)} \equiv_P \text{FIND-MIN-VERTEX-COVER (ott)}$$
 
 **Dimostrazione (VERTEX-COVER $\equiv_P$ FIND-VERTEX-COVER):**
@@ -367,7 +372,7 @@ I problemi possono essere formulati in tre modi diversi ma equivalenti:
 Quando si dimostra che un problema è NP-completo, le opzioni per la progettazione cambiano radicalmente. Si rinuncia a una di tre caratteristiche (Apx I, p. 3): tempo polinomiale, istanze arbitrarie, soluzione ottima.
 1. **Algoritmi di approssimazione** (rinuncia alla soluzione ottima): in tempo polinomiale, su istanze arbitrarie, con una soluzione entro un fattore $\alpha$ dall'ottimo (sezione successiva).
 2. **Algoritmi parametrizzati** (*FPT*) *(extra, non da slide)*: risolvere esattamente ma in tempo $f(k) \cdot n^{O(1)}$, dove $k$ è un parametro "piccolo" (es. dimensione della soluzione).
-3. **Casi speciali trattabili** (rinuncia alle istanze arbitrarie): come in [[04 - Programmazione Dinamica I (Weighted Independent Set)]] (grafi a cammino) o [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]] (Knapsack con $W$ piccolo), trovare restrizioni del problema risolvibili in poly-time.
+3. **Casi speciali trattabili** (rinuncia alle istanze arbitrarie): come in [04 - Programmazione Dinamica I (Weighted Independent Set)](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md) (grafi a cammino) o [05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)](05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md) (Knapsack con $W$ piccolo), trovare restrizioni del problema risolvibili in poly-time.
 4. **Euristiche** *(extra, non da slide)*: sacrificare le garanzie formali per soluzioni buone in pratica.
 
 > [!warning] Attenzione alle ipotesi implicite *(extra, non da slide)*
@@ -417,7 +422,9 @@ Nell'introduzione la slide scrive $\rho$-approssimazione (soluzione «entro un r
 > L'algoritmo List-Scheduling produce un makespan $L \leq 2 \cdot L^*$.
 >
 > **Dimostrazione:** sia $i^*$ la macchina con carico massimo e $j$ l'**ultimo** job assegnato a $i^*$. Quando $j$ viene assegnato, $i^*$ aveva il carico minimo: $L_{i^*} - t_j \leq L_i$ per ogni $i$. Sommando su tutte le macchine:
+>
 > $$L_{i^*} - t_j \leq \frac{1}{m}\sum_{i} L_i = \frac{1}{m}\sum_k t_k \leq L^*$$
+>
 > Quindi $L = L_{i^*} = (L_{i^*} - t_j) + t_j \leq L^* + L^* = 2L^*$. $\square$
 
 > [!info] L'analisi è stretta (essenzialmente)
@@ -455,6 +462,7 @@ Nell'introduzione la slide scrive $\rho$-approssimazione (soluzione «entro un r
 > L'algoritmo LPT produce un makespan $L \leq \frac{3}{2} L^*$.
 >
 > **Dimostrazione** (simile a quella per List-Scheduling): sia $i$ la macchina bottleneck e $j$ l'ultimo job schedulato su $i$. Se $i$ ha un solo job, la soluzione è ottima per l'osservazione. Altrimenti $i$ ha almeno 2 job e quindi $j \geq m+1$ (i primi $m$ job vanno su macchine distinte), da cui $t_j \leq t_{m+1} \leq \frac{1}{2} L^*$ per il Lemma 3. Come nella dimostrazione precedente $L[i] - t_j \leq L^*$, quindi
+>
 > $$L = L[i] = (L[i] - t_j) + t_j \leq L^* + \tfrac{1}{2} L^* = \tfrac{3}{2} L^*. \quad \square$$
 
 > [!quote] Teorema (Graham 1969) — LPT è una $\frac{4}{3}$-approssimazione
@@ -525,7 +533,7 @@ Un algoritmo greedy elementare fornisce una 2-approssimazione per Vertex Cover (
 >
 > **Controesempio.** L'affermazione confonde una distinzione che qui non si applica: non c'è alcuna componente pseudopolinomiale in gioco, perché Vertex Cover non ha parametri numerici la cui codifica binaria possa causare una dipendenza dal *valore* (anziché dalla dimensione in bit) dell'input — la firma tipica della pseudopolinomialità.
 >
-> **Osservazione.** Il contrasto è con Knapsack (si veda [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]]), dove il tempo $O(nW)$ dipende dal *valore* $W$, non dai suoi $\log W$ bit: lì sì che ha senso parlare di pseudopolinomialità.
+> **Osservazione.** Il contrasto è con Knapsack (si veda [05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)](05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md)), dove il tempo $O(nW)$ dipende dal *valore* $W$, non dai suoi $\log W$ bit: lì sì che ha senso parlare di pseudopolinomialità.
 
 > [!question] Domanda tipica d'esame — V/F: connessione del sottografo indotto G[M]
 > **D:** *(Vero o Falso)* «e) Il sottografo G[M] indotto da M è sempre un sottografo connesso di G. Si ricordi che G[M] è il sottografo composto da tutti gli archi di G che hanno entrambi gli estremi in M.» *(chiesto il 25/07/2023)*
@@ -558,13 +566,13 @@ Un algoritmo greedy elementare fornisce una 2-approssimazione per Vertex Cover (
 ## Riepilogo
 | Problema | Classe | Strategia |
 |---|---|---|
-| Independent Set (grafi a cammino) | P | DP ([[04 - Programmazione Dinamica I (Weighted Independent Set)]]) |
+| Independent Set (grafi a cammino) | P | DP ([04 - Programmazione Dinamica I (Weighted Independent Set)](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md)) |
 | Independent Set (grafi generali) | NP-completo | — |
 | Vertex Cover | NP-completo ($\equiv_P$ Indep. Set) | 2-approx greedy *(extra, non da slide)* |
 | Set Cover | NP-completo (da Vertex Cover) | greedy logaritmico *(extra, non da slide)* |
 | 3-SAT | NP-completo (Cook-Levin su SAT) | — |
-| Knapsack (W intero) | pseudo-polinomiale | DP ([[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]]) |
+| Knapsack (W intero) | pseudo-polinomiale | DP ([05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)](05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md)) |
 | Load Balancing | NP-hard (ottimizzazione) | 2-approx (List-Scheduling), $\frac{3}{2}$-approx e $\frac{4}{3}$-approx (LPT) |
 
 > [!info] Collegamento con i flussi *(extra, non da slide)*
-> Vertex Cover su grafi **bipartiti** è risolvibile in tempo polinomiale tramite il Teorema di König (equivalente al Max-Flow Min-Cut per reti bipartite, si veda [[07 - Flussi di Rete (Max-Flow e Min-Cut)]] e [[08 - Applicazioni dei Flussi di Rete]]). Questo dimostra che la struttura del grafo può rendere un problema NP-completo trattabile: ciò che è difficile su grafi generali può essere facile su classi ristrette.
+> Vertex Cover su grafi **bipartiti** è risolvibile in tempo polinomiale tramite il Teorema di König (equivalente al Max-Flow Min-Cut per reti bipartite, si veda [07 - Flussi di Rete (Max-Flow e Min-Cut)](07%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md) e [08 - Applicazioni dei Flussi di Rete](08%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md)). Questo dimostra che la struttura del grafo può rendere un problema NP-completo trattabile: ciò che è difficile su grafi generali può essere facile su classi ristrette.

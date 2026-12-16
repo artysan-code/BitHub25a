@@ -4,7 +4,7 @@ tags:
   - ordinamento
 ---
 # Ordinamento e conteggio come preprocessing
-Esercizio di **progettazione** in cui il cuore della soluzione è **ordinare o contare** in fase di preprocessing (richiamando Integer Sort / MergeSort come scatole nere), dopodiché una passata lineare — greedy, due puntatori, interleaving — risolve il problema. Ripasso: [[04 - Algoritmi di Ordinamento#Integer Sort (Counting Sort)|Integer Sort]], [[04 - Algoritmi di Ordinamento#Merge Sort|MergeSort]].
+Esercizio di **progettazione** in cui il cuore della soluzione è **ordinare o contare** in fase di preprocessing (richiamando Integer Sort / MergeSort come scatole nere), dopodiché una passata lineare — greedy, due puntatori, interleaving — risolve il problema. Ripasso: [Integer Sort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Integer%20Sort%20%28Counting%20Sort%29), [MergeSort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Merge%20Sort).
 ## A · Integer Sort con pochi outlier
 > [!question] Traccia — 22/06/2022
 > Sia $A[1..n]$ un vettore di interi tale che **tutti gli elementi tranne $O(n^{2/3})$** sono compresi fra $1$ e $10n$. Progettare un algoritmo di complessità **lineare** che ordina $A$.

@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # DFS con stato cumulativo top-down
-Esercizio di **modellazione** su alberi: una singola DFS trasporta verso il basso lo stato del cammino radice→nodo (nei parametri) e aggrega risalendo (nel valore di ritorno). Ripasso: [[08 - Grafi e Visite#Visita in profondità — DFS|DFS]], [[05 - Strutture Dati Elementari e Dizionari#Visite di Alberi|visite di alberi]].
+Esercizio di **modellazione** su alberi: una singola DFS trasporta verso il basso lo stato del cammino radice→nodo (nei parametri) e aggrega risalendo (nel valore di ritorno). Ripasso: [DFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20profondit%C3%A0%20%E2%80%94%20DFS), [visite di alberi](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Visite%20di%20Alberi).
 ## A · Foglia buona per massimo antenato
 > [!question] Traccia — 13/06/2024
 > Sia $T$ un albero binario in cui ogni nodo $v$ ha un valore $v.\text{val}\geq 0$. Una foglia $v$ è **buona** se **esiste un antenato** $u$ di $v$ tale che $v.\text{val}+u.\text{val}\geq 100$. Restituire il numero di foglie buone. Complessità $O(n)$.

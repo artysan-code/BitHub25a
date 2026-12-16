@@ -6,12 +6,12 @@ slide: ["03"]
 capitolo: "Kleinberg-Tardos cap. 4"
 ---
 # Minimum Spanning Tree
-Il **Minimum Spanning Tree** (MST), o **albero ricoprente minimo**, è uno dei problemi fondamentali su grafi pesati: dato un grafo connesso non orientato con pesi reali sugli archi, si cerca l'insieme di archi che connette tutti i nodi con costo totale minimo. Questa nota tratta le definizioni fondamentali, le due proprietà strutturali con le relative dimostrazioni, l'algoritmo di Kruskal (basato su [[02 - Union-Find]]) e l'algoritmo di Prim (basato su [[07 - Code con Priorità e Heap]]). Un'applicazione al clustering gerarchico conclude la nota.
+Il **Minimum Spanning Tree** (MST), o **albero ricoprente minimo**, è uno dei problemi fondamentali su grafi pesati: dato un grafo connesso non orientato con pesi reali sugli archi, si cerca l'insieme di archi che connette tutti i nodi con costo totale minimo. Questa nota tratta le definizioni fondamentali, le due proprietà strutturali con le relative dimostrazioni, l'algoritmo di Kruskal (basato su [02 - Union-Find](02%20-%20Union-Find.md)) e l'algoritmo di Prim (basato su [07 - Code con Priorità e Heap](../Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md)). Un'applicazione al clustering gerarchico conclude la nota.
 
 > [!info] Le domande d'esame su MST stanno in palestra
-> Questa nota è la **trattazione**; le 44 domande d'esame — 41 reali, con data, esercizio e sotto-punto — stanno in [[Esercizi 03 - Minimum Spanning Tree]], insieme alla legenda di come si leggono le citazioni. Nel corpo della nota trovi un link → **Palestra** alla fine di ogni argomento, che porta all'item corrispondente.
+> Questa nota è la **trattazione**; le 44 domande d'esame — 41 reali, con data, esercizio e sotto-punto — stanno in [Esercizi 03 - Minimum Spanning Tree](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md), insieme alla legenda di come si leggono le citazioni. Nel corpo della nota trovi un link → **Palestra** alla fine di ogni argomento, che porta all'item corrispondente.
 ## L'idea: perché qui il greedy funziona
-Conviene aprire con la domanda che collega questa nota alle precedenti. Nel [[04 - Programmazione Dinamica I (Weighted Independent Set)#Approccio greedy|Weighted Independent Set]] il greedy **fallisce**, e abbiamo visto che il difetto è strutturale: prendere un nodo pesante ne esclude altri di valore complessivamente maggiore, e nessun criterio locale può accorgersene. Nell'MST, invece, il greedy **funziona** — e non per fortuna: ne esistono addirittura *tre* varianti diverse, tutte corrette.
+Conviene aprire con la domanda che collega questa nota alle precedenti. Nel [Weighted Independent Set](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md#Approccio%20greedy) il greedy **fallisce**, e abbiamo visto che il difetto è strutturale: prendere un nodo pesante ne esclude altri di valore complessivamente maggiore, e nessun criterio locale può accorgersene. Nell'MST, invece, il greedy **funziona** — e non per fortuna: ne esistono addirittura *tre* varianti diverse, tutte corrette.
 
 La differenza sta in una proprietà del problema. Nell'MST vale un **argomento di scambio**: presa una soluzione ottima qualsiasi che *non* contenga l'arco scelto dal greedy, si può sempre modificarla scambiando quell'arco con un altro, **senza peggiorarne il costo**. La scelta greedy non pregiudica dunque nulla — al più si arriva a un ottimo diverso, ma di pari costo. Nel WIS uno scambio del genere non esiste, e infatti lì il greedy perde.
 
@@ -29,6 +29,7 @@ Le due proprietà che formalizzano lo scambio sono il cuore di tutta la nota:
 ## Definizioni
 > [!quote] Definizione — Minimum Spanning Tree
 > Dato un grafo connesso non orientato $G = (V, E)$ con pesi reali $c_e$ sugli archi, un **albero ricoprente** (*spanning tree*) è un sottoinsieme $T \subseteq E$ tale che $T$ è un albero che connette tutti i vertici di $G$. Essendo un albero su $n$ vertici, ha **esattamente $|T| = n-1$ archi**. Un **albero ricoprente minimo** (MST) è uno spanning tree che minimizza il costo totale:
+>
 > $$c(T) = \sum_{e \in T} c_e$$
 
 Questa è la frase con cui la slide *introduce* il problema (p. 3). La sua **formalizzazione** è invece la terna **input / soluzione ammissibile / misura** di p. 4, ed è il formato da riprodurre quando la traccia chiede «si definisca formalmente il problema». La terna compare in due sole slide del modulo — questa e `01_Interval_scheduling` — cioè proprio i problemi che ruotano nell'Esercizio 2: si impara una volta e si riusa su MST, IS e IP.
@@ -38,9 +39,9 @@ Questa è la frase con cui la slide *introduce* il problema (p. 3). La sua **for
 > - **Soluzione ammissibile**: uno spanning tree $T$ di $G$, cioè un albero $T = (V, F)$ con $F \subseteq E$ che raggiunge tutti i vertici di $G$.
 > - **Misura (da minimizzare)**: il peso (o costo) di $T$, cioè $c(T) = \sum_{e \in F} c_e$.
 
-Le proprietà elencate riguardano **due oggetti distinti**: *non orientato, [[08 - Grafi e Visite#Cammini, cicli e connessione|connesso]], pesato* sono ipotesi su $G$, il grafo di input; *[[08 - Grafi e Visite#Alberi come grafi|albero]], quindi connesso e aciclico* sono requisiti su $T$, la soluzione. La parola «connesso» compare in entrambi con ruoli diversi: su $G$ garantisce che una soluzione **esista** — su un grafo sconnesso nessun insieme di archi raggiunge tutti i vertici, e il problema diventa quello della *spanning forest* — mentre su $T$ è parte della definizione di albero. $T$ non ha orientamento né pesi propri: li eredita da $G$, di cui è un sottografo.
+Le proprietà elencate riguardano **due oggetti distinti**: *non orientato, [connesso](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Cammini%20cicli%20e%20connessione), pesato* sono ipotesi su $G$, il grafo di input; *[albero](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Alberi%20come%20grafi), quindi connesso e aciclico* sono requisiti su $T$, la soluzione. La parola «connesso» compare in entrambi con ruoli diversi: su $G$ garantisce che una soluzione **esista** — su un grafo sconnesso nessun insieme di archi raggiunge tutti i vertici, e il problema diventa quello della *spanning forest* — mentre su $T$ è parte della definizione di albero. $T$ non ha orientamento né pesi propri: li eredita da $G$, di cui è un sottografo.
 
-Su $n$ vertici le proprietà *connesso*, *aciclico* e *$n-1$ archi* sono legate — **due qualsiasi implicano la terza** — ed è per questo che $|F| = n-1$ si cita come conseguenza e non come requisito; il [[08 - Grafi e Visite#Alberi come grafi|teorema sugli archi di un albero]] è dimostrato per induzione nel Modulo I. La minimalità, infine, è **relativa agli altri spanning tree** e non a sottografi arbitrari: un insieme di archi più leggero che non raggiunge tutti i vertici non è una soluzione migliore, è una soluzione non ammissibile.
+Su $n$ vertici le proprietà *connesso*, *aciclico* e *$n-1$ archi* sono legate — **due qualsiasi implicano la terza** — ed è per questo che $|F| = n-1$ si cita come conseguenza e non come requisito; il [teorema sugli archi di un albero](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Alberi%20come%20grafi) è dimostrato per induzione nel Modulo I. La minimalità, infine, è **relativa agli altri spanning tree** e non a sottografi arbitrari: un insieme di archi più leggero che non raggiunge tutti i vertici non è una soluzione migliore, è una soluzione non ammissibile.
 
 > [!warning] Due dettagli che fanno la differenza nella definizione
 > - **I pesi sono reali, quindi anche negativi.** Per l'MST non è un problema, a differenza dei cammini minimi — ed è il motivo per cui l'affermazione «con pesi negativi serve Bellman-Ford per l'MST» è falsa.
@@ -52,18 +53,18 @@ Nello scrivere la terna si perdono di solito due cose: **connesso** nell'input, 
 
 *(extra, non da slide)* Diverso è affermare che il costo sia **esattamente** $n-1$: questo richiede che esista uno spanning tree fatto di **soli** archi di peso 1, cioè che il sottografo dei soli archi leggeri sia connesso e ricoprente. È la differenza fra un vincolo di **cardinalità** (quanti archi leggeri ci sono) e uno di **connettività** (dove stanno): gli archi di peso 1 possono essere moltissimi e concentrati in una sola zona, lasciando un nodo raggiungibile solo con archi di peso 2.
 
-Per confutare un'affermazione di questo tipo serve un'istanza che **rispetti l'ipotesi**: se la claim parte da «gli archi di peso 1 sono almeno $2n$», il controesempio deve averne davvero almeno $2n$. Concentrandoli in una clique su $n-1$ nodi se ne ottengono $\binom{n-1}{2} = \frac{(n-1)(n-2)}{2}$ — il conteggio standard degli archi di un grafo completo, un arco per ogni coppia di nodi — e la condizione $\frac{(n-1)(n-2)}{2} \geq 2n$ vale da $n \geq 7$ in poi. È la stessa costruzione del callout [[08 - Grafi e Visite#Alberi come grafi|«$m \geq n-1$ non implica connessione»]] del Modulo I: molti archi, concentrati dove non servono.
+Per confutare un'affermazione di questo tipo serve un'istanza che **rispetti l'ipotesi**: se la claim parte da «gli archi di peso 1 sono almeno $2n$», il controesempio deve averne davvero almeno $2n$. Concentrandoli in una clique su $n-1$ nodi se ne ottengono $\binom{n-1}{2} = \frac{(n-1)(n-2)}{2}$ — il conteggio standard degli archi di un grafo completo, un arco per ogni coppia di nodi — e la condizione $\frac{(n-1)(n-2)}{2} \geq 2n$ vale da $n \geq 7$ in poi. È la stessa costruzione del callout [«$m \geq n-1$ non implica connessione»](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Alberi%20come%20grafi) del Modulo I: molti archi, concentrati dove non servono.
 
 > [!quote] Teorema — Numero di spanning tree (Cayley)
 > Il grafo completo $K_n$ ha esattamente $n^{n-2}$ spanning tree distinti.
 
 Il Teorema di Cayley mostra che il numero di spanning tree cresce esponenzialmente in $n$: la ricerca per forza bruta è impraticabile anche per grafi piccoli.
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Definizione formale del problema|definizione formale del problema — 26/06/2025, 02/02/2026 +1, Max 5 righe]]
+→ **Palestra**: [definizione formale del problema — 26/06/2025, 02/02/2026 +1, Max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Definizione%20formale%20del%20problema)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Bound sul costo con pesi in {1, 2}|bound sul costo con pesi in {1, 2} — 23/09/2025]]
+→ **Palestra**: [bound sul costo con pesi in {1, 2} — 23/09/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Bound%20sul%20costo%20con%20pesi%20in%20%7B1%202%7D)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Pesi in {1,2}: molti archi di peso 1|pesi in {1,2}: molti archi leggeri non bastano — 08/09/2026, motiva in 5 righe]]
+→ **Palestra**: [pesi in {1,2}: molti archi leggeri non bastano — 08/09/2026, motiva in 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Pesi%20in%20%7B1%202%7D%20molti%20archi%20di%20peso%201)
 ### Unicità dell'MST
 L'MST **non è unico** in generale: se esistono archi con lo stesso peso, possono esistere più MST di costo uguale.
 
@@ -91,7 +92,7 @@ Pesi distinti è condizione **sufficiente ma non necessaria**: esistono grafi co
 
 **Dimostrazione.** Se qualche $f \notin T$ pareggia con un arco $e$ del suo ciclo fondamentale, lo scambio $T \cup \{f\} \setminus \{e\}$ produce un secondo MST di pari costo, quindi $T$ non è unico. Viceversa, se ogni $f \notin T$ è massimo stretto del proprio ciclo, ogni scambio possibile aumenta strettamente il costo, e per l'argomento sulla differenza simmetrica visto sopra nessun altro MST può esistere. Questo criterio si applica anche quando i pesi si ripetono — è quello che serve, ad esempio, nella domanda sulla **griglia $N \times N$** più avanti, dove gli archi orizzontali sono tutti di peso $1$ eppure l'MST è unico.
 
-![[mst_unicita_tre_alberi.png]]
+![mst unicita tre alberi](assets/mst_unicita_tre_alberi.png)
 Il triangolo $A$-$B$-$C$ con tutti gli archi di peso 1 è l'esempio minimo: ognuno dei tre spanning tree possibili (evidenziati in blu) costa 2, quindi sono **tutti e tre MST**. È anche il controesempio da citare quando serve mostrare che l'MST non è unico.
 
 > [!info] Tre algoritmi greedy per l'MST
@@ -107,18 +108,19 @@ Prima di dimostrare la correttezza degli algoritmi, introduciamo i concetti fond
 > [!quote] Definizione — Ciclo
 > Un **ciclo** è un insieme di archi della forma $a$-$b$, $b$-$c$, $\ldots$, $y$-$z$, $z$-$a$.
 
-La formulazione è quella letterale della slide, ed è volutamente informale; la definizione generale di [[08 - Grafi e Visite#Cammini, cicli e connessione|ciclo come cammino chiuso]] sta nel Modulo I. Se la traccia chiede la definizione di ciclo come oggetto formale, va aggiunto ciò che la slide lascia implicito: i nodi $a, b, \ldots, z$ sono **a due a due distinti** (il ciclo si chiude solo sull'ultimo arco $z$-$a$). Senza quel vincolo la scrittura descriverebbe un qualsiasi cammino chiuso, che può ripassare su nodi e archi già visitati — e l'intersezione ciclo-cutset, che si dimostra contando gli attraversamenti del confine, vale comunque, ma la nozione non sarebbe più quella usata nelle due property.
+La formulazione è quella letterale della slide, ed è volutamente informale; la definizione generale di [ciclo come cammino chiuso](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Cammini%20cicli%20e%20connessione) sta nel Modulo I. Se la traccia chiede la definizione di ciclo come oggetto formale, va aggiunto ciò che la slide lascia implicito: i nodi $a, b, \ldots, z$ sono **a due a due distinti** (il ciclo si chiude solo sull'ultimo arco $z$-$a$). Senza quel vincolo la scrittura descriverebbe un qualsiasi cammino chiuso, che può ripassare su nodi e archi già visitati — e l'intersezione ciclo-cutset, che si dimostra contando gli attraversamenti del confine, vale comunque, ma la nozione non sarebbe più quella usata nelle due property.
 
-![[mst_ciclo.png]]
+![mst ciclo](assets/mst_ciclo.png)
 Il ciclo $C$ è evidenziato in **rosso**. Nota che il grafo è lo stesso delle due figure che seguono: prima ci si mette sopra un ciclo, poi un taglio, poi si sovrappongono i due per vedere l'intersezione. Tenere lo stesso grafo campione per tutti e tre i passaggi è il motivo per cui questa sequenza di slide funziona — leggile in fila.
 ### Taglio e cutset
 > [!quote] Definizione — Taglio e cutset
 > Un **taglio** (*cut*) è un sottoinsieme di nodi $S \subseteq V$; la slide aggiunge tra parentesi la formulazione equivalente «*a volte definito come una partizione di $V$ in $S$ e $V \setminus S$*». Il **cutset** $D$ corrispondente al taglio $S$ è il sottoinsieme degli archi con **esattamente un** estremo in $S$:
+>
 > $$D = \{\, e = \{u,v\} \in E \;:\; |e \cap S| = 1 \,\}$$
 
 Due dettagli che la slide lascia impliciti. Il grafo è **non orientato**, quindi l'arco è la coppia *non ordinata* $\{u,v\}$: la condizione va scritta come $|e \cap S| = 1$, mentre la forma $\{(u,v) : u \in S, v \notin S\}$ con la coppia ordinata suggerisce un orientamento che qui non esiste. E il taglio è significativo solo per $\emptyset \neq S \subset V$: con $S = \emptyset$ o $S = V$ il cutset è vuoto e la cut property non ha archi a cui applicarsi.
 
-![[mst_taglio_cutset.png]]
+![mst taglio cutset](assets/mst_taglio_cutset.png)
 Convenzione grafica delle slide, la stessa in tutte le figure di questa sezione: i **nodi neri** sono quelli in $S$ (qui $S=\{4,5,8\}$), i **nodi grigi** stanno in $V\setminus S$, e gli **archi blu** sono il cutset $D=\{5\text{-}6,\ 5\text{-}7,\ 3\text{-}4,\ 3\text{-}5,\ 7\text{-}8\}$. Qui $S$ è connesso (ci sono gli archi $4\text{-}5$, $4\text{-}8$ e $5\text{-}8$), ma **non è obbligatorio**: anche $S=\{4,7\}$, che non ha archi interni, definisce un taglio perfettamente legittimo — è un punto su cui si sbaglia leggendo la definizione di fretta.
 ### Intersezione ciclo-cutset
 > [!quote] Proprietà — Intersezione ciclo-cutset
@@ -134,7 +136,7 @@ Sulla slide questa proprietà è enunciata come *Claim* e dimostrata **«Pf. (by
 5. Per tornare al punto di partenza, il numero di attraversamenti da $S$ verso $V\setminus S$ deve eguagliare quello in senso opposto: ogni "uscita" va compensata da un'"entrata".
 6. Gli attraversamenti totali sono dunque $2k$ per qualche $k \geq 0$, ed essi sono esattamente gli archi di $C \cap D$. $\square$
 
-![[mst_intersezione_ciclo_cutset.png]]
+![mst intersezione ciclo cutset](assets/mst_intersezione_ciclo_cutset.png)
 Stesso grafo delle due figure precedenti, con **ciclo in rosso** e **cutset in blu** sovrapposti: gli archi che appartengono a entrambi sono $3\text{-}4$ e $5\text{-}6$, cioè **due** — pari, come vuole la proprietà. Tieni a mente questa figura quando applichi le due property: l'arco $f$ da scambiare è sempre «l'altro arco rosso-e-blu».
 
 > [!warning] «Pari» non vuol dire «due»
@@ -169,31 +171,31 @@ La struttura è di **cinque mosse in quest'ordine**: si suppone che $T^*$ non co
 > [!warning] Non è una dimostrazione per assurdo
 > La slide la etichetta *«Pf. (exchange argument)»*: si **costruisce** esplicitamente un MST che contiene $e$, partendo da uno qualsiasi che non lo contiene. Non si assume una tesi falsa per derivarne una contraddizione. Scriverla come prova per assurdo è un errore di impostazione che il prof segna, perché tradisce il punto: la cut property è un enunciato **esistenziale** ($\exists$ un MST con $e$) e lo scambio è precisamente il testimone che lo realizza.
 
-![[mst_exchange_argument.png]]
+![mst exchange argument](assets/mst_exchange_argument.png)
 Come leggerla: le due macchie grigie sono $S$ e $V\setminus S$; i segmenti pieni sono gli archi di $T^*$, l'MST di partenza. L'arco **tratteggiato $e$** è quello che la cut property vuole dentro, e non c'è. Aggiungendolo si chiude un ciclo, che riattraversa il taglio in **$f$**: lo scambio $T' = T^* \cup \{e\} \setminus \{f\}$ toglie $f$ e mette $e$. Le due macchie restano collegate — è il punto che rende $T'$ ancora uno spanning tree.
 
 > [!warning] La coppia gemella «+1 su ogni arco»: MST vero, min-cut falso *(extra, non da slide)*
 > Il prof ha chiesto la stessa perturbazione in due appelli consecutivi, su oggetti diversi e con **risposte opposte**:
 > - su **MST** (20/07/2026): $T$ resta MST — tutti gli spanning tree hanno $n-1$ archi, l'aumento è uniforme;
-> - su **min-cut** (30/06/2026, cfr. [[07 - Flussi di Rete (Max-Flow e Min-Cut)]]): il taglio minimo **può cambiare** — i tagli hanno cardinalità diverse, quindi $+1$ per arco penalizza di più i tagli con molti archi, e un taglio prima più costoso può diventare il minimo.
+> - su **min-cut** (30/06/2026, cfr. [07 - Flussi di Rete (Max-Flow e Min-Cut)](07%20-%20Flussi%20di%20Rete%20%28Max-Flow%20e%20Min-Cut%29.md)): il taglio minimo **può cambiare** — i tagli hanno cardinalità diverse, quindi $+1$ per arco penalizza di più i tagli con molti archi, e un taglio prima più costoso può diventare il minimo.
 >
 > Il discrimine da dire in una riga: **gli spanning tree hanno tutti lo stesso numero di archi, i tagli no.**
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Enunciato della cut property|enunciato della cut property — 26/06/2025, 02/02/2026 +1, Max 5 righe]]
+→ **Palestra**: [enunciato della cut property — 26/06/2025, 02/02/2026 +1, Max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Enunciato%20della%20cut%20property)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Dimostrazione della cut property|dimostrazione della cut property — 02/02/2026, 08/09/2026, max 5 righe]]
+→ **Palestra**: [dimostrazione della cut property — 02/02/2026, 08/09/2026, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Dimostrazione%20della%20cut%20property)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Arco più leggero incidente a un nodo|arco più leggero incidente a un nodo — 18/07/2025]]
+→ **Palestra**: [arco più leggero incidente a un nodo — 18/07/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Arco%20pi%C3%B9%20leggero%20incidente%20a%20un%20nodo)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Arco di peso massimo e appartenenza all'MST|l'arco di peso massimo può essere obbligato — 28/09/2022]]
+→ **Palestra**: [l'arco di peso massimo può essere obbligato — 28/09/2022](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Arco%20di%20peso%20massimo%20e%20appartenenza%20all%27MST)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Sensitivity: alzare il peso di un arco fuori dall'MST|sensitivity: alzare il peso di un arco fuori dall'MST — 09/09/2025, motiva in 5 righe]]
+→ **Palestra**: [sensitivity: alzare il peso di un arco fuori dall'MST — 09/09/2025, motiva in 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Sensitivity%20alzare%20il%20peso%20di%20un%20arco%20fuori%20dall%27MST)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Sensitivity: abbassare il peso di un arco dentro l'MST|sensitivity: abbassare il peso di un arco dentro l'MST — 18/07/2025, motiva in 5 righe]]
+→ **Palestra**: [sensitivity: abbassare il peso di un arco dentro l'MST — 18/07/2025, motiva in 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Sensitivity%20abbassare%20il%20peso%20di%20un%20arco%20dentro%20l%27MST)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Perturbazione uniforme: $+1$ su ogni arco|perturbazione uniforme: $+1$ su ogni arco — 20/07/2026, motiva in 5 righe]]
+→ **Palestra**: [perturbazione uniforme: $+1$ su ogni arco — 20/07/2026, motiva in 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Perturbazione%20uniforme%201%20su%20ogni%20arco)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Esiste un duale della cut property per gli archi fuori T?|non esiste un duale della cut property per gli archi fuori T — 23/09/2025]]
+→ **Palestra**: [non esiste un duale della cut property per gli archi fuori T — 23/09/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Esiste%20un%20duale%20della%20cut%20property%20per%20gli%20archi%20fuori%20T)
 ### Cycle property
 > [!quote] Proprietà — Cycle property (proprietà del ciclo)
 > Sia $C$ un qualsiasi ciclo in $G$, e sia $f$ **un** arco di **costo massimo** appartenente a $C$. Allora esiste un MST che **non contiene** $f$.
@@ -208,7 +210,7 @@ Sia $T^*$ un MST qualsiasi. Se $f \notin T^*$ non c'è nulla da dimostrare; supp
 
 Anche qui la slide riporta *«Pf. (exchange argument)»*: l'unica differenza rispetto alla cut property è **da dove proviene** la disuguaglianza $c_e \leq c_f$ (dalla massimalità di $f$ nel ciclo, anziché dalla minimalità di $e$ nel taglio) e **quale oggetto viene creato per primo** (un taglio anziché un ciclo). Lo scambio $T' = T^* \cup \{e\} \setminus \{f\}$ è letteralmente lo stesso.
 
-![[mst_exchange_argument.png]]
+![mst exchange argument](assets/mst_exchange_argument.png)
 È **la stessa figura della cut property**, letta al contrario: lì si parte da $e$ fuori da $T^*$ e lo si fa entrare, qui si parte da $f$ dentro $T^*$ e lo si fa uscire. Il prof usa deliberatamente lo stesso disegno nelle due slide.
 
 > [!info] Le due dimostrazioni sono la stessa mossa, al contrario
@@ -229,7 +231,9 @@ Le due proprietà sono **enunciati esistenziali su un singolo arco**: «esiste *
 
 > [!quote] Invariante — Estendibilità della soluzione parziale
 > Sia $F$ l'insieme di archi selezionati dall'algoritmo dopo un numero qualsiasi di passi. Vale in ogni momento:
+>
 > $$\exists \text{ un MST } T \text{ di } G \text{ tale che } F \subseteq T$$
+>
 > Si dice allora che $F$ è **estendibile** a un MST.
 
 **Dimostrazione dell'invariante (per induzione sul numero di archi selezionati).**
@@ -241,25 +245,25 @@ Le due proprietà sono **enunciati esistenziali su un singolo arco**: «esiste *
 > [!warning] Il dettaglio che rende valida l'induzione
 > Il passo cruciale è $f \notin F$: senza di esso lo scambio potrebbe **rimuovere un arco già scelto**, e $F \cup \{e\}$ non sarebbe più contenuto in $T'$. È garantito dal fatto che il taglio usato non è arbitrario — è scelto in modo che nessun arco già selezionato lo attraversi. Chi risponde «basta applicare la cut property $n-1$ volte» sta assumendo implicitamente proprio questo, e all'orale è la domanda di approfondimento naturale.
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Arco più leggero di un ciclo e appartenenza all'MST|arco più leggero di un ciclo non è garantito — 28/09/2022]]
+→ **Palestra**: [arco più leggero di un ciclo non è garantito — 28/09/2022](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Arco%20pi%C3%B9%20leggero%20di%20un%20ciclo%20e%20appartenenza%20all%27MST)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Peso di un arco fuori da $T$ rispetto agli archi di $T$|un arco fuori da $T$ non è più pesante di *tutti* gli archi di $T$ — 20/07/2026]]
+→ **Palestra**: [un arco fuori da $T$ non è più pesante di *tutti* gli archi di $T$ — 20/07/2026](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Peso%20di%20un%20arco%20fuori%20da%20T%20rispetto%20agli%20archi%20di%20T)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Caratterizzazione degli alberi non ottimi|caratterizzazione degli alberi non ottimi — 13/06/2024]]
+→ **Palestra**: [caratterizzazione degli alberi non ottimi — 13/06/2024](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Caratterizzazione%20degli%20alberi%20non%20ottimi)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Massimo di un ciclo vs massimo di tutti i cicli|massimo di un ciclo vs massimo di tutti i cicli — 18/07/2025]]
+→ **Palestra**: [massimo di un ciclo vs massimo di tutti i cicli — 18/07/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Massimo%20di%20un%20ciclo%20vs%20massimo%20di%20tutti%20i%20cicli)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Arco dell'MST e minimo del proprio ciclo|un arco dell'MST non è per forza il minimo di un ciclo — 09/09/2025, 27/09/2023]]
+→ **Palestra**: [un arco dell'MST non è per forza il minimo di un ciclo — 09/09/2025, 27/09/2023](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Arco%20dell%27MST%20e%20minimo%20del%20proprio%20ciclo)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Cut property e archi non minimi|cut property e archi non minimi — 13/06/2024, max 5 righe]]
+→ **Palestra**: [cut property e archi non minimi — 13/06/2024, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Cut%20property%20e%20archi%20non%20minimi)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Pesi in {1, 2}: peso di un arco fuori da T|pesi in {1, 2}: un arco fuori T non deve avere per forza peso 2 — 09/09/2025]]
+→ **Palestra**: [pesi in {1, 2}: un arco fuori T non deve avere per forza peso 2 — 09/09/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Pesi%20in%20%7B1%202%7D%20peso%20di%20un%20arco%20fuori%20da%20T)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Archi del ciclo fondamentale rispetto a w(f)|tutti gli archi del ciclo fondamentale sono ≤ w(f) — 09/09/2025]]
+→ **Palestra**: [tutti gli archi del ciclo fondamentale sono ≤ w(f) — 09/09/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Archi%20del%20ciclo%20fondamentale%20rispetto%20a%20w%28f%29)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Variante: f e i cicli di G che lo contengono|variante: f non è il più pesante di ogni ciclo che lo contiene — 23/09/2025]]
+→ **Palestra**: [variante: f non è il più pesante di ogni ciclo che lo contiene — 23/09/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Variante%20f%20e%20i%20cicli%20di%20G%20che%20lo%20contengono)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Unicità e pesi ripetuti|unicità e pesi ripetuti — 18/07/2022, 20/07/2026]]
+→ **Palestra**: [unicità e pesi ripetuti — 18/07/2022, 20/07/2026](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Unicit%C3%A0%20e%20pesi%20ripetuti)
 ## Algoritmo di Kruskal
 L'algoritmo di **Kruskal** (1956) parte da $T = \emptyset$ e aggiunge gli archi uno alla volta in ordine crescente di costo, saltando quelli che formerebbero un ciclo.
 ### Pseudocodice
@@ -285,14 +289,14 @@ L'algoritmo di **Kruskal** (1956) parte da $T = \emptyset$ e aggiunge gli archi 
 \end{algorithm}
 ```
 
-La struttura dati [[02 - Union-Find]] mantiene le **[[08 - Grafi e Visite#Cammini, cicli e connessione|componenti connesse]]** di $T$ durante l'esecuzione:
+La struttura dati [02 - Union-Find](02%20-%20Union-Find.md) mantiene le **[componenti connesse](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Cammini%20cicli%20e%20connessione)** di $T$ durante l'esecuzione:
 - `makeset(v)`: inizializza la componente $\{v\}$.
 - `find(x)`: restituisce il rappresentante della componente di $x$.
 - `union(Tx, Ty)`: fonde le due componenti.
 
 Il controllo `Tx ≠ Ty` rileva se $x$ e $y$ sono già nella stessa componente (aggiungere l'arco creerebbe un ciclo).
 ### Esempio di esecuzione
-![[mst_grafo_esempio.png]]
+![mst grafo esempio](assets/mst_grafo_esempio.png)
 Il grafo campione: 7 nodi, 9 archi. **Coprine il seguito ed eseguilo a mano** prima di leggere la traccia — è l'esercizio, non il testo.
 
 ```
@@ -312,25 +316,25 @@ MST finale: {(C,E),(F,G),(E,F),(A,B),(C,D),(A,C)}
             costo = 1+4+6+7+10+14 = 42        (6 archi = n-1 ✓)
 ```
 
-![[mst_kruskal_risultato.png]]
+![mst kruskal risultato](assets/mst_kruskal_risultato.png)
 Il risultato sulle slide: in **blu** i 6 archi accettati, in **rosso** i 3 scartati perché chiudevano un ciclo. Confronto utile: $E\text{-}G\ (9)$ viene rifiutato pur essendo più leggero di $A\text{-}C\ (14)$, che invece è accettato. Non è una contraddizione — Kruskal non sceglie «gli archi più leggeri», sceglie **il più leggero fra quelli che non chiudono un ciclo**, e quando tocca a $E\text{-}G$ i nodi $E$ e $G$ sono già connessi via $E\text{-}F\text{-}G$.
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Numero di componenti dopo k archi accettati|il numero di componenti dopo k archi non è garantito n−k — 19/02/2024]]
+→ **Palestra**: [il numero di componenti dopo k archi non è garantito n−k — 19/02/2024](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Numero%20di%20componenti%20dopo%20k%20archi%20accettati)
 ### Correttezza
 La correttezza di Kruskal segue direttamente dalla **cut property** e dalla **cycle property**; la slide dedica una figura a ciascuno dei due casi.
-- Quando l'algoritmo **aggiunge** l'arco $(x, y)$: le componenti di $x$ e $y$ sono distinte. Sia $S$ l'insieme dei vertici appartenenti alla **componente connessa di $y$** nella soluzione corrente. L'arco $(x,y)$ attraversa il taglio $(S, V\setminus S)$; ogni altro arco che lo attraversa non è ancora stato esaminato (un arco già esaminato o è stato accettato, o è stato scartato perché univa due nodi della stessa componente: in entrambi i casi i suoi estremi stanno dalla stessa parte del taglio), e poiché l'algoritmo scandisce gli archi in **ordine crescente di costo**, ha costo $\geq c_{xy}$. Dunque $(x, y)$ è un arco di costo minimo che attraversa quel taglio: per la **cut property** esiste un MST che lo contiene. Si noti che **nessun arco già selezionato attraversa questo taglio** — gli archi di $F$ incidenti a $S$ sono interni alla componente di $y$ — il che è esattamente l'ipotesi che rende applicabile l'[[#Dalla proprietà locale alla correttezza globale *(extra, non da slide)*|invariante di estendibilità]].
+- Quando l'algoritmo **aggiunge** l'arco $(x, y)$: le componenti di $x$ e $y$ sono distinte. Sia $S$ l'insieme dei vertici appartenenti alla **componente connessa di $y$** nella soluzione corrente. L'arco $(x,y)$ attraversa il taglio $(S, V\setminus S)$; ogni altro arco che lo attraversa non è ancora stato esaminato (un arco già esaminato o è stato accettato, o è stato scartato perché univa due nodi della stessa componente: in entrambi i casi i suoi estremi stanno dalla stessa parte del taglio), e poiché l'algoritmo scandisce gli archi in **ordine crescente di costo**, ha costo $\geq c_{xy}$. Dunque $(x, y)$ è un arco di costo minimo che attraversa quel taglio: per la **cut property** esiste un MST che lo contiene. Si noti che **nessun arco già selezionato attraversa questo taglio** — gli archi di $F$ incidenti a $S$ sono interni alla componente di $y$ — il che è esattamente l'ipotesi che rende applicabile l'[invariante di estendibilità](#Dalla%20propriet%C3%A0%20locale%20alla%20correttezza%20globale%20%2A%28extra%20non%20da%20slide%29%2A).
 - Quando l'algoritmo **rifiuta** l'arco $(x, y)$: $x$ e $y$ sono già connessi nella soluzione corrente, quindi $(x, y)$ chiude un ciclo con il cammino già presente. Tutti gli archi di quel cammino sono stati aggiunti **prima**, dunque hanno costo $\leq c_{xy}$: $(x, y)$ è un arco di costo massimo in quel ciclo, e per la **cycle property** esiste un MST che **non** lo contiene.
 
 > [!warning] «Esiste un MST senza $f$», non «$f$ non sta in nessun MST»
 > Entrambe le proprietà sono enunciati **esistenziali**, e vanno riportate così. La cycle property non dice che l'arco massimo di un ciclo è escluso da *ogni* MST: se il massimo non è stretto (pesi ripetuti sul ciclo), quell'arco può benissimo comparire in qualche altro MST di pari costo. La forma «non appartiene ad alcun MST» vale solo aggiungendo l'ipotesi di **massimo stretto**, e simmetricamente per la cut property con il minimo stretto. È una delle imprecisioni più penalizzate all'orale.
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Perché un arco viene scartato|perché un arco viene scartato — 19/02/2024]]
+→ **Palestra**: [perché un arco viene scartato — 19/02/2024](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Perch%C3%A9%20un%20arco%20viene%20scartato)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Perché un arco viene accettato|perché un arco viene accettato — 20/07/2026]]
+→ **Palestra**: [perché un arco viene accettato — 20/07/2026](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Perch%C3%A9%20un%20arco%20viene%20accettato)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Kruskal: archi guardati e condizione di arresto|kruskal non finisce dopo $n-1$ archi *guardati* — 20/07/2026]]
+→ **Palestra**: [kruskal non finisce dopo $n-1$ archi *guardati* — 20/07/2026](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Kruskal%20archi%20guardati%20e%20condizione%20di%20arresto)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#MST e arco più pesante di G|l'MST può contenere l'arco più pesante di G — 24/09/2024]]
+→ **Palestra**: [l'MST può contenere l'arco più pesante di G — 24/09/2024](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#MST%20e%20arco%20pi%C3%B9%20pesante%20di%20G)
 ### Complessità
 | Operazione                                | Costo                                      |     |
 | ----------------------------------------- | ------------------------------------------ | --- |
@@ -342,23 +346,23 @@ La correttezza di Kruskal segue direttamente dalla **cut property** e dalla **cy
 | **Totale con QuickUnion + union by size** | $O(m \log n + m \log n + n) = O(m \log n)$ |     |
 | **Totale complessivo**                    | $\mathbf{O(m \log n)}$                     |     |
 
-Nota: $\log m = O(\log n^2) = O(\log n)$ poiché $m \leq \binom{n}{2}$, quindi $O(m \log m) = O(m \log n)$. Per i dettagli sulle implementazioni di Union-Find e le loro complessità, si veda [[02 - Union-Find]].
+Nota: $\log m = O(\log n^2) = O(\log n)$ poiché $m \leq \binom{n}{2}$, quindi $O(m \log m) = O(m \log n)$. Per i dettagli sulle implementazioni di Union-Find e le loro complessità, si veda [02 - Union-Find](02%20-%20Union-Find.md).
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Numero di archi e complessità di Kruskal|il numero di archi non basta per la complessità — 18/07/2022]]
+→ **Palestra**: [il numero di archi non basta per la complessità — 18/07/2022](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Numero%20di%20archi%20e%20complessit%C3%A0%20di%20Kruskal)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Kruskal con Θ(n√n) archi|θ(n√n) archi non rende Kruskal lineare — 09/09/2025]]
+→ **Palestra**: [θ(n√n) archi non rende Kruskal lineare — 09/09/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Kruskal%20con%20%CE%98%28n%E2%88%9An%29%20archi)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Union-by-size su grafi densi|su grafi densi l'euristica union-by-size è ininfluente — 18/07/2025]]
+→ **Palestra**: [su grafi densi l'euristica union-by-size è ininfluente — 18/07/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Union-by-size%20su%20grafi%20densi)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#MST di una griglia N×N con pesi orizzontali 1 e verticali i+j|mST di una griglia N×N con pesi orizzontali 1 e verticali i+j — 23/09/2025, motiva in 5 righe]]
+→ **Palestra**: [mST di una griglia N×N con pesi orizzontali 1 e verticali i+j — 23/09/2025, motiva in 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#MST%20di%20una%20griglia%20N%C3%97N%20con%20pesi%20orizzontali%201%20e%20verticali%20i%20j)
 ## Algoritmo di Prim
 L'algoritmo di **Prim** (Jarník 1930, Dijkstra 1957, Prim 1959) costruisce l'MST partendo da un nodo sorgente $s$ e crescendo l'albero un arco alla volta, scegliendo sempre l'arco di costo minimo che ha esattamente un estremo nell'albero corrente.
 ### Idea e correttezza
 Ad ogni passo si ha un insieme $S$ di nodi già esplorati (inizialmente $S = \{s\}$). Si aggiunge il **nodo più economico** raggiungibile da $S$, cioè il nodo $v \notin S$ per cui esiste un arco $(u, v)$ con $u \in S$ e $c_{uv}$ minimo tra tutti gli archi del cutset.
 
-**Correttezza:** la slide liquida il punto con *«immediate consequence of the cut property, used exactly $n-1$ times»*. In forma rigorosa: a ogni passo $S$ è l'insieme dei nodi già raggiunti e nessun arco già selezionato attraversa il taglio $(S, V\setminus S)$ — sono tutti interni a $S$ — quindi si applica l'[[#Dalla proprietà locale alla correttezza globale *(extra, non da slide)*|invariante di estendibilità]]. L'arco scelto è il minimo di quel cutset, l'invariante si conserva, e dopo $n-1$ passi la soluzione parziale è uno spanning tree contenuto in un MST: coincide con esso.
+**Correttezza:** la slide liquida il punto con *«immediate consequence of the cut property, used exactly $n-1$ times»*. In forma rigorosa: a ogni passo $S$ è l'insieme dei nodi già raggiunti e nessun arco già selezionato attraversa il taglio $(S, V\setminus S)$ — sono tutti interni a $S$ — quindi si applica l'[invariante di estendibilità](#Dalla%20propriet%C3%A0%20locale%20alla%20correttezza%20globale%20%2A%28extra%20non%20da%20slide%29%2A). L'arco scelto è il minimo di quel cutset, l'invariante si conserva, e dopo $n-1$ passi la soluzione parziale è uno spanning tree contenuto in un MST: coincide con esso.
 
-![[mst_prim_taglio_iniziale.png]]
+![mst prim taglio iniziale](assets/mst_prim_taglio_iniziale.png)
 Il primo passo di Prim sul grafo campione: $s = A$ (cerchiato in blu) e la **curva rossa** è il taglio $(\{A\}, V\setminus\{A\})$. Gli archi che lo attraversano sono $A\text{-}B\ (7)$, $A\text{-}C\ (14)$, $A\text{-}D\ (30)$: il minimo è $A\text{-}B$, ed è quello che Prim aggiunge. A ogni iterazione la curva si allarga per inglobare il nodo appena preso — è la lettura visiva del «taglio unico che cresce».
 
 > [!info] Kruskal e Prim usano la stessa proprietà su tagli diversi
@@ -368,9 +372,9 @@ Il primo passo di Prim sul grafo campione: $s = A$ (cerchiato in blu) e la **cur
 >
 > In entrambi i casi l'arco scelto è il minimo del proprio cutset, quindi la cut property si applica identica; cambia solo *quale* taglio si sta considerando a ogni passo.
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Cut property e correttezza di Prim|cut property e correttezza di Prim — 26/06/2025, max 5 righe]]
+→ **Palestra**: [cut property e correttezza di Prim — 26/06/2025, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Cut%20property%20e%20correttezza%20di%20Prim)
 ### Implementazione con coda con priorità
-L'implementazione naïve (per $n-1$ volte, scansione lineare di tutti gli archi) costa $O(nm)$. L'implementazione efficiente usa una [[07 - Code con Priorità e Heap#ADT CodaPriorità|coda con priorità]] (**min-heap**):
+L'implementazione naïve (per $n-1$ volte, scansione lineare di tutti gli archi) costa $O(nm)$. L'implementazione efficiente usa una [coda con priorità](../Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md#ADT%20CodaPriorit%C3%A0) (**min-heap**):
 
 Per ogni nodo non ancora esplorato $v$, si mantiene la chiave $a[v]$ = costo del **miglior arco** che collega $v$ a un nodo già in $S$ ($+\infty$ se nessun tale arco esiste).
 ### Pseudocodice
@@ -405,7 +409,7 @@ Per ogni nodo non ancora esplorato $v$, si mantiene la chiave $a[v]$ = costo del
 ```
 
 > [!info] Analogia con Dijkstra
-> La struttura di Prim è molto simile a quella di [[10 - Cammini Minimi e Dijkstra#Algoritmo di Dijkstra|Dijkstra]]: entrambi usano una coda con priorità e un'operazione `decreaseKey`. La differenza chiave è la **chiave usata**. In Dijkstra la chiave di $v$ è la **distanza totale** da $s$ (costo del cammino da $s$ a $v$); in Prim la chiave di $v$ è il **costo del singolo arco** che collega $v$ all'albero corrente. Prim non cerca il cammino più corto da $s$, ma l'arco di attacco più economico.
+> La struttura di Prim è molto simile a quella di [Dijkstra](../Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md#Algoritmo%20di%20Dijkstra): entrambi usano una coda con priorità e un'operazione `decreaseKey`. La differenza chiave è la **chiave usata**. In Dijkstra la chiave di $v$ è la **distanza totale** da $s$ (costo del cammino da $s$ a $v$); in Prim la chiave di $v$ è il **costo del singolo arco** che collega $v$ all'albero corrente. Prim non cerca il cammino più corto da $s$, ma l'arco di attacco più economico.
 ### Esempio di esecuzione
 Stesso grafo di Kruskal (figura sopra), sorgente $s = A$. A ogni passo i **candidati** sono gli archi del cutset di $S$, cioè quelli con esattamente un estremo in $S$.
 ```
@@ -431,15 +435,15 @@ Stesso albero e stesso costo di Kruskal, come dev'essere: i pesi sono tutti dist
 > [!warning] Chiave vs distanza: non confondere Prim con Dijkstra
 > In Prim la chiave $a[v]$ rappresenta il costo del **miglior arco singolo** che connette $v$ all'albero — non il costo cumulativo del cammino da $s$ a $v$. Usare la distanza cumulativa al posto della chiave dell'arco produce Dijkstra (cammini minimi), non Prim (MST).
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Prim su grafo non pesato|prim su grafo non pesato non è BFS — 13/06/2024]]
+→ **Palestra**: [prim su grafo non pesato non è BFS — 13/06/2024](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Prim%20su%20grafo%20non%20pesato)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#MST e albero dei cammini minimi|mST e albero dei cammini minimi restano problemi diversi — 24/09/2024]]
+→ **Palestra**: [mST e albero dei cammini minimi restano problemi diversi — 24/09/2024](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#MST%20e%20albero%20dei%20cammini%20minimi)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Pesi tutti uguali: SPT e MST|pesi tutti uguali: ogni SPT è anche un MST — 18/07/2025]]
+→ **Palestra**: [pesi tutti uguali: ogni SPT è anche un MST — 18/07/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Pesi%20tutti%20uguali%20SPT%20e%20MST)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Pesi in {1, 2}: Prim e albero dei cammini minimi|pesi in {1, 2}: Prim non dà per forza un albero dei cammini minimi — 18/07/2025]]
+→ **Palestra**: [pesi in {1, 2}: Prim non dà per forza un albero dei cammini minimi — 18/07/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Pesi%20in%20%7B1%202%7D%20Prim%20e%20albero%20dei%20cammini%20minimi)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Variante: pesi tutti unitari, Prim e SPT|variante: pesi tutti unitari, Prim non dà per forza un SPT — 09/09/2025]]
+→ **Palestra**: [variante: pesi tutti unitari, Prim non dà per forza un SPT — 09/09/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Variante%20pesi%20tutti%20unitari%20Prim%20e%20SPT)
 ### Complessità
 Le operazioni sulla coda con priorità determinano la complessità totale. Si eseguono $n$ insert, $n$ deleteMin, e al più $m$ decreaseKey:
 
@@ -448,24 +452,24 @@ Le operazioni sulla coda con priorità determinano la complessità totale. Si es
 | Scansione lineare naïve (senza PQ) | — | $O(m)$ per step | — | $O(mn)$ |
 | **Array non ordinato** | $O(1)$ | $O(n)$ | $O(1)$ | $O(n^2)$ |
 | **Heap binario** | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | $O(m \log n)$ |
-| **[[07 - Code con Priorità e Heap#Heap di Fibonacci (cenni)|heap di Fibonacci]]** | $O(1)$ | $O(\log n)$ | $O(1)$ ammort. | $O(m + n \log n)$ |
+| **[heap di Fibonacci](../Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md#Heap%20di%20Fibonacci%20%28cenni%29)** | $O(1)$ | $O(\log n)$ | $O(1)$ ammort. | $O(m + n \log n)$ |
 
 Il calcolo con heap binario: $n \cdot O(\log n) + n \cdot O(\log n) + m \cdot O(\log n) = O(m \log n)$.
 Il calcolo con heap di Fibonacci: $n \cdot O(1) + n \cdot O(\log n) + m \cdot O(1) = O(m + n \log n)$.
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Θ(n√n) archi e heap di Fibonacci|θ(n√n) archi e heap di Fibonacci — 23/09/2025]]
+→ **Palestra**: [θ(n√n) archi e heap di Fibonacci — 23/09/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#%CE%98%28n%E2%88%9An%29%20archi%20e%20heap%20di%20Fibonacci)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Prim con array non ordinato|prim con array non ordinato — 20/07/2026]]
+→ **Palestra**: [prim con array non ordinato — 20/07/2026](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Prim%20con%20array%20non%20ordinato)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Bound in funzione del grado massimo|bound in funzione del grado massimo — 27/09/2023]]
+→ **Palestra**: [bound in funzione del grado massimo — 27/09/2023](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Bound%20in%20funzione%20del%20grado%20massimo)
 ## Riepilogo e confronto degli algoritmi
 | Algoritmo | Struttura dati | Complessità | Note |
 |---|---|---|---|
-| Kruskal | [[02 - Union-Find]] (Union by size) | $O(m \log n)$ | Ottimo su grafi sparsi; ordinamento domina |
+| Kruskal | [02 - Union-Find](02%20-%20Union-Find.md) (Union by size) | $O(m \log n)$ | Ottimo su grafi sparsi; ordinamento domina |
 | Prim (naïve) | Scansione lineare, senza PQ | $O(mn)$ | Semplice ma inefficiente |
 | Prim (array) | Array non ordinato | $O(n^2)$ | Buono su grafi densi ($m=\Theta(n^2)$) |
 | Prim (heap binario) | Min-heap binario | $O(m \log n)$ | Bilanciato; buono su grafi sparsi |
-| Prim (Fibonacci) | [[07 - Code con Priorità e Heap#Heap di Fibonacci (cenni)|heap di Fibonacci]] | $O(m + n \log n)$ | Bound migliore in assoluto; su grafi densi pareggia l'array ($O(n^2)$) |
+| Prim (Fibonacci) | [heap di Fibonacci](../Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md#Heap%20di%20Fibonacci%20%28cenni%29) | $O(m + n \log n)$ | Bound migliore in assoluto; su grafi densi pareggia l'array ($O(n^2)$) |
 
 > [!info] Confronto Kruskal vs Prim *(extra, non da slide)*
 > Su grafi **sparsi** ($m = O(n)$) sia Kruskal che Prim con heap binario danno $O(n \log n)$; la scelta è indifferente. Su grafi **densi** ($m = \Theta(n^2)$), Kruskal richiede $O(n^2 \log n)$ (dominato dall'ordinamento), mentre Prim con array non ordinato dà $O(n^2)$ e Prim con heap di Fibonacci dà $O(n^2)$: in questo caso Prim è preferibile.
@@ -473,13 +477,13 @@ Il calcolo con heap di Fibonacci: $n \cdot O(1) + n \cdot O(\log n) + m \cdot O(
 > **Dove serve davvero l'heap di Fibonacci.** Non sui grafi densi: lì $O(m + n\log n) = O(n^2)$, esattamente quanto il banale array non ordinato, che è molto più semplice da implementare. Il bound $O(m + n\log n)$ domina (in senso debole) sia l'array — $O(m + n\log n) \leq O(n^2)$, con uguaglianza solo a densità massima — sia l'heap binario — $O(m + n\log n) \leq O(m\log n)$, con uguaglianza solo sui grafi sparsi. Il vantaggio **stretto** su entrambe le alternative si materializza quindi nella **fascia intermedia** di densità, ad esempio $m = \Theta(n\sqrt n)$: lì Fibonacci dà $\Theta(n\sqrt n)$ contro $\Theta(n\sqrt n \log n)$ dell'heap binario e $\Theta(n^2)$ dell'array. È lo scenario della domanda d'esame del 23/09/2025 qui sopra.
 > Nota teorica: esistono algoritmi asintoticamente migliori — $O(m \log \log n)$ (Cheriton-Tarjan 1976, Yao 1975), $O(m \cdot \beta(m,n))$ (Fredman-Tarjan 1987), $O(m \cdot \alpha(m,n))$ (Chazelle 2000), $O(m)$ randomizzato (Karger-Klein-Tarjan 1995) — ma Kruskal e Prim rimangono gli algoritmi standard per il corso.
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Caso speciale: pesi tutti uguali|caso speciale: pesi tutti uguali — 27/09/2023]]
+→ **Palestra**: [caso speciale: pesi tutti uguali — 27/09/2023](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Caso%20speciale%20pesi%20tutti%20uguali)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Kruskal: descrizione e correttezza|kruskal: descrizione e correttezza — domanda costruita]]
+→ **Palestra**: [kruskal: descrizione e correttezza — domanda costruita](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Kruskal%20descrizione%20e%20correttezza)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Differenza tra Prim e Dijkstra|differenza tra Prim e Dijkstra — domanda costruita]]
+→ **Palestra**: [differenza tra Prim e Dijkstra — domanda costruita](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Differenza%20tra%20Prim%20e%20Dijkstra)
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#Pesi distinti: Kruskal e Prim a confronto|pesi distinti: Kruskal e Prim coincidono sempre — 23/09/2025]]
+→ **Palestra**: [pesi distinti: Kruskal e Prim coincidono sempre — 23/09/2025](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#Pesi%20distinti%20Kruskal%20e%20Prim%20a%20confronto)
 ## Applicazione: Clustering di massima spaziatura
 Un'applicazione diretta di Kruskal è il **clustering gerarchico per single-linkage**.
 
@@ -514,7 +518,7 @@ Perciò nessun $k$-clustering ha spaziatura superiore a $d^*$, che è la spaziat
 > [!info] Clustering gerarchico
 > Eseguendo Kruskal fino alla fine (senza fermarsi a $k$ componenti) si ottiene implicitamente un **clustering gerarchico**: per ogni $k = n, n-1, \ldots, 1$, i cluster sono le componenti connesse dopo aver eliminato i $k-1$ archi più costosi dall'MST. Questo produce un **dendrogramma** — una struttura ad albero che mostra come i cluster si fondono al crescere di $k$.
 
-→ **Palestra**: [[Esercizi 03 - Minimum Spanning Tree#MST e clustering di massima spaziatura|mST e clustering di massima spaziatura — domanda costruita]]
+→ **Palestra**: [mST e clustering di massima spaziatura — domanda costruita](../../Esercizi/Modulo%20II/Esercizi%2003%20-%20Minimum%20Spanning%20Tree.md#MST%20e%20clustering%20di%20massima%20spaziatura)
 ## Mappa nota ↔ slide
 Riferimenti a `Materiale Didattico/Modulo II/Slide/03_mst_2025.pdf` (58 pagine), per studiare sulla slide tenendo la nota come riscontro.
 

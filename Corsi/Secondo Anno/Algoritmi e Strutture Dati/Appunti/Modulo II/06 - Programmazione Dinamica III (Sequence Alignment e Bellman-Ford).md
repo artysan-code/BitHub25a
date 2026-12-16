@@ -6,7 +6,7 @@ slide: ["06"]
 capitolo: "Kleinberg-Tardos cap. 6"
 ---
 # Programmazione Dinamica III: Sequence Alignment e Bellman-Ford
-Questa nota estende la [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)|programmazione dinamica]] a due problemi classici di natura molto diversa: il **Sequence Alignment** (allineamento di sequenze), che misura quanto sono simili due stringhe tramite la *distanza di edit*, e il **Bellman-Ford-Moore**, che risolve il problema dei cammini minimi su grafi con pesi arbitrari — anche negativi — dove l'algoritmo di [[10 - Cammini Minimi e Dijkstra|Dijkstra]] non è applicabile. Per entrambi si deriverà una ricorrenza DP, un algoritmo bottom-up e si analizzeranno tempo e spazio.
+Questa nota estende la [programmazione dinamica](05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md) a due problemi classici di natura molto diversa: il **Sequence Alignment** (allineamento di sequenze), che misura quanto sono simili due stringhe tramite la *distanza di edit*, e il **Bellman-Ford-Moore**, che risolve il problema dei cammini minimi su grafi con pesi arbitrari — anche negativi — dove l'algoritmo di [Dijkstra](../Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md) non è applicabile. Per entrambi si deriverà una ricorrenza DP, un algoritmo bottom-up e si analizzeranno tempo e spazio.
 ## Sequence Alignment
 ### Motivazione e modello dei costi
 Dati due testi — ad esempio le parole `ocurrance` e `occurrence`, oppure due sequenze di DNA — si vuole quantificare quanto è costoso trasformare l'una nell'altra tramite inserzioni, cancellazioni e sostituzioni di caratteri. L'approccio formale consiste nell'allineare le due stringhe, eventualmente inserendo dei **gap** (carattere vuoto `–`), e sommare i costi delle differenze. La distanza di edit ha applicazioni in bioinformatica, correzione ortografica, traduzione automatica, riconoscimento vocale ed estrazione di informazioni.
@@ -19,7 +19,7 @@ Dati due testi — ad esempio le parole `ocurrance` e `occurrence`, oppure due s
 > **Perché una matrice e non un numero solo.** Negli esempi si usa un unico $\alpha_{\text{mismatch}}$ per semplicità, ma la definizione è volutamente a **coppie**: il costo di scambiare due caratteri dipende da *quali* caratteri sono. Le slide 5–6 mostrano i due casi reali — la *confusion matrix* dell'inglese, dove confondere `e` con `a` è molto più frequente che confonderla con `q`, e la matrice **BLOSUM** per le proteine, dove i costi sono un dato biologico sulla sostituibilità degli amminoacidi. La ricorrenza non cambia di una virgola: cambia solo da dove si legge $\alpha_{x_i y_j}$.
 > La **distanza di edit** tra $X$ e $Y$ è il costo minimo di un allineamento tra le due stringhe.
 
-![[dp3_edit_distance.png]]
+![dp3 edit distance](assets/dp3_edit_distance.png)
 Come si legge un allineamento: le due stringhe sono incolonnate carattere per carattere, le celle scure segnano dove si paga. La terza colonna è un **gap** (`–` sopra, `G` sotto: costo $\delta$), la settima e l'ottava sono **mismatch** (`CT` contro `GA`: costo $\alpha_{CG} + \alpha_{TA}$). Tutto il resto è match e non costa nulla, per la convenzione $\alpha_{pp} = 0$ che la slide dichiara a lato. (slide 4, che nel deck 06 coincide con la pagina 4 del PDF: lo sfasamento comincia da pagina 9)
 
 > [!quote] Definizione — Allineamento
@@ -27,6 +27,7 @@ Come si legge un allineamento: le due stringhe sono incolonnate carattere per ca
 > 1. ogni carattere appare in **al più una** coppia;
 > 2. non ci sono **incroci**: se $(x_i, y_j) \in M$ e $(x_{i'}, y_{j'}) \in M$ con $i < i'$, allora $j < j'$.
 > Il **costo** dell'allineamento è:
+>
 > $$\text{cost}(M) = \sum_{(x_i,\, y_j)\in M} \alpha_{x_i y_j} \;+\; \delta \cdot |\{i : x_i \text{ non in }M\}| \;+\; \delta \cdot |\{j : y_j \text{ non in }M\}|$$
 
 > [!example] Esempio — PALETTE vs PALATE ($\delta = 2$, $\alpha_{\text{mismatch}} = 1$)
@@ -53,9 +54,10 @@ Restano da giustificare due cose: che i tre casi siano **esaustivi**, e che in c
 3. Questo è esattamente un **incrocio**, vietato dalla condizione 2 della definizione di allineamento.
 4. Dunque almeno uno fra $x_i$ e $y_j$ è privo di corrispondenza, e si ricade nel Caso 2a o 2b; se invece sono accoppiati fra loro si è nel Caso 1. I tre casi coprono quindi tutte le possibilità. $\square$
 
-**Perché il residuo è ottimo** (argomento di taglia-e-incolla, lo stesso visto in [[04 - Programmazione Dinamica I (Weighted Independent Set)#Il cuore dell'argomento: perché il residuo deve essere ottimo|DP I]]). Nel Caso 1, l'allineamento ottimo di $x_1 \ldots x_i$ con $y_1 \ldots y_j$ è formato dalla coppia $(x_i, y_j)$ più un allineamento dei prefissi $x_1 \ldots x_{i-1}$ e $y_1 \ldots y_{j-1}$. Se quest'ultimo non fosse di costo minimo, lo si potrebbe **sostituire** con uno migliore — la sostituzione è lecita perché non tocca la coppia $(x_i, y_j)$ né introduce incroci con essa, dato che tutti i suoi indici sono minori di $i$ e di $j$ — ottenendo un allineamento complessivo di costo inferiore, contro l'ipotesi di ottimalità. Identico ragionamento nei casi 2a e 2b.
+**Perché il residuo è ottimo** (argomento di taglia-e-incolla, lo stesso visto in [DP I](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md#Il%20cuore%20dell%27argomento%20perch%C3%A9%20il%20residuo%20deve%20essere%20ottimo)). Nel Caso 1, l'allineamento ottimo di $x_1 \ldots x_i$ con $y_1 \ldots y_j$ è formato dalla coppia $(x_i, y_j)$ più un allineamento dei prefissi $x_1 \ldots x_{i-1}$ e $y_1 \ldots y_{j-1}$. Se quest'ultimo non fosse di costo minimo, lo si potrebbe **sostituire** con uno migliore — la sostituzione è lecita perché non tocca la coppia $(x_i, y_j)$ né introduce incroci con essa, dato che tutti i suoi indici sono minori di $i$ e di $j$ — ottenendo un allineamento complessivo di costo inferiore, contro l'ipotesi di ottimalità. Identico ragionamento nei casi 2a e 2b.
 
 > [!quote] Proprietà — Equazione di Bellman (Sequence Alignment)
+>
 > $$\text{OPT}(i,\,j) = \begin{cases} j\,\delta & \text{se } i = 0 \\ i\,\delta & \text{se } j = 0 \\ \min\!\bigl\{\,\alpha_{x_i y_j} + \text{OPT}(i-1,\,j-1),\;\; \delta + \text{OPT}(i-1,\,j),\;\; \delta + \text{OPT}(i,\,j-1)\,\bigr\} & \text{altrimenti} \end{cases}$$
 ### Algoritmo bottom-up
 La ricorrenza ha la proprietà che $\text{OPT}(i, j)$ dipende solo da celle con indici strettamente minori: la matrice si riempie per righe (o per colonne) in modo che ogni cella sia già disponibile quando serve.
@@ -134,7 +136,7 @@ Dopo aver riempito la matrice, si ripercorre a ritroso da $M[m, n]$ a $M[0, 0]$:
 > ```
 > Il traceback da $M[7,6]=3$ dà l'allineamento `PALETTE` / `PAL–ATE`: 1 gap + 1 mismatch, costo $2+1=3$.
 
-![[dp3_palette_palate.png]]
+![dp3 palette palate](assets/dp3_palette_palate.png)
 Le frecce sono il traceback sulla stessa matrice: si parte dal 3 cerchiato in basso a destra e si risale fino a $(0,0)$. Ogni **diagonale** accoppia due caratteri (`P`-`P`, `A`-`A`, `L`-`L`, `T`-`T`, `E`-`E`), ogni freccia **verticale** è un gap. Il cammino tocca una verticale sola — la `E` di `PALETTE` senza corrispondenza — più il mismatch `T`/`A`: costo $2 + 1 = 3$. (slide numerata «12», pagina 11 del PDF)
 ## Algoritmo di Hirschberg (spazio lineare)
 La matrice $\Theta(mn)$ può essere proibitiva per stringhe lunghe. Hirschberg (1975) ha dimostrato che si può ottenere sia l'allineamento che il valore ottimo in spazio $O(m + n)$, mantenendo il tempo $O(mn)$, combinando divide-et-impera con la DP.
@@ -150,7 +152,7 @@ Per calcolare la colonna $j$ della matrice basta la colonna $j-1$: si mantengono
 - un arco verticale da $(i-1, j)$ di peso $\delta$,
 - un arco orizzontale da $(i, j-1)$ di peso $\delta$.
 
-![[dp3_grafo_edit_distance.png]]
+![dp3 grafo edit distance](assets/dp3_grafo_edit_distance.png)
 Il cambio di punto di vista che rende possibile Hirschberg: la matrice DP diventa un **grafo**, e allineare due stringhe diventa cercare un cammino minimo da $(0,0)$ a $(m,n)$. Sulla figura si vedono i tre archi uscenti da un nodo con i rispettivi pesi — diagonale $\alpha_{x_i y_j}$, verticale e orizzontale $\delta$ — e un cammino evidenziato in blu. Il lemma scritto in alto, $f(i,j) = \text{OPT}(i,j)$, è ciò che autorizza a leggere la tabella come distanze. (slide numerata «17», pagina 16 del PDF)
 
 Sia $f(i,j)$ la lunghezza del cammino minimo da $(0,0)$ a $(i,j)$ e $g(i,j)$ quella da $(i,j)$ a $(m,n)$ (calcolata invertendo gli archi e i ruoli dei due estremi). Si ha:
@@ -165,15 +167,18 @@ Sia $f(i,j)$ la lunghezza del cammino minimo da $(0,0)$ a $(i,j)$ e $g(i,j)$ que
 
 **Conquer.** Si richiama ricorsivamente l'algoritmo su $(x_1\ldots x_{q^*},\; y_1\ldots y_{n/2})$ e su $(x_{q^*+1}\ldots x_m,\; y_{n/2+1}\ldots y_n)$.
 
-![[dp3_hirschberg_divide.png]]
+![dp3 hirschberg divide](assets/dp3_hirschberg_divide.png)
 Il passo **divide**. La banda rossa verticale è la colonna $n/2$, fissata una volta per tutte; il nodo scuro su quella banda è $q^*$, l'indice che minimizza $f(q, n/2) + g(q, n/2)$. L'Osservazione 2 garantisce che **esiste** un cammino minimo che lo attraversa — quindi il problema si spezza in due metà indipendenti, in alto a sinistra e in basso a destra, su cui si ricorre. Nota che non serve conoscere tutto il cammino: basta un suo punto, e il resto lo trova la ricorsione. (slide numerata «24», pagina 23 del PDF)
 
 > [!quote] Teorema — Analisi di Hirschberg (tempo)
 > Sia $T(m, n)$ il tempo di esecuzione massimo dell'algoritmo di Hirschberg su stringhe di lunghezze al più $m$ e $n$. Allora $T(m, n) = O(mn)$.
 
 **Dimostrazione (per induzione forte su $m+n$).** La ricorrenza è
+
 $$T(m, n) \leq T(q^*, n/2) + T(m - q^*, n/2) + O(mn)$$
+
 dove il termine $O(mn)$ conta il calcolo di $f(\cdot, n/2)$, di $g(\cdot, n/2)$ e la ricerca dell'indice $q^*$. Si prova il **claim** $T(m,n) \leq 2cmn$ per una costante $c$ opportuna. Casi base: $T(m,2) \leq cm$ e $T(2,n) \leq cn$. Passo induttivo, applicando l'ipotesi induttiva alle due chiamate ricorsive:
+
 $$T(m,n) \;\leq\; 2c q^* \frac{n}{2} + 2c(m-q^*)\frac{n}{2} + cmn = cq^*n + cmn - cq^*n + cmn = 2cmn \qquad\square$$
 
 > [!quote] Teorema — Analisi di Hirschberg (spazio)
@@ -186,10 +191,10 @@ $$T(m,n) \;\leq\; 2c q^* \frac{n}{2} + 2c(m-q^*)\frac{n}{2} + cmn = cq^*n + cmn 
 | DP standard | $\Theta(mn)$ | $\Theta(mn)$ |
 | Hirschberg | $O(mn)$ | $\Theta(m+n)$ |
 
-→ **Palestra**: [[Palestra - Programmazione Dinamica#Idea e complessità di Hirschberg|idea e complessità di Hirschberg — domanda costruita]]
+→ **Palestra**: [idea e complessità di Hirschberg — domanda costruita](../../Esercizi/Modulo%20II/Palestra%20-%20Programmazione%20Dinamica.md#Idea%20e%20complessit%C3%A0%20di%20Hirschberg)
 ## Cammini minimi con pesi negativi: Bellman-Ford-Moore
 ### Perché Dijkstra non basta
-L'algoritmo di [[10 - Cammini Minimi e Dijkstra|Dijkstra]] risolve il problema SSSP in tempo $O(m + n \log n)$ con pesi **non negativi**. In presenza di pesi negativi, la strategia greedy di Dijkstra — estrarre il nodo con distanza minima e fissarla definitivamente — non è più valida: un arco negativo potrebbe abbreviare un cammino già "chiuso".
+L'algoritmo di [Dijkstra](../Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md) risolve il problema SSSP in tempo $O(m + n \log n)$ con pesi **non negativi**. In presenza di pesi negativi, la strategia greedy di Dijkstra — estrarre il nodo con distanza minima e fissarla definitivamente — non è più valida: un arco negativo potrebbe abbreviare un cammino già "chiuso".
 
 > [!warning] Dijkstra fallisce con pesi negativi
 > Consideriamo il grafo con nodi $s, t, v, w$ e archi:
@@ -204,14 +209,15 @@ L'algoritmo di [[10 - Cammini Minimi e Dijkstra|Dijkstra]] risolve il problema S
 > Il vero cammino minimo è $s \to v \to w \to t$, di lunghezza $6 + (-8) + 3 = 1$, mentre Dijkstra restituisce $2$.
 > **Reweighting**: sommando $8$ a ogni peso i valori diventano $s\to t = 10$, $s \to v = 14$, $s \to w = 12$, $v \to w = 0$, $w \to t = 11$. Ora $s \to v \to w \to t$ costa $14 + 0 + 11 = 25$, mentre $s \to t$ ne costa $10$: il cammino minimo è **cambiato**. Il motivo è che un cammino di $k$ archi viene penalizzato di $8k$, quindi i cammini lunghi — proprio quelli che gli archi negativi rendevano convenienti — sono i più danneggiati.
 
-![[dp3_dijkstra_reweight.png]]
+![dp3 dijkstra reweight](assets/dp3_dijkstra_reweight.png)
 I due tentativi falliti, come li presenta il prof. **In alto** il grafo originale: la nota a lato («Dijkstra selects the vertices in the order $s, t, w, v$») è la chiave di lettura — $t$ viene chiuso per primo, a 2, e non verrà più aggiornato. **In basso** lo stesso grafo con $+8$ su ogni arco: il cammino minimo passa da $s\to v\to w\to t$ a $s \to t$, cioè il reweighting ha cambiato la risposta. Attenzione a copiare i pesi esattamente da qui: invertire $s\to t$ e $s\to v$ distrugge il controesempio, perché Dijkstra tornerebbe a dare il risultato corretto. (slide numerata «30», pagina 29 del PDF)
 ### Cicli negativi
 > [!quote] Definizione — Ciclo negativo
 > Un **ciclo negativo** è un ciclo diretto $W = v_1 \to v_2 \to \ldots \to v_k \to v_1$ per cui
+>
 > $$\ell(W) = \sum_{e \in W} \ell_e < 0$$
 
-![[dp3_ciclo_negativo.png]]
+![dp3 ciclo negativo](assets/dp3_ciclo_negativo.png)
 Il ciclo in nero ha pesi $5,\; -3,\; 4,\; -4,\; -3$: la somma è $-1 < 0$, quindi è un ciclo negativo. Gli archi grigi appartengono al grafo ma non al ciclo. Serve avere in mente questa figura quando si legge il Lemma 1: girare su quel ciclo abbassa il costo di 1 ad ogni giro, e nulla impedisce di girare all'infinito. (slide numerata «31», pagina 30 del PDF)
 
 > [!quote] Lemma 1 — Ciclo negativo e inesistenza del minimo
@@ -233,6 +239,7 @@ Due casi per il cammino ottimo da $v$ a $t$ con $\leq i$ archi:
 - **Caso 2:** il cammino usa esattamente $i$ archi; sia $(v,w)$ il primo arco $\Rightarrow \text{OPT}(i,v) = \ell_{vw} + \text{OPT}(i-1,w)$, scegliendo $w$ ottimale.
 
 > [!quote] Proprietà — Equazione di Bellman (cammini minimi)
+>
 > $$\text{OPT}(i,\,v) = \begin{cases} 0 & \text{se } i = 0 \text{ e } v = t \\ +\infty & \text{se } i = 0 \text{ e } v \neq t \\ \min\!\Bigl(\text{OPT}(i-1,\,v),\;\; \min_{(v,w)\in E}\bigl\{\ell_{vw} + \text{OPT}(i-1,\,w)\bigr\}\Bigr) & \text{se } i > 0 \end{cases}$$
 
 ```pseudo
@@ -309,6 +316,7 @@ Lo spazio $\Theta(n^2)$ è spesso inaccettabile. L'ottimizzazione chiave usa:
 
 > [!quote] Lemma 5 — Invariante di passata
 > Dopo la passata $i$, per ogni nodo $v$:
+>
 > $$d[v] \;\leq\; \text{lunghezza del cammino minimo da } v \text{ a } t \text{ che usa} \leq i \text{ archi}$$
 
 **Dimostrazione (per induzione su $i$).** Caso base $i=0$: $d[t]=0$ (unico cammino con $0$ archi, quello da $t$ a sé stesso) e tutti gli altri $d[v] = +\infty$ (nessun cammino con $0$ archi da $v \neq t$ a $t$). Passo induttivo: sia $P = v \to w \to \ldots \to t$ un cammino con $\leq i+1$ archi, $(v,w)$ il primo arco e $P'$ il sotto-cammino $w \leadsto t$, che ha $\leq i$ archi. Per ipotesi induttiva, dopo la passata $i$, $d[w] \leq \ell(P')$. All'esame dell'arco $(v,w)$ nella passata $i+1$ si ottiene $d[v] \leq \ell_{vw} + d[w] \leq \ell_{vw} + \ell(P') = \ell(P)$; e per il Lemma 4, $d[v]$ non aumenta più. Poiché $P$ era un qualsiasi cammino con $\leq i+1$ archi, $d[v]$ non supera il minimo fra tutti. $\square$
@@ -338,16 +346,22 @@ Lo spazio $\Theta(n^2)$ è spesso inaccettabile. L'ottimizzazione chiave usa:
 > Qualsiasi ciclo diretto nel **grafo dei successori** è un ciclo negativo.
 
 **Dimostrazione.** Se `successor[v] = w`, allora $d[v] \geq d[w] + \ell_{vw}$ (con uguaglianza nell'istante in cui il successore viene impostato; poi $d[w]$ può solo decrescere, mentre $d[v]$ decresce solo se il successore di $v$ viene reimpostato). Sia $v_1 \to v_2 \to \ldots \to v_k \to v_1$ un ciclo nel grafo dei successori, e sia $(v_k, v_1)$ l'ultimo arco aggiunto. Subito prima di tale aggiornamento valgono
+
 $$d[v_1] \geq d[v_2] + \ell(v_1,v_2), \quad d[v_2] \geq d[v_3] + \ell(v_2,v_3), \quad \ldots, \quad d[v_k] > d[v_1] + \ell(v_k,v_1)$$
+
 dove l'ultima disuguaglianza è **stretta** perché in quell'istante si sta abbassando $d[v_k]$ (la condizione di aggiornamento $d[v_k] > d[v_1] + \ell_{v_k v_1}$ è vera). Sommando membro a membro e semplificando i $d[\cdot]$:
+
 $$0 > \ell(v_1,v_2) + \ell(v_2,v_3) + \ldots + \ell(v_{k-1},v_k) + \ell(v_k,v_1) = \ell(W)$$
+
 Dunque $W$ è un ciclo negativo. $\square$
 
 > [!quote] Teorema 3 — Correttezza dei successori a terminazione
 > Assumendo assenza di cicli negativi, al termine di Bellman-Ford-Moore, seguendo i puntatori `successor` da ogni $v$ si ottiene un cammino minimo $v \leadsto t$ di lunghezza $d[v]$.
 
 **Dimostrazione.** Per il Lemma 6, il grafo dei successori non ha cicli diretti (altrimenti esisterebbe un ciclo negativo, contro l'ipotesi). Quindi seguire i successori da $v$ porta a $t$ senza ripetere nodi. Sia $v = v_1 \to v_2 \to \ldots \to v_k = t$ tale cammino $P$. A terminazione, per ogni arco $(v_i, v_{i+1})$ con `successor[v_i] = v_{i+1}` vale $d[v_i] = d[v_{i+1}] + \ell(v_i, v_{i+1})$ (i valori non cambiano più, quindi l'uguaglianza dell'istante di impostazione persiste). Sommando lungo $P$:
+
 $$d[v] = d[t] + \ell(v_1,v_2) + \ldots + \ell(v_{k-1},v_k) = 0 + \ell(P)$$
+
 Per il Teorema 2, $d[v]$ è la lunghezza minima di qualsiasi cammino $v \leadsto t$; dunque $P$, che ha proprio lunghezza $d[v]$, è un cammino minimo. $\square$
 ### Rilevamento di cicli negativi
 Per rilevare i cicli negativi **da cui si può raggiungere $t$**, si esegue una **passata aggiuntiva** ($i = n$) dopo le $n-1$ normali:
@@ -388,7 +402,7 @@ D ──(−3)──> E
 E ───2───> B
 ```
 
-![[dp3_bfm_esempio_grafo.png]]
+![dp3 bfm esempio grafo](assets/dp3_bfm_esempio_grafo.png)
 Il grafo come lo disegna la slide. Il pozzo è il nodo etichettato **A**, ma nell'ordine di visita è chiamato $t$: sono lo stesso nodo. I due archi curvi fra $B$ e $D$ vanno letti con attenzione — sono **due archi distinti in versi opposti**, $B \to D$ di peso 1 e $D \to B$ di peso 2 — ed è lì che si sbaglia a copiare. (slide numerata «40», pagina 39 del PDF)
 
 **Esecuzione.** L'algoritmo è *single-destination*: $d[v]$ è la stima corrente della distanza da $v$ **verso** $t$, e processare il nodo $v$ significa rilassare i suoi archi **uscenti**, cioè $d[v] \gets \min_{(v,w) \in E}\{\ell_{vw} + d[w]\}$. Gli aggiornamenti sono in-place: un nodo processato più tardi nella stessa passata vede già i valori freschi di quelli processati prima. Lo pseudocodice sopra scorre invece i nodi di arrivo $w$ e aggiorna i loro predecessori: il confronto sull'arco $(v,w)$ è lo stesso, cambia solo l'ordine. Le tabelle intermedie possono quindi differire, le distanze finali no.
@@ -416,7 +430,7 @@ I cammini minimi corrispondenti, leggibili dai puntatori `successor`, sono $B \t
 > [!info] Nota sull'esempio
 > Il grafo non ha cicli negativi: gli unici cicli diretti sono $B \to D \to B$ (peso $1 + 2 = 3$) e $D \to E \to B \to D$ (peso $-3 + 2 + 1 = 0$), entrambi $\geq 0$; il problema è quindi ben posto. Eseguendo Bellman-Ford-Moore con l'ordine di visita $t, D, C, B, E$, come mostra la tabella qui sopra nessun $d[\cdot]$ cambia più già alla terza passata, e l'algoritmo termina **prima** delle $n-1$ iterazioni (terminazione anticipata): è la conferma pratica che Bellman-Ford-Moore è spesso molto più veloce del worst-case $O(mn)$.
 ## Confronto Dijkstra vs Bellman-Ford-Moore
-| Proprietà | [[10 - Cammini Minimi e Dijkstra\|Dijkstra]] | Bellman-Ford-Moore |
+| Proprietà | [Dijkstra](../Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md) | Bellman-Ford-Moore |
 |---|---|---|
 | Pesi negativi | No (fallisce) | Sì |
 | Cicli negativi | — | Rilevati con passata $n$ |
@@ -426,8 +440,8 @@ I cammini minimi corrispondenti, leggibili dai puntatori `successor`, sono $B \t
 | Applicabilità | Pesi $\geq 0$ | Pesi arbitrari, no cicli neg. |
 
 > [!info] Collegamento con le note precedenti
-> - La tecnica DP di questa nota si innesta direttamente su [[04 - Programmazione Dinamica I (Weighted Independent Set)]] e [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]]: stessa metodologia (sotto-struttura ottima, ricorrenza, bottom-up).
-> - La visita del grafo e la nozione di cammino minimo rimandano a [[08 - Grafi e Visite]] e [[10 - Cammini Minimi e Dijkstra]].
+> - La tecnica DP di questa nota si innesta direttamente su [04 - Programmazione Dinamica I (Weighted Independent Set)](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md) e [05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)](05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md): stessa metodologia (sotto-struttura ottima, ricorrenza, bottom-up).
+> - La visita del grafo e la nozione di cammino minimo rimandano a [08 - Grafi e Visite](../Modulo%20I/08%20-%20Grafi%20e%20Visite.md) e [10 - Cammini Minimi e Dijkstra](../Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md).
 > - Bellman-Ford-Moore è il fondamento teorico del protocollo di routing **RIP** (Routing Information Protocol) nelle reti di calcolatori. *(extra, non da slide)*
 ## Mappa nota ↔ slide
 Il deck `06_DP_III_2025.pdf` ha 50 pagine. **Attenzione alla numerazione**: fino a pagina 8 il numero stampato coincide con la pagina del PDF, da pagina 9 in poi il numero stampato è **pagina + 1** (manca la slide 9). La tabella riporta entrambi.

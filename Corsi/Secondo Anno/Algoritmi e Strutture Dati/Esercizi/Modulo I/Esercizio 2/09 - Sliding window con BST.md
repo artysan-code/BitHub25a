@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # Sliding window con BST
-Esercizio di **progettazione** con struttura dati: una **finestra scorrevole** di ampiezza fissa $k$ mantenuta con un **BST bilanciato aumentato**, così che entrata e uscita di un elemento e la query sul contenuto costino $O(\log k)$. Ripasso: [[06 - Alberi di Ricerca BST e AVL#Alberi AVL|BST bilanciato/AVL]], [[05 - Strutture Dati Elementari e Dizionari#Il Tipo di Dato Dizionario|dizionario]].
+Esercizio di **progettazione** con struttura dati: una **finestra scorrevole** di ampiezza fissa $k$ mantenuta con un **BST bilanciato aumentato**, così che entrata e uscita di un elemento e la query sul contenuto costino $O(\log k)$. Ripasso: [BST bilanciato/AVL](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Alberi%20AVL), [dizionario](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Il%20Tipo%20di%20Dato%20Dizionario).
 ## Traccia
 > [!question] Traccia — 13/06/2024
 > Sia $S[1..n]$ una sequenza di interi (tipi di evento, con ripetizioni) e $1\leq k\leq n$. Scegliere la finestra di $k$ elementi consecutivi che **massimizza il numero di eventi distinti** che contiene, e restituire l'indice di inizio di tale finestra. Complessità $O(n\log k)$.

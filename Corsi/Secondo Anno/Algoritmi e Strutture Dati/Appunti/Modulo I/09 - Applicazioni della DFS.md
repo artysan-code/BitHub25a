@@ -6,7 +6,7 @@ slide: "13"
 capitolo: "Dasgupta-Papadimitriou-Vazirani cap. 3"
 ---
 # Applicazioni della DFS
-Questa nota approfondisce gli usi meno scontati della visita in profondità, basandosi sul capitolo 3 del libro *Algorithms* di Dasgupta, Papadimitriou e Vazirani (McGraw-Hill). Vedremo come la [[08 - Grafi e Visite|DFS]], arricchita di un semplice contatore di tempo, permette di classificare gli archi di un grafo, rilevare cicli, calcolare ordinamenti topologici e trovare componenti fortemente connesse — tutto in tempo $\Theta(n+m)$ (notazione in [[02 - Notazioni Asintotiche]]).
+Questa nota approfondisce gli usi meno scontati della visita in profondità, basandosi sul capitolo 3 del libro *Algorithms* di Dasgupta, Papadimitriou e Vazirani (McGraw-Hill). Vedremo come la [DFS](08%20-%20Grafi%20e%20Visite.md), arricchita di un semplice contatore di tempo, permette di classificare gli archi di un grafo, rilevare cicli, calcolare ordinamenti topologici e trovare componenti fortemente connesse — tutto in tempo $\Theta(n+m)$ (notazione in [02 - Notazioni Asintotiche](02%20-%20Notazioni%20Asintotiche.md)).
 ## Tempi di visita: pre(v) e post(v)
 Durante la DFS si mantiene una variabile globale **clock** inizializzata a 1. Ogni volta che si *scopre* un nodo $v$ si registra $\text{pre}(v) = \text{clock}$ e si incrementa clock; ogni volta che si *abbandona* $v$ (backtracking) si registra $\text{post}(v) = \text{clock}$ e si incrementa di nuovo.
 
@@ -54,6 +54,7 @@ Durante la DFS si mantiene una variabile globale **clock** inizializzata a 1. Og
 > [!quote] Proprietà — Intervalli annidati
 > Per ogni coppia di nodi $u$ e $v$, gli intervalli $[\text{pre}(u), \text{post}(u)]$ e $[\text{pre}(v), \text{post}(v)]$ o sono **disgiunti** o l'uno è **contenuto** nell'altro. Non possono sovrapporsi parzialmente.
 > **Conseguenza:** $u$ è antenato di $v$ nell'albero DFS se e solo se
+>
 > $$\text{pre}(u) < \text{pre}(v) < \text{post}(v) < \text{post}(u).$$
 ## Classificazione degli archi
 In un grafo **diretto**, ogni arco $(u, v)$ viene incontrato durante la DFS e può essere classificato in base ai valori $\text{pre}$ e $\text{post}$:

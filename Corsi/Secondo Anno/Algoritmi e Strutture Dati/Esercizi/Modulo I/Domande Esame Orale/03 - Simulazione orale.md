@@ -14,10 +14,10 @@ Colloquio simulato. Domande **generali** («parlami di X») con eventuale approf
 7. **Parlami del Radix Sort**. *(perché serve una subroutine stabile?)*
 
 > [!info]- Dove verificare le risposte
-> 1. [[04 - Algoritmi di Ordinamento#Heap Sort|Heap Sort]]
-> 2. [[04 - Algoritmi di Ordinamento#Selection Sort|Selection Sort]] · [[04 - Algoritmi di Ordinamento#Insertion Sort|Insertion Sort]]
-> 3. [[09 - Applicazioni della DFS#Rilevamento di cicli|rilevamento cicli]] · [[09 - Applicazioni della DFS#Ordinamento topologico|ordinamento topologico]]
-> 4. [[10 - Cammini Minimi e Dijkstra#Algoritmo di Dijkstra|Dijkstra]] · [[10 - Cammini Minimi e Dijkstra#Correttezza|correttezza]]
-> 5. [[07 - Code con Priorità e Heap#Heap Binomiali|heap binomiali]]
-> 6. [[05 - Strutture Dati Elementari e Dizionari#Visite di Alberi|visite di alberi]] · [[05 - Strutture Dati Elementari e Dizionari#Applicazioni delle Visite|applicazioni]]
-> 7. [[04 - Algoritmi di Ordinamento#Ordinamento lineare (senza confronti)|Radix Sort]]
+> 1. [Heap Sort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Heap%20Sort)
+> 2. [Selection Sort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Selection%20Sort) · [Insertion Sort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Insertion%20Sort)
+> 3. [rilevamento cicli](../../../Appunti/Modulo%20I/09%20-%20Applicazioni%20della%20DFS.md#Rilevamento%20di%20cicli) · [ordinamento topologico](../../../Appunti/Modulo%20I/09%20-%20Applicazioni%20della%20DFS.md#Ordinamento%20topologico)
+> 4. [Dijkstra](../../../Appunti/Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md#Algoritmo%20di%20Dijkstra) · [correttezza](../../../Appunti/Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md#Correttezza)
+> 5. [heap binomiali](../../../Appunti/Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md#Heap%20Binomiali)
+> 6. [visite di alberi](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Visite%20di%20Alberi) · [applicazioni](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Applicazioni%20delle%20Visite)
+> 7. [Radix Sort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Ordinamento%20lineare%20%28senza%20confronti%29)

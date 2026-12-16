@@ -6,7 +6,7 @@ slide: "9"
 capitolo: "Demetrescu cap. 6"
 ---
 # Alberi di Ricerca BST e AVL
-Il problema del [[05 - Strutture Dati Elementari e Dizionari|dizionario]] — implementare efficientemente le operazioni `search`, `insert` e `delete` — si risolve in modo elegante con strutture ad albero. L'idea di fondo è duplice: definire un **albero binario di ricerca (BST)** tale che ogni operazione costi $O(\text{altezza})$, e poi garantire che l'altezza resti sempre $O(\log n)$ tramite il meccanismo di auto-bilanciamento degli **alberi AVL**. Il risultato è un dizionario con tutte le operazioni garantite in $O(\log n)$ nel senso della [[02 - Notazioni Asintotiche|notazione asintotica]].
+Il problema del [dizionario](05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md) — implementare efficientemente le operazioni `search`, `insert` e `delete` — si risolve in modo elegante con strutture ad albero. L'idea di fondo è duplice: definire un **albero binario di ricerca (BST)** tale che ogni operazione costi $O(\text{altezza})$, e poi garantire che l'altezza resti sempre $O(\log n)$ tramite il meccanismo di auto-bilanciamento degli **alberi AVL**. Il risultato è un dizionario con tutte le operazioni garantite in $O(\log n)$ nel senso della [notazione asintotica](02%20-%20Notazioni%20Asintotiche.md).
 ## Alberi Binari di Ricerca (BST)
 > [!quote] Definizione — Albero Binario di Ricerca (BST)
 > Un **albero binario di ricerca** è un albero binario in cui ogni nodo $v$ contiene un elemento `elem(v)` con chiave `chiave(v)` presa da un dominio totalmente ordinato, e vale la seguente **proprietà di ricerca**:
@@ -235,7 +235,9 @@ Gli **alberi AVL** (Adel'son-Vel'skii e Landis, 1962) sono BST che si auto-bilan
 
 > [!quote] Definizione — Fattore di bilanciamento
 > Il **fattore di bilanciamento** $\beta(v)$ di un nodo $v$ è:
+>
 > $$\beta(v) = h(\text{sottoalbero sinistro di } v) - h(\text{sottoalbero destro di } v)$$
+>
 > dove $h(\text{albero vuoto}) = -1$ per convenzione.
 >
 > Un albero si dice **bilanciato in altezza** se ogni nodo $v$ ha $|\beta(v)| \le 1$.
@@ -304,14 +306,18 @@ Ogni nodo non foglia ha $|\beta| = 1$; togliendo qualsiasi nodo o l'albero si sb
 
 > [!quote] Lemma — Nodi degli alberi di Fibonacci
 > Sia $n_h$ il numero di nodi di $T_h$. Allora:
+>
 > $$n_h = F_{h+3} - 1$$
+>
 > dove $F_k$ è il $k$-esimo numero di Fibonacci.
 >
-> **Dimostrazione per induzione su $h$:** si usa la relazione $n_h = 1 + n_{h-1} + n_{h-2}$ (radice + due sottoalberi di Fibonacci di altezze $h-1$ e $h-2$); la struttura ricorsiva richiama quella delle [[03 - Equazioni di Ricorrenza|equazioni di ricorrenza]].
+> **Dimostrazione per induzione su $h$:** si usa la relazione $n_h = 1 + n_{h-1} + n_{h-2}$ (radice + due sottoalberi di Fibonacci di altezze $h-1$ e $h-2$); la struttura ricorsiva richiama quella delle [equazioni di ricorrenza](03%20-%20Equazioni%20di%20Ricorrenza.md).
 
 > [!quote] Corollario — $h = O(\log n)$
-> Poiché $F_k = \Theta(\phi^k)$ con $\phi = 1{,}618\ldots$ (sezione aurea; si veda [[01 - Il Problema di Fibonacci]] per la sequenza di Fibonacci), si ha:
+> Poiché $F_k = \Theta(\phi^k)$ con $\phi = 1{,}618\ldots$ (sezione aurea; si veda [01 - Il Problema di Fibonacci](01%20-%20Il%20Problema%20di%20Fibonacci.md) per la sequenza di Fibonacci), si ha:
+>
 > $$n_h = F_{h+3} - 1 = \Theta(\phi^h)$$
+>
 > Quindi $h = \Theta(\log_\phi n_h) = O(\log n)$. Siccome ogni AVL con $n$ nodi ha $n \ge n_h$, vale $h = O(\log n)$.
 
 > [!question] Domanda tipica d'esame
@@ -546,4 +552,4 @@ Le tre proprietà richieste per la correttezza dell'implementazione:
 > **D:** Perché insert in un AVL richiede al più 1 rotazione mentre delete può richiederne $O(\log n)$? **R:** Nell'**insert** la rotazione riporta l'altezza del sottoalbero ruotato uguale a quella precedente l'inserimento, quindi nessun antenato si sbilancia ulteriormente. Nella **delete**, invece, la rotazione può abbassare l'altezza di 1, propagando lo sbilanciamento verso l'alto: nel caso peggiore occorre ribilanciare ad ogni livello fino alla radice, per un totale di $O(\log n)$ rotazioni.
 
 > [!info] Confronto BST vs AVL
-> Il BST semplice ha operazioni $O(h)$: ottimo in media (albero casuale ha $h = O(\log n)$) ma degradante in $O(n)$ in caso patologico. L'AVL garantisce $h = O(\log n)$ sempre, a fronte di un overhead di $O(\log n)$ rotazioni per mantenere il bilanciamento. Per l'implementazione di un [[05 - Strutture Dati Elementari e Dizionari|dizionario]] in cui non si ha controllo sull'ordine degli inserimenti, l'AVL è la scelta corretta.
+> Il BST semplice ha operazioni $O(h)$: ottimo in media (albero casuale ha $h = O(\log n)$) ma degradante in $O(n)$ in caso patologico. L'AVL garantisce $h = O(\log n)$ sempre, a fronte di un overhead di $O(\log n)$ rotazioni per mantenere il bilanciamento. Per l'implementazione di un [dizionario](05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md) in cui non si ha controllo sull'ordine degli inserimenti, l'AVL è la scelta corretta.

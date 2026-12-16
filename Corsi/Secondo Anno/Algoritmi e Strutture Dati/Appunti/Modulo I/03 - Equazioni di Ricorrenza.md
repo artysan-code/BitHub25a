@@ -6,7 +6,7 @@ slide: "4"
 capitolo: "Demetrescu cap. 2"
 ---
 # Equazioni di Ricorrenza
-La complessità temporale di un algoritmo ricorsivo si esprime in modo naturale come un'**equazione di ricorrenza**: una relazione che definisce $T(n)$ in termini di $T$ su istanze più piccole. L'obiettivo è trovare una forma chiusa o asintotica (nel senso di [[02 - Notazioni Asintotiche]]), eliminando la dipendenza ricorsiva. Questo è il punto di partenza per analizzare tutti gli algoritmi divide-et-impera, tra cui il [[04 - Algoritmi di Ordinamento#Merge Sort|Merge Sort]] e la ricerca binaria, nonché algoritmi più semplici come [[01 - Il Problema di Fibonacci|Fibonacci]] ricorsivo.
+La complessità temporale di un algoritmo ricorsivo si esprime in modo naturale come un'**equazione di ricorrenza**: una relazione che definisce $T(n)$ in termini di $T$ su istanze più piccole. L'obiettivo è trovare una forma chiusa o asintotica (nel senso di [02 - Notazioni Asintotiche](02%20-%20Notazioni%20Asintotiche.md)), eliminando la dipendenza ricorsiva. Questo è il punto di partenza per analizzare tutti gli algoritmi divide-et-impera, tra cui il [Merge Sort](04%20-%20Algoritmi%20di%20Ordinamento.md#Merge%20Sort) e la ricerca binaria, nonché algoritmi più semplici come [Fibonacci](01%20-%20Il%20Problema%20di%20Fibonacci.md) ricorsivo.
 ## Struttura generale
 Ogni equazione di ricorrenza ha due parti obbligatorie: il **caso ricorsivo** (per $n$ grande) e il **caso base** (per $n$ costante). Il caso base è quasi sempre $T(\text{cost}) = \Theta(1)$, spesso scritto $T(1) = 1$ per semplicità.
 
@@ -27,8 +27,11 @@ L'idea è sviluppare la ricorrenza sostituendo iterativamente i termini ricorsiv
 > Ricerca binaria: ogni passo divide a metà l'array e fa $O(1)$ lavoro.
 >
 > Srotolamento:
+>
 > $$T(n) = c + T(n/2) = 2c + T(n/4) = 3c + T(n/8) = \ldots = ic + T(n/2^i)$$
+>
 > Per $i = \log_2 n$ si raggiunge il caso base $T(1)$:
+>
 > $$T(n) = c\log_2 n + T(1) = \Theta(\log n)$$
 
 > [!example] Esempio — $T(n) = T(n-1) + 1$
@@ -42,7 +45,9 @@ Quando la dimensione si riduce sottraendo una costante, i pattern si ripetono e 
 Se $T(n) = T(n-k) + n^p$ (con $k$ costante e $p \ge 0$), dopo $n/k$ passi si accumula una somma di potenze $p$-esime. Poiché $\sum_{i=1}^{n} i^p = \Theta(n^{p+1})$, si ottiene:
 
 > [!info] Regola rapida — caso polinomiale
+>
 > $$T(n) = T(n-k) + n^p \implies T(n) = \Theta(n^{p+1})$$
+>
 > La costante $k$ non cambia l'ordine asintotico.
 > Esempi: $T(n)=T(n-1)+n^2 \implies \Theta(n^3)$; $T(n)=T(n-4)+n^2 \implies \Theta(n^3)$.
 
@@ -52,30 +57,38 @@ Se $a > 1$, a ogni passo il numero di chiamate si moltiplica, producendo un albe
 
 > [!example] Esempio — $T(n) = 2T(n-1) + 1$ (Torre di Hanoi)
 > Srotolamento:
+>
 > $$T(n) = 2T(n-1)+1 = 4T(n-2)+2+1 = 8T(n-3)+4+2+1 = \ldots = 2^i T(n-i) + \sum_{j=0}^{i-1}2^j$$
+>
 > Per $i = n-1$: $T(n) = 2^{n-1}T(1) + (2^{n-1}-1) = \Theta(2^n)$.
 
 > [!info] Regola rapida — caso esponenziale
+>
 > $$T(n) = a \cdot T(n-k) + \Theta(1),\quad a > 1 \implies T(n) = \Theta(a^{n/k})$$
+>
 > Esempio: $T(n) = 2T(n-2)+1 \implies \Theta(2^{n/2}) = \Theta(\sqrt{2}^n)$.
 
 **Pattern C — Misto (esponenziale + polinomio):**
 
 > [!info] Regola rapida — caso misto
+>
 > $$T(n) = a \cdot T(n-k) + n^p,\quad a > 1 \implies T(n) = \Theta(a^{n/k})$$
+>
 > Il termine esponenziale domina sempre il polinomio. Esempio: $T(n) = 2T(n-1)+n \implies \Theta(2^n)$.
 
 > [!warning] Attenzione al coefficiente
 > La distinzione critica è se il coefficiente davanti a $T$ è **1** (caso polinomiale) oppure **$a > 1$** (caso esponenziale). Non confonderli: $T(n)=T(n-1)+n \implies \Theta(n^2)$, ma $T(n)=2T(n-1)+n \implies \Theta(2^n)$.
 ### 1.3 Caso con due chiamate ricorsive — $T(n) = T(n-1) + T(n-2) + 1$
-Questa ricorrenza corrisponde esattamente all'algoritmo [[01 - Il Problema di Fibonacci|fibonacci2]] ricorsivo, in cui ogni chiamata di dimensione $n$ genera due chiamate di dimensione $n-1$ e $n-2$.
+Questa ricorrenza corrisponde esattamente all'algoritmo [fibonacci2](01%20-%20Il%20Problema%20di%20Fibonacci.md) ricorsivo, in cui ogni chiamata di dimensione $n$ genera due chiamate di dimensione $n-1$ e $n-2$.
 **Upper bound (maggiorazione):** si maggiora con $R(n) = 2R(n-1)+1$, che dà $R(n) = \Theta(2^n)$, quindi $T(n) = O(2^n)$.
-**Lower bound (albero della ricorsione):** l'albero delle chiamate ricorsive è identico all'albero di fibonacci2. Ogni nodo costa $O(1)$, quindi $T(n)$ è proporzionale al numero di nodi. Il numero di nodi si conta con i due lemmi di [[01 - Il Problema di Fibonacci#Albero della ricorsione di fibonacci2]]: le foglie sono $F_n$ e i nodi interni sono $F_n - 1$, quindi i nodi sono $2F_n - 1$ e $T(n) = \Theta(F_n)$ (esattamente $3F_n - 2$ se si contano le righe eseguite). Poiché $F_n = \Theta(\phi^n)$ con $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$ (numero aureo) e $\phi < 2$, si ha $T(n) = \Omega(\phi^n)$ e $T(n) = o(2^n)$.
+**Lower bound (albero della ricorsione):** l'albero delle chiamate ricorsive è identico all'albero di fibonacci2. Ogni nodo costa $O(1)$, quindi $T(n)$ è proporzionale al numero di nodi. Il numero di nodi si conta con i due lemmi di [01 - Il Problema di Fibonacci > Albero della ricorsione di fibonacci2](01%20-%20Il%20Problema%20di%20Fibonacci.md#Albero%20della%20ricorsione%20di%20fibonacci2): le foglie sono $F_n$ e i nodi interni sono $F_n - 1$, quindi i nodi sono $2F_n - 1$ e $T(n) = \Theta(F_n)$ (esattamente $3F_n - 2$ se si contano le righe eseguite). Poiché $F_n = \Theta(\phi^n)$ con $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$ (numero aureo) e $\phi < 2$, si ha $T(n) = \Omega(\phi^n)$ e $T(n) = o(2^n)$.
 
 > [!example] Fibonacci2: stima del numero di nodi
 > L'albero delle chiamate di fibonacci2 ha $\Theta(\phi^n)$ nodi, perché i livelli si espandono esattamente con i numeri di Fibonacci. Il costo per nodo è $O(1)$, quindi:
+>
 > $$T(n) = T(n-1)+T(n-2)+1 \implies T(n) = \Theta(\phi^n)$$
-> Questo giustifica l'inefficienza dell'implementazione ricorsiva naive di [[01 - Il Problema di Fibonacci|Fibonacci]].
+>
+> Questo giustifica l'inefficienza dell'implementazione ricorsiva naive di [Fibonacci](01%20-%20Il%20Problema%20di%20Fibonacci.md).
 ## 2. Metodo dell'albero di ricorsione
 Il metodo dell'albero di ricorsione è un modo **grafico** di applicare l'iterazione. Si disegna l'albero delle chiamate ricorsive, si stima il costo per livello, si conta il numero di livelli e si somma tutto.
 
@@ -103,8 +116,10 @@ Il metodo dell'albero di ricorsione è un modo **grafico** di applicare l'iteraz
 > **Altezza:** il caso base si raggiunge quando $n/2^i = 1$, cioè $i = \log_2 n$.
 >
 > **Somma:** ogni livello costa esattamente $cn$, e i livelli sono $\log_2 n + 1$:
+>
 > $$T(n) = cn(\log_2 n + 1) = \Theta(n \log n)$$
-> Questo giustifica la complessità del [[04 - Algoritmi di Ordinamento#Merge Sort|Merge Sort]].
+>
+> Questo giustifica la complessità del [Merge Sort](04%20-%20Algoritmi%20di%20Ordinamento.md#Merge%20Sort).
 
 > [!example] Esempio — $T(n) = T(n/3) + T(2n/3) + n$
 > L'albero non è bilanciato: il ramo sinistro ha altezza $\log_3 n$ (più corto) e il ramo destro $\log_{3/2} n$ (più lungo). Il costo di ogni livello è esattamente $n$ (la somma delle frazioni ricostruisce $n$). Il numero di livelli è $O(\log_{3/2} n) = O(\log n)$.
@@ -129,7 +144,9 @@ Il metodo della sostituzione non serve a trovare la soluzione, ma a **verificare
 > **Caso base:** $T(1) = 1 \le c \cdot 1$ per ogni $c \ge 1$. ✓
 >
 > **Passo induttivo:** assumiamo $T(k) \le ck$ per ogni $k < n$. Allora:
+>
 > $$T(n) = n + T(n/2) \le n + c(n/2) = \left(\frac{c}{2}+1\right)n$$
+>
 > Affinché $T(n) \le cn$ basta che $\frac{c}{2}+1 \le c$, cioè $c \ge 2$.
 >
 > **Conclusione:** $T(n) \le 2n$, quindi $T(n) = O(n)$.
@@ -160,7 +177,9 @@ Il Teorema Master fornisce una soluzione diretta per le ricorrenze prodotte dall
 
 > [!quote] Teorema — Master
 > Data la ricorrenza
+>
 > $$T(n) = \begin{cases} a\,T(n/b) + f(n) & n > 1 \\ \Theta(1) & n = 1 \end{cases}$$
+>
 > con $a \ge 1$, $b > 1$ costanti e $f(n)$ asintoticamente positiva, si pone lo **spartiacque** $n^{\log_b a}$ (numero di foglie dell'albero di ricorsione). Allora:
 >
 > **Caso 1 — le foglie dominano:**
@@ -195,14 +214,18 @@ Alcune ricorrenze con argomenti non lineari (radici, potenze frazionarie) si ris
 > Poniamo $n = 2^m$, ovvero $m = \log_2 n$. Osserviamo che $\sqrt{n} = n^{1/2} = 2^{m/2}$.
 >
 > Definiamo $R(m) = T(2^m)$. La ricorrenza diventa:
+>
 > $$R(m) = R(m/2) + O(1)$$
+>
 > Questa è esattamente la ricorrenza della ricerca binaria su $m$: $R(m) = \Theta(\log m)$.
 >
 > Tornando alla variabile originale: $T(n) = R(\log_2 n) = \Theta(\log(\log n))$.
 
 > [!example] Esempio — $T(n) = 2T(\sqrt{n}) + \log n$
 > Stessa sostituzione $n = 2^m$, $R(m) = T(2^m)$:
+>
 > $$R(m) = 2R(m/2) + m$$
+>
 > Applicando il Teorema Master (Caso 2, $a=2, b=2$, spartiacque $m$, $f(m)=m$): $R(m) = \Theta(m \log m)$.
 >
 > Tornando a $n$: $T(n) = \Theta(\log n \cdot \log(\log n))$.
@@ -215,7 +238,7 @@ Alcune ricorrenze con argomenti non lineari (radici, potenze frazionarie) si ris
 > 4. Risolvi la ricorrenza in $m$ con i metodi standard.
 > 5. Sostituisci $m = \log_b n$ per tornare a $n$.
 ## Esercizi svolti dagli esami
-La **raccolta completa** delle ricorrenze d'esame (2022–2026), già risolte e classificate per metodo (Master casi 1/2/3, sottrattiva $a\ge2$ e $a=1$, tipo Fibonacci, cambio di variabile), sta negli esercizi svolti [[1.B — Equazioni di ricorrenza]]. Qui sotto resta solo la sintesi dei pattern; per gli svolgimenti passo-passo usa quel file.
+La **raccolta completa** delle ricorrenze d'esame (2022–2026), già risolte e classificate per metodo (Master casi 1/2/3, sottrattiva $a\ge2$ e $a=1$, tipo Fibonacci, cambio di variabile), sta negli esercizi svolti [1.B — Equazioni di ricorrenza](../../Esercizi/Modulo%20I/Esercizio%201/1.B%20%E2%80%94%20Equazioni%20di%20ricorrenza.md). Qui sotto resta solo la sintesi dei pattern; per gli svolgimenti passo-passo usa quel file.
 ## Tabella riassuntiva dei pattern comuni
 | Pattern | Metodo | Complessità |
 |---|---|---|
@@ -227,4 +250,4 @@ La **raccolta completa** delle ricorrenze d'esame (2022–2026), già risolte e 
 | $aT(n-k) + n^p$, $a > 1$ | Iterazione | $\Theta(a^{n/k})$ |
 | $T(\sqrt{n}) + \Theta(1)$ | Cambio variabile | $\Theta(\log \log n)$ |
 | $2T(\sqrt{n}) + \log n$ | Cambio variabile | $\Theta(\log n \cdot \log \log n)$ |
-| $T(n) = T(n-1)+T(n-2)+O(1)$ | Albero / maggiorazione | $\Theta(\phi^n)$ (come [[01 - Il Problema di Fibonacci|Fibonacci]]) |
+| $T(n) = T(n-1)+T(n-2)+O(1)$ | Albero / maggiorazione | $\Theta(\phi^n)$ (come [Fibonacci](01%20-%20Il%20Problema%20di%20Fibonacci.md)) |

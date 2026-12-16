@@ -6,7 +6,7 @@ tags:
 nota: "[[02 - Union-Find]]"
 ---
 # Esercizi — Union-Find
-Palestra della nota [[02 - Union-Find]]. Ogni item è una **domanda d'esame reale**, con traccia, posizione e limite verbatim; la risposta modello sta in un callout **richiudibile**, da aprire solo dopo aver scritto la propria. Un item è chiuso quando la risposta esce senza aprire il callout.
+Palestra della nota [02 - Union-Find](../../Appunti/Modulo%20II/02%20-%20Union-Find.md). Ogni item è una **domanda d'esame reale**, con traccia, posizione e limite verbatim; la risposta modello sta in un callout **richiudibile**, da aprire solo dopo aver scritto la propria. Un item è chiuso quando la risposta esce senza aprire il callout.
 Le tracce chiedono spesso «quale delle seguenti affermazioni è vera», ma **più di una può essere letteralmente vera** (16/07/2024: quattro su cinque): ogni affermazione va giudicata da sola, non per esclusione.
 Nel campione Union-Find allo scritto è **sempre analisi di costi e proprietà**: lo pseudocodice della struttura non è mai stato chiesto. Ricorre invece la richiesta di **costruire a mano** una sequenza che realizzi un caso peggiore.
 

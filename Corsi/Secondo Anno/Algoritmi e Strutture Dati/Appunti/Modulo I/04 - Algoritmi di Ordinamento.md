@@ -6,7 +6,7 @@ slide: "5-7"
 capitolo: "Demetrescu cap. 4"
 ---
 # Algoritmi di Ordinamento
-L'ordinamento è uno dei problemi fondamentali dell'informatica e costituisce la subroutine di moltissimi algoritmi. Conoscere i limiti teorici del problema — non solo le soluzioni pratiche — permette di capire quando un algoritmo è ottimo e quando è invece possibile fare meglio cambiando modello computazionale. In questa nota si presentano gli algoritmi basati su confronti (quadratici e ottimi), il lower bound $\Omega(n \log n)$ (la cui notazione è formalizzata in [[02 - Notazioni Asintotiche]]), e gli algoritmi lineari che operano al di fuori del modello a confronti.
+L'ordinamento è uno dei problemi fondamentali dell'informatica e costituisce la subroutine di moltissimi algoritmi. Conoscere i limiti teorici del problema — non solo le soluzioni pratiche — permette di capire quando un algoritmo è ottimo e quando è invece possibile fare meglio cambiando modello computazionale. In questa nota si presentano gli algoritmi basati su confronti (quadratici e ottimi), il lower bound $\Omega(n \log n)$ (la cui notazione è formalizzata in [02 - Notazioni Asintotiche](02%20-%20Notazioni%20Asintotiche.md)), e gli algoritmi lineari che operano al di fuori del modello a confronti.
 ## Il problema dell'ordinamento
 > [!quote] Definizione — Problema dell'Ordinamento
 > **Input:** una sequenza di $n$ numeri $\langle a_1, a_2, \dots, a_n \rangle$.
@@ -18,7 +18,7 @@ L'insieme degli elementi deve provenire da un **dominio totalmente ordinato**. I
 > - **Upper bound $O(n^2)$:** Selection Sort, Insertion Sort, Bubble Sort, Quick Sort (caso peggiore).
 > - **Upper bound $O(n \log n)$:** Merge Sort, Heap Sort.
 > - **Lower bound banale $\Omega(n)$:** ogni algoritmo deve almeno leggere tutti gli $n$ elementi.
-> - **Lower bound $\Omega(n \log n)$:** per qualsiasi algoritmo basato su confronti (dimostrato con l'albero di decisione — vedi [[#Lower bound per confronti: l'albero di decisione]]).
+> - **Lower bound $\Omega(n \log n)$:** per qualsiasi algoritmo basato su confronti (dimostrato con l'albero di decisione — vedi [Lower bound per confronti: l'albero di decisione](#Lower%20bound%20per%20confronti%20l%27albero%20di%20decisione)).
 
 Tra l'upper bound $O(n \log n)$ e il lower bound $\Omega(n \log n)$ non c'è gap: Merge Sort e Heap Sort sono **algoritmi ottimi** nella classe degli algoritmi basati su confronti.
 ## Ordinamento quadratico
@@ -49,7 +49,9 @@ Gli algoritmi quadratici usano un **approccio incrementale**: estendono l'ordina
 > 2. sono i $k+1$ elementi più piccoli dell'array.
 
 **Complessità:** il ciclo interno esegue esattamente $n-k-1$ confronti al passo $k$, quindi
+
 $$T(n) = \sum_{k=0}^{n-2}(n-k-1) = \sum_{j=1}^{n-1} j = \frac{n(n-1)}{2} = \Theta(n^2).$$
+
 La complessità è $\Theta(n^2)$ in tutti i casi (l'analisi è stretta: si contano i confronti).
 
 > [!info] Proprietà del Selection Sort
@@ -112,7 +114,7 @@ La complessità è $\Theta(n^2)$ in tutti i casi (l'analisi è stretta: si conta
 > - **Stabile:** sì — lo scambio avviene solo con $>$ stretto.
 > - **Complessità:** $\Theta(n^2)$ sempre.
 ## Ordinamento ottimo: Divide et Impera
-Questi algoritmi usano la tecnica [[03 - Equazioni di Ricorrenza|Divide et Impera]] per ottenere $\Theta(n \log n)$ o $O(n \log n)$.
+Questi algoritmi usano la tecnica [Divide et Impera](03%20-%20Equazioni%20di%20Ricorrenza.md) per ottenere $\Theta(n \log n)$ o $O(n \log n)$.
 ### Merge Sort
 **Schema Divide et Impera:**
 1. **Divide:** dividi l'array $A[i \,;\, f]$ a metà calcolando $m = \lfloor(i+f)/2\rfloor$.
@@ -166,8 +168,10 @@ Chiamata iniziale: `MergeSort(A, 1, n)`.
 
 > [!quote] Teorema — Complessità del Merge Sort
 > La complessità temporale del Merge Sort soddisfa la ricorrenza
+>
 > $$T(n) = 2\,T(n/2) + \Theta(n).$$
-> Applicando il [[03 - Equazioni di Ricorrenza#4. Teorema Master|Teorema Master]] (caso 2, con $a=b=2$, $f(n)=\Theta(n)$) si ottiene $T(n) = \Theta(n \log n)$. Il caso 2 richiede $f(n)=\Theta(n^{\log_b a})=\Theta(n)$: vale perché `Merge` fonde due sequenze di lunghezze $n_1$ e $n_2$ in tempo $\Theta(n_1+n_2)=\Theta(n)$, non solo $O(n)$ (la slide scrive $O(n)$).
+>
+> Applicando il [Teorema Master](03%20-%20Equazioni%20di%20Ricorrenza.md#4.%20Teorema%20Master) (caso 2, con $a=b=2$, $f(n)=\Theta(n)$) si ottiene $T(n) = \Theta(n \log n)$. Il caso 2 richiede $f(n)=\Theta(n^{\log_b a})=\Theta(n)$: vale perché `Merge` fonde due sequenze di lunghezze $n_1$ e $n_2$ in tempo $\Theta(n_1+n_2)=\Theta(n)$, non solo $O(n)$ (la slide scrive $O(n)$).
 
 **Complessità spaziale:** il Merge Sort **non ordina in loco** — utilizza $\Theta(n)$ memoria ausiliaria (l'array $X$ nelle chiamate attive non è mai sovrapposto; le chiamate ricorsive attive contemporaneamente sono $O(\log n)$, ciascuna con memoria costante esclusa quella di Merge).
 
@@ -233,7 +237,9 @@ Tempo di esecuzione di Partition: $O(n)$.
 **Correttezza del Quick Sort:** dopo Partition, $A[i \,;\, m-1]$ contiene elementi $\le$ del perno, $A[m]$ è il perno nella sua posizione definitiva, $A[m+1 \,;\, f]$ contiene elementi $>$ del perno. Le chiamate ricorsive completano l'ordinamento.
 #### Analisi della complessità
 **Caso peggiore:** il perno è sempre il minimo o il massimo degli elementi (ad esempio, array già ordinato con perno = primo elemento). La partizione è massimamente sbilanciata:
+
 $$T(n) = T(n-1) + T(0) + O(n) = T(n-1) + O(n) \implies T(n) = O(n^2).$$
+
 **Caso migliore:** il perno divide sempre perfettamente a metà: $T(n) = 2T(n/2) + O(n) = O(n \log n)$.
 
 **Caso medio:** si può dimostrare che, assumendo distribuzione uniforme sulle istanze, Quick Sort ha complessità media $O(n \log n)$. Anche con partizioni sistematicamente sbilanciate (es. 9-a-1 o 99-a-1) la complessità resta $O(n \log n)$.
@@ -258,7 +264,7 @@ I vantaggi rispetto alla versione deterministica:
 ### Heap Sort
 Heap Sort adotta lo stesso **approccio incrementale** del Selection Sort — seleziona iterativamente il massimo — ma usa un **max-heap** come struttura dati ausiliaria per ridurre il costo di ogni estrazione da $O(n)$ a $O(\log n)$.
 
-Le definizioni e le procedure che servono a Heap Sort sono quelle della slide 6; la [[07 - Code con Priorità e Heap|nota 07]] le riprende per la coda con priorità.
+Le definizioni e le procedure che servono a Heap Sort sono quelle della slide 6; la [nota 07](07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md) le riprende per la coda con priorità.
 
 **Max-heap.** Un **heap** associato a un insieme $S$ è un albero binario radicato tale che:
 1. è completo fino al penultimo livello, e le foglie dell'ultimo livello sono tutte compattate a sinistra (struttura rafforzata);
@@ -315,7 +321,7 @@ Ogni chiamata fa un lavoro costante e poi scende di un livello, quindi `fixHeap`
 
 Sul vettore posizionale corrisponde a chiamare `Heapify(1)`, con `Heapify(i)` che richiama sé stessa su $2i$ e $2i+1$ se $i \le$ `heapsize` e poi esegue `fixHeap(i, A)` *(forma per il vettore: sulla slide è lasciata come esercizio)*.
 
-*Costo.* Sia $n'\ge n$ il numero di nodi dell'heap completo fino all'ultimo livello con la stessa altezza $h$ di quello con $n$ nodi: $n' \le 2n$ e $T(n) \le T(n')$. Con $n'$ nodi i due sottoalberi hanno $(n'-1)/2$ nodi ciascuno, perciò $T(n') = 2\,T((n'-1)/2) + O(\log n') \le 2\,T(n'/2) + O(\log n')$, che per il [[03 - Equazioni di Ricorrenza#4. Teorema Master|Teorema Master]] dà $T(n') = O(n')$ (qui $\log n' = O(n'^{1-\varepsilon})$). Quindi $T(n) \le T(n') = O(n') = O(2n) = O(n)$.
+*Costo.* Sia $n'\ge n$ il numero di nodi dell'heap completo fino all'ultimo livello con la stessa altezza $h$ di quello con $n$ nodi: $n' \le 2n$ e $T(n) \le T(n')$. Con $n'$ nodi i due sottoalberi hanno $(n'-1)/2$ nodi ciascuno, perciò $T(n') = 2\,T((n'-1)/2) + O(\log n') \le 2\,T(n'/2) + O(\log n')$, che per il [Teorema Master](03%20-%20Equazioni%20di%20Ricorrenza.md#4.%20Teorema%20Master) dà $T(n') = O(n')$ (qui $\log n' = O(n'^{1-\varepsilon})$). Quindi $T(n) \le T(n') = O(n') = O(2n) = O(n)$.
 
 **Esempio della slide**. Input $A = \langle 4, 1, 3, 2, 16, 9, 10, 14, 8, 7\rangle$, $n=10$. Le chiamate di `fixHeap` di `Heapify` avvengono nell'ordine dei nodi $8, 9, 4, 10, 5, 2, 6, 7, 3, 1$; i soli che cambiano il vettore sono:
 - `fixHeap(4)`: scambia $2 \leftrightarrow 14$, vettore $\langle 4,1,3,14,16,9,10,2,8,7\rangle$;
@@ -389,6 +395,7 @@ Un **algoritmo di ordinamento per confronti** può accedere ai dati solo tramite
 > Ogni algoritmo basato su confronti che ordina $n$ elementi deve effettuare nel caso peggiore $\Omega(n \log n)$ confronti.
 >
 > **Dimostrazione:** l'altezza $h$ dell'albero di decisione è almeno $\log_2(n!)$. Per la formula di Stirling $n! \ge (n/e)^n$, quindi
+>
 > $$h \ge \log_2(n!) \ge \log_2\!\left(\frac{n}{e}\right)^{\!n} = n\log_2 n - n\log_2 e = \Omega(n \log n).$$
 
 > [!quote] Corollario
@@ -429,6 +436,7 @@ Ordina $n$ **interi** con valori in $[1, k]$ mantenendo un array $Y$ di $k$ cont
 \end{algorithm}
 ```
 **Analisi del ciclo riga 5–9:**
+
 $$\sum_{i=1}^{k}(1 + Y[i]) = k + \sum_{i=1}^{k} Y[i] = k + n \implies O(n+k).$$
 
 > [!quote] Proprietà — Complessità di Integer Sort
@@ -480,11 +488,17 @@ Ordina $n$ interi con valori in $[1, k]$ **rappresentandoli in base $b$** ed ese
 > Invariante: dopo la $t$-esima passata, gli elementi sono correttamente ordinati rispetto alle $t$ cifre meno significative.
 
 **Complessità:** $O(\log_b k)$ passate, ciascuna di costo $O(n + b)$, quindi
+
 $$T(n) = O\!\left((n+b)\log_b k\right).$$
+
 Usando la conversione di base $\log_b k = \dfrac{\log_2 k}{\log_2 b}$:
+
 $$T(n) = O\!\left((n+b)\cdot\frac{\log k}{\log b}\right).$$
+
 Con la scelta ottimale $b = \Theta(n)$:
+
 $$T(n) = O\!\left(n \cdot \frac{\log k}{\log n}\right).$$
+
 **Lineare se $k = O(n^c)$** con $c$ costante (numero di cifre $d$ costante).
 
 > [!example] Scelta della base per 32 bit

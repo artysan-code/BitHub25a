@@ -6,7 +6,7 @@ tags:
 nota: "[[08 - Applicazioni dei Flussi di Rete]]"
 ---
 # Esercizi — Applicazioni dei Flussi di Rete
-Palestra della nota [[08 - Applicazioni dei Flussi di Rete]]. Le risposte sono in callout **collassato**: leggi la domanda, rispondi a penna, poi apri.
+Palestra della nota [08 - Applicazioni dei Flussi di Rete](../../Appunti/Modulo%20II/08%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md). Le risposte sono in callout **collassato**: leggi la domanda, rispondi a penna, poi apri.
 > [!warning] Nessuna di queste domande viene da una traccia
 > Le applicazioni dei flussi — matching bipartito, cammini disgiunti, image segmentation, baseball elimination — **non compaiono** nelle tracce d'esame raccolte, in nessuna posizione. Tutti gli item qui sotto sono quindi `Domanda costruita`, formulati sulla forma che l'Esercizio 2 usa per le riduzioni.
 > Questo **non** le rende materiale di scarto: sono programma pieno ed esigibili **all'orale**, dove la riduzione a Max-Flow è una domanda naturale. La formula corretta è «nel campione non è chiesto così, allenalo per l'orale», non «puoi saltarlo».

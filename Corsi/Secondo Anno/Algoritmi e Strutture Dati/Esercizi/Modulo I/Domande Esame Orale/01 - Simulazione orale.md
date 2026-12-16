@@ -14,10 +14,10 @@ Colloquio simulato. Il prof parte da una domanda **generale** («parlami di X»)
 7. **Parlami della visita in ampiezza (BFS)**. *(cosa garantisce sui cammini e quanto costa?)*
 
 > [!info]- Dove verificare le risposte
-> 1. [[04 - Algoritmi di Ordinamento#Il problema dell'ordinamento|il problema]] · [[04 - Algoritmi di Ordinamento#Lower bound per confronti: l'albero di decisione|lower bound]]
-> 2. [[04 - Algoritmi di Ordinamento#Ordinamento lineare (senza confronti)|sort lineari]]
-> 3. [[06 - Alberi di Ricerca BST e AVL#Teorema sull'altezza degli AVL|altezza $O(\log n)$]] · [[06 - Alberi di Ricerca BST e AVL#I 4 casi di ribilanciamento|4 casi]]
-> 4. [[05 - Strutture Dati Elementari e Dizionari#Il Tipo di Dato Pila|pila]] · [[05 - Strutture Dati Elementari e Dizionari#Il Tipo di Dato Coda|coda]]
-> 5. [[04 - Algoritmi di Ordinamento#Merge Sort|Merge Sort]]
-> 6. [[06 - Alberi di Ricerca BST e AVL#Proprietà chiave: visita in ordine simmetrico|visita simmetrica]] · [[06 - Alberi di Ricerca BST e AVL#Analisi del costo|costo O(h)]]
-> 7. [[08 - Grafi e Visite#Visita in ampiezza — BFS|BFS]]
+> 1. [il problema](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Il%20problema%20dell%27ordinamento) · [lower bound](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Lower%20bound%20per%20confronti%20l%27albero%20di%20decisione)
+> 2. [sort lineari](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Ordinamento%20lineare%20%28senza%20confronti%29)
+> 3. [altezza $O(\log n)$](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Teorema%20sull%27altezza%20degli%20AVL) · [4 casi](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#I%204%20casi%20di%20ribilanciamento)
+> 4. [pila](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Il%20Tipo%20di%20Dato%20Pila) · [coda](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Il%20Tipo%20di%20Dato%20Coda)
+> 5. [Merge Sort](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Merge%20Sort)
+> 6. [visita simmetrica](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Propriet%C3%A0%20chiave%20visita%20in%20ordine%20simmetrico) · [costo O(h)](../../../Appunti/Modulo%20I/06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md#Analisi%20del%20costo)
+> 7. [BFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20ampiezza%20%E2%80%94%20BFS)

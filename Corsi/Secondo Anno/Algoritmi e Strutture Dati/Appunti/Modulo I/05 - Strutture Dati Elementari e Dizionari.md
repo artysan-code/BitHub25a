@@ -6,7 +6,7 @@ slide: "8"
 capitolo: "Demetrescu cap. 3"
 ---
 # Strutture Dati Elementari e Dizionari
-Questo capitolo introduce la distinzione fondamentale tra **tipo di dato** e **struttura dati**, e analizza le implementazioni elementari dei tipi di dato Dizionario, Pila e Coda. Le complessità sono espresse con la notazione asintotica di [[02 - Notazioni Asintotiche]]. Si esaminano poi le principali tecniche di rappresentazione degli alberi in memoria e gli algoritmi di visita (DFS e BFS), con applicazioni pratiche e pseudocodice tratto direttamente dalle slide del corso. Gli argomenti più avanzati — BST, AVL, heap e code con priorità — sono trattati nelle note successive [[06 - Alberi di Ricerca BST e AVL]] e [[07 - Code con Priorità e Heap]].
+Questo capitolo introduce la distinzione fondamentale tra **tipo di dato** e **struttura dati**, e analizza le implementazioni elementari dei tipi di dato Dizionario, Pila e Coda. Le complessità sono espresse con la notazione asintotica di [02 - Notazioni Asintotiche](02%20-%20Notazioni%20Asintotiche.md). Si esaminano poi le principali tecniche di rappresentazione degli alberi in memoria e gli algoritmi di visita (DFS e BFS), con applicazioni pratiche e pseudocodice tratto direttamente dalle slide del corso. Gli argomenti più avanzati — BST, AVL, heap e code con priorità — sono trattati nelle note successive [06 - Alberi di Ricerca BST e AVL](06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md) e [07 - Code con Priorità e Heap](07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md).
 ## Tipo di Dato vs Struttura Dati
 > [!quote] Definizione — Tipo di Dato
 > Un **tipo di dato** specifica una collezione di oggetti e le operazioni di interesse su tale collezione (es. `insert`, `delete`, `search`). Definisce *cosa* si può fare, non *come*.
@@ -66,7 +66,7 @@ Non è possibile usare la ricerca binaria su una lista (manca accesso diretto), 
 | Lista ordinata     |   $O(n)$    |   $O(n)$    |   $O(n)$    |
 | **BST/AVL**        | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ |
 
-L'ultima riga anticipa il risultato degli [[06 - Alberi di Ricerca BST e AVL]]: per garantire $O(\log n)$ su tutte le operazioni occorrono strutture più sofisticate.
+L'ultima riga anticipa il risultato degli [06 - Alberi di Ricerca BST e AVL](06%20-%20Alberi%20di%20Ricerca%20BST%20e%20AVL.md): per garantire $O(\log n)$ su tutte le operazioni occorrono strutture più sofisticate.
 
 > [!warning] Lista ordinata non migliora la search
 > L'ordinamento nella lista non porta vantaggi per la ricerca: senza accesso diretto alle celle non si può applicare la ricerca binaria. Si paga il costo di insert e delete senza guadagnare su search.
@@ -181,7 +181,7 @@ Con indici a partire da **1**:
 Complessità: trovare padre e figlio $j$-esimo entrambi in $O(1)$.
 
 > [!warning] Spreco di spazio su alberi non completi
-> Il vettore posizionale funziona bene solo per alberi completi o quasi completi. Un albero di $n$ nodi che è una catena (ogni nodo ha al più un figlio) ha altezza $n-1$: l'albero binario completo di altezza $n-1$ ha $2^n - 1$ nodi, quindi la dimensione del vettore posizionale cresce esponenzialmente nel numero di nodi. Il vettore posizionale è la struttura usata per gli [[07 - Code con Priorità e Heap|heap]].
+> Il vettore posizionale funziona bene solo per alberi completi o quasi completi. Un albero di $n$ nodi che è una catena (ogni nodo ha al più un figlio) ha altezza $n-1$: l'albero binario completo di altezza $n-1$ ha $2^n - 1$ nodi, quindi la dimensione del vettore posizionale cresce esponenzialmente nel numero di nodi. Il vettore posizionale è la struttura usata per gli [heap](07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md).
 ### Rappresentazioni collegate (puntatori ai figli)
 Per alberi con numero **limitato** di figli si usa un record per nodo con puntatori diretti ai figli (es. figlio sinistro e destro per alberi binari).
 
@@ -288,7 +288,7 @@ Complessità: ogni nodo è inserito ed estratto dalla coda una sola volta → $O
 > Sull'albero dell'esempio precedente: A, L, B, E, R, O (livello per livello).
 
 > [!info] DFS vs BFS — ruolo delle strutture dati
-> La DFS usa una **Pila** (o la pila di sistema della ricorsione): elabora in profondità. La BFS usa una **Coda**: elabora per larghezza. Questo dualismo Pila/DFS e Coda/BFS ricompare nella visita dei grafi in [[08 - Grafi e Visite]].
+> La DFS usa una **Pila** (o la pila di sistema della ricorsione): elabora in profondità. La BFS usa una **Coda**: elabora per larghezza. Questo dualismo Pila/DFS e Coda/BFS ricompare nella visita dei grafi in [08 - Grafi e Visite](08%20-%20Grafi%20e%20Visite.md).
 ## Applicazioni delle Visite
 ### Calcolo dell'altezza
 L'altezza si calcola con una visita in postordine (bottom-up): prima si calcolano le altezze dei sottoalberi, poi si combina.

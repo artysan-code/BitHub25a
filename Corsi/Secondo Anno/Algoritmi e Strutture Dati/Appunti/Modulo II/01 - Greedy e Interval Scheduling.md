@@ -11,13 +11,13 @@ Questa nota introduce il paradigma **greedy** e lo applica a due problemi:
 - **Interval Scheduling**: con una sola risorsa, eseguire il maggior numero possibile di attività;
 - **Interval Partitioning**: eseguire tutte le attività usando il minor numero possibile di risorse.
 
-La fonte sono le [[01_Interval_scheduling_2025.pdf|slide 01]]: ogni «slide p. N» è un link che apre il PDF a quella pagina. Come si scrive la risposta allo scritto è in fondo, in [[#5. Come si porta all'esame]]. Gli esercizi svolti sono nella palestra [[Esercizi 01 - Greedy e Interval Scheduling]].
+La fonte sono le [slide 01](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf): ogni «slide p. N» è un link che apre il PDF a quella pagina. Come si scrive la risposta allo scritto è in fondo, in [5. Come si porta all'esame](#5.%20Come%20si%20porta%20all%27esame). Gli esercizi svolti sono nella palestra [Esercizi 01 - Greedy e Interval Scheduling](../../Esercizi/Modulo%20II/Esercizi%2001%20-%20Greedy%20e%20Interval%20Scheduling.md).
 
-Collegamenti: l'ordinamento è in [[04 - Algoritmi di Ordinamento]], la coda con priorità in [[07 - Code con Priorità e Heap]].
+Collegamenti: l'ordinamento è in [04 - Algoritmi di Ordinamento](../Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md), la coda con priorità in [07 - Code con Priorità e Heap](../Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md).
 ## 1. Il paradigma greedy
 Immagina una sala e tante richieste di riunione, ognuna con un'ora di inizio e una di fine. Vuoi farcene stare il più possibile. Un algoritmo greedy («goloso») decide **una richiesta alla volta**, seguendo un ordine fissato all'inizio, e **non torna mai indietro** su una scelta fatta.
 
-Le slide lo riassumono in una riga: si considerano i job in un ordine naturale, e si prende ogni job se è compatibile con quelli già presi (slide [[01_Interval_scheduling_2025.pdf#page=4|p. 4]]).
+Le slide lo riassumono in una riga: si considerano i job in un ordine naturale, e si prende ogni job se è compatibile con quelli già presi (slide [p. 4](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=4)).
 
 Lo schema è quasi sempre lo stesso:
 
@@ -27,7 +27,7 @@ Lo schema è quasi sempre lo stesso:
 
 Per questo un greedy è **semplice e veloce**: quasi sempre è un ordinamento seguito da una sola passata. Il prezzo è che a ogni passo fa la scelta che sembra migliore *in quel momento*, e la somma di tante scelte locali **non è detto** dia l'ottimo. *(extra, non da slide)*
 
-**Il criterio è tutto.** Lo stesso problema ammette molti ordini plausibili, e in generale solo alcuni portano all'ottimo. Per Interval Scheduling se ne provano quattro e ne funziona uno solo. Quindi un greedy non è mai «ovviamente» corretto: l'ottimalità va **dimostrata**. Se non ci si riesce, spesso è il segnale che il problema chiede la [[04 - Programmazione Dinamica I (Weighted Independent Set)|programmazione dinamica]]. *(extra, non da slide)*
+**Il criterio è tutto.** Lo stesso problema ammette molti ordini plausibili, e in generale solo alcuni portano all'ottimo. Per Interval Scheduling se ne provano quattro e ne funziona uno solo. Quindi un greedy non è mai «ovviamente» corretto: l'ottimalità va **dimostrata**. Se non ci si riesce, spesso è il segnale che il problema chiede la [programmazione dinamica](04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md). *(extra, non da slide)*
 ## 2. Interval Scheduling
 Una sola risorsa (una sala, una macchina) e tanti **job**, ognuno con un orario di inizio e di fine che non si può spostare. Due job sono **compatibili** se non si sovrappongono. Si vuole eseguire il **maggior numero** di job. Il greedy giusto, come si vedrà, prende sempre il job che finisce prima.
 ### 2.1 Il problema
@@ -39,16 +39,16 @@ Una sola risorsa (una sala, una macchina) e tanti **job**, ognuno con un orario 
 >
 > **Misura (da massimizzare):** la cardinalità $|S|$, cioè il numero di intervalli schedulati.
 
-La slide ([[01_Interval_scheduling_2025.pdf#page=3|p. 3]]) dice «non si sovrappongono» a parole; la formula $f_i \leq s_j$ oppure $f_j \leq s_i$ è nostra, ma conviene scriverla all'esame perché rende la definizione verificabile.
+La slide ([p. 3](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=3)) dice «non si sovrappongono» a parole; la formula $f_i \leq s_j$ oppure $f_j \leq s_i$ è nostra, ma conviene scriverla all'esame perché rende la definizione verificabile.
 
-![[is_istanza_compatibili.png]]
+![L'esempio della slide p. 2: D e G si sovrappongono, quindi sono incompatibili; B, E, H sono a due a due compatibili.](assets/is_istanza_compatibili.png)
 *L'esempio della slide p. 2: D e G si sovrappongono, quindi sono incompatibili; B, E, H sono a due a due compatibili.*
 
 Il problema è anche detto **job scheduling su una singola risorsa**: la risorsa (macchina, aula, processore) può gestire un solo job alla volta.
 
-**Notazione.** $J$ è l'insieme dei job e $j$ il singolo job. Le slide scrivono inizio e fine come $s_j$ e $f_j$; nella dimostrazione ([[01_Interval_scheduling_2025.pdf#page=27|p. 27]]) usano anche la forma con le parentesi, $f(i_r)$. Qui si usa $s(j)$ e $f(j)$ anche altrove, perché compare $f(j^*)$, che a pedici diventerebbe un pedice dentro un pedice.
+**Notazione.** $J$ è l'insieme dei job e $j$ il singolo job. Le slide scrivono inizio e fine come $s_j$ e $f_j$; nella dimostrazione ([p. 27](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=27)) usano anche la forma con le parentesi, $f(i_r)$. Qui si usa $s(j)$ e $f(j)$ anche altrove, perché compare $f(j^*)$, che a pedici diventerebbe un pedice dentro un pedice.
 ### 2.2 Quale ordine? Tre ordini sbagliati
-Lo schema è: considera i job in un certo ordine, e aggiungili a $S$ se sono compatibili con quelli già scelti. Le slide provano quattro ordini (slide [[01_Interval_scheduling_2025.pdf#page=4|p. 4]]):
+Lo schema è: considera i job in un certo ordine, e aggiungili a $S$ se sono compatibili con quelli già scelti. Le slide provano quattro ordini (slide [p. 4](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=4)):
 
 | Ordine | Si considerano i job… | Funziona? |
 |---|---|---|
@@ -57,21 +57,21 @@ Lo schema è: considera i job in un certo ordine, e aggiungili a $S$ se sono com
 | Shortest interval | per durata crescente | no |
 | Fewest conflicts | per numero di conflitti crescente | no |
 
-Per dire che un ordine è sbagliato basta **un controesempio**: un'istanza concreta in cui il greedy con quell'ordine prende meno job dell'ottimo. Le slide disegnano i controesempi senza numeri (slide [[01_Interval_scheduling_2025.pdf#page=5|p. 5]]); qui ci sono con i numeri, come vanno scritti all'esame.
+Per dire che un ordine è sbagliato basta **un controesempio**: un'istanza concreta in cui il greedy con quell'ordine prende meno job dell'ottimo. Le slide disegnano i controesempi senza numeri (slide [p. 5](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=5)); qui ci sono con i numeri, come vanno scritti all'esame.
 
 **Ordine per inizio.** Un job lungo L = [0, 9] e quattro job corti: a = [1, 2], b = [3, 4], c = [5, 6], d = [7, 8].
 
 - Il greedy prende L, che inizia per primo. Tutti gli altri si sovrappongono a L e vengono scartati: **1 job**.
 - L'ottimo prende a, b, c, d, compatibili tra loro: **4 job**.
 
-![[is_ce_inizio.png]]
+![is ce inizio](assets/is_ce_inizio.png)
 
 **Ordine per durata.** x = [0, 3], c = [2, 4], y = [3, 6].
 
 - Il greedy prende c, il più corto. Si sovrappone sia a x sia a y, che vengono scartati: **1 job**.
 - L'ottimo prende x e y. Sono compatibili: x finisce a 3 e y inizia a 3, e toccarsi non è sovrapporsi. **2 job**.
 
-![[is_ce_durata.png]]
+![is ce durata](assets/is_ce_durata.png)
 
 **Ordine per numero di conflitti.** Serve un'istanza in cui il job con meno conflitti è proprio quello che rovina l'ottimo. È la figura della slide p. 5, con i numeri.
 
@@ -80,14 +80,14 @@ Per dire che un ordine è sbagliato basta **un controesempio**: un'istanza concr
 - Il greedy prende m, che elimina B2 e B3; poi B1 e B4: **3 job**.
 - L'ottimo prende B1, B2, B3, B4: **4 job**.
 
-![[is_ce_conflitti.png]]
+![p1, p2, p3 sono le tre copie di 1, 4; q1, q2, q3 le tre copie di 7, 10. B1 e B4 sono presi sia dal greedy sia dall'ottimo.](assets/is_ce_conflitti.png)
 *p1, p2, p3 sono le tre copie di [1, 4]; q1, q2, q3 le tre copie di [7, 10]. B1 e B4 sono presi sia dal greedy sia dall'ottimo.*
 
 Questo terzo controesempio è il più difficile da ricostruire. All'esame sono usciti i primi due; del terzo basta saper spiegare perché fallisce: il job con meno conflitti può stare proprio in mezzo a due job dell'ottimo.
 
 **Perché funziona l'ordine per fine.** Ordinare per fine libera la risorsa il prima possibile, e così lascia il massimo spazio ai job che restano. *(extra, non da slide: la ragione intuitiva; la prova è in 2.4)*
 ### 2.3 L'algoritmo earliest-finish-time-first
-Si scorrono i job in ordine crescente di fine, e si prende ogni job compatibile con l'**ultimo** job preso (slide [[01_Interval_scheduling_2025.pdf#page=6|p. 6]]).
+Si scorrono i job in ordine crescente di fine, e si prende ogni job compatibile con l'**ultimo** job preso (slide [p. 6](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=6)).
 
 ```pseudo
 \begin{algorithm}
@@ -107,11 +107,11 @@ Si scorrono i job in ordine crescente di fine, e si prende ogni job compatibile 
 \end{algorithm}
 ```
 
-**Perché basta confrontarsi con l'ultimo job preso.** I job arrivano in ordine di fine, quindi l'ultimo preso, $j^*$, è quello che finisce più tardi fra quelli in $S$. Se il nuovo job inizia dopo la fine di $j^*$, inizia anche dopo la fine di tutti gli altri. Il controllo è un solo confronto, $s(j) \geq f(j^*)$, che costa $O(1)$ invece di $O(|S|)$ (slide [[01_Interval_scheduling_2025.pdf#page=26|p. 26]]).
+**Perché basta confrontarsi con l'ultimo job preso.** I job arrivano in ordine di fine, quindi l'ultimo preso, $j^*$, è quello che finisce più tardi fra quelli in $S$. Se il nuovo job inizia dopo la fine di $j^*$, inizia anche dopo la fine di tutti gli altri. Il controllo è un solo confronto, $s(j) \geq f(j^*)$, che costa $O(1)$ invece di $O(|S|)$ (slide [p. 26](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=26)).
 
-**Complessità.** L'ordinamento costa $O(n \log n)$ (MergeSort o HeapSort, vedi [[04 - Algoritmi di Ordinamento]]); la passata costa $O(n)$, un confronto per job. In tutto $O(n \log n)$, dominato dall'ordinamento.
+**Complessità.** L'ordinamento costa $O(n \log n)$ (MergeSort o HeapSort, vedi [04 - Algoritmi di Ordinamento](../Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md)); la passata costa $O(n)$, un confronto per job. In tutto $O(n \log n)$, dominato dall'ordinamento.
 
-**Esempio.** Gli otto job della slide p. 2, che sono anche quelli della demo (slide [[01_Interval_scheduling_2025.pdf#page=7|pp. 7-25]]). Ordinati per fine, l'ordine di lettura è B, C, A, E, D, F, G, H. Poi si scorre la lista una volta sola, tenendo $j^*$ = ultimo job preso.
+**Esempio.** Gli otto job della slide p. 2, che sono anche quelli della demo (slide [pp. 7-25](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=7)). Ordinati per fine, l'ordine di lettura è B, C, A, E, D, F, G, H. Poi si scorre la lista una volta sola, tenendo $j^*$ = ultimo job preso.
 
 | Passo | Job | Inizio | Fine | Confronto $s(j) \geq f(j^*)$ | Esito |
 |---|---|---|---|---|---|
@@ -124,14 +124,14 @@ Si scorrono i job in ordine crescente di fine, e si prende ogni job compatibile 
 | 7 | G | 6 | 10 | 6 ≥ 7? no | scartato |
 | 8 | H | 8 | 11 | 8 ≥ 7? sì | **preso**, $j^* = H$ |
 
-![[is_eft_esecuzione.png]]
+![Le linee rosse segnano la fine dell'ultimo job preso; a destra il confronto di ogni passo.](assets/is_eft_esecuzione.png)
 *Le linee rosse segnano la fine dell'ultimo job preso; a destra il confronto di ogni passo.*
 
 Risultato: {B, E, H}, 3 job. È ottimo: in questa istanza non esistono 4 job a due a due compatibili. È la stessa soluzione della slide p. 25.
 ### 2.4 Perché è ottimo
 L'idea: si mettono in fila, in ordine di fine, i job del greedy e quelli di una soluzione ottima. Il greedy **non resta mai indietro**: il suo 1° job finisce non più tardi del 1° dell'ottimo, il 2° non più tardi del 2°, e così via. Se l'ottimo avesse un job in più, quel job inizierebbe dopo la fine dell'ultimo job del greedy: il greedy l'avrebbe trovato libero e l'avrebbe preso.
 
-La prova ha due pezzi: un lemma per induzione (slide [[01_Interval_scheduling_2025.pdf#page=27|p. 27]]) e un teorema per assurdo (slide [[01_Interval_scheduling_2025.pdf#page=28|p. 28]]). Notazione: $i_1, \ldots, i_k$ sono i job del greedy e $j_1, \ldots, j_m$ quelli di una soluzione ottima, entrambi in ordine di fine.
+La prova ha due pezzi: un lemma per induzione (slide [p. 27](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=27)) e un teorema per assurdo (slide [p. 28](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=28)). Notazione: $i_1, \ldots, i_k$ sono i job del greedy e $j_1, \ldots, j_m$ quelli di una soluzione ottima, entrambi in ordine di fine.
 
 > [!quote] Lemma (slide p. 27)
 > Per ogni $r = 1, \ldots, k$ vale $f(i_r) \leq f(j_r)$: il $r$-esimo job del greedy finisce non più tardi del $r$-esimo job dell'ottimo.
@@ -146,7 +146,7 @@ La prova ha due pezzi: un lemma per induzione (slide [[01_Interval_scheduling_20
 > 4. Quando il greedy sceglieva il suo $r$-esimo job, $j_r$ era quindi tra i candidati disponibili.
 > 5. Il greedy prende sempre il candidato che finisce prima, perciò $f(i_r) \leq f(j_r)$. $\square$
 
-![[is_lemma_schema.png]]
+![Il passo induttivo: j_r inizia dopo la fine di i{r-1} (linea tratteggiata), quindi era libero anche per il greedy.](assets/is_lemma_schema.png)
 *Il passo induttivo: $j_r$ inizia dopo la fine di $i_{r-1}$ (linea tratteggiata), quindi era libero anche per il greedy.*
 
 > [!quote] Teorema (slide p. 28)
@@ -159,10 +159,10 @@ La prova ha due pezzi: un lemma per induzione (slide [[01_Interval_scheduling_20
 > 4. Dunque $j_{k+1}$ è compatibile con tutti i job del greedy, che continuando a scorrere la lista l'avrebbe preso.
 > 5. Contraddizione: il greedy non si sarebbe fermato a $k$ job. Quindi $m = k$. $\square$
 
-![[is_teorema_schema.png]]
+![Se l'ottimo avesse un job in più, j{k+1} inizierebbe dopo la fine di i_k e sarebbe libero per il greedy.](assets/is_teorema_schema.png)
 *Se l'ottimo avesse un job in più, $j_{k+1}$ inizierebbe dopo la fine di $i_k$ e sarebbe libero per il greedy.*
 ### 2.5 Le due tecniche di dimostrazione
-*(extra, non da slide: le slide fanno «lemma + teorema per assurdo» senza dare un nome alla tecnica; i nomi vengono da Kleinberg-Tardos §4.1)* I nomi però compaiono nelle tracce: nella traccia del [[ASD_compito2023_09_12_mod2.pdf|12/09/2023]] un'affermazione parla di *Exchange Argument*. Conviene riconoscerli.
+*(extra, non da slide: le slide fanno «lemma + teorema per assurdo» senza dare un nome alla tecnica; i nomi vengono da Kleinberg-Tardos §4.1)* I nomi però compaiono nelle tracce: nella traccia del [12/09/2023](../../Materiale%20Didattico/Modulo%20II/Esami/2022-2023/ASD_compito2023_09_12_mod2.pdf) un'affermazione parla di *Exchange Argument*. Conviene riconoscerli.
 
 **Greedy stays ahead, «il greedy non resta mai indietro».** Si sceglie una misura dei progressi passo per passo e si dimostra per induzione che il greedy è sempre almeno avanti quanto l'ottimo; all'ultimo passo se ne ricava che è ottimo. È esattamente la prova di 2.4: la misura è «quando finisce il $r$-esimo job». Si usa quando la soluzione cresce un pezzo alla volta.
 
@@ -170,7 +170,7 @@ La prova ha due pezzi: un lemma per induzione (slide [[01_Interval_scheduling_20
 
 Un esempio sullo stesso problema. Prendi una soluzione ottima. Il suo primo job $j_1$ non finisce prima di $i_1$, perché il greedy ha preso il job che finisce prima di tutti. Sostituisci $j_1$ con $i_1$: finisce prima, quindi resta compatibile con $j_2, j_3, \ldots$, e il numero di job non cambia. Hai di nuovo una soluzione ottima, che ora comincia come quella del greedy. Ripetendo lo scambio sul secondo job, poi sul terzo, l'ottimo diventa la soluzione del greedy.
 
-Lo ritroverai nella dimostrazione della proprietà del taglio per i [[03 - Minimum Spanning Tree|minimi alberi ricoprenti]], e nei problemi di scheduling con penalità (minimize lateness).
+Lo ritroverai nella dimostrazione della proprietà del taglio per i [minimi alberi ricoprenti](03%20-%20Minimum%20Spanning%20Tree.md), e nei problemi di scheduling con penalità (minimize lateness).
 ## 3. Interval Partitioning
 Ora le lezioni vanno fatte **tutte**, e ognuna ha un orario fisso. La domanda è quante **aule** servono, al minimo. La risposta sta in un numero solo: il momento più affollato della giornata. Se alle 9:30 ci sono 3 lezioni in corso insieme, servono almeno 3 aule. Il greedy giusto prende le lezioni in ordine di inizio e apre un'aula nuova solo quando tutte quelle aperte sono occupate.
 ### 3.1 Il problema
@@ -182,14 +182,14 @@ Ora le lezioni vanno fatte **tutte**, e ognuna ha un orario fisso. La domanda è
 >
 > **Misura (da minimizzare):** il numero di classi $d$.
 
-Il problema modella l'assegnazione delle lezioni alle aule: gli orari sono fissi, e si vuole usare il minor numero di aule (slide [[01_Interval_scheduling_2025.pdf#page=32|p. 32]]).
+Il problema modella l'assegnazione delle lezioni alle aule: gli orari sono fissi, e si vuole usare il minor numero di aule (slide [p. 32](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=32)).
 
-![[ip_istanza_4_aule_it.png]]
-*L'esempio delle slide: 10 lezioni dalle 9:00 alle 16:30 sistemate in 4 aule. È valido, ma non ottimo: la stessa istanza si serve con 3 aule (slide [[01_Interval_scheduling_2025.pdf#page=30|pp. 30-31]]).*
+![L'esempio delle slide: 10 lezioni dalle 9:00 alle 16:30 sistemate in 4 aule. È valido, ma non ottimo: la stessa istanza si serve con 3 aule (slide 01_Interval_scheduling_2025.pdf#page=30|pp. 30-31).](assets/ip_istanza_4_aule_it.png)
+*L'esempio delle slide: 10 lezioni dalle 9:00 alle 16:30 sistemate in 4 aule. È valido, ma non ottimo: la stessa istanza si serve con 3 aule (slide [pp. 30-31](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=30)).*
 ### 3.2 La profondità: quante aule servono almeno
 In ogni istante, quante lezioni sono **in corso insieme**? Il massimo di questo conteggio si chiama **profondità**, e si scoprirà che è esattamente il numero di aule che servono.
 
-![[ip_depth_esempi.png]]
+![A sinistra il picco: nell'istante 3,5 le tre lezioni sono in corso insieme, profondità 3. A destra due lezioni che si toccano senza sovrapporsi: profondità 1.](assets/ip_depth_esempi.png)
 *A sinistra il picco: nell'istante 3,5 le tre lezioni sono in corso insieme, profondità 3. A destra due lezioni che si toccano senza sovrapporsi: profondità 1.*
 
 > [!quote] Definizione — Profondità (slide p. 49)
@@ -206,9 +206,9 @@ Il motivo: nell'istante più affollato quelle lezioni sono tutte in corso insiem
 
 **La profondità non è il numero di conflitti.** Guarda un solo istante e conta quante lezioni sono in corso lì; non conta quante coppie si sovrappongono in tutta la giornata. Per esempio [1, 4], [2, 5] e [3, 6] sono in corso tutte e tre nell'istante 3,5: profondità 3.
 ### 3.3 Quale ordine? E quale aula?
-Lo schema delle slide è: si considerano le lezioni in un ordine naturale; si assegna ogni lezione a un'aula libera («quale?»); se non ce n'è nessuna, si apre un'aula nuova (slide [[01_Interval_scheduling_2025.pdf#page=33|p. 33]]).
+Lo schema delle slide è: si considerano le lezioni in un ordine naturale; si assegna ogni lezione a un'aula libera («quale?»); se non ce n'è nessuna, si apre un'aula nuova (slide [p. 33](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=33)).
 
-L'ordine giusto è **per tempo di inizio**. Gli altri tre (per fine, per durata, per numero di conflitti) hanno controesempi: la slide [[01_Interval_scheduling_2025.pdf#page=34|p. 34]] ne disegna uno per ciascuno, senza numeri, con il greedy che apre 3 aule dove ne bastano 2.
+L'ordine giusto è **per tempo di inizio**. Gli altri tre (per fine, per durata, per numero di conflitti) hanno controesempi: la slide [p. 34](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=34) ne disegna uno per ciascuno, senza numeri, con il greedy che apre 3 aule dove ne bastano 2.
 
 > [!warning] Il «quale?» della slide conta
 > Quando più aule sono libere, lo schema non dice quale usare. Con l'ordine **per inizio** la scelta non conta: la prova in 3.5 vale per qualunque aula. Con l'ordine **per fine** la scelta conta: il controesempio qui sotto funziona solo se la lezione va nell'aula «sbagliata». Nella risposta va quindi detta la regola di scelta.
@@ -224,7 +224,7 @@ L'ordine giusto è **per tempo di inizio**. Gli altri tre (per fine, per durata,
 
 Il greedy usa 3 aule, l'ottimo 2: {B, C} e {A, D}. Se al passo 3 D andasse nell'aula 2, C entrerebbe nell'aula 1 e il greedy userebbe 2 aule.
 
-![[ip_ce_fine.png]]
+![ip ce fine](assets/ip_ce_fine.png)
 
 **Ordine per durata.** A = [0, 1], B = [3, 5], C = [0, 3], D = [1, 5]. Profondità 2. Ordine per durata: A (1), B (2), C (3), D (4).
 
@@ -234,7 +234,7 @@ Il greedy usa 3 aule, l'ottimo 2: {B, C} e {A, D}. Se al passo 3 D andasse nell'
 
 Il greedy usa 3 aule, l'ottimo 2: {A, D} e {C, B}. Qui la scelta dell'aula non conta: a ogni passo c'è al massimo un'aula libera.
 
-![[ip_ce_durata.png]]
+![ip ce durata](assets/ip_ce_durata.png)
 
 **Ordine per numero di conflitti.** A = [0, 1], B = [2, 3], C = [0, 2], D = [1, 3]. Profondità 2. A e B hanno 1 conflitto ciascuno, C e D ne hanno 2: ci sono pareggi, e lo schema non dice come risolverli. L'ordine A, B, C, D è ammesso.
 
@@ -244,9 +244,9 @@ Il greedy usa 3 aule, l'ottimo 2: {A, D} e {C, B}. Qui la scelta dell'aula non c
 
 Il greedy usa 3 aule, l'ottimo 2: {A, D} e {C, B}.
 
-![[ip_ce_conflitti.png]]
+![ip ce conflitti](assets/ip_ce_conflitti.png)
 ### 3.4 L'algoritmo earliest-start-time-first
-Si scorrono le lezioni in ordine di inizio. Ogni lezione va in un'aula libera qualunque; se non ce n'è, si apre un'aula nuova (slide [[01_Interval_scheduling_2025.pdf#page=35|p. 35]]).
+Si scorrono le lezioni in ordine di inizio. Ogni lezione va in un'aula libera qualunque; se non ce n'è, si apre un'aula nuova (slide [p. 35](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=35)).
 
 ```pseudo
 \begin{algorithm}
@@ -267,7 +267,7 @@ Si scorrono le lezioni in ordine di inizio. Ogni lezione va in un'aula libera qu
 \end{algorithm}
 ```
 
-**Implementazione e complessità** (slide [[01_Interval_scheduling_2025.pdf#page=48|p. 48]]). Le aule stanno in una [[07 - Code con Priorità e Heap|coda con priorità (min-heap)]], con chiave = l'ora in cui finisce l'ultima lezione dell'aula.
+**Implementazione e complessità** (slide [p. 48](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=48)). Le aule stanno in una [coda con priorità (min-heap)](../Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md), con chiave = l'ora in cui finisce l'ultima lezione dell'aula.
 
 - **FIND-MIN** trova l'aula che si libera prima: se si libera entro l'inizio della lezione, la lezione va lì; altrimenti tutte le aule sono occupate.
 - **INSERT** apre un'aula nuova.
@@ -275,9 +275,9 @@ Si scorrono le lezioni in ordine di inizio. Ogni lezione va in un'aula libera qu
 
 Sono $O(n)$ operazioni sulla coda, ognuna $O(\log n)$: in tutto $O(n \log n)$, più $O(n \log n)$ per l'ordinamento. Questa implementazione sceglie sempre l'aula che si è liberata prima; la slide lo annota come osservazione, e la scelta non cambia la correttezza.
 
-**Esempio.** Le 10 lezioni delle slide, prese in ordine di inizio (demo, slide [[01_Interval_scheduling_2025.pdf#page=36|pp. 36-47]]). Risultato: aula 1 = a, e, h; aula 2 = b, g, i; aula 3 = c, d, f, j.
+**Esempio.** Le 10 lezioni delle slide, prese in ordine di inizio (demo, slide [pp. 36-47](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=36)). Risultato: aula 1 = a, e, h; aula 2 = b, g, i; aula 3 = c, d, f, j.
 
-![[ip_depth_3_aule_it.png]]
+![Alle 9:30 a, b e c sono in corso insieme: profondità 3, e l'algoritmo usa proprio 3 aule (la stessa figura è a p. 49).](assets/ip_depth_3_aule_it.png)
 *Alle 9:30 a, b e c sono in corso insieme: profondità 3, e l'algoritmo usa proprio 3 aule (la stessa figura è a p. 49).*
 
 Che usi esattamente tante aule quanta è la profondità non è un caso di questa istanza: è l'uguaglianza dimostrata qui sotto.
@@ -287,7 +287,7 @@ L'idea, in due disuguaglianze:
 - **Nessuno fa meglio della profondità**: nel momento più affollato ogni lezione in corso vuole un'aula sua.
 - **Il greedy non fa peggio della profondità**: quando apre l'aula numero $d$, tutte le $d-1$ aule aperte hanno una lezione in corso; con la nuova lezione sono $d$ lezioni insieme, quindi la profondità è almeno $d$.
 
-Prima un'osservazione (slide [[01_Interval_scheduling_2025.pdf#page=50|p. 50]]): l'algoritmo non mette mai due lezioni incompatibili nella stessa aula, perché una lezione entra in un'aula solo se è compatibile con quelle già dentro.
+Prima un'osservazione (slide [p. 50](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf#page=50)): l'algoritmo non mette mai due lezioni incompatibili nella stessa aula, perché una lezione entra in un'aula solo se è compatibile con quelle già dentro.
 
 > [!quote] Teorema (slide p. 50)
 > L'algoritmo earliest-start-time-first è ottimo: usa esattamente $\text{depth}$ aule.
@@ -306,7 +306,7 @@ Prima un'osservazione (slide [[01_Interval_scheduling_2025.pdf#page=50|p. 50]]):
 >
 > **Conclusione.** $d = \text{depth}$: l'algoritmo usa il minimo numero di aule possibile. $\square$
 
-![[ip_dimostrazione_parte_b.png]]
+![La Parte B: quando j fa aprire l'aula d, in ognuna delle d-1 aule c'è una lezione iniziata prima di s(j) che finisce dopo.](assets/ip_dimostrazione_parte_b.png)
 *La Parte B: quando $j$ fa aprire l'aula $d$, in ognuna delle $d-1$ aule c'è una lezione iniziata prima di $s(j)$ che finisce dopo.*
 ## 4. Riepilogo
 | Problema | Obiettivo | Ordine giusto | Struttura di supporto | Costo |
@@ -316,7 +316,7 @@ Prima un'osservazione (slide [[01_Interval_scheduling_2025.pdf#page=50|p. 50]]):
 
 **Perché i due problemi ordinano in modo diverso** *(extra, non da slide)*. In Interval Scheduling la risorsa è una sola e si vogliono accettare più job possibile: conviene liberarla il prima possibile, quindi si guarda chi finisce prima. In Interval Partitioning le lezioni si fanno tutte e si vogliono usare meno aule: si procede in ordine di inizio e si conta quante lezioni devono stare insieme. Il picco, la profondità, è il numero minimo di aule, e il greedy lo raggiunge esattamente.
 ## 5. Come si porta all'esame
-Allo scritto questi due problemi escono nell'Es. 2: in 9 tracce su 27, più una volta nell'Es. 1. La forma è quasi sempre la stessa: definizione, poi controesempio a un ordine sbagliato (o l'ordine giusto), poi dimostrazione. Le domande una per una, con le risposte modello, sono nella palestra [[Esercizi 01 - Greedy e Interval Scheduling]].
+Allo scritto questi due problemi escono nell'Es. 2: in 9 tracce su 27, più una volta nell'Es. 1. La forma è quasi sempre la stessa: definizione, poi controesempio a un ordine sbagliato (o l'ordine giusto), poi dimostrazione. Le domande una per una, con le risposte modello, sono nella palestra [Esercizi 01 - Greedy e Interval Scheduling](../../Esercizi/Modulo%20II/Esercizi%2001%20-%20Greedy%20e%20Interval%20Scheduling.md).
 
 Le risposte qui sotto sono nostre: il professore non pubblica soluzioni, e non sappiamo con certezza cosa premia in correzione. Sono costruite sulle slide.
 ### 5.1 Lo schema di ogni risposta
@@ -328,7 +328,7 @@ Le risposte qui sotto sono nostre: il professore non pubblica soluzioni, e non s
 | Dimostrazione | 10 | i passi chiave in ordine, una riga ciascuno, e la conclusione |
 | Algoritmo e complessità | 5 | ordine, passata, struttura di supporto, costo di ogni fase, costo totale |
 ### 5.2 Due esercizi interi, scritti come sul foglio
-**Interval Scheduling**, Es. 2 della traccia del [[ASD_compito2025_01_21_mod2.pdf|21/01/2025]].
+**Interval Scheduling**, Es. 2 della traccia del [21/01/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2023-2024/ASD_compito2025_01_21_mod2.pdf).
 
 *A. «Si definisca formalmente IS.» (Max 5 righe)*
 
@@ -347,7 +347,7 @@ Lemma: per ogni $r \leq k$, $f(i_r) \leq f(j_r)$. Per $r = 1$ vale perché il gr
 Per $r > 1$: $s(j_r) \geq f(j_{r-1}) \geq f(i_{r-1})$ per ipotesi induttiva, quindi $j_r$ era disponibile per il greedy, che ha preso quello che finisce prima: $f(i_r) \leq f(j_r)$.
 Teorema: se fosse $m > k$, per il lemma $s(j_{k+1}) \geq f(j_k) \geq f(i_k)$, quindi $j_{k+1}$ sarebbe compatibile con tutto il greedy, che l'avrebbe preso. Contraddizione: $m = k$.
 
-**Interval Partitioning**, Es. 2 della traccia del [[ASD_compito2026_09_22_mod2.pdf|22/09/2026]], identico a quello del [[ASD_compito2026_06_30_mod2.pdf|30/06/2026]].
+**Interval Partitioning**, Es. 2 della traccia del [22/09/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_09_22_mod2.pdf), identico a quello del [30/06/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_06_30_mod2.pdf).
 
 *1. «Si definisca formalmente il problema.» (Max 5 righe)*
 
@@ -391,13 +391,13 @@ Allora $d = \text{depth}$, il minimo possibile: il greedy è ottimo.
 **In generale.** Sforare il limite di righe. Prima si scrivono i passi chiave, poi, se resta spazio, i dettagli.
 ### 5.4 Dove è uscito
 **Interval Scheduling**
-- [[ASD_compito2022_06_22_mod2.pdf|22/06/2022]]: ordine giusto, controesempio per durata, proprietà chiave (il lemma).
-- [[ASD_compito2023_09_12_mod2.pdf|12/09/2023]]: Es. 1, affermazioni; una cita l'*Exchange Argument*.
-- [[ASD_compito2024_02_19_mod2.pdf|19/02/2024]]: definizione, controesempio per durata, ordine giusto, idea della dimostrazione.
-- [[ASD_compito2025_01_21_mod2.pdf|21/01/2025]]: definizione, ordine giusto, idea della dimostrazione.
-- [[ASD_compito2026_07_20_mod2.pdf|20/07/2026]]: definizione, controesempio per inizio, idea della dimostrazione.
+- [22/06/2022](../../Materiale%20Didattico/Modulo%20II/Esami/2021-2022/ASD_compito2022_06_22_mod2.pdf): ordine giusto, controesempio per durata, proprietà chiave (il lemma).
+- [12/09/2023](../../Materiale%20Didattico/Modulo%20II/Esami/2022-2023/ASD_compito2023_09_12_mod2.pdf): Es. 1, affermazioni; una cita l'*Exchange Argument*.
+- [19/02/2024](../../Materiale%20Didattico/Modulo%20II/Esami/2022-2023/ASD_compito2024_02_19_mod2.pdf): definizione, controesempio per durata, ordine giusto, idea della dimostrazione.
+- [21/01/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2023-2024/ASD_compito2025_01_21_mod2.pdf): definizione, ordine giusto, idea della dimostrazione.
+- [20/07/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_07_20_mod2.pdf): definizione, controesempio per inizio, idea della dimostrazione.
 
 **Interval Partitioning**
-- [[ASD_compito2022_09_28_mod2.pdf|28/09/2022]] e [[ASD_compito2025_02_18_mod2.pdf|18/02/2025]]: definizione, profondità e il suo ruolo.
-- [[ASD_compito2025_09_09_mod2.pdf|09/09/2025]]: definizione, controesempio per fine, descrizione dell'algoritmo e complessità.
-- [[ASD_compito2026_06_30_mod2.pdf|30/06/2026]] e [[ASD_compito2026_09_22_mod2.pdf|22/09/2026]]: definizione, controesempio per fine, correttezza dell'ordine per inizio.
+- [28/09/2022](../../Materiale%20Didattico/Modulo%20II/Esami/2021-2022/ASD_compito2022_09_28_mod2.pdf) e [18/02/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2023-2024/ASD_compito2025_02_18_mod2.pdf): definizione, profondità e il suo ruolo.
+- [09/09/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2024-2025/ASD_compito2025_09_09_mod2.pdf): definizione, controesempio per fine, descrizione dell'algoritmo e complessità.
+- [30/06/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_06_30_mod2.pdf) e [22/09/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_09_22_mod2.pdf): definizione, controesempio per fine, correttezza dell'ordine per inizio.

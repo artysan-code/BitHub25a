@@ -10,7 +10,7 @@ nota:
   - "[[Formulario Modulo II]]"
 ---
 # Palestra — Programmazione Dinamica
-Tutto l'allenamento della DP in un posto solo: **su cosa esercitarsi**. La teoria e la procedura — i cinque passi, come si scrive ciascuna forma, il repertorio dei problemi noti — stanno in [[Formulario Modulo II#Programmazione Dinamica]] e qui non si ripetono.
+Tutto l'allenamento della DP in un posto solo: **su cosa esercitarsi**. La teoria e la procedura — i cinque passi, come si scrive ciascuna forma, il repertorio dei problemi noti — stanno in [Formulario Modulo II > Programmazione Dinamica](Formulario%20Modulo%20II.md#Programmazione%20Dinamica) e qui non si ripetono.
 Dentro ci sono quattro cose: il **riconoscimento** (da una traccia mai vista alla forma della tabella, ricavato dall'audit delle 24 tracce), le **otto tracce d'esame** su cui allenarsi con indizio e soluzione richiudibili, **altre sette tracce** con la sola soluzione richiudibile, le **cinque tracce risolte** per intero, e le **domande di teoria** realmente uscite ai compiti.
 
 > [!info] Otto famiglie qui, sei forme nel Formulario — è la stessa cosa
@@ -57,7 +57,7 @@ Funzione obiettivo: **massimo in 12 casi**, **minimo in 4** (18/07/2022 costo no
 > [!info] Il trend delle ultime quattro tracce
 > Da febbraio 2026 la consegna **dà il nome accademico del problema fra parentesi**: *(La linea della metro D)*, *(minimum dominating set with discounts)*, *(Canguro)*, *(almost monochromatic longest increasing subsequence)*. Negli ultimi tre casi il titolo **è il suggerimento**: dice quale problema noto stai guardando e quale parametro è stato aggiunto. Prima cosa da fare all'esame: leggere il titolo e tradurlo in famiglia.
 ## Le otto famiglie — mappa
-Ogni riga è una forma di tabella. La colonna «riferimento slide» è il problema del corso da cui la famiglia deriva; la colonna «tracce» conta le 17 assegnando a ciascuna la sua famiglia **principale** — le dimensioni innestate sopra sono nella colonna «innesto» dell'[[#Indice completo — traccia per traccia|indice completo]].
+Ogni riga è una forma di tabella. La colonna «riferimento slide» è il problema del corso da cui la famiglia deriva; la colonna «tracce» conta le 17 assegnando a ciascuna la sua famiglia **principale** — le dimensioni innestate sopra sono nella colonna «innesto» dell'[indice completo](#Indice%20completo%20%E2%80%94%20traccia%20per%20traccia).
 
 | # | Famiglia | Tabella | Costo tipico | Riferimento slide | Tracce |
 |---|---|---|---|---|---|
@@ -99,12 +99,15 @@ Quattro domande, in quest'ordine. La prima fissa il **numero di indici geometric
 > [!warning] La domanda 2 è l'unica che conta davvero
 > Le famiglie F4 e F5 nascono entrambe da un «non mi basta $\text{OPT}(i-1)$», e la differenza fra le due decide la complessità: dominio del secondo indice **numerico** (limitato da un valore dell'input) contro **fisso** (limitato da una costante o da $n$). Sbagliare qui non produce un algoritmo sbagliato, produce una complessità sbagliata — e la complessità è metà del punteggio dell'esercizio.
 ## F1 · Catena lineare a salto fisso
-La famiglia di [[04 - Programmazione Dinamica I (Weighted Independent Set)|WIS su cammino]]: oggetti in fila, si decide su ciascuno, e la decisione «prendo $i$» esclude una **finestra di ampiezza fissa**, nota a priori dal testo. Un solo indice, un numero costante di rami, cella $O(1)$.
+La famiglia di [WIS su cammino](../../Appunti/Modulo%20II/04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md): oggetti in fila, si decide su ciascuno, e la decisione «prendo $i$» esclude una **finestra di ampiezza fissa**, nota a priori dal testo. Un solo indice, un numero costante di rami, cella $O(1)$.
 **Segnale nella traccia** — «non puoi farlo per due giorni consecutivi», «fra una vincita e l'altra almeno 3 settimane», «questa mossa consuma le due monete successive», «il furgone rosso copre tre giorni». La parola chiave è un **numero costante** che dice quante posizioni si bruciano.
 **Sottoproblema** — $\text{OPT}(i)$: ottimo sul prefisso $1..i$ (se il vincolo guarda indietro) oppure sul suffisso $i..n$ (se ogni mossa proietta in avanti, come nei giochi a pila e nei problemi di copertura).
 **Ricorrenza tipo** — un ramo «salto $i$», uno o più rami «uso $i$ e atterro $d$ posizioni più in là»:
+
 $$\text{OPT}(i) = \max\bigl\{\text{OPT}(i-1),\ v_i + \text{OPT}(i-d-1)\bigr\} \qquad\text{(prefisso)}$$
+
 $$\text{OPT}(i) = \min\bigl\{c_i^{(1)} + \text{OPT}(i+d_1),\ c_i^{(2)} + \text{OPT}(i+d_2)\bigr\} \qquad\text{(suffisso, copertura)}$$
+
 **Caso base** — $\text{OPT}(i)=0$ per ogni $i \le 0$ (prefisso) o $i>n$ (suffisso). Va scritto come **disuguaglianza**, non come singolo valore: se la ricorrenza salta di $3$ o $4$, genera più indici fuori range contemporaneamente.
 **Costo** — $\Theta(n)$ celle $\times$ $O(1)$ $=\Theta(n)$. Spazio $O(1)$ con finestra scorrevole, se non serve ricostruire.
 **Tracce** — 22/06/2022 (pila di monete, mosse che consumano 2 o 3), 18/07/2022 (noleggio furgoni, copertura a span 2 e 3), 18/02/2025 (vincita con pause obbligate, salto a $j-4$). Palestra ufficiale: **esercitazione 2** (ripetitori wifi H/L), dove il prof scrive lui la ricorrenza.
@@ -113,13 +116,15 @@ $$\text{OPT}(i) = \min\bigl\{c_i^{(1)} + \text{OPT}(i+d_1),\ c_i^{(2)} + \text{O
 > In WIS il salto è $j-2$ perché il vincolo è l'adiacenza. Se il testo dice «almeno $k$ posizioni di pausa», il salto diventa $j-k-1$; se dice «l'oggetto occupa $k$ posizioni», diventa $i+k$. Riderivarlo sull'istanza minima (tre elementi) prima di scriverlo costa dieci secondi e salva l'esercizio.
 
 > [!warning] Copertura ≠ selezione — e lo stato non è «il primo punto scoperto»
-> Nei problemi di copertura (furgoni, ripetitori) il vincolo non è «non sovrapporre» ma «non lasciare buchi», e **la sovrapposizione è ammessa**: il testo dice «almeno un furgone», non «esattamente uno». Questo rompe l'indicizzazione istintiva sul primo punto scoperto. L'oggetto che copre il primo giorno scoperto $j$ può partire da $j$, ma anche da $j-1$ o $j-2$ — cioè **dentro la zona già coperta** — se da lì costa meno. Lo stato corretto è «dove installo il **prossimo** oggetto», e i rami enumerano dove va quello dopo. Dettaglio e controesempio in [[#18/07/2022 · Noleggio furgoni — F1 (copertura)]].
+> Nei problemi di copertura (furgoni, ripetitori) il vincolo non è «non sovrapporre» ma «non lasciare buchi», e **la sovrapposizione è ammessa**: il testo dice «almeno un furgone», non «esattamente uno». Questo rompe l'indicizzazione istintiva sul primo punto scoperto. L'oggetto che copre il primo giorno scoperto $j$ può partire da $j$, ma anche da $j-1$ o $j-2$ — cioè **dentro la zona già coperta** — se da lì costa meno. Lo stato corretto è «dove installo il **prossimo** oggetto», e i rami enumerano dove va quello dopo. Dettaglio e controesempio in [18/07/2022 · Noleggio furgoni — F1 (copertura)](#18%2007%202022%20%C2%B7%20Noleggio%20furgoni%20%E2%80%94%20F1%20%28copertura%29).
 ## F2 · Catena lineare a predecessore libero
-La famiglia di [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)#Longest Increasing Subsequence (LIS)|LIS]] e del Segmented Least Squares. Un solo indice come in F1, ma il sottoproblema è **vincolato** — «la soluzione che termina esattamente in $i$» — perché il contributo dell'elemento $i$ dipende da *quale* elemento lo precede, non da una distanza fissa.
+La famiglia di [LIS](../../Appunti/Modulo%20II/05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md#Longest%20Increasing%20Subsequence%20%28LIS%29) e del Segmented Least Squares. Un solo indice come in F1, ma il sottoproblema è **vincolato** — «la soluzione che termina esattamente in $i$» — perché il contributo dell'elemento $i$ dipende da *quale* elemento lo precede, non da una distanza fissa.
 **Segnale nella traccia** — il guadagno di una mossa è funzione della **distanza** o dell'**identità** del predecessore: «l'energia raddoppia ad ogni battaglia in cui non usi l'arma», «lo sconto è $\min\{p_j, c_i\}$ dove $i$ è l'ultima volta che ci sei stato», «i valori devono formare una sequenza crescente». Se ti accorgi che per valutare $i$ devi conoscere $i$ *e* il suo predecessore, sei qui.
 **Sottoproblema** — $\text{OPT}(i)$: ottimo fra gli elementi $1..i$ **a condizione che $i$ sia l'ultimo selezionato**. Questa clausola è il cuore della famiglia: senza, la ricorrenza non si scrive.
 **Ricorrenza tipo** — un massimo su tutti i predecessori ammissibili, più il caso «$i$ è il primo»:
+
 $$\text{OPT}(i) = \max\Bigl\{\,\text{base}(i),\ \max_{j<i,\ j\text{ compatibile con }i}\bigl(\text{OPT}(j) + g(j,i)\bigr)\Bigr\}$$
+
 **Caso base** — spesso gratis: $\text{OPT}(i) = \text{base}(i)$ quando l'insieme dei predecessori è vuoto (in LIS, $1 + \max(0,\ldots) = 1$). Talvolta si introduce un indice fittizio $\text{OPT}(0)=0$ che rappresenta «nessun predecessore».
 **Risposta** — $\max_{1\le i\le n} \text{OPT}(i)$, **mai** $\text{OPT}(n)$: la soluzione ottima non è obbligata a terminare sull'ultimo elemento.
 **Costo** — $\Theta(n)$ celle $\times$ $O(n)$ per cella $= O(n^2)$.
@@ -132,7 +137,9 @@ Stessa forma di F2, ma il predecessore è univoco e si calcola in $O(1)$ diretta
 **Segnale nella traccia** — ogni elemento **occupa** un intervallo di tempo o di spazio, dichiarato o deducibile: «per preparare l'esame del giorno $j$ ti occorrono $g_j$ giorni di studio consecutivi» nasconde l'intervallo $[\,j-g_j,\ j\,]$ di peso $c_j$.
 **Sottoproblema** — $\text{OPT}(j)$: ottimo considerando solo i primi $j$ elementi, **senza** vincolo su cosa è stato preso (a differenza di F2). Attenzione al significato di $j$: è «fino a che punto del calendario guardo», non «quanti elementi ho preso».
 **Ricorrenza tipo**
+
 $$\text{OPT}(j) = \max\bigl\{\text{OPT}(j-1),\ w_j + \text{OPT}(p(j))\bigr\}, \qquad p(j) = j - g_j - 1$$
+
 con il primo ramo da solo quando l'intervallo di $j$ non ci sta ($g_j > j-1$).
 **Costo** — $\Theta(n)$: il calcolo di $p(j)$ è una sottrazione, non serve ricerca binaria perché il calendario fornisce già l'ordinamento per tempo di fine. È **meglio** del WIS pesato generico ($O(n\log n)$), e vale la pena dirlo esplicitamente nella risposta.
 **Tracce** — 24/09/2024 (sessione d'esami; la parte bonus aggiunge la pillola come stato F5 usa-e-getta, restando $\Theta(n)$).
@@ -140,11 +147,13 @@ con il primo ramo da solo quando l'intervallo di $j$ non ci sta ($g_j > j-1$).
 > [!info] Come riconoscere l'intervallo nascosto
 > Cerca la frase che lega un elemento a una **durata**: «$g_j$ giorni consecutivi», «il furgone è a disposizione per tre giorni», «il ripetitore copre le tratte $i$ e $i+1$». Se la durata è **costante** sei in F1; se dipende da $j$ e produce un predecessore univoco sei in F3; se il contributo dipende dal predecessore scelto sei in F2.
 ## F4 · Prefisso più risorsa numerica
-La famiglia di [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)#Knapsack 0/1|Knapsack 0/1]]: al primo indice se ne affianca un secondo che misura **quanta risorsa è stata consumata** (o quanto ne resta). È la famiglia più frequente nel campione e il twist più usato dal prof.
+La famiglia di [Knapsack 0/1](../../Appunti/Modulo%20II/05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md#Knapsack%200%201): al primo indice se ne affianca un secondo che misura **quanta risorsa è stata consumata** (o quanto ne resta). È la famiglia più frequente nel campione e il twist più usato dal prof.
 **Segnale nella traccia** — «al più $k$», «un budget $B$», «una batteria di $\Delta$ unità», «hai una sola pillola», «restituisce true se è possibile ottenere $N$», «devi pagare $c_k$ se assegni $k$ job». La prova del nove: *due strategie possono arrivare allo stesso elemento $i$ avendo speso quantità diverse, e la differenza cambia cosa posso fare dopo.*
 **Sottoproblema** — $\text{OPT}(i,b)$: ottimo sul prefisso $1..i$ (o sul suffisso $i..n$) con $b$ unità di risorsa consumate, oppure residue. Le due convenzioni sono equivalenti; sceglierne una e **dichiararla**, perché decide il verso del riempimento.
 **Ricorrenza tipo**
+
 $$\text{OPT}(i,b) = \max\bigl\{\text{OPT}(i-1,b),\ v_i + \text{OPT}(i-1,\,b-\delta_i)\bigr\}$$
+
 con il secondo ramo attivo solo se $b \ge \delta_i$. Nelle varianti booleane il $\max$ diventa $\lor$; nelle varianti a costo fisso pagato alla fine il termine costante si aggiunge **fuori** dalla tabella, in un $\min$ finale su $b$.
 **Costo** — $\Theta(n \cdot B)$ dove $B$ è l'estensione del secondo indice, cella $O(1)$.
 **Tracce** — 28/09/2022 (comizi, budget $B$), 16/07/2024 (scavatore, batteria $\Delta$), 21/01/2025 (operatori $+,\times,\pm$, valore accumulato $v$, ricorrenza booleana), 09/09/2025 (job su due macchine, contatore $k$ per il costo fisso). Composte: 23/09/2025 (F5 $+$ budget di rosso), 20/07/2026 (F8 $+$ $k$ salti), 08/09/2026 (F2 $+$ $k$ cambi di colore).
@@ -160,7 +169,9 @@ La famiglia di House Coloring: il secondo indice non misura una quantità, **eti
 **Segnale nella traccia** — un vincolo **locale** fra elementi vicini che non si riduce a una distanza: «non puoi colorare case adiacenti dello stesso colore», «ricevi lo sconto se fai parte di un blocco contiguo lungo almeno 3», «ogni nodo fuori da $S$ deve essere adiacente a un nodo di $S$», «hai una sola pillola». Domanda diagnostica: *quante configurazioni diverse del bordo destro devo distinguere per poter decidere sull'elemento successivo?* Se la risposta è un numero piccolo e fisso, sei qui.
 **Sottoproblema** — $\text{OPT}(i,s)$: ottimo sul prefisso $1..i$ con l'elemento $i$ nello stato $s \in S$, dove $S$ è l'insieme delle configurazioni del bordo. Definire $S$ per **estensione**, con una tabella stato→significato, è metà dell'esercizio: se gli stati sono ben scelti la ricorrenza si scrive da sola.
 **Ricorrenza tipo**
+
 $$\text{OPT}(i,s) = \text{costo}(i,s) + \min_{s' \to s \text{ ammissibile}} \text{OPT}(i-1,s')$$
+
 Le transizioni inammissibili si scrivono $+\infty$ (per un minimo) o $-\infty$ (per un massimo), non si omettono: una cella mancante nella tabella è un buco nella dimostrazione.
 **Risposta** — $\min_{s \text{ finale ammissibile}} \text{OPT}(n,s)$: se qualche stato lascia qualcosa «in sospeso» (un nodo non ancora dominato, un blocco non ancora valido) va **escluso** dal minimo finale.
 **Costo** — $\Theta(n \cdot \lvert S\rvert)$, cioè $\Theta(n)$ perché $\lvert S\rvert$ è costante. Vale la pena scriverlo esplicitamente: è il punto in cui si dimostra di aver capito la differenza con F4.
@@ -173,7 +184,9 @@ Due indici, ma **non** due sequenze: sono gli **estremi** di un unico segmento r
 **Segnale nella traccia** — «puoi prendere solo uno dei due pezzi esterni», «rimuovi dalla cima», e in generale ogni regola che dopo una mossa lascia ancora un **segmento contiguo**, ma accorciato in modo asimmetrico.
 **Sottoproblema** — $\text{OPT}(l,r)$: ottimo quando il segmento residuo è $[l,r]$ (e, se il problema ha turni, quando tocca a te).
 **Ricorrenza tipo**
+
 $$\text{OPT}(l,r) = \max\bigl\{\,g_l + \text{OPT}(l+a,\,r-b),\ \ g_r + \text{OPT}(l+b,\,r-a)\,\bigr\}$$
+
 dove $a,b$ vengono dalla regola del gioco e sono in generale **diversi** fra i due rami.
 **Caso base** — $\text{OPT}(l,r)=0$ per ogni $l>r$, come disuguaglianza: la ricorrenza produce celle in cui $l$ supera $r$ di due o tre.
 **Ordine di riempimento** — per **lunghezza crescente** del segmento: $d = r-l$ da $0$ a $n-1$, e per ogni $d$ tutti gli $l$. Non per righe: le dipendenze vanno dalle finestre corte a quelle lunghe.
@@ -183,11 +196,13 @@ dove $a,b$ vengono dalla regola del gioco e sono in generale **diversi** fra i d
 > [!warning] Sembra minimax e non lo è
 > Nella pizza, Alice e Bob mangiano **sempre** i due pezzi più esterni: non scelgono. La funzione obiettivo conta solo i pezzi che mangi tu, quindi la ricorrenza è $\max$-$\max$, non $\max$-$\min$. Lo stesso vale per le due pile di fiches. Il segnale che distingue un vero minimax è che **l'avversario ottimizza**; se il testo descrive la sua mossa come deterministica, è solo una regola di transizione.
 ## F7 · Due sequenze accoppiate
-Due indici, uno per collezione, come in [[06 - Programmazione Dinamica III (Sequence Alignment e Bellman-Ford)|Sequence Alignment]]: entrambe si consumano e lo stato è quanto resta di ciascuna.
+Due indici, uno per collezione, come in [Sequence Alignment](../../Appunti/Modulo%20II/06%20-%20Programmazione%20Dinamica%20III%20%28Sequence%20Alignment%20e%20Bellman-Ford%29.md): entrambe si consumano e lo stato è quanto resta di ciascuna.
 **Segnale nella traccia** — due liste, due pile, due macchine, due stringhe, e una mossa che tocca **entrambe**.
 **Sottoproblema** — $\text{OPT}(i,j)$: ottimo con $i$ elementi residui nella prima collezione e $j$ nella seconda.
 **Ricorrenza tipo**
+
 $$\text{OPT}(i,j) = \max\bigl\{\,a_i + \text{OPT}(i-1,\,j-2),\ \ b_j + \text{OPT}(i-2,\,j-1),\ \ 0\,\bigr\}$$
+
 **Costo** — $\Theta(nm)$, **polinomiale** senza discussione: $n$ e $m$ sono lunghezze, non valori. Spazio riducibile a $O(m)$ con le ultime righe.
 **Tracce** — 09/09/2024 (due pile di fiches).
 
@@ -198,7 +213,9 @@ Due indici che sono una **posizione**, non una risorsa. Il problema è un cammin
 **Segnale nella traccia** — «una matrice di $n$ righe e $m$ colonne», «potete muovervi solo verso destra o verso il basso», «dovete arrivare da $(1,1)$ a…». Le mosse monotone garantiscono l'aciclicità, che è ciò che rende lecita la DP.
 **Sottoproblema** — $\text{OPT}(i,j)$: ottimo di un cammino ammissibile da $(1,1)$ a $(i,j)$. Con caselle proibite si aggiunge la convenzione $\pm\infty$ per «non raggiungibile».
 **Ricorrenza tipo**
+
 $$\text{OPT}(i,j) = \text{val}(i,j) + \min\bigl\{\text{OPT}(i-1,j),\ \text{OPT}(i,j-1)\bigr\}$$
+
 Sui bordi il termine inesistente si **omette** dal minimo, non si sostituisce con uno zero.
 **Costo** — $\Theta(nm)$ con mosse a passo unitario. Con mosse di lunghezza arbitraria la cella costa $O(n+m)$ e si torna a $O(1)$ precalcolando i massimi di prefisso per riga e per colonna.
 **Tracce** — 02/02/2026 (linea della metro D: tempo minimo, reperti che allungano, colonne doriche impraticabili), 20/07/2026 (Canguro: F8 $+$ $k$ salti, quindi tabella a tre indici).
@@ -255,7 +272,7 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > *Una semplificazione*: un sottocaso più semplice è lo scenario in cui siete schifosamente ricchi e quindi non avete vincoli sul numero di comizi (ma il vincolo di fairness resta). Se non riuscite a progettare un algoritmo per il caso generale potete risolvere questo sottocaso (che però non dà diritto al punteggio pieno).» *(traccia 28/09/2022 · Es. 3 · docenti Gualà & Clementi, struttura canonica)*
 
 > [!info] Comincia da qui
-> È l'item con cui aprire la palestra, e la ragione sta nella «semplificazione» che la traccia stessa offre: **il sottocaso è esattamente il Weighted Independent Set su cammino**, quello della nota [[04 - Programmazione Dinamica I (Weighted Independent Set)]]. «Non due giorni consecutivi» è «non due nodi adiacenti», i voti sono i pesi.
+> È l'item con cui aprire la palestra, e la ragione sta nella «semplificazione» che la traccia stessa offre: **il sottocaso è esattamente il Weighted Independent Set su cammino**, quello della nota [04 - Programmazione Dinamica I (Weighted Independent Set)](../../Appunti/Modulo%20II/04%20-%20Programmazione%20Dinamica%20I%20%28Weighted%20Independent%20Set%29.md). «Non due giorni consecutivi» è «non due nodi adiacenti», i voti sono i pesi.
 > Quindi qui vedi il meccanismo in purezza: **problema già noto + un budget $B$ che diventa una dimensione della tabella**. È il pattern che ricorre nelle tracce recenti, e questa è la sua forma più nuda.
 > Fai prima il sottocaso senza budget, a mente (dovresti impiegarci un minuto). Poi aggiungi $B$ e guarda che cosa cambia nei cinque passi — cambia meno di quanto sembri.
 
@@ -270,6 +287,7 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **2 · Ricorrenza.** Interrogo la soluzione ottima sul giorno $i$: ci faccio comizio o no? I due casi sono esaustivi.
 > - *non lo faccio* → tutto viene dai primi $i-1$ giorni: $\text{OPT}[i-1]$;
 > - *lo faccio* → incasso $v_i$, e il giorno $i-1$ mi è vietato: $v_i + \text{OPT}[i-2]$.
+>
 > $$\text{OPT}[i] = \max\{\text{OPT}[i-1],\ \ v_i + \text{OPT}[i-2]\}$$
 >
 > **3 · Casi base.** $\text{OPT}[0] = 0$ (nessun giorno). $\text{OPT}[1] = v_1$ (un giorno solo: il comizio non ha vincoli da rispettare, quindi conviene sempre). Ne servono **due** perché la ricorrenza guarda indietro di due posizioni.
@@ -285,6 +303,7 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **2 · Ricorrenza.** Stessa domanda di prima sul giorno $i$, ma ora fare il comizio **costa** una unità di budget:
 > - *non lo faccio* → il budget non si consuma: $\text{OPT}[i-1][b]$;
 > - *lo faccio* (possibile solo se $b \ge 1$) → incasso $v_i$, salto il giorno $i-1$ **e** spendo un comizio: $v_i + \text{OPT}[i-2][b-1]$.
+>
 > $$\text{OPT}[i][b] = \max\{\text{OPT}[i-1][b],\ \ v_i + \text{OPT}[i-2][b-1]\} \qquad (b \ge 1)$$
 >
 > **3 · Casi base.** $\text{OPT}[0][b] = 0$ e $\text{OPT}[1][b] = v_1$ per ogni $b \ge 1$; $\text{OPT}[i][0] = 0$ per ogni $i$ (senza comizi disponibili non si guadagna nulla). Servono sia le due righe iniziali (la ricorrenza guarda $i-2$) sia la colonna $b=0$ (guarda $b-1$).
@@ -309,13 +328,15 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > Dimensione della tabella $\Theta(nk)$; il costo per cella dipende da come cerchi il predecessore.
 
 > [!info]- Soluzione completa
-> **Problema noto sotto il travestimento**: la **LIS** (nota [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]]), più un budget di $k$ cambi di colore.
+> **Problema noto sotto il travestimento**: la **LIS** (nota [05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)](../../Appunti/Modulo%20II/05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md)), più un budget di $k$ cambi di colore.
 >
 > **1 · Sottoproblema.** $\text{OPT}[i][t]$ = lunghezza della più lunga sottosequenza crescente **che termina con l'elemento $i$** e usa **al più $t$** cambi di colore. Sono $n(k+1)$ sottoproblemi.
 > Il vincolo «termina con $i$» serve per la stessa ragione della LIS classica: senza, non sapresti con quale valore finisce la sottosequenza e non potresti decidere se $i+1$ la prolunga. Qui serve anche per un secondo motivo — devi conoscere il **colore** dell'ultimo elemento per sapere se il prossimo costa un cambio.
 >
 > **2 · Ricorrenza.** L'elemento $i$ è l'ultimo; il suo predecessore in $S$ è un $j < i$ con $v_j < v_i$, oppure non esiste (e allora $S = \{i\}$). Il cambio di colore si paga **in $i$** se $c_j \ne c_i$:
+>
 > $$\text{OPT}[i][t] = 1 + \max\Bigl(0,\ \max_{\substack{j<i,\ v_j<v_i\\ c_j = c_i}}\text{OPT}[j][t],\ \ \max_{\substack{j<i,\ v_j<v_i\\ c_j \ne c_i}}\text{OPT}[j][t-1]\Bigr)$$
+>
 > Il terzo termine esiste solo se $t \ge 1$. Lo $0$ dentro il $\max$ copre il caso «nessun predecessore valido».
 >
 > **3 · Casi base.** Non ne serve **nessuno di esplicito**, ed è una cosa che vale la pena saper dire: sostituendo $i=1$, entrambi i massimi interni sono su insiemi vuoti, quindi $\text{OPT}[1][t] = 1 + \max(0, -\infty, -\infty) = 1$, che è il valore giusto. L'unica convenzione da dichiarare è $\max\emptyset = -\infty$, più l'assenza del terzo termine quando $t=0$.
@@ -345,7 +366,9 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **1 · Sottoproblema.** $\text{OPT}[i][j][s]$ = massimo numero di fiori raccolti su un cammino da $(1,1)$ a $(i,j)$ usando **al più $s$** salti; vale $-\infty$ se $(i,j)$ non è raggiungibile così. Sono $nm(k+1)$ sottoproblemi.
 >
 > **2 · Ricorrenza.** Se $f_{i,j} = -1$ c'è un cacciatore e la cella è proibita: $\text{OPT}[i][j][s] = -\infty$ per ogni $s$. Altrimenti si guarda **l'ultima mossa** che porta in $(i,j)$, e i casi sono esaustivi perché si arriva solo da sopra o da sinistra, con un passo o con un salto:
+>
 > $$\text{OPT}[i][j][s] = f_{i,j} + \max\Bigl(\text{OPT}[i-1][j][s],\ \text{OPT}[i][j-1][s],\ \max_{i'<i-1}\text{OPT}[i'][j][s-1],\ \max_{j'<j-1}\text{OPT}[i][j'][s-1]\Bigr)$$
+>
 > I primi due termini sono i passi normali, che non consumano budget; gli altri due sono i salti, che ne consumano uno. Un salto di lunghezza 1 coinciderebbe con un passo normale sprecando budget, quindi non serve considerarlo.
 > **Saltare sopra un cacciatore è lecito**: perdi solo se *atterri* su di lui, e la condizione $f_{i,j}=-1$ blocca esattamente l'atterraggio.
 >
@@ -358,7 +381,9 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **Ottimizzazione a $\Theta(nmk)$**: per ogni livello $s-1$ si precalcolano i massimi di prefisso lungo ogni colonna e ogni riga; allora $\max_{i'<i-1}\text{OPT}[i'][j][s-1]$ è una singola lettura, e ogni cella torna $O(1)$.
 >
 > **Verifica a mano**, su un'istanza che mette alla prova proprio il salto. Scacchiera $2\times3$, $k=1$, con un cacciatore in $(1,2)$:
+>
 > $$f = \begin{pmatrix} 0 & -1 & 5\\ 2 & 0 & 1\end{pmatrix}$$
+>
 > *Livello $q=0$*: $\text{OPT}[1][1]=0$; $\text{OPT}[1][2]=-\infty$ (cacciatore); $\text{OPT}[1][3]=-\infty$ (ci si arriverebbe solo passando dal cacciatore); $\text{OPT}[2][1]=2$; $\text{OPT}[2][2]=2$; $\text{OPT}[2][3]=3$.
 > *Livello $q=1$*: $\text{OPT}[1][3][1] = 5 + \text{OPT}[1][1][0] = 5$ — è il salto che **scavalca il cacciatore**; poi $\text{OPT}[2][3][1] = 1 + \max\{\text{OPT}[1][3][1]{=}5,\ \text{OPT}[2][2][1]{=}2,\ \ldots\} = \mathbf{6}$.
 > A mano: senza salti l'unico cammino vivo è $0+2+0+1=3$; con un salto si fa $(1,1)\to(1,3)\to(2,3)$, cioè $0+5+1=6$ ✓.
@@ -395,7 +420,9 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **Attenzione a una trappola**: la transizione $\texttt{IN2}\to\texttt{IN3+}$ legge $c_{i-1}$ e $c_i$, cioè guarda indietro di due — ma quelli sono **dati di input**, non celle della tabella. La dipendenza *fra celle* resta di un passo solo, quindi **basta una colonna di base**, non due. Scrivere «servono due colonne» è l'errore facile.
 >
 > **4 · Ordine e dove si legge la risposta.** $i$ crescente da 1 a $n$, i cinque stati in qualunque ordine.
+>
 > $$\text{risposta} = \min\bigl(\text{OPT}[n][\texttt{IN1}],\ \text{OPT}[n][\texttt{IN2}],\ \text{OPT}[n][\texttt{IN3+}],\ \text{OPT}[n][\texttt{OD}]\bigr)$$
+>
 > **$\texttt{OU}$ va escluso dal minimo finale**: se $v_n \notin S$ e non è dominato, non c'è nessun $v_{n+1}$ che possa salvarlo. È la variante di fine tabella della trappola solita — non «massimo su una riga» ma «solo un sottoinsieme degli stati finali è ammissibile».
 >
 > **5 · Complessità.** $5n$ celle, ciascuna $O(1)$ (ogni stato ha al più tre candidati entranti): **$\Theta(n)$** tempo e spazio, riducibile a $\Theta(1)$ spazio se serve solo il valore.
@@ -422,13 +449,15 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > Il colore serve nello stato perché il vincolo è **locale fra adiacenti**: senza di esso la ricorrenza non si chiude. I colori sono 3, quindi quella dimensione è una costante.
 
 > [!info]- Soluzione completa
-> **Problema noto**: House Coloring, che sta sulle slide 33-34 e nella nota [[05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)]]. Qui si aggiunge il budget sul rosso. È la prova concreta che il pattern «problema già visto a lezione + un budget» esce davvero allo scritto.
+> **Problema noto**: House Coloring, che sta sulle slide 33-34 e nella nota [05 - Programmazione Dinamica II (Interval Scheduling e Knapsack)](../../Appunti/Modulo%20II/05%20-%20Programmazione%20Dinamica%20II%20%28Interval%20Scheduling%20e%20Knapsack%29.md). Qui si aggiunge il budget sul rosso. È la prova concreta che il pattern «problema già visto a lezione + un budget» esce davvero allo scritto.
 >
 > **1 · Sottoproblema.** $\text{OPT}[i][x][r]$ = costo minimo per colorare le case $1..i$, con la casa $i$ del colore $x \in \{R,G,B\}$ e **al più $r$** case rosse fra le prime $i$. Sono $3n(k+1)$ sottoproblemi.
 > Il colore della casa $i$ deve stare nello stato perché il vincolo è **locale fra adiacenti**: senza, non potresti vietare alla casa $i+1$ di ripetere il colore. Il budget $r$ è la seconda dimensione.
 >
 > **2 · Ricorrenza.** La casa $i$ ha colore $x$; la casa $i-1$ può avere qualunque colore $y \ne x$, e questi casi sono esaustivi:
+>
 > $$\text{OPT}[i][x][r] = c(i,x) + \min_{y \ne x}\ \text{OPT}[i-1][y]\bigl[r - [\,x = R\,]\bigr]$$
+>
 > dove $[\,x=R\,]$ vale 1 se $x$ è il rosso e 0 altrimenti: **dipingere di rosso consuma una unità di budget, gli altri due colori no**.
 >
 > **3 · Casi base.** $\text{OPT}[1][R][r] = c(1,R)$ per $r \ge 1$ e $+\infty$ per $r=0$ (senza budget non puoi usare il rosso); $\text{OPT}[1][G][r] = c(1,G)$ e $\text{OPT}[1][B][r] = c(1,B)$ per ogni $r \ge 0$.
@@ -459,13 +488,17 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **1 · Sottoproblema.** $\text{OPT}[i][h]$ = costo minimo **dei soli costi per job** (senza il costo fisso) per assegnare i primi $i$ job, avendone messi **esattamente $h$** sulla macchina $B$. Sono $(n+1)^2$ sottoproblemi.
 >
 > **2 · Ricorrenza.** Il job $i$ va su $A$ oppure su $B$, e i due casi sono esaustivi:
+>
 > $$\text{OPT}[i][h] = \min\{\underbrace{\text{OPT}[i-1][h] + a_i}_{\text{job } i \text{ su } A},\ \ \underbrace{\text{OPT}[i-1][h-1] + b_i}_{\text{job } i \text{ su } B}\}$$
+>
 > Il secondo ramo esiste solo se $h \ge 1$.
 >
 > **3 · Casi base.** $\text{OPT}[0][0] = 0$ (nessun job, nessun costo) e $\text{OPT}[0][h] = +\infty$ per $h \ge 1$ (non puoi aver messo job su $B$ senza avere job).
 >
 > **4 · Ordine e dove si legge la risposta.** $i$ crescente da 1 a $n$, e per ogni $i$ tutti gli $h$ da 0 a $i$. **Il costo fisso si aggiunge solo alla fine**, ed è qui che si prende o si perde il punto:
+>
 > $$\text{risposta} = \min_{h = 0, \ldots, n}\ \bigl(\text{OPT}[n][h] + c_h\bigr), \qquad c_0 = 0$$
+>
 > Non è una singola cella: è un minimo su tutta l'ultima riga, perché non sai in anticipo quanti job converrà mettere su $B$ — più ne metti, più risparmi sui costi per job ma più paghi di fisso.
 >
 > **5 · Complessità.** $(n+1)^2$ celle, $O(1)$ ciascuna, più $O(n)$ per il minimo finale: **$\Theta(n^2)$** tempo e spazio (riducibile a $\Theta(n)$ spazio tenendo due righe).
@@ -504,7 +537,9 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **1 · Sottoproblema.** $\text{OPT}[i][t]$ = massimo numero di alieni distruggibili nelle battaglie $i, i+1, \ldots, n$, sapendo che all'inizio della battaglia $i$ l'arma ha energia $2^t$ (cioè sono state saltate $t$ battaglie consecutive prima di $i$). Sono $n(n+1)$ sottoproblemi.
 >
 > **2 · Ricorrenza.** Nella battaglia $i$ si usa l'arma oppure no, e i casi sono esaustivi:
+>
 > $$\text{OPT}[i][t] = \max\{\underbrace{\min(a_i,\ 2^t) + \text{OPT}[i+1][0]}_{\text{uso l'arma}},\ \ \underbrace{\text{OPT}[i+1][t+1]}_{\text{non la uso}}\}$$
+>
 > Se uso l'arma distruggo $\min(a_i, 2^t)$ alieni — non più di quanti ce ne siano, non più di quanta energia ho — e subito dopo l'energia torna a 1, cioè l'esponente si azzera. Se non la uso non distruggo nulla ma l'esponente cresce di 1.
 >
 > **3 · Casi base.** $\text{OPT}[n+1][t] = 0$ **per ogni $t$**: finite le battaglie non si distrugge più niente. Il «per ogni $t$» non è pignoleria — il ramo «non uso l'arma» indicizza $t+1$, quindi alla battaglia $n$ con l'esponente massimo la formula chiede una cella della riga base con $t$ appena fuori dal campo dichiarato. O si dichiara la riga base per tutti i $t$, o si tronca l'esponente come nel raffinamento qui sotto: entrambe vanno bene, dimenticarsene no.
@@ -516,7 +551,9 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 >
 > **Formulazione alternativa, altrettanto corretta** — e il confronto fra le due è la parte più istruttiva dell'esercizio.
 > $\text{ALT}[i]$ = massimo numero di alieni distruggibili nelle battaglie $1..i$ **sapendo che l'arma viene usata nella battaglia $i$**, con $\text{ALT}[0] = 0$ che rappresenta una battaglia fittizia in cui l'arma è stata usata (è così che si codifica «all'inizio l'energia è 1»). L'unica cosa da decidere è **quando è stato l'uso precedente**:
+>
 > $$\text{ALT}[i] = \max_{0 \le j \le i-1}\Bigl(\text{ALT}[j] + \min\bigl(a_i,\ 2^{\,i-j-1}\bigr)\Bigr)$$
+>
 > perché se l'ultimo uso prima di $i$ è stato in $j$, l'energia si è raddoppiata $i-j-1$ volte. La risposta è $\max_i \text{ALT}[i]$. Complessità: $n+1$ celle da $O(n)$ ciascuna, di nuovo $\Theta(n^2)$.
 >
 > **Il contrasto da portarsi a casa.** Le due formulazioni danno lo stesso risultato, ma il **punto 4 cambia**:
@@ -549,9 +586,13 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **1 · Sottoproblema.** $\text{OPT}[i][j]$ = tempo minimo per scavare un tunnel da $(1,1)$ fino alla casella $(i,j)$, oppure $+\infty$ se $(i,j)$ non è raggiungibile. Sono $nm$ sottoproblemi.
 >
 > **2 · Ricorrenza.** Definiamo il costo di liberare una casella:
+>
 > $$\text{cost}(i,j) = \begin{cases} 1 & \text{casella vuota}\\ 1+3 = 4 & \text{anfora}\\ 1+10 = 11 & \text{bifora}\\ +\infty & \text{colonna dorica}\end{cases}$$
+>
 > In $(i,j)$ ci si arriva solo da sopra o da sinistra, e i due casi sono esaustivi:
+>
 > $$\text{OPT}[i][j] = \text{cost}(i,j) + \min\{\text{OPT}[i-1][j],\ \text{OPT}[i][j-1]\}$$
+>
 > La colonna dorica non va gestita a parte: il $+\infty$ la rende automaticamente non attraversabile.
 >
 > **3 · Casi base.** $\text{OPT}[1][1] = 0$: in $(1,1)$ ci sei già, non devi liberarla. Tutto ciò che sta fuori dalla griglia vale $+\infty$, così la prima riga e la prima colonna si riempiono da sole senza casi speciali.
@@ -562,7 +603,9 @@ Otto item, tutti **Esercizio 3** di tracce reali. Il primo — i comizi del 28/0
 > **5 · Complessità.** $nm$ celle, $O(1)$ ciascuna: **$\Theta(nm)$** tempo e spazio, più $O(n+m)$ per la ricostruzione.
 >
 > **Verifica a mano.** Griglia $2\times3$, con una bifora in $(1,2)$ e un'anfora in $(2,1)$, il resto vuoto:
+>
 > $$\begin{pmatrix} \cdot & B & \cdot \\ A & \cdot & \cdot \end{pmatrix} \qquad \text{cost} = \begin{pmatrix} 0 & 11 & 1 \\ 4 & 1 & 1 \end{pmatrix}$$
+>
 > Tabella: $\text{OPT}[1][1]=0$; $\text{OPT}[1][2]=11$; $\text{OPT}[1][3]=1+11=12$; $\text{OPT}[2][1]=4+0=4$; $\text{OPT}[2][2]=1+\min\{11,4\}=5$; $\text{OPT}[2][3]=1+\min\{12,5\}=6$.
 > Risposta $=\min\{\text{OPT}[1][3],\ \text{OPT}[2][3]\} = \min\{12, 6\} = \mathbf{6}$, con il tunnel $(1,1)\to(2,1)\to(2,2)\to(2,3)$: conviene scendere subito e pagare l'anfora (3 ore) piuttosto che attraversare la bifora (10 ore).
 > **Perturbazione che esibisce la trappola.** Metti una bifora anche in $(2,3)$: allora $\text{OPT}[2][3] = 11 + \min\{12,\,5\} = 16$, mentre $\text{OPT}[1][3]$ resta 12. La risposta diventa **12, in riga 1**, e chi avesse letto $\text{OPT}[n][m]$ risponderebbe 16. Tienitelo in tasca: è la stessa trappola della LIS in un'altra veste.
@@ -581,6 +624,7 @@ Sette item, tutti **Esercizio 3** di tracce reali, in ordine di data: dal 13/06/
 > **2 · Ricorrenza.** Hai solo due mosse (i due pezzi esterni) e Alice e Bob non scelgono: mangiano sempre gli estremi. Quindi **nessun $\min$**, solo $\max$ sulle tue due scelte.
 > - mangi $l$: incassi $g_l$; resta $[l+1,r]$; loro tolgono $l+1$ e $r$; tocca a te su $[l+2,\,r-1]$;
 > - mangi $r$: incassi $g_r$; resta $[l,r-1]$; loro tolgono $l$ e $r-1$; tocca a te su $[l+1,\,r-2]$.
+>
 > $$\text{OPT}(l,r)=\max\{\,g_l+\text{OPT}(l+2,r-1),\ \ g_r+\text{OPT}(l+1,r-2)\,\}$$
 >
 > **3 · Casi base.** $\text{OPT}(l,r)=0$ per ogni $l>r$ (nessun pezzo). Va scritto con la **disuguaglianza**, non con $l=r+1$: la ricorrenza produce anche $l=r+2$ e $l=r+3$. Da qui escono da soli $\text{OPT}(l,l)=g_l$ e $\text{OPT}(l,l+1)=\max\{g_l,g_{l+1}\}$.
@@ -605,6 +649,7 @@ Sette item, tutti **Esercizio 3** di tracce reali, in ordine di data: dal 13/06/
 > **1 · Sottoproblema.** $\text{OPT}(i,b)$ = il massimo oro estraibile proseguendo dalla tratta $i$ in poi, con batteria residua $b$, **prima** di aver scavato in $i$. Il secondo indice serve perché la posizione non dice quanta batteria è stata consumata arrivandoci. Lo scavatore va solo avanti, quindi il sottoproblema è un **suffisso**. Non serve l'indice «ho già scavato qui»: si assume che l'oro di una tratta si estragga una volta sola (la traccia non lo scrive) e ogni spostamento lascia la tratta per sempre.
 >
 > **2 · Ricorrenza.** Dalla tratta $i$ si combina «scavo sì/no» con «poi mi fermo / mi sposto di $1$ / mi sposto di $2$». Il salto di $2$ costa $s$, non $2s$.
+>
 > $$\text{OPT}(i,b)=\max\begin{cases}0 \\ \text{OPT}(i+1,b-s),\ \ \text{OPT}(i+2,b-s) & b\ge s\\ v_i & b\ge t\\ v_i+\text{OPT}(i+1,b-t-s),\ \ v_i+\text{OPT}(i+2,b-t-s) & b\ge t+s\end{cases}$$
 >
 > **3 · Casi base.** $\text{OPT}(n+1,b)=\text{OPT}(n+2,b)=0$ per ogni $b$: due sentinelle, perché da $n$ un salto di $2$ arriva a $n+2$. Il neutro è $0$ (fermarsi subito è sempre lecito), non $+\infty$.
@@ -632,6 +677,7 @@ Sette item, tutti **Esercizio 3** di tracce reali, in ordine di data: dal 13/06/
 > - selezioni $A$ (se $i\ge1$, $j\ge2$): tieni $a_i$, $A$ passa a $i-1$, $B$ a $j-2$;
 > - selezioni $B$ (se $j\ge1$, $i\ge2$): tieni $b_j$, $B$ passa a $j-1$, $A$ a $i-2$;
 > - se nessuna è ammissibile, il gioco è finito: $0$.
+>
 > $$\text{OPT}(i,j)=\max\begin{cases}a_i+\text{OPT}(i-1,j-2) & i\ge1,\ j\ge2\\ b_j+\text{OPT}(i-2,j-1) & j\ge1,\ i\ge2\\ 0\end{cases}$$
 >
 > **3 · Casi base.** $\text{OPT}(0,j)=0$ e $\text{OPT}(i,0)=0$: con una pila vuota non c'è alcuna mossa. Lo stato «entrambe a una fiche» non è un caso a parte: dà $0$ perché nessun ramo è ammissibile.
@@ -658,6 +704,7 @@ Sette item, tutti **Esercizio 3** di tracce reali, in ordine di data: dal 13/06/
 > **1 · Sottoproblema.** $\text{OPT}(j)$ = i massimi crediti ottenibili usando solo i giorni $1,\ldots,j$. L'indice è un giorno di calendario, non un conteggio di esami.
 >
 > **2 · Ricorrenza.** Il giorno $j$ è l'esame di quel giorno: o non lo sostieni, o lo sostieni e i giorni liberi restano $1,\ldots,j-g_j-1$.
+>
 > $$\text{OPT}(j)=\begin{cases}\text{OPT}(j-1) & g_j>j-1\\ \max\{\text{OPT}(j-1),\ c_j+\text{OPT}(j-g_j-1)\} & g_j\le j-1\end{cases}$$
 >
 > **3 · Casi base.** $\text{OPT}(0)=0$.
@@ -670,8 +717,11 @@ Sette item, tutti **Esercizio 3** di tracce reali, in ordine di data: dal 13/06/
 > **1 · Sottoproblema.** $\text{OPT}(j,t)$ = i massimi crediti con i giorni $1,\ldots,j$, con $t=0$ se la pillola è ancora disponibile e $t=1$ se non lo è più (già usata, oppure rinunciata).
 >
 > **2 · Ricorrenza.** Sia $g'_j=\lceil g_j/2\rceil$.
+>
 > $$\text{OPT}(j,0)=\text{come }\text{OPT}(j)\text{ con indice }0$$
+>
 > $$\text{OPT}(j,1)=\max\begin{cases}\text{OPT}(j-1,1)\\ c_j+\text{OPT}(j-g_j-1,1) & g_j\le j-1\\ c_j+\text{OPT}(j-g'_j-1,0) & g'_j\le j-1\end{cases}$$
+>
 > Il terzo ramo è l'unico che consuma la pillola: legge lo stato $0$ e scrive nello stato $1$.
 >
 > **3 · Casi base.** $\text{OPT}(0,0)=\text{OPT}(0,1)=0$.
@@ -692,11 +742,15 @@ Sette item, tutti **Esercizio 3** di tracce reali, in ordine di data: dal 13/06/
 
 > [!info]- Soluzione
 > **1 · Sottoproblema.** $\text{OPT}(i,v)=\texttt{true}$ se e solo se esiste una scelta di operatori fra $s_1,\ldots,s_i$ che dà **esattamente** il valore $v$. Non è un problema di ottimizzazione: la tabella è booleana. Il secondo indice è il valore accumulato, perché sapere «si può arrivare a $N$ col prefisso $i$» non dice nulla sul passo successivo: serve **quale** valore intermedio si è prodotto. Il range di $v$ è $[-M,M]$ con
+>
 > $$B_1=|s_1|,\quad B_i=\max\{B_{i-1}+|s_i|,\ B_{i-1}\cdot|s_i|,\ B_{i-1}\},\quad M=B_n.$$
+>
 > Il bound vale per induzione sui tre operatori. Non basta $[-N,N]$: un $\pm$ scarta valori enormi che un $+$ successivo può riportare vicino al target.
 >
 > **2 · Ricorrenza.** Per $i\ge2$, un valore $v$ al passo $i$ viene da un valore del passo $i-1$ tramite uno dei tre operatori (le celle fuori da $[-M,M]$ valgono `false`):
+>
 > $$\text{OPT}(i,v)=\text{OPT}(i-1,v)\ \vee\ \text{OPT}(i-1,v-s_i)\ \vee\ \bigl[s_i\ne0\wedge s_i\mid v\wedge\text{OPT}(i-1,v/s_i)\bigr]\ \vee\ [s_i=0\wedge v=0]$$
+>
 > Il primo termine è $\pm$, il secondo $+$, gli ultimi due $\times$. Con $s_i=0$ il prodotto dà sempre $0$ (e la riga precedente ha sempre almeno un valore vero).
 >
 > **3 · Casi base.** $\text{OPT}(1,v)=\texttt{true}$ se e solo se $v=s_1$: prima del primo operatore c'è un solo numero.
@@ -717,6 +771,7 @@ Sette item, tutti **Esercizio 3** di tracce reali, in ordine di data: dal 13/06/
 > **1 · Sottoproblema.** $\text{OPT}(j)$ = il massimo guadagno considerando solo le prime $j$ settimane e rispettando il vincolo. Un solo indice basta: dopo una vincita, il passato che conta è solo «le tre settimane prima sono vuote».
 >
 > **2 · Ricorrenza.** Due casi sulla settimana $j$. Se vinci in $j$ e in $i<j$, le settimane strettamente in mezzo sono $j-i-1\ge3$, cioè $i\le j-4$.
+>
 > $$\text{OPT}(j)=\max\{\text{OPT}(j-1),\ \ v_j+\text{OPT}(j-4)\}$$
 >
 > **3 · Casi base.** $\text{OPT}(j)=0$ per ogni $j\le0$: con la convenzione sugli indici non positivi non servono quattro casi base scritti a mano, e la formula ritrova $\text{OPT}(1)=v_1$, $\text{OPT}(2)=\max\{v_1,v_2\}$, e così via.
@@ -738,7 +793,9 @@ Sette item, tutti **Esercizio 3** di tracce reali, in ordine di data: dal 13/06/
 > **1 · Sottoproblema.** $\text{OPT}(j)$ = il massimo sconto totale di una sequenza di visite nei giorni $1,\ldots,j$ che **termina esattamente al giorno $j$**. Vincolare l'ultimo giorno è ciò che rende un solo indice sufficiente: il coupon in tasca dopo la visita di $j$ è $c_j$, senza altro da ricordare. Un $\text{OPT}(j)$ «sui primi $j$ giorni» che conservi solo il totale non direbbe quale coupon resta, e due catene con coupon finali diversi non si confronterebbero.
 >
 > **2 · Ricorrenza.** Si guarda la visita immediatamente precedente a $j$: non esiste (la catena parte da $j$, nessuno sconto), oppure è un giorno $i<j$, e qualunque $i$ è ammissibile.
+>
 > $$\text{OPT}(j)=\max\Bigl\{0,\ \max_{1\le i<j}\bigl(\text{OPT}(i)+\min\{p_j,c_i\}\bigr)\Bigr\}$$
+>
 > Prezzo del giorno di arrivo $j$, coupon del giorno di partenza $i$.
 >
 > **3 · Casi base.** $\text{OPT}(1)=0$: il primo pranzo non ha coupon da spendere.
@@ -758,7 +815,9 @@ Pila di $n$ monete, la $i$-esima dall'alto vale $v_i$. **PrimaDiTre** (serve pil
 **Sottoproblema.** $\text{OPT}(i)$ $=$ massimo guadagno ottenibile quando la pila residua è $v_i, v_{i+1}, \ldots, v_n$, con $v_i$ in cima. Sono $n$ sottoproblemi più tre sentinelle.
 **Casi base.** $\text{OPT}(i)=0$ per ogni $i>n$. Il caso «una sola moneta» ($i=n$) esce da solo: nessuna delle due guardie è soddisfatta, quindi resta il ramo «mi fermo».
 **Ricorrenza.** Dalla cima $i$ ci sono tre alternative, esaustive e mutuamente esclusive:
+
 $$\text{OPT}(i) = \max \begin{cases} 0 & \text{mi fermo} \\[2pt] v_i + \text{OPT}(i+3) & \text{PrimaDiTre, se } i \le n-2 \\[2pt] v_{i+1} + \text{OPT}(i+2) & \text{SecondaDiDue, se } i \le n-1 \end{cases}$$
+
 **Risposta.** $\text{OPT}(1)$. **Ordine.** $i$ decrescente da $n$ a $1$. **Costo.** $\Theta(n)$ celle $\times$ $O(1)$ $=\Theta(n)$ tempo, $O(1)$ spazio con una finestra di quattro celle.
 
 ```pseudo
@@ -789,7 +848,9 @@ $n$ giorni da coprire. Furgone **giallo** noleggiato il giorno $i$: costo $g_i$,
 **Sottoproblema.** $\text{OPT}(i)$ $=$ costo minimo per coprire i giorni $i, i+1, \ldots, n$ **quando il prossimo furgone viene noleggiato esattamente il giorno $i$**.
 **Casi base.** $\text{OPT}(i)=0$ per ogni $i>n$: oltre il giorno $n$ non c'è nulla da coprire, e la coda di un rosso noleggiato in $n$ o $n-1$ è innocua.
 **Ricorrenza.** Si sceglie il tipo del furgone noleggiato in $i$, e poi **dove sta il prossimo**. Un giallo copre $i,i+1$, quindi il prossimo furgone deve arrivare entro $i+2$; un rosso copre $i,i+1,i+2$, quindi il prossimo deve arrivare entro $i+3$:
+
 $$\text{OPT}(i) = \min \begin{cases} g_i + \text{OPT}(i+1) \\[2pt] g_i + \text{OPT}(i+2) \\[2pt] r_i + \text{OPT}(i+1) \\[2pt] r_i + \text{OPT}(i+2) \\[2pt] r_i + \text{OPT}(i+3) \end{cases}$$
+
 **Risposta.** $\text{OPT}(1)$ — lecito perché in $1$ un furgone ci deve essere per forza. **Ordine.** $i$ decrescente. **Costo.** $\Theta(n)$ celle $\times$ $O(1)$: $\Theta(n)$ tempo e spazio.
 
 > [!warning] Errata corrige — la ricorrenza a due termini è SBAGLIATA
@@ -805,7 +866,9 @@ $n$ giorni, il comizio del giorno $i$ vale $v_i$ voti. Vincoli: niente comizi in
 **Sottoproblema.** $\text{OPT}(j,b)$ $=$ massimo numero di voti considerando solo i primi $j$ giorni e usando **al più** $b$ comizi.
 **Casi base.** $\text{OPT}(j,b)=0$ per ogni $j\le 0$ e per ogni $b$; $\text{OPT}(j,0)=0$ per ogni $j$.
 **Ricorrenza.**
+
 $$\text{OPT}(j,b) = \max \begin{cases} \text{OPT}(j-1,\,b) & \text{non faccio comizio il giorno } j \\[2pt] v_j + \text{OPT}(j-2,\,b-1) & \text{lo faccio, se } b \ge 1 \end{cases}$$
+
 **Risposta.** $\text{OPT}(n,B)$ — grazie alla formulazione «al più $b$» non serve alcun massimo finale. **Ordine.** $j$ crescente, $b$ in ordine qualunque.
 **Costo.** $\Theta(n \cdot B)$ celle $\times$ $O(1)$. Poiché non si possono fare più di $\lceil n/2 \rceil$ comizi rispettando il vincolo di non adiacenza, si sostituisce $B$ con $B' = \min(B, \lceil n/2\rceil)$: il costo è $O(n^2)$ e l'algoritmo è **polinomiale**, non pseudo-polinomiale. Sottocaso senza budget: $\Theta(n)$.
 
@@ -816,7 +879,9 @@ Scacchiera $n \times m$, si parte da $(1,1)$ e si arriva a $(n,m)$ muovendosi so
 **Sottoproblema.** $\text{OPT}(i,j,s)$ $=$ massimo numero di fiori raccolti lungo un cammino ammissibile da $(1,1)$ a $(i,j)$ che usa **al più** $s$ salti; vale $-\infty$ se nessun cammino ammissibile raggiunge $(i,j)$ con quel budget. Sono $n \cdot m \cdot (k+1)$ celle.
 **Casi base.** $\text{OPT}(i,j,s) = -\infty$ se $f_{i,j}=-1$, per ogni $s$ (la casella non è calpestabile). $\text{OPT}(1,1,s) = f_{1,1}$ per ogni $s$, se $f_{1,1}\ne-1$. $\text{OPT}(i,j,s)=-\infty$ per $i<1$ o $j<1$.
 **Ricorrenza.** Per $f_{i,j}\ne-1$ e $(i,j)\ne(1,1)$:
+
 $$\text{OPT}(i,j,s) = f_{i,j} + \max \begin{cases} \text{OPT}(i-1,\,j,\,s) \\[2pt] \text{OPT}(i,\,j-1,\,s) \\[2pt] \displaystyle\max_{2 \le d \le i-1} \text{OPT}(i-d,\,j,\,s-1) & \text{se } s \ge 1 \\[4pt] \displaystyle\max_{2 \le d \le j-1} \text{OPT}(i,\,j-d,\,s-1) & \text{se } s \ge 1 \end{cases}$$
+
 I primi due rami sono i passi normali, gli altri due i salti: il salto **scavalca** le caselle intermedie, che quindi non vanno né sommate né controllate — è tutto il senso dei salti, aggirare i cacciatori. Un salto di lunghezza $1$ coinciderebbe con un passo consumando un salto, quindi è dominato e si può escludere ($d \ge 2$).
 **Risposta.** $\text{OPT}(n,m,k)$; se vale $-\infty$, il livello non è risolvibile.
 **Ordine.** Per $s$ crescente da $0$ a $k$; dentro ogni piano, per $i$ e $j$ crescenti.
@@ -832,7 +897,9 @@ Sequenza di $n$ elementi, l'$i$-esimo con valore $v_i$ e colore $c_i \in \{B,N\}
 **Sottoproblema.** $\text{OPT}(i,t)$ $=$ lunghezza massima di una sottosequenza crescente quasi monocromatica che **termina esattamente nell'elemento $i$** e ha **esattamente** $t$ cambi di colore; $-\infty$ se una tale sottosequenza non esiste. Sono $n(k+1)$ celle.
 **Casi base.** $\text{OPT}(i,0) \ge 1$ per ogni $i$: il singolo elemento $i$ è una sottosequenza valida con zero cambi. $\text{OPT}(i,t) = -\infty$ per $t<0$.
 **Ricorrenza.** Il predecessore $j<i$ deve avere $v_j < v_i$ (crescenza); se ha lo **stesso** colore non consuma un cambio, se ha colore **diverso** ne consuma uno:
+
 $$\text{OPT}(i,t) = 1 + \max \begin{cases} 0 & \text{se } t=0 \text{ (nessun predecessore)} \\[2pt] \displaystyle\max_{\substack{j<i,\ v_j<v_i \\ c_j=c_i}} \text{OPT}(j,\,t) \\[6pt] \displaystyle\max_{\substack{j<i,\ v_j<v_i \\ c_j\ne c_i}} \text{OPT}(j,\,t-1) & \text{se } t \ge 1 \end{cases}$$
+
 con la convenzione $\max\emptyset = -\infty$.
 **Risposta.** $\displaystyle\max_{1\le i\le n}\ \max_{0\le t\le k} \text{OPT}(i,t)$. Il doppio massimo scioglie **entrambi** i vincoli della definizione: «termina in $i$» e «esattamente $t$ cambi».
 **Ordine.** $i$ crescente; dentro ogni $i$, $t$ crescente da $0$ a $k$.
@@ -860,7 +927,9 @@ con la convenzione $\max\emptyset = -\infty$.
 > *Per assurdo*: sia $S$ indipendente in $G''$ con $w(S) > w(S^* \setminus \{v_n\})$. Allora $S \cup \{v_n\}$ è indipendente in $G$: le coppie interne a $S$ lo sono perché $S \subseteq \{v_1, \ldots, v_{n-2}\}$, e $v_n$ non confligge con nessuno perché il suo unico vicino $v_{n-1}$ non sta in $G''$. Il peso è $w(S) + w_n > w(S^* \setminus \{v_n\}) + w_n = w(S^*)$ — contro l'ottimalità di $S^*$.
 >
 > **Conclusione.** Ogni soluzione ottima ha una delle due forme, quindi il valore ottimo è il massimo fra i due candidati, da cui l'equazione di Bellman
+>
 > $$\text{OPT}[j] = \max\{\text{OPT}[j-1],\; w_j + \text{OPT}[j-2]\}$$
+>
 > con casi base $\text{OPT}[1] = w_1$ e $\text{OPT}[2] = \max\{w_1, w_2\}$. Senza questa dimostrazione la ricorrenza sarebbe solo plausibile, non giustificata.
 >
 > ⏱️ **Se la traccia dà 5 righe**: enuncia i due casi con i rispettivi sottografi $G'$ e $G''$ (2 righe), dai i due argomenti per assurdo in forma sintetica «$S$ resterebbe indipendente in $G$ e peserebbe di più» (2 righe), chiudi con la ricorrenza (1 riga). Le verifiche di indipendenza dettagliate si omettono, ma **i due casi e il fatto che siano esaustivi non si omettono mai**: è quello il cuore della risposta.
@@ -872,6 +941,7 @@ con la convenzione $\max\emptyset = -\infty$.
 > **Idea.** Le scelte non vanno memorizzate perché sono **ricalcolabili** dai soli valori $\text{OPT}[1..n]$: confrontando i due termini della ricorrenza in posizione $j$ si capisce quale dei due l'ha vinta.
 >
 > **Criterio.** $v_j$ appartiene alla soluzione ottima ricostruita se e solo se
+>
 > $$w_j + \text{OPT}[j-2] \;>\; \text{OPT}[j-1]$$
 >
 > **Procedura.** Si parte da $j = n$ e si scorre verso sinistra:
@@ -895,6 +965,7 @@ con la convenzione $\max\emptyset = -\infty$.
 > - $B[v]$ = peso massimo nello stesso sottoalbero, **con $v$ escluso**.
 >
 > **Ricorrenza.** Detti $u_1, \ldots, u_k$ i figli di $v$:
+>
 > $$B[v] = \sum_i A[u_i] \qquad\qquad A[v] = \max\Bigl\{\,B[v],\;\; w_v + \sum_i B[u_i]\,\Bigr\}$$
 >
 > **Lettura della ricorrenza** — è qui che si vede perché servono due valori:
@@ -910,8 +981,10 @@ con la convenzione $\max\emptyset = -\infty$.
 
 > [!info]- Risposta modello
 > **Costo della ricorsione diretta.** Ogni chiamata su $j$ ne genera due, su $j-1$ e $j-2$, con $O(1)$ di lavoro proprio:
+>
 > $$T(n) = T(n-1) + T(n-2) + O(1)$$
-> È la ricorrenza di Fibonacci (vedi [[01 - Il Problema di Fibonacci]]), la cui soluzione è $T(n) = \Theta(\phi^n)$ con $\phi = \frac{1+\sqrt 5}{2} \approx 1{,}618$: **esponenziale**.
+>
+> È la ricorrenza di Fibonacci (vedi [01 - Il Problema di Fibonacci](../../Appunti/Modulo%20I/01%20-%20Il%20Problema%20di%20Fibonacci.md)), la cui soluzione è $T(n) = \Theta(\phi^n)$ con $\phi = \frac{1+\sqrt 5}{2} \approx 1{,}618$: **esponenziale**.
 >
 > **Causa del costo.** Non è che i sottoproblemi siano tanti — è che vengono **ricalcolati**. I sottoproblemi *distinti* sono solo i prefissi $G_1, \ldots, G_n$, cioè $n$; l'albero di ricorsione però ne visita un numero esponenziale, perché lo stesso $\text{OPT}(j)$ viene raggiunto da molti rami diversi e ogni volta ricalcolato da zero. Su $n = 6$ le chiamate sono 15 per 6 sottoproblemi; su $n = 30$ sono $1\,664\,079$ per 30 sottoproblemi.
 >
@@ -922,7 +995,7 @@ con la convenzione $\max\emptyset = -\infty$.
 Item **realmente comparsi** ai compiti, più uno costruito su Hirschberg. Non sono simulazione dello scritto attuale — sono un **controllo di precisione sulle definizioni**, ed è esattamente ciò che serve al passo 1 dell'Esercizio 3. Pienamente esigibili all'orale.
 
 > [!warning] Tutti e quattro gli item sono in formato Clementi
-> Vengono da appelli **2022–2023**, quando il Modulo II era tenuto dal prof. Clementi e l'Esercizio 1 poteva chiedere *teoria* sulla programmazione dinamica. Nella configurazione attuale la DP compare **solo** in Esercizio 3, e sempre come progettazione su un problema inedito — per quella si va in [[#Progettazione — Esercizio 3|la sezione di progettazione]].
+> Vengono da appelli **2022–2023**, quando il Modulo II era tenuto dal prof. Clementi e l'Esercizio 1 poteva chiedere *teoria* sulla programmazione dinamica. Nella configurazione attuale la DP compare **solo** in Esercizio 3, e sempre come progettazione su un problema inedito — per quella si va in [la sezione di progettazione](#Progettazione%20%E2%80%94%20Esercizio%203).
 > Non sono quindi simulazione dello scritto. Sono però un **controllo di precisione** sulle definizioni: se sai rispondere, la tua definizione di sottoproblema regge, ed è esattamente ciò che serve al passo 1 dell'Esercizio 3. E sono pienamente esigibili **all'orale**.
 ### Weighted Interval Scheduling
 #### Riduzione a WIS
@@ -964,6 +1037,7 @@ Item **realmente comparsi** ai compiti, più uno costruito su Hirschberg. Non so
 > **Errore 3 — l'uguaglianza al posto della disuguaglianza.** Deve valere $\le w$, non $= w$: la soluzione ottima **non satura** necessariamente lo zaino. Sull'istanza della demo (slide 47) si ha $\text{OPT}(5,4) = 7$, realizzato da $\{1,2\}$ che pesa $1+2 = 3 < 4$; anzi, in quell'istanza *nessun* sottoinsieme pesa esattamente 4, quindi con l'uguaglianza la cella non sarebbe nemmeno definita.
 >
 > **Definizione corretta.** Coerente con quella data in questa nota:
+>
 > $$M(j,w) = \max\Bigl\{\sum_{k\in S} v_k \;:\; S \subseteq \{I_1,\ldots,I_j\},\; \sum_{k \in S} w_k \le w\Bigr\}$$
 #### K è in P?
 > [!question] Domanda d'esame — K è in P?
@@ -1024,4 +1098,4 @@ Le stesse otto ricorrono nelle tracce di questo catalogo. Sono raggruppate per i
 > 5. La complessità è scritta come *celle $\times$ costo per cella*, con una frase esplicita su polinomiale o pseudo-polinomiale?
 ## Nota sul perimetro
 I primi sette item coprono gli Esercizio 3 delle tracce più recenti: sono l'allenamento vero. I problemi di DP **studiati** — weighted interval scheduling, knapsack, segmented least squares, sequence alignment, Hirschberg, Bellman-Ford, LIS — nella configurazione attuale non sono mai stati chiesti come teoria allo scritto: servono come **repertorio di telai** da riconoscere sotto il travestimento, ed è all'orale che vengono chiesti per nome.
-Le quattro domande concettuali in coda sono costruite, non sono item d'esame: stanno qui come controllo della teoria. Le domande di teoria sulla DP realmente comparse (formato Clementi) sono in [[#Teoria della DP uscita ai compiti|Teoria della DP uscita ai compiti]].
+Le quattro domande concettuali in coda sono costruite, non sono item d'esame: stanno qui come controllo della teoria. Le domande di teoria sulla DP realmente comparse (formato Clementi) sono in [Teoria della DP uscita ai compiti](#Teoria%20della%20DP%20uscita%20ai%20compiti).

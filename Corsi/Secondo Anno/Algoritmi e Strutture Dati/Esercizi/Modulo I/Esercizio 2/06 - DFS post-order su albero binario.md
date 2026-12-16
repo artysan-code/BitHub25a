@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # DFS post-order su albero binario
-Esercizio di **progettazione** in cui l'informazione **risale** dalle foglie verso la radice (*aggregazione bottom-up*): ogni nodo ha bisogno dei risultati dei due figli per calcolare il proprio, quindi si ricorre **prima** sui figli e si elabora il nodo **dopo** — una DFS in **post-order**. Il canale con cui i figli comunicano col padre è il **valore di ritorno**. Ripasso: [[08 - Grafi e Visite#Visita in profondità — DFS|DFS]], [[05 - Strutture Dati Elementari e Dizionari#Visite di Alberi|visite di alberi]].
+Esercizio di **progettazione** in cui l'informazione **risale** dalle foglie verso la radice (*aggregazione bottom-up*): ogni nodo ha bisogno dei risultati dei due figli per calcolare il proprio, quindi si ricorre **prima** sui figli e si elabora il nodo **dopo** — una DFS in **post-order**. Il canale con cui i figli comunicano col padre è il **valore di ritorno**. Ripasso: [DFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20profondit%C3%A0%20%E2%80%94%20DFS), [visite di alberi](../../../Appunti/Modulo%20I/05%20-%20Strutture%20Dati%20Elementari%20e%20Dizionari.md#Visite%20di%20Alberi).
 ## Traccia
 > [!question] Traccia — 28/09/2022
 > Sia $T$ un albero binario in cui ogni nodo $v$ ha un colore $v.\text{col} \in \{B, G\}$ (Blu o Giallo). Dati due interi $b, g \geq 0$, progettare un algoritmo che restituisca il numero di nodi $v$ di $T$ che hanno **almeno $b$ discendenti blu e almeno $g$ discendenti gialli**. $T$ è rappresentato con record e puntatori (campo $v.\text{col}$, puntatori $v.\text{sx}$ e $v.\text{dx}$). Complessità richiesta $O(n)$.
@@ -45,7 +45,9 @@ Al nodo $v$ si procede in tre fasi: **(1) ricorsione** sui figli per ottenere le
 Chiamata iniziale `conta(T.radice)`; la risposta è il **primo campo** $q$ della tripla finale. La scrittura $[\,v.\text{col} = B\,]$ è la **parentesi di Iverson** ($1$ se vero, $0$ altrimenti). Il colore di $v$ entra nei conteggi $nb, ng$ **dopo** il test, così $v$ non viene contato fra i propri discendenti ma è visibile al padre come discendente.
 ## Complessità
 Ogni nodo riceve **una sola** chiamata `conta` e vi svolge lavoro $O(1)$ oltre alle due ricorsioni (due somme per l'aggregazione, un confronto, la costruzione della tripla). Detto $k$ il numero di nodi del sottoalbero sinistro:
+
 $$T(n) = T(k) + T(n-k-1) + O(1) = \Theta(n),$$
+
 la somma dei lavori $O(1)$ sugli $n$ nodi (più $\le n+1$ chiamate su `null`, ognuna $O(1)$). Complessità **$O(n)$**, come richiesto; spazio $O(h)$ per la pila di ricorsione ($h$ = altezza, $O(n)$ nel caso peggiore).
 ## Correttezza
 Il punto delicato: un nodo **non è discendente di sé stesso**, quindi la verifica su $v$ deve usare i soli figli, e il colore di $v$ va aggiunto solo per il padre. Lo si dimostra con un'invariante sul valore di ritorno.

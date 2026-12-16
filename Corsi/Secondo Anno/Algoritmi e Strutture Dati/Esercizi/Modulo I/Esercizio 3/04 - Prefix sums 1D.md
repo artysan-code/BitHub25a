@@ -4,7 +4,7 @@ tags:
   - strutture-dati
 ---
 # Prefix sums 1D
-Esercizio di **modellazione**: un oracolo con preprocessing $O(n)$ e query $O(1)$, ottenuto precalcolando somme di prefisso (eventualmente con una trasformazione $+1/-1$) o estensioni direzionali. Ripasso: [[04 - Algoritmi di Ordinamento#Applicazione: Oracolo per Range Counting|prefix sum e oracoli]].
+Esercizio di **modellazione**: un oracolo con preprocessing $O(n)$ e query $O(1)$, ottenuto precalcolando somme di prefisso (eventualmente con una trasformazione $+1/-1$) o estensioni direzionali. Ripasso: [prefix sum e oracoli](../../../Appunti/Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md#Applicazione%20Oracolo%20per%20Range%20Counting).
 ## A · Differenza uni/zeri su un range
 > [!question] Traccia — 30/01/2024
 > Sia $A[1..n]$ un vettore di bit. Progettare un oracolo, costruibile in $O(n)$, che risponda in tempo **costante** a $\text{Differenza}(i,j)$: la differenza in modulo tra il numero di $1$ e il numero di $0$ nel sottovettore $A[i..j]$.
@@ -12,7 +12,9 @@ Esercizio di **modellazione**: un oracolo con preprocessing $O(n)$ e query $O(1)
 Si vuole $|\#1_{[i,j]}-\#0_{[i,j]}|$ in $O(1)$ per ogni $(i,j)$. Contare zeri e uni scandendo il range costerebbe $O(n)$ a query: serve precalcolare una quantità che si differenzi tra prefissi.
 ### Idea risolutiva
 Con la trasformazione $+1/-1$ ($1\to+1$, $0\to-1$) si definisce $P[0]=0$, $P[k]=\sum_{h=1}^{k}(2A[h]-1)$: così $P[k]$ è la differenza cumulata (uni meno zeri) su $A[1..k]$. Per un range,
+
 $$\sum_{h=i}^{j}(2A[h]-1)=P[j]-P[i-1]=\#1_{[i,j]}-\#0_{[i,j]},$$
+
 quindi $\text{Differenza}(i,j)=|P[j]-P[i-1]|$: una sottrazione e un valore assoluto, $O(1)$.
 ### Pseudocodice
 ```pseudo
@@ -52,7 +54,7 @@ Per l'invariante $P[j]-P[i-1]=(\#1_{[1,j]}-\#0_{[1,j]})-(\#1_{[1,i-1]}-\#0_{[1,i
 > [!question] Traccia — 27/09/2023
 > Sia $A[1..n]$ un vettore di bit. Progettare un oracolo, costruibile in $O(n)$, che risponda in $O(1)$ a $\text{BlockSize}(i)$: la lunghezza del più grande blocco di zeri contigui che contiene $i$; se $A[i]=1$, la risposta è $0$.
 ### Idea risolutiva
-Il blocco di zeri che contiene $i$ è la somma di due estensioni: quanti zeri consecutivi **terminano** in $i$ (verso sinistra) e quanti **iniziano** in $i$ (verso destra). Si precalcolano con due scansioni opposte, stile prefisso/suffisso ([[02 - Precalcolo di array ausiliari]]): $\text{le}[i]$ (zeri che terminano in $i$) e $\text{re}[i]$ (zeri che iniziano in $i$). Per $A[i]=0$ la lunghezza del blocco è $\text{le}[i]+\text{re}[i]-1$ ($i$ è contato in entrambe le estensioni).
+Il blocco di zeri che contiene $i$ è la somma di due estensioni: quanti zeri consecutivi **terminano** in $i$ (verso sinistra) e quanti **iniziano** in $i$ (verso destra). Si precalcolano con due scansioni opposte, stile prefisso/suffisso ([02 - Precalcolo di array ausiliari](../Esercizio%202/02%20-%20Precalcolo%20di%20array%20ausiliari.md)): $\text{le}[i]$ (zeri che terminano in $i$) e $\text{re}[i]$ (zeri che iniziano in $i$). Per $A[i]=0$ la lunghezza del blocco è $\text{le}[i]+\text{re}[i]-1$ ($i$ è contato in entrambe le estensioni).
 ### Pseudocodice
 ```pseudo
 \begin{algorithm}

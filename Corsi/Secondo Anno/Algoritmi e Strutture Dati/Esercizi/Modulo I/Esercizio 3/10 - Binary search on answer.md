@@ -4,7 +4,7 @@ tags:
   - grafi
 ---
 # Binary search on answer
-Esercizio di **modellazione**: la risposta (un livello/soglia) rende una proprietà **monotona** — vera da un certo valore in poi — quindi si cerca il minimo valore fattibile con una **ricerca binaria sul risultato**, testando ogni candidato con un algoritmo noto (qui una BFS). Ripasso: [[08 - Grafi e Visite#Visita in ampiezza — BFS|BFS]].
+Esercizio di **modellazione**: la risposta (un livello/soglia) rende una proprietà **monotona** — vera da un certo valore in poi — quindi si cerca il minimo valore fattibile con una **ricerca binaria sul risultato**, testando ogni candidato con un algoritmo noto (qui una BFS). Ripasso: [BFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20ampiezza%20%E2%80%94%20BFS).
 ## Traccia
 > [!question] Traccia — 02/02/2026
 > La rete di trasporti è un grafo **non orientato** $G=(V,E)$ (nodi = stazioni). Ci sono $k$ livelli di abbonamento ($1..k$, costo crescente); ogni arco $e$ ha un livello $\lambda(e)$: la tratta è percorribile con un abbonamento di livello $\geq\lambda(e)$. Partendo dalla stazione $s$, trovare l'abbonamento **più economico** (minimo livello) che permetta di raggiungere ogni stazione in al più $h$ tratte. Punteggio pieno $O(m\log m)$.

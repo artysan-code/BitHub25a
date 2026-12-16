@@ -4,7 +4,7 @@ tags:
   - grafi
 ---
 # Grafo degli stati aumentato
-Esercizio di **modellazione**: quando la posizione (il nodo) non basta a determinare le mosse future — perché conta anche un "contesto" (tempo, parità, colore, risorse) — si costruisce un **grafo espanso** i cui nodi sono coppie *(nodo, stato)*, e vi si applica un algoritmo noto (BFS se i costi sono unitari, Dijkstra se pesati). Ripasso: [[08 - Grafi e Visite#Visita in ampiezza — BFS|BFS]], [[10 - Cammini Minimi e Dijkstra#Algoritmo di Dijkstra|Dijkstra]].
+Esercizio di **modellazione**: quando la posizione (il nodo) non basta a determinare le mosse future — perché conta anche un "contesto" (tempo, parità, colore, risorse) — si costruisce un **grafo espanso** i cui nodi sono coppie *(nodo, stato)*, e vi si applica un algoritmo noto (BFS se i costi sono unitari, Dijkstra se pesati). Ripasso: [BFS](../../../Appunti/Modulo%20I/08%20-%20Grafi%20e%20Visite.md#Visita%20in%20ampiezza%20%E2%80%94%20BFS), [Dijkstra](../../../Appunti/Modulo%20I/10%20-%20Cammini%20Minimi%20e%20Dijkstra.md#Algoritmo%20di%20Dijkstra).
 ## A · Grafo temporale: esistenza di un cammino temporale
 > [!question] Traccia — 16/07/2024
 > Un **grafo temporale** è un grafo **non orientato** $G$ in cui ogni arco $e$ ha un'etichetta $\lambda(e)$ che indica l'istante in cui $e$ può essere percorso. Un **cammino temporale** da $s$ a $t$ è un cammino le cui etichette, nell'ordine di percorrenza, sono **non decrescenti**. Con $\lambda(e)\in\{1,2,3,4,5\}$, progettare un algoritmo che, dati $G$, $s$, $t$, decide **se esiste** un cammino temporale da $s$ a $t$. Complessità $O(n+m)$.

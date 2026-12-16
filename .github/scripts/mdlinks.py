@@ -396,7 +396,7 @@ def convert_token(index, source, lines, kinds, t, notes):
         notes.append((source, t.raw, "embed non immagine"))
         return None
     rel = os.path.relpath(path, os.path.dirname(source) or ".").replace(os.sep, "/")
-    url = enc_path(rel) + enc_frag(frag)
+    url = ("" if path == source and frag else enc_path(rel)) + enc_frag(frag)
     bar = "\\|" if t.esc else "|"
     if t.embed:
         alias = t.alias

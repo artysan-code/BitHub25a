@@ -1,0 +1,3283 @@
+{
+ "corsi": [
+  {
+   "aa": "",
+   "anno": 1,
+   "appunti": [],
+   "cfu": 9,
+   "docenti": [
+    "Roberto Tauraso"
+   ],
+   "esercizi": [],
+   "nome": "Analisi Matematica",
+   "path": "Corsi/Primo Anno/Analisi Matematica",
+   "slide": [],
+   "stato": "solo scheda",
+   "tracce": []
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 1,
+   "appunti": [
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Architettura dei Calcolatori/01 - Introduzione.md",
+     "title": "01 - Introduzione",
+     "words": 2741
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Architettura dei Calcolatori/02 - Organizzazione dei sistemi di calcolo.md",
+     "title": "02 - Organizzazione dei sistemi di calcolo",
+     "words": 11133
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Architettura dei Calcolatori/03 - Livello logico digitale.md",
+     "title": "03 - Livello logico digitale",
+     "words": 11901
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Architettura dei Calcolatori/04 - Livello di microarchitettura.md",
+     "title": "04 - Livello di microarchitettura",
+     "words": 6561
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Architettura dei Calcolatori/05 - Livello di architettura dell'insieme d'istruzioni.md",
+     "title": "05 - Livello di architettura dell'insieme d'istruzioni",
+     "words": 10680
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Architettura dei Calcolatori/07 - Livello del linguaggio Assemblativo.md",
+     "title": "07 - Livello del linguaggio Assemblativo",
+     "words": 2856
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Architettura dei Calcolatori/08 - Architettura per il calcolo parallelo.md",
+     "title": "08 - Architettura per il calcolo parallelo",
+     "words": 10221
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Sistemi Operativi/01 - Introduzione.md",
+     "title": "file da sottoporre a revisione",
+     "words": 2510
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Sistemi Operativi/02 - Processi e Thread.md",
+     "title": "02 - Processi e Thread",
+     "words": 1481
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Sistemi Operativi/03 - Gestione della Memoria.md",
+     "title": "03 - Gestione della Memoria",
+     "words": 3965
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Appunti/Sistemi Operativi/05 - Input & Output.md",
+     "title": "05 - Input & Output",
+     "words": 4881
+    }
+   ],
+   "cfu": 6,
+   "docenti": [
+    "Alessandro Simonetta"
+   ],
+   "esercizi": [
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Esercizi/Architettura dei calcolatori/Algebra Booleana.md",
+     "title": "Algebra Booleana",
+     "words": 162
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Esercizi/Architettura dei calcolatori/Codice di Hamming.md",
+     "title": "Codice di Hamming",
+     "words": 232
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Esercizi/Architettura dei calcolatori/Conversioni.md",
+     "title": "Conversioni",
+     "words": 987
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Esercizi/Architettura dei calcolatori/Decodifica degli indirizzi.md",
+     "title": "Decodifica degli indirizzi",
+     "words": 424
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Esercizi/Architettura dei calcolatori/Mappa di Karnaugh.md",
+     "title": "Mappa di Karnaugh",
+     "words": 88
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Esercizi/Domande ed Esercizi per Orale.md",
+     "title": "Domande ed Esercizi per Orale",
+     "words": 1076
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Esercizi/Sistemi Operativi/Modello Statistico di Multiprogrammazione.md",
+     "title": "Modello Statistico di Multiprogrammazione",
+     "words": 143
+    },
+    {
+     "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione/Esercizi/Sistemi Operativi/Scheduling.md",
+     "title": "Scheduling",
+     "words": 222
+    }
+   ],
+   "nome": "Architettura dei Sistemi di Elaborazione",
+   "path": "Corsi/Primo Anno/Architettura dei Sistemi di Elaborazione",
+   "slide": [],
+   "stato": "completa",
+   "tracce": []
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 1,
+   "appunti": [
+    {
+     "path": "Corsi/Primo Anno/Geometria ed Algebra/Appunti/Cap 2/II - Vettori geometrici.md",
+     "title": "2.1 Vettori applicati",
+     "words": 1581
+    },
+    {
+     "path": "Corsi/Primo Anno/Geometria ed Algebra/Appunti/Programma spiegato.md",
+     "title": "1 - Fondamenti e vettori",
+     "words": 8475
+    }
+   ],
+   "cfu": 6,
+   "docenti": [
+    "Efthymios Sofos"
+   ],
+   "esercizi": [],
+   "nome": "Geometria ed Algebra",
+   "path": "Corsi/Primo Anno/Geometria ed Algebra",
+   "slide": [],
+   "stato": "in corso",
+   "tracce": []
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 1,
+   "appunti": [],
+   "cfu": 6,
+   "docenti": [
+    "Francesco Pasquale"
+   ],
+   "esercizi": [],
+   "nome": "Logica e Reti Logiche",
+   "path": "Corsi/Primo Anno/Logica e Reti Logiche",
+   "slide": [],
+   "stato": "solo scheda",
+   "tracce": []
+  },
+  {
+   "aa": "2023/2024",
+   "anno": 1,
+   "appunti": [
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/I - Teoria degli Insiemi/1.1 Insiemi.md",
+     "title": "1.1 Insiemi",
+     "words": 57
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/I - Teoria degli Insiemi/1.2 Operazioni tra Insiemi.md",
+     "title": "1.2 Operazioni tra Insiemi",
+     "words": 425
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/I - Teoria degli Insiemi/1.3 Applicazioni tra insiemi.md",
+     "title": "1.3 Applicazioni tra insiemi",
+     "words": 677
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/I - Teoria degli Insiemi/1.4 Relazioni.md",
+     "title": "1.4 Relazioni",
+     "words": 452
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/I - Teoria degli Insiemi/Esempi.md",
+     "title": "Esempi",
+     "words": 199
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/I - Teoria degli Insiemi/Esercizi Svolti.md",
+     "title": "Esercizi Svolti",
+     "words": 189
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.1 Principio di Induzione Matematica.md",
+     "title": "2.1 Principio di Induzione Matematica",
+     "words": 176
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.10 La Funzione di Eulero.md",
+     "title": "2.10 La Funzione di Eulero",
+     "words": 338
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.11 Il Codice RSA.md",
+     "title": "2.11 Il Codice RSA",
+     "words": 385
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.12 Numerazioni in Basi Diverse.md",
+     "title": "2.12 Numerazioni in Basi Diverse",
+     "words": 107
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.13 Numeri Complessi.md",
+     "title": "2.13 Numeri Complessi",
+     "words": 117
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.2 Principio di Buon Ordinamento.md",
+     "title": "2.2 Principio di Buon Ordinamento",
+     "words": 154
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.3 Numeri Positivi, Interi e Razionali.md",
+     "title": "2.3 Numeri Positivi, Interi e Razionali",
+     "words": 106
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.4 Numeri Reali.md",
+     "title": "2.4 Numeri Reali",
+     "words": 17
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.5 Numeri Primi e Composti.md",
+     "title": "2.5 Numeri Primi e Composti",
+     "words": 638
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.6 Algoritmo Euclideo.md",
+     "title": "2.6 Algoritmo Euclideo",
+     "words": 528
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.7 Conseguenze dell'Algoritmo Euclideo.md",
+     "title": "2.7 Conseguenze dell'Algoritmo Euclideo",
+     "words": 468
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.8 Equazioni Diofantee Lineari (OPA 1).md",
+     "title": "2.8 Equazioni Diofantee Lineari (OPA 1)",
+     "words": 107
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.9 Classi di Resto (OPA 2).md",
+     "title": "2.9 Classi di Resto (OPA 2)",
+     "words": 249
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/II - Numeri/2.9.E Esercizi.md",
+     "title": "2.9.E Esercizi",
+     "words": 187
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/III - Combinazioni Enumerative/3.1 Il problema fondamentale della combinatoria enumerativa.md",
+     "title": "3.1 Il problema fondamentale della combinatoria enumerativa",
+     "words": 89
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/III - Combinazioni Enumerative/3.2 Proprietà Fondamentali.md",
+     "title": "3.2 Proprietà Fondamentali",
+     "words": 52
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/III - Combinazioni Enumerative/3.3 Coefficienti Binomiali.md",
+     "title": "3.3 Coefficienti Binomiali",
+     "words": 430
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/III - Combinazioni Enumerative/3.4 Il Principio di Inclusione-Esclusione.md",
+     "title": "3.4 Il Principio di Inclusione-Esclusione",
+     "words": 201
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/III - Combinazioni Enumerative/3.5 Composizioni.md",
+     "title": "3.5 Composizioni",
+     "words": 209
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/III - Combinazioni Enumerative/3.6 Coefficienti Multinomiali.md",
+     "title": "3.6 Coefficienti Multinomiali",
+     "words": 244
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/III - Combinazioni Enumerative/3.7 Sequenze con Ripetizioni.md",
+     "title": "3.7 Sequenze con Ripetizioni",
+     "words": 285
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/III - Combinazioni Enumerative/3.8 Enumerazione Pratica Poker.md",
+     "title": "3.8 Enumerazione Pratica Poker",
+     "words": 158
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/III - Combinazioni Enumerative/3.9 Ricorsioni Lineari a Coefficienti Costanti (OPA 3).md",
+     "title": "3.9 Ricorsioni Lineari a Coefficienti Costanti (OPA 3)",
+     "words": 250
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/IV - Somme e approssimazioni/4.1 Somme e Approssimazioni.md",
+     "title": "4.1 Somme e Approssimazioni",
+     "words": 79
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/IV - Somme e approssimazioni/4.2 Somme Polinomiali.md",
+     "title": "4.2 Somme Polinomiali",
+     "words": 174
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/IV - Somme e approssimazioni/4.3 Somme Non Polinominiali.md",
+     "title": "4.3 Somme Non Polinominiali",
+     "words": 136
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/IV - Somme e approssimazioni/4.4 Somme Doppie.md",
+     "title": "4.4 Somme Doppie",
+     "words": 40
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/IV - Somme e approssimazioni/4.5 Prodotti.md",
+     "title": "4.5 Prodotti",
+     "words": 108
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/IV - Somme e approssimazioni/4.6 Notazione Asintotiche.md",
+     "title": "4.6 Notazione Asintotiche",
+     "words": 563
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/IV - Somme e approssimazioni/4.7 Quanto è grande l'infinito.md",
+     "title": "4.7 Quanto è grande l'infinito",
+     "words": 133
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/V - Grafi/5.1 Grafi.md",
+     "title": "5.1 Grafi",
+     "words": 646
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/V - Grafi/5.2 Accoppiamenti.md",
+     "title": "5.2 Accoppiamenti",
+     "words": 796
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/V - Grafi/5.3 Colorazioni.md",
+     "title": "5.3 Colorazioni",
+     "words": 237
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/V - Grafi/5.4 Grafi Diretti.md",
+     "title": "5.4 Grafi Diretti",
+     "words": 412
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/V - Grafi/5.5 Reti di Comunicazione.md",
+     "title": "5.5 Reti di Comunicazione",
+     "words": 508
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/V - Grafi/5.6 Orari Paralleli.md",
+     "title": "5.6 Orari Paralleli",
+     "words": 113
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/V - Grafi/Esercizi Svolti.md",
+     "title": "Esercizi Svolti",
+     "words": 387
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Appunti/V - Grafi/Esercizi da Svolgere.md",
+     "title": "Esercizi da Svolgere",
+     "words": 19
+    }
+   ],
+   "cfu": 9,
+   "docenti": [
+    "Francesco Brenti"
+   ],
+   "esercizi": [
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/01 - Insiemi e Relazioni.md",
+     "title": "01 - Insiemi e Relazioni",
+     "words": 427
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/02 - Funzioni e Relazioni.md",
+     "title": "02 - Funzioni e Relazioni",
+     "words": 404
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/03 - Induzione.md",
+     "title": "03 - Induzione",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/04 - MCD.md",
+     "title": "04 - MCD",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/05 - Equazioni Diofantee Lineari (OPA).md",
+     "title": "05 - Equazioni Diofantee Lineari (OPA)",
+     "words": 47
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/06 - Inversa moltiplicativa (OPA).md",
+     "title": "06 - Inversa moltiplicativa (OPA)",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/07 - Funzione di Eulero.md",
+     "title": "07 - Funzione di Eulero",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/11 - Coefficienti Binomiali.md",
+     "title": "11 - Coefficienti Binomiali",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/12 e 13 - Inclusione-Esclusione.md",
+     "title": "12 e 13 - Inclusione-Esclusione",
+     "words": 435
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/14, 15, 16, 17 - Ricorsioni (OPA).md",
+     "title": "14, 15, 16, 17 - Ricorsioni (OPA)",
+     "words": 821
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/18 - Somme Polinomiali.md",
+     "title": "18 - Somme Polinomiali",
+     "words": 103
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/19 - Somme non Polinomiali.md",
+     "title": "19 - Somme non Polinomiali",
+     "words": 75
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/20 - Somme Doppie.md",
+     "title": "20 - Somme Doppie",
+     "words": 37
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/21, 22, 23 - Asintotica.md",
+     "title": "21, 22, 23 - Asintotica",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/24 - Grafi.md",
+     "title": "24 - Grafi",
+     "words": 267
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/25 - Accoppiamenti.md",
+     "title": "25 - Accoppiamenti",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/26 - Isomorfismi.md",
+     "title": "26 - Isomorfismi",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/27 e 28 - Reti di Comunicazione.md",
+     "title": "27 e 28 - Reti di Comunicazione",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Primo Anno/Matematica Discreta/Esercizi/8 e 9 - RSA.md",
+     "title": "8 e 9 - RSA",
+     "words": 0
+    }
+   ],
+   "nome": "Matematica Discreta",
+   "path": "Corsi/Primo Anno/Matematica Discreta",
+   "slide": [],
+   "stato": "in corso",
+   "tracce": [
+    {
+     "date": "2017-07-24",
+     "modulo": "",
+     "path": "Corsi/Primo Anno/Matematica Discreta/Materiale Didattico/Esami/scritto-2017-07-24-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2017-09-20",
+     "modulo": "",
+     "path": "Corsi/Primo Anno/Matematica Discreta/Materiale Didattico/Esami/scritto-2017-09-20-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2019-01-22",
+     "modulo": "",
+     "path": "Corsi/Primo Anno/Matematica Discreta/Materiale Didattico/Esami/scritto-2019-01-22-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2019-09-23",
+     "modulo": "",
+     "path": "Corsi/Primo Anno/Matematica Discreta/Materiale Didattico/Esami/scritto-2019-09-23-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-01-08",
+     "modulo": "",
+     "path": "Corsi/Primo Anno/Matematica Discreta/Materiale Didattico/Esami/scritto-2024-01-08-testo.pdf",
+     "tipo": "testo"
+    }
+   ]
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 1,
+   "appunti": [],
+   "cfu": 9,
+   "docenti": [
+    "Gianluca Rossi"
+   ],
+   "esercizi": [],
+   "nome": "Programmazione dei Calcolatori con Laboratorio",
+   "path": "Corsi/Primo Anno/Programmazione dei Calcolatori con Laboratorio",
+   "slide": [],
+   "stato": "solo scheda",
+   "tracce": []
+  },
+  {
+   "aa": "2026/2027",
+   "anno": 2,
+   "appunti": [
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/01 - Il Problema di Fibonacci.md",
+     "title": "Il Problema di Fibonacci",
+     "words": 2011
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/02 - Notazioni Asintotiche.md",
+     "title": "Notazioni Asintotiche",
+     "words": 3049
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/03 - Equazioni di Ricorrenza.md",
+     "title": "Equazioni di Ricorrenza",
+     "words": 2657
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/04 - Algoritmi di Ordinamento.md",
+     "title": "Algoritmi di Ordinamento",
+     "words": 4585
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/05 - Strutture Dati Elementari e Dizionari.md",
+     "title": "Strutture Dati Elementari e Dizionari",
+     "words": 2869
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/06 - Alberi di Ricerca BST e AVL.md",
+     "title": "Alberi di Ricerca BST e AVL",
+     "words": 4155
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/07 - Code con Priorità e Heap.md",
+     "title": "Code con Priorità e Heap",
+     "words": 3114
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/08 - Grafi e Visite.md",
+     "title": "Grafi e Visite",
+     "words": 2773
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/09 - Applicazioni della DFS.md",
+     "title": "Applicazioni della DFS",
+     "words": 2146
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo I/10 - Cammini Minimi e Dijkstra.md",
+     "title": "Cammini Minimi e Dijkstra",
+     "words": 2493
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/01 - Greedy e Interval Scheduling.md",
+     "title": "Greedy e Interval Scheduling",
+     "words": 5253
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/02 - Union-Find.md",
+     "title": "Union-Find",
+     "words": 4895
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/03 - Minimum Spanning Tree.md",
+     "title": "Minimum Spanning Tree",
+     "words": 8934
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/04 - Programmazione Dinamica I (Weighted Independent Set).md",
+     "title": "Programmazione Dinamica I — Principi e Weighted Independent Set",
+     "words": 7774
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/05 - Programmazione Dinamica II (Interval Scheduling e Knapsack).md",
+     "title": "Programmazione Dinamica II: Weighted Interval Scheduling, Segmented Least Squares, Knapsack e LIS",
+     "words": 6954
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/06 - Programmazione Dinamica III (Sequence Alignment e Bellman-Ford).md",
+     "title": "Programmazione Dinamica III: Sequence Alignment e Bellman-Ford",
+     "words": 6187
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/07 - Flussi di Rete (Max-Flow e Min-Cut).md",
+     "title": "Flussi di Rete (Max-Flow e Min-Cut)",
+     "words": 4043
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/08 - Applicazioni dei Flussi di Rete.md",
+     "title": "Applicazioni dei Flussi di Rete",
+     "words": 4047
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/09 - NP-Completezza e Riduzioni.md",
+     "title": "NP-Completezza e Riduzioni",
+     "words": 8125
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/10 - Altre Riduzioni (Super Mario, Peg Solitaire, Tetris).md",
+     "title": "Altre Riduzioni (Super Mario, Peg Solitaire, Tetris)",
+     "words": 3252
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/11 - Approssimazione II (k-Center).md",
+     "title": "Approssimazione II (k-Center)",
+     "words": 1106
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Appunti/Modulo II/12 - Tabelle Hash.md",
+     "title": "Tabelle Hash",
+     "words": 2013
+    }
+   ],
+   "cfu": 12,
+   "docenti": [
+    "Luciano Gualà"
+   ],
+   "esercizi": [
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Domande Esame Orale/01 - Simulazione orale.md",
+     "title": "Simulazione orale 1",
+     "words": 201
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Domande Esame Orale/02 - Simulazione orale.md",
+     "title": "Simulazione orale 2",
+     "words": 172
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Domande Esame Orale/03 - Simulazione orale.md",
+     "title": "Simulazione orale 3",
+     "words": 146
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Domande Esame Orale/04 - Simulazione orale.md",
+     "title": "Simulazione orale 4",
+     "words": 150
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Domande Esame Orale/05 - Simulazione orale.md",
+     "title": "Simulazione orale 5",
+     "words": 137
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Domande Esame Orale/06 - Simulazione orale.md",
+     "title": "Simulazione orale 6",
+     "words": 166
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 1/1.A — Notazione asintotica.md",
+     "title": "Esercizi svolti — 1.A Notazione asintotica",
+     "words": 1679
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 1/1.B — Equazioni di ricorrenza.md",
+     "title": "Esercizi svolti — 1.B Equazioni di ricorrenza",
+     "words": 905
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 1/1.C — Algoritmi e complessità.md",
+     "title": "Esercizi svolti — 1.C Algoritmi e complessità",
+     "words": 2433
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 2/01 - DFS top-down su albero binario.md",
+     "title": "DFS top-down su albero binario",
+     "words": 1964
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 2/02 - Precalcolo di array ausiliari.md",
+     "title": "Precalcolo di array ausiliari",
+     "words": 1259
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 2/03 - Struttura oracolo.md",
+     "title": "Struttura oracolo",
+     "words": 980
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 2/04 - Ordinamento e conteggio come preprocessing.md",
+     "title": "Ordinamento e conteggio come preprocessing",
+     "words": 1036
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 2/05 - Scansione lineare con prefix sum.md",
+     "title": "Scansione lineare con prefix sum",
+     "words": 506
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 2/06 - DFS post-order su albero binario.md",
+     "title": "DFS post-order su albero binario",
+     "words": 1111
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 2/07 - Grafo modificato strutturalmente.md",
+     "title": "Grafo modificato strutturalmente",
+     "words": 1277
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 2/08 - Intersezione e appartenenza su insiemi.md",
+     "title": "Intersezione e appartenenza su insiemi",
+     "words": 797
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 2/09 - Sliding window con BST.md",
+     "title": "Sliding window con BST",
+     "words": 609
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/01 - Grafo degli stati aumentato.md",
+     "title": "Grafo degli stati aumentato",
+     "words": 2172
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/02 - Multi-run Dijkstra.md",
+     "title": "Multi-run Dijkstra",
+     "words": 1027
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/03 - DFS con stato cumulativo top-down.md",
+     "title": "DFS con stato cumulativo top-down",
+     "words": 1125
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/04 - Prefix sums 1D.md",
+     "title": "Prefix sums 1D",
+     "words": 622
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/05 - Ordinamento con binary search o merge.md",
+     "title": "Ordinamento con binary search o merge",
+     "words": 624
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/06 - BFS su grafo implicito e 0-1 BFS.md",
+     "title": "BFS su grafo implicito e 0-1 BFS",
+     "words": 799
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/07 - Binary search su prefix sums monotone.md",
+     "title": "Binary search su prefix sums monotone",
+     "words": 583
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/08 - Selezione online con max-heap.md",
+     "title": "Selezione online con max-heap",
+     "words": 510
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/09 - Forte connettività con modifica locale.md",
+     "title": "Forte connettività con modifica locale",
+     "words": 593
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/10 - Binary search on answer.md",
+     "title": "Binary search on answer",
+     "words": 627
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/11 - Prefix sums 2D.md",
+     "title": "Prefix sums 2D",
+     "words": 471
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo I/Esercizio 3/12 - Scansione lineare in spazio costante.md",
+     "title": "Scansione lineare in spazio costante",
+     "words": 411
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo II/01 - Greedy e Interval Scheduling (Esercizi).md",
+     "title": "Esercizi — Greedy e Interval Scheduling",
+     "words": 2422
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo II/02 - Union-Find (Esercizi).md",
+     "title": "Esercizi — Union-Find",
+     "words": 2951
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo II/03 - Minimum Spanning Tree (Esercizi).md",
+     "title": "Esercizi — Minimum Spanning Tree",
+     "words": 8275
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo II/07 - Flussi di Rete (Max-Flow e Min-Cut) (Esercizi).md",
+     "title": "Esercizi — Flussi di Rete (Max-Flow e Min-Cut)",
+     "words": 6805
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo II/08 - Applicazioni dei Flussi di Rete (Esercizi).md",
+     "title": "Esercizi — Applicazioni dei Flussi di Rete",
+     "words": 1874
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo II/Formulario Modulo II.md",
+     "title": "Formulario — ASD Modulo II",
+     "words": 10443
+    },
+    {
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Esercizi/Modulo II/Palestra - Programmazione Dinamica.md",
+     "title": "Palestra — Programmazione Dinamica",
+     "words": 21183
+    }
+   ],
+   "nome": "Algoritmi e Strutture Dati",
+   "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati",
+   "slide": [
+    {
+     "bytes": 1961342,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/1 - Introduzione_2025.pdf"
+    },
+    {
+     "bytes": 1441643,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/10 - cap8_2025.pdf"
+    },
+    {
+     "bytes": 1759408,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/11 - grafi_2025.pdf"
+    },
+    {
+     "bytes": 1062566,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/12 - visite_2025.pdf"
+    },
+    {
+     "bytes": 610494,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/13 - usi_dfs_2025.pdf"
+    },
+    {
+     "bytes": 1306762,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/14 - Dijkstra_2025.pdf"
+    },
+    {
+     "bytes": 799246,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/2 - cap1_2025.pdf"
+    },
+    {
+     "bytes": 783450,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/3 - cap2_notazione_asintotica_2025.pdf"
+    },
+    {
+     "bytes": 799190,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/4 - cap2_equazioni_ricorrenza_2025.pdf"
+    },
+    {
+     "bytes": 597230,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/5 - cap4_divide_et_impera_2025.pdf"
+    },
+    {
+     "bytes": 637709,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/6 - cap4_heapsort_2025.pdf"
+    },
+    {
+     "bytes": 665630,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/7 - cap4_lower_bound_e_lineari_2025.pdf"
+    },
+    {
+     "bytes": 863917,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/8 - cap3_2025.pdf"
+    },
+    {
+     "bytes": 1228372,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/9 - cap6_2025.pdf"
+    },
+    {
+     "bytes": 160439,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Slide/ASD_modI_diario lezioni_2025_26.pdf"
+    },
+    {
+     "bytes": 152839,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/00_Introduzione_mod2_2025.pdf"
+    },
+    {
+     "bytes": 894110,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/01_Interval_scheduling_2025.pdf"
+    },
+    {
+     "bytes": 1080837,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/02_Union_find_2025.pdf"
+    },
+    {
+     "bytes": 758690,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/03_mst_2025.pdf"
+    },
+    {
+     "bytes": 480000,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/04_DP_I_2025.pdf"
+    },
+    {
+     "bytes": 1604723,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/05_DP_II_2025.pdf"
+    },
+    {
+     "bytes": 1769805,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/06_DP_III_2025.pdf"
+    },
+    {
+     "bytes": 1644744,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/07_Network_Flow_II_2025.pdf"
+    },
+    {
+     "bytes": 1981551,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/07_Network_Flow_I_2025.pdf"
+    },
+    {
+     "bytes": 3341982,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/08_Intractability_III_2025.pdf"
+    },
+    {
+     "bytes": 2825338,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/08_Intractability_II_2025.pdf"
+    },
+    {
+     "bytes": 826700,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/08_Intractability_I_2025.pdf"
+    },
+    {
+     "bytes": 558574,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/09_Apx_Algorithms_II_2025.pdf"
+    },
+    {
+     "bytes": 869893,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/09_Apx_Algorithms_I_2025.pdf"
+    },
+    {
+     "bytes": 168495,
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Slide/10_hash_table_2025.pdf"
+    }
+   ],
+   "stato": "completa",
+   "tracce": [
+    {
+     "date": "2022-06-22",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2021-2022/scritto-2022-06-22-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2022-06-22",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2021-2022/scritto-2022-06-22-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2022-07-18",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2021-2022/scritto-2022-07-18-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2022-07-18",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2021-2022/scritto-2022-07-18-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2022-09-14",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2021-2022/scritto-2022-09-14-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2022-09-14",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2021-2022/scritto-2022-09-14-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2022-09-28",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2021-2022/scritto-2022-09-28-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2022-09-28",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2021-2022/scritto-2022-09-28-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-01-30",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2021-2022/scritto-2023-01-30-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-01-30",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2021-2022/scritto-2023-01-30-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-02-20",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2022-2023/scritto-2023-02-20-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-07-04",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2022-2023/scritto-2023-07-04-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-07-04",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2022-2023/scritto-2023-07-04-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-07-25",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2022-2023/scritto-2023-07-25-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-07-25",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2022-2023/scritto-2023-07-25-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-09-12",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2022-2023/scritto-2023-09-12-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-09-12",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2022-2023/scritto-2023-09-12-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-09-27",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2022-2023/scritto-2023-09-27-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-09-27",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2022-2023/scritto-2023-09-27-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-01-30",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2022-2023/scritto-2024-01-30-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-01-30",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2023-2024/scritto-2024-01-30-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-02-19",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2022-2023/scritto-2024-02-19-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-02-19",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2022-2023/scritto-2024-02-19-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-06-13",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2023-2024/scritto-2024-06-13-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-06-13",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2023-2024/scritto-2024-06-13-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-07-16",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2023-2024/scritto-2024-07-16-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-07-16",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2023-2024/scritto-2024-07-16-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-09-09",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2023-2024/scritto-2024-09-09-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-09-09",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2023-2024/scritto-2024-09-09-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-09-24",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2023-2024/scritto-2024-09-24-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-09-24",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2023-2024/scritto-2024-09-24-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-01-21",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2023-2024/scritto-2025-01-21-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-01-21",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2023-2024/scritto-2025-01-21-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-02-18",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2023-2024/scritto-2025-02-18-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-02-18",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2023-2024/scritto-2025-02-18-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-06-26",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2024-2025/scritto-2025-06-26-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-06-26",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2024-2025/scritto-2025-06-26-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-07-18",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2024-2025/scritto-2025-07-18-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-07-18",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2024-2025/scritto-2025-07-18-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-09-09",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2024-2025/scritto-2025-09-09-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-09-09",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2024-2025/scritto-2025-09-09-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-09-23",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2024-2025/scritto-2025-09-23-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-09-23",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2024-2025/scritto-2025-09-23-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-02-02",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2024-2025/scritto-2026-02-02-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-02-02",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2024-2025/scritto-2026-02-02-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-02-16",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2025-2026/scritto-2026-02-16-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-02-16",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2025-2026/scritto-2026-02-16-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-06-30",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2025-2026/scritto-2026-06-30-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-06-30",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2025-2026/scritto-2026-06-30-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-07-20",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2025-2026/scritto-2026-07-20-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-07-20",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2025-2026/scritto-2026-07-20-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-09-08",
+     "modulo": "mod1",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo I/Esami/2025-2026/scritto-2026-09-08-mod1-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-09-08",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2025-2026/scritto-2026-09-08-mod2-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-09-22",
+     "modulo": "mod2",
+     "path": "Corsi/Secondo Anno/Algoritmi e Strutture Dati/Materiale Didattico/Modulo II/Esami/2025-2026/scritto-2026-09-22-mod2-testo.pdf",
+     "tipo": "testo"
+    }
+   ]
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 2,
+   "appunti": [
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/01 - Introduzione.md",
+     "title": "01 - Introduzione",
+     "words": 1513
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/02 - Modelli di dati.md",
+     "title": "02 - Modelli di dati",
+     "words": 1419
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/03 - Modello Relazionale.md",
+     "title": "03 - Modello Relazionale",
+     "words": 1606
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/04 - Vincoli di integrità.md",
+     "title": "04 - Vincoli di integrità",
+     "words": 1476
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/05 - Entity Relationship.md",
+     "title": "05 - Entity Relationship",
+     "words": 1762
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/06 - Progettazione di Basi di Dati.md",
+     "title": "06 - Progettazione di Basi di Dati",
+     "words": 2710
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/07 - Progettazione Logica.md",
+     "title": "07 - Progettazione Logica",
+     "words": 3729
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/08 - Algebra Relazionale.md",
+     "title": "08 - Algebra Relazionale",
+     "words": 4344
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/09 - Calcolo Relazionale.md",
+     "title": "09 - Calcolo Relazionale",
+     "words": 3138
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/10 - SQL DDL e DML.md",
+     "title": "10 - SQL DDL e DML",
+     "words": 3355
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/11 - SQL Interrogazioni.md",
+     "title": "11 - SQL Interrogazioni",
+     "words": 4202
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/12 - Viste e Controllo degli Accessi.md",
+     "title": "12 - Viste e Controllo degli Accessi",
+     "words": 2069
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/13 - Basi di Dati Attive e Transazioni.md",
+     "title": "13 - Basi di Dati Attive e Transazioni",
+     "words": 2476
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/14 - Normalizzazione.md",
+     "title": "14 - Normalizzazione",
+     "words": 4813
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/Modulo 12 CFU/15 - Indici e Progettazione Fisica.md",
+     "title": "15 - Indici e Progettazione Fisica",
+     "words": 1658
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/Modulo 12 CFU/16 - Organizzazione Fisica dei Dati.md",
+     "title": "16 - Organizzazione Fisica dei Dati",
+     "words": 4170
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/Modulo 12 CFU/17 - Progettazione Logica e SQL (Esercitazione).md",
+     "title": "17 - Progettazione Logica e SQL (Esercitazione)",
+     "words": 1956
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/Modulo 12 CFU/18 - Gestione delle Transazioni.md",
+     "title": "Gestore dell'affidabilità",
+     "words": 5061
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/Modulo 12 CFU/19 - Database NoSQL.md",
+     "title": "19 - Database NoSQL",
+     "words": 1566
+    },
+    {
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Appunti/Modulo 12 CFU/20 - Database NoSQL e MongoDB (Approfondimento).md",
+     "title": "Windows: download dell'installer dal sito ufficiale",
+     "words": 3018
+    }
+   ],
+   "cfu": 9,
+   "docenti": [
+    "Paola Vocca"
+   ],
+   "esercizi": [],
+   "nome": "Basi di Dati e di Conoscenza",
+   "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza",
+   "slide": [
+    {
+     "bytes": 594492,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/01-PresentazioneCorso.pdf"
+    },
+    {
+     "bytes": 750534,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/02-Introduzione.pdf"
+    },
+    {
+     "bytes": 795576,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/03-ModelliDati.pdf"
+    },
+    {
+     "bytes": 750072,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/04 -Modello Relazionale.pdf"
+    },
+    {
+     "bytes": 2860507,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/05 -VincoliIntegrita.pdf"
+    },
+    {
+     "bytes": 4050713,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/06 -EntityRelationship.pdf"
+    },
+    {
+     "bytes": 724507,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/07-ProgettazioneLogica.pdf"
+    },
+    {
+     "bytes": 550893,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/08-Progettazione.pdf"
+    },
+    {
+     "bytes": 4805797,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/09-Algebra relazionale2026.pdf"
+    },
+    {
+     "bytes": 732695,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/10 -MYSQL-DDL-DML.pdf"
+    },
+    {
+     "bytes": 4222575,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/11 -SQL-Query 2025.pdf"
+    },
+    {
+     "bytes": 1693025,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/12 -MYSQL-Viste e accessi.pdf"
+    },
+    {
+     "bytes": 1469915,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/13 -MYSQL-BasiDiDatiAttive-transazioni.pdf"
+    },
+    {
+     "bytes": 3039696,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/14-ProgettazioneLogicaSummary.pdf"
+    },
+    {
+     "bytes": 2082393,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/15-CalcoloRelazionale.pdf"
+    },
+    {
+     "bytes": 5066105,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/16-Normalizzazione.pdf"
+    },
+    {
+     "bytes": 658365,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/Modulo 12 CFU/16-Indici e progettazione fisica.pdf"
+    },
+    {
+     "bytes": 1430054,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/Modulo 12 CFU/17-OrganizzazioneFisica.pdf"
+    },
+    {
+     "bytes": 210077,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/Modulo 12 CFU/17.5-ProgettazioneLogica-SQL.pdf"
+    },
+    {
+     "bytes": 670485,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/Modulo 12 CFU/18-Transazioniatzeni_6e_slide_cap12.pdf"
+    },
+    {
+     "bytes": 449833,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/Modulo 12 CFU/19-Database_NoSQL_en2.pdf"
+    },
+    {
+     "bytes": 943290,
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Slide/Modulo 12 CFU/Unicusano_05-NoSQLDB.pdf"
+    }
+   ],
+   "stato": "completa",
+   "tracce": []
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 2,
+   "appunti": [
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Appunti/01 - Introduzione alla probabilità.md",
+     "title": "Introduzione alla probabilità",
+     "words": 5945
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Appunti/02 - Modelli discreti.md",
+     "title": "Modelli discreti",
+     "words": 13876
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Appunti/03 - Speranza matematica e momenti.md",
+     "title": "Speranza matematica e momenti",
+     "words": 6128
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Appunti/04 - Modelli continui.md",
+     "title": "Modelli continui",
+     "words": 9483
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Appunti/05 - Convergenze e approssimazioni.md",
+     "title": "Convergenze e approssimazioni",
+     "words": 1665
+    }
+   ],
+   "cfu": 6,
+   "docenti": [
+    "Claudio Macci"
+   ],
+   "esercizi": [
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Esercizi/01 - Probabilità discreta elementare.md",
+     "title": "01 - Probabilità discreta elementare",
+     "words": 2514
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Esercizi/02 - Probabilità condizionata.md",
+     "title": "02 - Probabilità condizionata",
+     "words": 3091
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Esercizi/03 - Densità congiunta discreta.md",
+     "title": "03 - Densità congiunta discreta",
+     "words": 3946
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Esercizi/04 - Trasformazione di variabile continua.md",
+     "title": "04 - Trasformazione di variabile continua",
+     "words": 3881
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Esercizi/05 - Speranza di variabile continua.md",
+     "title": "05 - Speranza di variabile continua",
+     "words": 2144
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Esercizi/06 - Normale e teorema del limite centrale.md",
+     "title": "06 - Normale e teorema del limite centrale",
+     "words": 3622
+    },
+    {
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Esercizi/Formulario.md",
+     "title": "Formulario",
+     "words": 2808
+    }
+   ],
+   "nome": "Calcolo delle Probabilità e Statistica",
+   "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica",
+   "slide": [
+    {
+     "bytes": 2858355,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione01.pdf"
+    },
+    {
+     "bytes": 16733,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione02-lavagna-aggiuntiva1.pdf"
+    },
+    {
+     "bytes": 18231,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione02-lavagna-aggiuntiva2.pdf"
+    },
+    {
+     "bytes": 4482622,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione02.pdf"
+    },
+    {
+     "bytes": 82363,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione03-materiale-aggiuntivo.pdf"
+    },
+    {
+     "bytes": 3213736,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione03.pdf"
+    },
+    {
+     "bytes": 2961226,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione04.pdf"
+    },
+    {
+     "bytes": 27379,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione05-materiale-aggiuntivo.pdf"
+    },
+    {
+     "bytes": 715734,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione05.pdf"
+    },
+    {
+     "bytes": 836710,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione06.pdf"
+    },
+    {
+     "bytes": 1000999,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione07.pdf"
+    },
+    {
+     "bytes": 1124166,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione08.pdf"
+    },
+    {
+     "bytes": 1364043,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione09.pdf"
+    },
+    {
+     "bytes": 6924,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione10-lavagna-aggiuntiva.pdf"
+    },
+    {
+     "bytes": 1217975,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione10.pdf"
+    },
+    {
+     "bytes": 5354,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione11-lavagna-aggiuntiva.pdf"
+    },
+    {
+     "bytes": 1304972,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione11.pdf"
+    },
+    {
+     "bytes": 63684,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione12-lavagna-aggiuntiva.pdf"
+    },
+    {
+     "bytes": 1169576,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione12.pdf"
+    },
+    {
+     "bytes": 1722685,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione13.pdf"
+    },
+    {
+     "bytes": 1344997,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione14.pdf"
+    },
+    {
+     "bytes": 1182765,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione15.pdf"
+    },
+    {
+     "bytes": 616369,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione16.pdf"
+    },
+    {
+     "bytes": 1120539,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione17.pdf"
+    },
+    {
+     "bytes": 1178198,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione18.pdf"
+    },
+    {
+     "bytes": 1095307,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione19.pdf"
+    },
+    {
+     "bytes": 1225720,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione20.pdf"
+    },
+    {
+     "bytes": 108649,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione21-esercizio-aggiuntivo.pdf"
+    },
+    {
+     "bytes": 1010924,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione21.pdf"
+    },
+    {
+     "bytes": 15308,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione22-lavagna-aggiuntiva.pdf"
+    },
+    {
+     "bytes": 828371,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione22.pdf"
+    },
+    {
+     "bytes": 35817,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione23-correzioni-slide-15.pdf"
+    },
+    {
+     "bytes": 982893,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione23.pdf"
+    },
+    {
+     "bytes": 891102,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/6 CFU/lezione24.pdf"
+    },
+    {
+     "bytes": 1370879,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione01-markov.pdf"
+    },
+    {
+     "bytes": 52058,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione02-markov-correzione.pdf"
+    },
+    {
+     "bytes": 1240385,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione02-markov.pdf"
+    },
+    {
+     "bytes": 126466,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione03-markov-lavagna2-correzione-ultimo-esercizio.pdf"
+    },
+    {
+     "bytes": 1373289,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione03-markov.pdf"
+    },
+    {
+     "bytes": 12701,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione04-lavagna-aggiuntiva.pdf"
+    },
+    {
+     "bytes": 1358115,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione04-markov.pdf"
+    },
+    {
+     "bytes": 1416365,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione05-markov.pdf"
+    },
+    {
+     "bytes": 162884,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione06-markov-correzione-esercizio-4-in-coda.pdf"
+    },
+    {
+     "bytes": 40852,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione06-markov-materiale-aggiuntivo.pdf"
+    },
+    {
+     "bytes": 1463278,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione06-markov.pdf"
+    },
+    {
+     "bytes": 1359126,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione07-markov.pdf"
+    },
+    {
+     "bytes": 72794,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione08-markov-correzione-slide-4.pdf"
+    },
+    {
+     "bytes": 110219,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione08-markov-variazioni-slides-9-e-10.pdf"
+    },
+    {
+     "bytes": 1628264,
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Slide/8 CFU - Catene di Markov/lezione08-markov.pdf"
+    }
+   ],
+   "stato": "completa",
+   "tracce": [
+    {
+     "date": "2020-02-07",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2019-2020/scritto-2020-02-07-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2020-02-21",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2019-2020/scritto-2020-02-21-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2021-02-09",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2020-2021/scritto-2021-02-09-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2021-02-23",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2020-2021/scritto-2021-02-23-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2021-06-15",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2020-2021/scritto-2021-06-15-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2021-07-13",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2020-2021/scritto-2021-07-13-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2021-09-02",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2020-2021/scritto-2021-09-02-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2021-09-21",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2020-2021/scritto-2021-09-21-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2022-02-04",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2021-2022/scritto-2022-02-04-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2022-02-18",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2021-2022/scritto-2022-02-18-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2022-06-21",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2021-2022/scritto-2022-06-21-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2022-07-12",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2021-2022/scritto-2022-07-12-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2022-09-02",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2021-2022/scritto-2022-09-02-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2022-09-20",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2021-2022/scritto-2022-09-20-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2023-02-03",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2022-2023/scritto-2023-02-03-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2023-02-21",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2022-2023/scritto-2023-02-21-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2023-06-20",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2022-2023/scritto-2023-06-20-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2023-07-18",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2022-2023/scritto-2023-07-18-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2023-09-01",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2022-2023/scritto-2023-09-01-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2023-09-26",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2022-2023/scritto-2023-09-26-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2024-02-02",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2023-2024/scritto-2024-02-02-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2024-02-20",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2023-2024/scritto-2024-02-20-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2024-06-21",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2023-2024/scritto-2024-06-21-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2024-07-19",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2023-2024/scritto-2024-07-19-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2024-09-03",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2023-2024/scritto-2024-09-03-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2024-09-20",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2023-2024/scritto-2024-09-20-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2025-02-10",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2024-2025/scritto-2025-02-10-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2025-02-24",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2024-2025/scritto-2025-02-24-soluzione.pdf",
+     "tipo": "soluzione"
+    },
+    {
+     "date": "2025-02-24",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2024-2025/scritto-2025-02-24-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2025-06-20",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2024-2025/scritto-2025-06-20-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2025-07-25",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2024-2025/scritto-2025-07-25-soluzione.pdf",
+     "tipo": "soluzione"
+    },
+    {
+     "date": "2025-07-25",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2024-2025/scritto-2025-07-25-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2025-09-08",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2024-2025/scritto-2025-09-08-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2025-09-22",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2024-2025/scritto-2025-09-22-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2026-02-06",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2025-2026/scritto-2026-02-06-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2026-02-20",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2025-2026/scritto-2026-02-20-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2026-06-19",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2025-2026/scritto-2026-06-19-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2026-07-24",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2025-2026/scritto-2026-07-24-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2026-09-04",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Calcolo delle Probabilità e Statistica/Materiale Didattico/Esami/2025-2026/scritto-2026-09-04-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    }
+   ]
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 2,
+   "appunti": [
+    {
+     "path": "Corsi/Secondo Anno/Fondamenti di Informatica/Appunti/Fondamenti di Informatica.md",
+     "title": "Fondamenti di Informatica",
+     "words": 3687
+    }
+   ],
+   "cfu": 9,
+   "docenti": [
+    "Miriam Di Ianni"
+   ],
+   "esercizi": [
+    {
+     "path": "Corsi/Secondo Anno/Fondamenti di Informatica/Esercizi/Macchina di Turing - più 1 che 0.md",
+     "title": "Macchina di Turing - più 1 che 0",
+     "words": 45
+    },
+    {
+     "path": "Corsi/Secondo Anno/Fondamenti di Informatica/Esercizi/Palindrome e Pari o Dispari.md",
+     "title": "Palindrome e Pari o Dispari",
+     "words": 308
+    },
+    {
+     "path": "Corsi/Secondo Anno/Fondamenti di Informatica/Esercizi/Simulazione sugli 1.md",
+     "title": "Simulazione sugli 1",
+     "words": 88
+    }
+   ],
+   "nome": "Fondamenti di Informatica",
+   "path": "Corsi/Secondo Anno/Fondamenti di Informatica",
+   "slide": [
+    {
+     "bytes": 561419,
+     "path": "Corsi/Secondo Anno/Fondamenti di Informatica/Materiale Didattico/Slide/Lezione01-Introduzione.pdf"
+    },
+    {
+     "bytes": 975368,
+     "path": "Corsi/Secondo Anno/Fondamenti di Informatica/Materiale Didattico/Slide/Lezione02-macchineDiTuring.pdf"
+    }
+   ],
+   "stato": "in corso",
+   "tracce": []
+  },
+  {
+   "aa": "",
+   "anno": 2,
+   "appunti": [
+    {
+     "path": "Corsi/Secondo Anno/Linguaggi e Metodologie di Programmazione/Appunti/Java.md",
+     "title": "Java",
+     "words": 0
+    },
+    {
+     "path": "Corsi/Secondo Anno/Linguaggi e Metodologie di Programmazione/Appunti/Prolog.md",
+     "title": "Prolog",
+     "words": 940
+    }
+   ],
+   "cfu": 12,
+   "docenti": [
+    "Fabio Massimo Zanzotto",
+    "Armando Stellato"
+   ],
+   "esercizi": [],
+   "nome": "Linguaggi e Metodologie di Programmazione",
+   "path": "Corsi/Secondo Anno/Linguaggi e Metodologie di Programmazione",
+   "slide": [],
+   "stato": "solo scheda",
+   "tracce": []
+  },
+  {
+   "aa": "",
+   "anno": 2,
+   "appunti": [
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Appunti/01 - Modellazione Matematica.md",
+     "title": "01 - Modellazione Matematica",
+     "words": 2003
+    },
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Appunti/02 - Geometria della PL e Forma Standard.md",
+     "title": "2. Geometria della PL e Forma Standard",
+     "words": 1833
+    },
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Appunti/03 - Metodo del Simplesso e Due Fasi.md",
+     "title": "3. Metodo del Simplesso e Due Fasi",
+     "words": 1943
+    },
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Appunti/04 - Teoria della Dualità e Scarti Complementari.md",
+     "title": "4. Teoria della Dualità e Scarti Complementari",
+     "words": 1607
+    },
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Appunti/05 - Programmazione Lineare Intera e Branch&Bound.md",
+     "title": "5. Programmazione Lineare Intera e Branch & Bound",
+     "words": 1932
+    }
+   ],
+   "cfu": 6,
+   "docenti": [
+    "Massimiliano Caramia"
+   ],
+   "esercizi": [
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Esercizi/01 - Esercizi Modellazione.md",
+     "title": "Esercizi — Modellazione Matematica",
+     "words": 2570
+    },
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Esercizi/02 - Esercizi Vertici e Basi.md",
+     "title": "Esercizi — Vertici e Basi",
+     "words": 1118
+    },
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Esercizi/03 - Esercizi Forma Standard.md",
+     "title": "Esercizi — Forma Standard",
+     "words": 729
+    },
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Esercizi/04 - Esercizi Simplesso e Due Fasi.md",
+     "title": "Esercizi — Simplesso e Due Fasi",
+     "words": 2055
+    },
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Esercizi/05 - Esercizi Dualità e Scarti Complementari.md",
+     "title": "Esercizi — Dualità e Scarti Complementari",
+     "words": 1172
+    },
+    {
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Esercizi/06 - Esercizi Branch & Bound.md",
+     "title": "Esercizi — Branch & Bound",
+     "words": 447
+    }
+   ],
+   "nome": "Ricerca Operativa",
+   "path": "Corsi/Secondo Anno/Ricerca Operativa",
+   "slide": [
+    {
+     "bytes": 546310,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/Introduzione_Programmazione_Linear.pdf"
+    },
+    {
+     "bytes": 225519,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/Lez4Simplesso24_marzo_2026.pdf"
+    },
+    {
+     "bytes": 4214147,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/Lezioni_Teoria_Dualita.pdf"
+    },
+    {
+     "bytes": 8482666,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/PLI_Part02.pdf"
+    },
+    {
+     "bytes": 5996482,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/PLI_Part03.pdf"
+    },
+    {
+     "bytes": 4069378,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/PLI_Part04.pdf"
+    },
+    {
+     "bytes": 1251963,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/RO_Lez02_12_marzo_2024_Formulazione_Note.pdf"
+    },
+    {
+     "bytes": 148356,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/RO_Lezione_Riepilogo_07_Maggio_2024.pdf"
+    },
+    {
+     "bytes": 686985,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/Teoria_Simplesso.pdf"
+    },
+    {
+     "bytes": 318339,
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Slide/m01.modPL.01.modelli.pdf"
+    }
+   ],
+   "stato": "in corso",
+   "tracce": [
+    {
+     "date": "2019-05-22",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2019-05-22-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2019-06-26",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2019-06-26-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2019-07-17",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2019-07-17-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2019-09-09",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2019-09-09-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2019-09-19",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2019-09-19-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2020-01-22",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2020-01-22-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2020-01-31",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2020-01-31-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2020-02-21",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2020-02-21-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2020-06-22",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2020-06-22-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2020-09-08",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2020-09-08-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2020-09-18",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2020-09-18-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2020-11-04",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Ricerca Operativa/Materiale Didattico/Esami/scritto-2020-11-04-testo.pdf",
+     "tipo": "testo"
+    }
+   ]
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 2,
+   "appunti": [
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Reti di Calcolatori/01 - Introduzione.md",
+     "title": "Introduzione",
+     "words": 3547
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Reti di Calcolatori/02 - Livello di Applicazione.md",
+     "title": "Livello di Applicazione",
+     "words": 5542
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Reti di Calcolatori/03 - Livello di Trasporto.md",
+     "title": "Livello di Trasporto",
+     "words": 4049
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Reti di Calcolatori/04 - Livello di Rete.md",
+     "title": "Livello di Rete",
+     "words": 5820
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Reti di Calcolatori/05 - Livello di Collegamento.md",
+     "title": "Livello di Collegamento",
+     "words": 4534
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Reti di Calcolatori/06 - Reti Wireless e Mobilita.md",
+     "title": "Reti Wireless e Mobilita",
+     "words": 3740
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/01 - Introduzione ai Sistemi Operativi.md",
+     "title": "Introduzione ai Sistemi Operativi",
+     "words": 5119
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/02 - Concetti di Base e Strutture.md",
+     "title": "Concetti di Base e Strutture",
+     "words": 5768
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/03 - Processi e Thread.md",
+     "title": "Processi e Thread",
+     "words": 5680
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/04 - Sincronizzazione.md",
+     "title": "Sincronizzazione",
+     "words": 7041
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/05 - Scheduling.md",
+     "title": "Scheduling",
+     "words": 4408
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/06 - Gestione della Memoria.md",
+     "title": "Gestione della Memoria",
+     "words": 9997
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/07 - File System.md",
+     "title": "File System",
+     "words": 10950
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/08 - Input Output.md",
+     "title": "Input/Output",
+     "words": 6004
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/09 - Linux e BASH.md",
+     "title": "Linux e BASH",
+     "words": 5403
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Appunti/Sistemi Operativi/10 - Programmazione C e Concorrente.md",
+     "title": "Programmazione C e Concorrente",
+     "words": 4486
+    }
+   ],
+   "cfu": 12,
+   "docenti": [
+    "Danilo Croce",
+    "Manuel Fiorelli"
+   ],
+   "esercizi": [
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Esercizi/Indice degli Esercizi.md",
+     "title": "Indice degli Esercizi di Laboratorio",
+     "words": 1716
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Esercizi/Sistemi Operativi/03 - Processi e Thread (Esercizi).md",
+     "title": "Esercizi Svolti — Processi e Thread",
+     "words": 1956
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Esercizi/Sistemi Operativi/04 - Sincronizzazione (Esercizi).md",
+     "title": "Esercizi Svolti — Sincronizzazione",
+     "words": 1942
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Esercizi/Sistemi Operativi/05 - Scheduling (Esercizi).md",
+     "title": "Esercizi Svolti — Scheduling",
+     "words": 2206
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Esercizi/Sistemi Operativi/06 - Gestione della Memoria (Esercizi).md",
+     "title": "Esercizi Svolti — Gestione della Memoria",
+     "words": 2602
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Esercizi/Sistemi Operativi/07 - File System (Esercizi).md",
+     "title": "Esercizi Svolti — File System",
+     "words": 1306
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Esercizi/Sistemi Operativi/08 - Input Output (Esercizi).md",
+     "title": "Esercizi Svolti — Input/Output",
+     "words": 1112
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Esercizi/Sistemi Operativi/09 - Linux e BASH (Esercizi).md",
+     "title": "Esercizi Svolti — Linux e BASH",
+     "words": 1561
+    },
+    {
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Esercizi/Tracce d'Esame Pratiche.md",
+     "title": "Tracce d'Esame Pratiche — Sistemi Operativi",
+     "words": 1610
+    }
+   ],
+   "nome": "Sistemi Operativi e Reti",
+   "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti",
+   "slide": [
+    {
+     "bytes": 568749,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_01_Introduzione_al_modulo_di_reti.pdf"
+    },
+    {
+     "bytes": 3995877,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_02_Introduzione_parte1.pdf"
+    },
+    {
+     "bytes": 3713377,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_03_Introduzione_parte2.pdf"
+    },
+    {
+     "bytes": 1894755,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_04_Introduzione_parte3.pdf"
+    },
+    {
+     "bytes": 3882710,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_06_Livello_di_applicazione_parte1-v2.pdf"
+    },
+    {
+     "bytes": 1802537,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_07_Livello_di_applicazione_parte2-v2.pdf"
+    },
+    {
+     "bytes": 3430742,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_08_Livello_di_applicazione_parte3.pdf"
+    },
+    {
+     "bytes": 2080704,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_10_Livello_di_trasporto_parte1.pdf"
+    },
+    {
+     "bytes": 963168,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_11_Livello_di_trasporto_parte2.pdf"
+    },
+    {
+     "bytes": 1762571,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_15_Livello_di_trasporto_parte3.pdf"
+    },
+    {
+     "bytes": 1587304,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_16_Livello_di_trasporto_parte4.pdf"
+    },
+    {
+     "bytes": 2747518,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_17_Livello_di_trasporto_parte5.pdf"
+    },
+    {
+     "bytes": 2997512,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_18_Livello_di_rete_piano_dei_dati_parte1-v2.pdf"
+    },
+    {
+     "bytes": 3331741,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_19_Livello_di_rete_piano_dei_dati_parte2.pdf"
+    },
+    {
+     "bytes": 3782132,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_20_Livello_di_rete_piano_di_controllo_parte1.pdf"
+    },
+    {
+     "bytes": 4198955,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_21_Livello_di_rete_piano_di_controllo_parte2.pdf"
+    },
+    {
+     "bytes": 1444661,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_23_Livello_di_rete_piano_di_controllo_parte3.pdf"
+    },
+    {
+     "bytes": 1737129,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_27_Livello_di_collegamento_parte1.pdf"
+    },
+    {
+     "bytes": 1696906,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_29_Livello_di_collegamento_parte2.pdf"
+    },
+    {
+     "bytes": 2465085,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_30_Livello_di_collegamento_parte3.pdf"
+    },
+    {
+     "bytes": 2871022,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_31_Wireless_e_reti_mobili_parte3-v3.pdf"
+    },
+    {
+     "bytes": 1681998,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_33_Wireless_e_reti_mobili_parte2.pdf"
+    },
+    {
+     "bytes": 308256,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_34_approfondimento_ARP.pdf"
+    },
+    {
+     "bytes": 221038,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_37_ss.pdf"
+    },
+    {
+     "bytes": 236619,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_38_socket-v2.pdf"
+    },
+    {
+     "bytes": 74734,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_46_ADDENDA_aggiunte_socket-v3.pdf"
+    },
+    {
+     "bytes": 40108,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Reti di Calcolatori/Slide/SOR2025-2026_Reti_47_ADDENDA_opzione_TCP_MSS.pdf"
+    },
+    {
+     "bytes": 4038317,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_10_problemi_progettazione_paging.pdf"
+    },
+    {
+     "bytes": 3020682,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_11_file_system_gestione_file.pdf"
+    },
+    {
+     "bytes": 5196951,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_12_file_system_gestione_directory_spazio_performance.pdf"
+    },
+    {
+     "bytes": 4175849,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_13_IO_principi_di_IO_HW.pdf"
+    },
+    {
+     "bytes": 2917770,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_14_IO_principi_di_IO_SW.pdf"
+    },
+    {
+     "bytes": 2048061,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_1_intro_al_corso.pdf"
+    },
+    {
+     "bytes": 4952814,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_2_dalle_architetture_ai_sistemi_operativi.pdf"
+    },
+    {
+     "bytes": 5349253,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_3.1_Introduction-to-Linux-and-BASH.pdf"
+    },
+    {
+     "bytes": 4659905,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_3_concetti_base.pdf"
+    },
+    {
+     "bytes": 3281913,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_4_processi_e_thread.pdf"
+    },
+    {
+     "bytes": 2932560,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_5_elementi_programmazione_c.pdf"
+    },
+    {
+     "bytes": 4425885,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_6_sincronizzazione.pdf"
+    },
+    {
+     "bytes": 3785487,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_7_scheduling.pdf"
+    },
+    {
+     "bytes": 3329852,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_8_memory_abstraction.pdf"
+    },
+    {
+     "bytes": 4245021,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2025-2026_9_virtual_memory.pdf"
+    },
+    {
+     "bytes": 1586864,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2026-2027_1_intro_al_corso.pdf"
+    },
+    {
+     "bytes": 4663838,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2026-2027_2_dalle_architetture_ai_sistemi_operativi.pdf"
+    },
+    {
+     "bytes": 5371984,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2026-2027_3.1_Introduction-to-Linux-and-BASH.pdf"
+    },
+    {
+     "bytes": 4807795,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2026-2027_3_concetti_base.pdf"
+    },
+    {
+     "bytes": 3305051,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2026-2027_4_processi_e_thread.pdf"
+    },
+    {
+     "bytes": 3202598,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2026-2027_5_elementi_programmazione_c.pdf"
+    },
+    {
+     "bytes": 4012414,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2026-2027_6_sincronizzazione.pdf"
+    },
+    {
+     "bytes": 3130500,
+     "path": "Corsi/Secondo Anno/Sistemi Operativi e Reti/Materiale Didattico/Sistemi Operativi/Slide/SOR2026-2027_7_scheduling.pdf"
+    }
+   ],
+   "stato": "completa",
+   "tracce": []
+  },
+  {
+   "aa": "2026/2027",
+   "anno": 3,
+   "appunti": [
+    {
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/01 - Introduzione al corso e al data mining.md",
+     "title": "Introduzione al corso e al data mining",
+     "words": 3812
+    },
+    {
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/02 - Algoritmi randomizzati e probabilità.md",
+     "title": "Algoritmi randomizzati e probabilità",
+     "words": 13778
+    },
+    {
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/03 - Ricerca di oggetti simili.md",
+     "title": "Ricerca di oggetti simili",
+     "words": 7543
+    },
+    {
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/04 - Funzioni hash universali.md",
+     "title": "Funzioni hash universali",
+     "words": 4406
+    },
+    {
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/05 - Data stream.md",
+     "title": "Data stream",
+     "words": 24555
+    }
+   ],
+   "cfu": 6,
+   "docenti": [
+    "Andrea Clementi"
+   ],
+   "esercizi": [],
+   "nome": "Algoritmi per i Big Data",
+   "path": "Corsi/Terzo Anno/Algoritmi per i Big Data",
+   "slide": [
+    {
+     "bytes": 369722,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/AMS_F2_estimator_slides_11_2026.pdf"
+    },
+    {
+     "bytes": 347411,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/Ch01_Algo4BigData_Andy_10_2025.pdf"
+    },
+    {
+     "bytes": 7189624,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/Ch03-ABD-Andy_SLIDES 3.pdf"
+    },
+    {
+     "bytes": 174416,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/Flaj_Martin_Algo_Analysis.pdf"
+    },
+    {
+     "bytes": 3127544,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/HASH_FUNCTIONS_LUCIO_ANDY_11-25.pdf"
+    },
+    {
+     "bytes": 2655537,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/MEDIAN-andy-10-2025.pdf"
+    },
+    {
+     "bytes": 231759,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/MITZ_UPFAL_Chapter-1.pdf"
+    },
+    {
+     "bytes": 129716,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/MITZ_UPFAL_Chapter-2.pdf"
+    },
+    {
+     "bytes": 126664,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/MITZ_UPFAL_Chapter-3.pdf"
+    },
+    {
+     "bytes": 149942,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/MITZ_UPFAL_Chapter-4.pdf"
+    },
+    {
+     "bytes": 4531836,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/ch04-streams1_Andy_11_26.pdf"
+    },
+    {
+     "bytes": 7447517,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/ch04-streams1_Andy_14-11-23.pdf"
+    },
+    {
+     "bytes": 2335216,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/ch04-streams2_Andy_8_12_25.pdf"
+    },
+    {
+     "bytes": 5083730,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/ch04_2_ABD_Andy_SLIDES.pdf"
+    },
+    {
+     "bytes": 1459714,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/count-triangles-slides-andy-11-11-26.pdf"
+    },
+    {
+     "bytes": 324521,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/slides_PER_RND_SAMPLING_11_2026.pdf"
+    }
+   ],
+   "stato": "in corso",
+   "tracce": []
+  },
+  {
+   "aa": "",
+   "anno": 3,
+   "appunti": [
+    {
+     "path": "Corsi/Terzo Anno/Calcolo Numerico/Appunti/01 - Interpolazione polinomiale.md",
+     "title": "Interpolazione polinomiale",
+     "words": 7879
+    },
+    {
+     "path": "Corsi/Terzo Anno/Calcolo Numerico/Appunti/02 - Integrazione numerica.md",
+     "title": "Integrazione numerica",
+     "words": 5311
+    },
+    {
+     "path": "Corsi/Terzo Anno/Calcolo Numerico/Appunti/03 - Analisi delle matrici.md",
+     "title": "Analisi delle matrici",
+     "words": 21626
+    },
+    {
+     "path": "Corsi/Terzo Anno/Calcolo Numerico/Appunti/04 - Metodi iterativi per sistemi lineari.md",
+     "title": "Metodi iterativi per sistemi lineari",
+     "words": 11820
+    }
+   ],
+   "cfu": 6,
+   "docenti": [
+    "Carlo Garoni"
+   ],
+   "esercizi": [],
+   "nome": "Calcolo Numerico",
+   "path": "Corsi/Terzo Anno/Calcolo Numerico",
+   "slide": [],
+   "stato": "in corso",
+   "tracce": []
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 3,
+   "appunti": [
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/01 - Grandezze fisiche e sistemi di unita di misura.md",
+     "title": "01 - Grandezze fisiche e sistemi di unita di misura",
+     "words": 925
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/02 - Moto Unidimensionale.md",
+     "title": "02 - Moto Unidimensionale",
+     "words": 2725
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/03 - Vettori.md",
+     "title": "03 - Vettori",
+     "words": 885
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/01 - Introduzione grandezze fisiche.md",
+     "title": "Il Metodo Scientifico e le Grandezze Fisiche",
+     "words": 447
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/02 - Cinematica e moto rettilineo.md",
+     "title": "Moto unidimensionale: Concetti di Base",
+     "words": 334
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/03 - Introduzione vettori.md",
+     "title": "Concetti Base sui Vettori",
+     "words": 410
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/04 - Moto Bidimensionale.md",
+     "title": "Concetti Fondamentali del Moto Bidimensionale",
+     "words": 432
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/05 - Moto relativo.md",
+     "title": "Concetti Fondamentali sul Moto Relativo",
+     "words": 333
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/06 - Leggi del moto.md",
+     "title": "Le Forze",
+     "words": 502
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/07 - Applicazioni leggi del moto.md",
+     "title": "Forze di Attrito",
+     "words": 523
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/07A - Equazioni differenziali attrito viscoso.md",
+     "title": "Attrito Viscoso e Caduta di un Corpo",
+     "words": 335
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/08 - Lavoro ed energia.md",
+     "title": "Lavoro di una Forza Costante",
+     "words": 474
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/1 - Meccanica Classica/09 - Energia potenziale e forze conservatrici.md",
+     "title": "Energia Potenziale e Forze Conservative",
+     "words": 882
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/2 - Meccanica Avanzata/10 - Quantità di moto e sistemi.md",
+     "title": "Quantità di Moto e Conservazione",
+     "words": 956
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/2 - Meccanica Avanzata/11 - Moto rotazionale.md",
+     "title": "Corpo Rigido e Moto Angolare",
+     "words": 418
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/2 - Meccanica Avanzata/12 - Moto rotazionale.md",
+     "title": "Momento di una Forza",
+     "words": 318
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/2 - Meccanica Avanzata/13 - Moto rotazionale.md",
+     "title": "Momento Angolare",
+     "words": 457
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/2 - Meccanica Avanzata/14 - Moto oscillatorio e onde.md",
+     "title": "Moto Oscillatorio",
+     "words": 627
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/3 - Elettromagnetismo/20 - Forza elettrica e campo elettrico.md",
+     "title": "Cariche e Legge di Coulomb",
+     "words": 512
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/3 - Elettromagnetismo/21 - Potenziale elettrico e capacità.md",
+     "title": "Potenziale Elettrico",
+     "words": 509
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/3 - Elettromagnetismo/22 - Corrente e circuiti in corrente continua.md",
+     "title": "Corrente Elettrica",
+     "words": 594
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/3 - Elettromagnetismo/23 - Forze e campi magnetici.md",
+     "title": "Campo Magnetico e Forza di Lorentz",
+     "words": 450
+    },
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Appunti/3 - Elettromagnetismo/24 - Legge di Faraday e induttanza.md",
+     "title": "Induzione Elettromagnetica",
+     "words": 385
+    }
+   ],
+   "cfu": 6,
+   "docenti": [
+    "Paolo Camarri"
+   ],
+   "esercizi": [
+    {
+     "path": "Corsi/Terzo Anno/Fisica/Esercizi/Eserciziario.md",
+     "title": "File: b-Esercizi Moto Bidimensionale",
+     "words": 6833
+    }
+   ],
+   "nome": "Fisica",
+   "path": "Corsi/Terzo Anno/Fisica",
+   "slide": [
+    {
+     "bytes": 2097478,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/01-Introduzione_GrandezzeFisiche_Misure-compresso.pdf"
+    },
+    {
+     "bytes": 5261656,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/02-Cinematica_Moto_Rettilineo_last.pdf"
+    },
+    {
+     "bytes": 2189399,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/03-Introduzione_Vettori.pdf"
+    },
+    {
+     "bytes": 2974530,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/04-Moto_Bidimensionale.pdf"
+    },
+    {
+     "bytes": 389802,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/05-Moto_Relativo.pdf"
+    },
+    {
+     "bytes": 4326457,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/06-Leggi_Del_Moto.pdf"
+    },
+    {
+     "bytes": 7062676,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/07-Applicazioni_Leggi_Del_Moto.pdf"
+    },
+    {
+     "bytes": 897094,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/07A-Equazioni_Differenziali_Attrito_Viscoso-corr-compresso.pdf"
+    },
+    {
+     "bytes": 5400880,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/08-Lavoro_Ed_Energia.pdf"
+    },
+    {
+     "bytes": 5623005,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/09-Energia_Potenziale_e_Forze_Conservative.pdf"
+    },
+    {
+     "bytes": 9413423,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/10-Quantità_Di_Moto_E_Sistemi.pdf"
+    },
+    {
+     "bytes": 5265596,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/11-Moto_Rotazionale_Parte_1.pdf"
+    },
+    {
+     "bytes": 4982632,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/12-Moto_Rotazionale_Parte_2.pdf"
+    },
+    {
+     "bytes": 6919423,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/13-Moto_Rotazionale_Parte_3.pdf"
+    },
+    {
+     "bytes": 10277764,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/14-Moto_Oscillatorio_e_Onde_Rev3.pdf"
+    },
+    {
+     "bytes": 7185207,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/20-Forza_Elettrica_e_Campo_Elettrico-compresso_rev1.pdf"
+    },
+    {
+     "bytes": 7262155,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/21-Potenziale_Elettrico_e_Capacità-compresso_rev1.pdf"
+    },
+    {
+     "bytes": 7542585,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/22-Corrente_e_Circuiti_in_Corrente_Continua-compresso_rev2.pdf"
+    },
+    {
+     "bytes": 8242112,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/23-Forze_e_Campi_Magnetici-compresso.pdf"
+    },
+    {
+     "bytes": 7639446,
+     "path": "Corsi/Terzo Anno/Fisica/Materiale Didattico/Slide/24-Legge_di_Faraday_e_Induttanza_rev1.pdf"
+    }
+   ],
+   "stato": "completa",
+   "tracce": []
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 3,
+   "appunti": [
+    {
+     "path": "Corsi/Terzo Anno/Ingegneria del Software/Appunti/01 - Introduzione.md",
+     "title": "Introduzione all'Ingegneria del Software",
+     "words": 1753
+    }
+   ],
+   "cfu": 12,
+   "docenti": [
+    "Andrea D'Ambrogio"
+   ],
+   "esercizi": [],
+   "nome": "Ingegneria del Software",
+   "path": "Corsi/Terzo Anno/Ingegneria del Software",
+   "slide": [],
+   "stato": "in corso",
+   "tracce": []
+  },
+  {
+   "aa": "2026/2027",
+   "anno": 3,
+   "appunti": [
+    {
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Appunti/01 - Presentazione del corso.md",
+     "title": "Presentazione del corso",
+     "words": 2787
+    },
+    {
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Appunti/02 - Agenti intelligenti.md",
+     "title": "Agenti intelligenti",
+     "words": 4256
+    },
+    {
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Appunti/03 - Risoluzione di problemi mediante ricerca.md",
+     "title": "Risoluzione di problemi mediante ricerca",
+     "words": 18971
+    },
+    {
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Appunti/04 - Agenti basati sulla conoscenza.md",
+     "title": "Agenti basati sulla conoscenza",
+     "words": 8278
+    },
+    {
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Appunti/05 - Logica del primo ordine.md",
+     "title": "Logica del primo ordine",
+     "words": 5990
+    },
+    {
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Appunti/06 - Ontologie e reti semantiche.md",
+     "title": "Ontologie e reti semantiche",
+     "words": 19026
+    },
+    {
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Appunti/07 - Calcolo proposizionale.md",
+     "title": "Calcolo proposizionale",
+     "words": 5249
+    },
+    {
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Appunti/08 - Apprendimento automatico.md",
+     "title": "Apprendimento automatico",
+     "words": 8971
+    }
+   ],
+   "cfu": 9,
+   "docenti": [
+    "Roberto Basili"
+   ],
+   "esercizi": [],
+   "nome": "Intelligenza Artificiale",
+   "path": "Corsi/Terzo Anno/Intelligenza Artificiale",
+   "slide": [
+    {
+     "bytes": 3080189,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/000_From_Intro_AI_Short_For_Lab_25_26_v1.0.pdf"
+    },
+    {
+     "bytes": 921456,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/000_Intro_2026_27_v1.0.pdf"
+    },
+    {
+     "bytes": 1930692,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/002_Agents_v26_27_v1.0.pdf"
+    },
+    {
+     "bytes": 2217684,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/0030_Search_26_27_v2.1.pdf"
+    },
+    {
+     "bytes": 2983534,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/0031_InformedSearch_aa_26_27_v1.2.1.pdf"
+    },
+    {
+     "bytes": 2262088,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/0032_AdvancedSearch_26_27_v1.5.pdf"
+    },
+    {
+     "bytes": 3088194,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/0041_Logic_CalProposizionale_26_27_v1.4.pdf"
+    },
+    {
+     "bytes": 1144437,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/0042_Logic_CalPredicati_26_27_v1.4.1.pdf"
+    },
+    {
+     "bytes": 4239530,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/0044_Logic_and_KR_v1.2.1.pdf"
+    },
+    {
+     "bytes": 2798039,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/0044_Logic_and_KR_v1.pdf"
+    },
+    {
+     "bytes": 1698444,
+     "path": "Corsi/Terzo Anno/Intelligenza Artificiale/Materiale Didattico/Slide/004_Knowldege_and_Logic_2026_27_v1.4.pdf"
+    }
+   ],
+   "stato": "in corso",
+   "tracce": []
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 3,
+   "appunti": [],
+   "cfu": 6,
+   "docenti": [
+    "Pierpaolo Loreti",
+    "Danilo Croce"
+   ],
+   "esercizi": [],
+   "nome": "Programmazione Java per Dispositivi Mobili",
+   "path": "Corsi/Terzo Anno/Programmazione Java per Dispositivi Mobili",
+   "slide": [],
+   "stato": "solo scheda",
+   "tracce": []
+  },
+  {
+   "aa": "2025/2026",
+   "anno": 3,
+   "appunti": [
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/01 - Internet, Web e HTTP.md",
+     "title": "Internet, Web e HTTP",
+     "words": 6462
+    },
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/02 - HTML semantico e form.md",
+     "title": "HTML semantico e form",
+     "words": 6415
+    },
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/03 - CSS - selettori, specificità e box model.md",
+     "title": "CSS - selettori, specificità e box model",
+     "words": 9102
+    },
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/04 - CSS - layout, Flexbox, Grid e responsive.md",
+     "title": "CSS - layout, Flexbox, Grid e responsive",
+     "words": 8985
+    },
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/05 - Git e GitHub.md",
+     "title": "Git e GitHub",
+     "words": 5291
+    },
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/06 - JavaScript e DOM.md",
+     "title": "JavaScript e DOM",
+     "words": 11459
+    },
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/07 - JavaScript asincrono, Promise, fetch e CORS.md",
+     "title": "JavaScript asincrono, Promise, fetch e CORS",
+     "words": 5396
+    },
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/08 - Node.js e npm.md",
+     "title": "Node.js e npm",
+     "words": 4892
+    },
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/09 - Express e API REST.md",
+     "title": "Express e API REST",
+     "words": 6119
+    },
+    {
+     "path": "Corsi/Terzo Anno/Programmazione Web/Appunti/10 - Server side rendering con EJS e autenticazione.md",
+     "title": "Server side rendering con EJS e autenticazione",
+     "words": 5318
+    }
+   ],
+   "cfu": 6,
+   "docenti": [
+    "Pierpaolo Loreti",
+    "Lorenzo Bracciale"
+   ],
+   "esercizi": [],
+   "nome": "Programmazione Web",
+   "path": "Corsi/Terzo Anno/Programmazione Web",
+   "slide": [
+    {
+     "bytes": 980850,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW00-Introduzione.pdf"
+    },
+    {
+     "bytes": 3682455,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW01-Internet e HTML.pdf"
+    },
+    {
+     "bytes": 1020147,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW02-GIT.pdf"
+    },
+    {
+     "bytes": 3275287,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW03-HTML-2.pdf"
+    },
+    {
+     "bytes": 345808,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW04-2-GIT-2.pdf"
+    },
+    {
+     "bytes": 1557701,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW04-WebServer-Url.pdf"
+    },
+    {
+     "bytes": 2667900,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW05-CSS-1.pdf"
+    },
+    {
+     "bytes": 3763282,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW06-CSS-2.pdf"
+    },
+    {
+     "bytes": 19162717,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW07-CSS-3.pdf"
+    },
+    {
+     "bytes": 6100467,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW08-CSS-HTML-4.pdf"
+    },
+    {
+     "bytes": 4904782,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW09-CSS-HTML-5.pdf"
+    },
+    {
+     "bytes": 1750760,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW10-CSS-HTML-6.pdf"
+    },
+    {
+     "bytes": 3546270,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW11-CSS-HTML-7.pdf"
+    },
+    {
+     "bytes": 1683167,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW31-JS-Asincrono-Promises.pdf"
+    },
+    {
+     "bytes": 1330418,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW32-Fetch-Async-CORS.pdf"
+    },
+    {
+     "bytes": 1489075,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW34-NodeJS.pdf"
+    },
+    {
+     "bytes": 1499364,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW35-Express.pdf"
+    },
+    {
+     "bytes": 1421848,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW45-Express-base.pdf"
+    },
+    {
+     "bytes": 636152,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW46-Express-rest-v2.pdf"
+    },
+    {
+     "bytes": 608138,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW47-Express-ejs.pdf"
+    },
+    {
+     "bytes": 213912,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW47-Forms-2.pdf"
+    },
+    {
+     "bytes": 226062,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/PW48-Auth-login-token.pdf"
+    },
+    {
+     "bytes": 3346973,
+     "path": "Corsi/Terzo Anno/Programmazione Web/Materiale Didattico/Slide/javascript_2026.pdf"
+    }
+   ],
+   "stato": "completa",
+   "tracce": []
+  }
+ ]
+}

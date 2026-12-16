@@ -39,7 +39,7 @@ A seconda del dominio delle variabili distinguiamo:
 - Caso speciale: variabili **binarie** $x \in \{0,1\}$ (PLI 0-1) — modellano decisioni *sì/no*.
 
 > [!warning] Attenzione: un modello PL deve essere LINEARE
-> Le variabili possono essere solo **moltiplicate per costanti** e **sommate tra loro**. Sono vietati: prodotti tra variabili ($x_1 \cdot x_2$), divisioni per variabili ($1/x$), potenze ($x^2$), funzioni non lineari ($\sin x, \log x, |x|$ — quest'ultima si può linearizzare, [vedi 1.6](#^44d55a)).
+> Le variabili possono essere solo **moltiplicate per costanti** e **sommate tra loro**. Sono vietati: prodotti tra variabili ($x_1 \cdot x_2$), divisioni per variabili ($1/x$), potenze ($x^2$), funzioni non lineari ($\sin x, \log x, |x|$ — quest'ultima si può linearizzare, [vedi 1.6](#1.6%20Funzioni%20Obiettivo%20particolari%20min-max%20max-min%20min-abs)).
 ## 1.4 Costruzione di un modello — esempio guida
 Vediamo un esempio classico, passo dopo passo.
 
@@ -115,7 +115,6 @@ $$\begin{array}{rl}
 > [!info] Suggerimento d'esame
 > Davanti a un testo nuovo, chiediti: *"sto producendo per max profitto?" → schema 1. "Sto comprando per coprire domanda al min costo?" → schema 2. "Sto spostando cose tra sorgenti e destinazioni?" → schema 3.* Poi aggiungi i vincoli specifici del problema.
 ## 1.6 Funzioni Obiettivo particolari: min-max, max-min, min-abs
-^44d55a
 Alcune funzioni obiettivo *sembrano* non lineari, ma si possono **linearizzare** introducendo una variabile ausiliaria. Sono casi tipici d'esame.
 ### Caso A — $\min\, \max\{e_1, e_2, \dots, e_n\}$
 Si vuole minimizzare il *peggiore* (massimo) tra più valori. Introducendo $y$ "maggiore o uguale a tutti gli $e_i$" e minimizzando $y$, il minimo possibile di $y$ è proprio il massimo degli $e_i$:

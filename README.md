@@ -9,28 +9,28 @@ Gli appunti sono forniti "così come sono" senza garanzie di correttezza o compl
 ---
 ## Indice Corsi
 ### Primo Anno
-- [Analisi Matematica](Corsi/Primo%20Anno/Analisi%20Matematica)
-- [Architettura dei Sistemi di Elaborazione](Corsi/Primo%20Anno/Architettura%20dei%20Sistemi%20di%20Elaborazione)
-- [Fisica](Corsi/Primo%20Anno/Fisica)
-- [Geometria ed Algebra](Corsi/Primo%20Anno/Geometria%20ed%20Algebra)
-- [Logica e Reti Logiche](Corsi/Primo%20Anno/Logica%20e%20Reti%20Logiche)
-- [Matematica Discreta](Corsi/Primo%20Anno/Matematica%20Discreta)
-- [Programmazione dei Calcolatori con Laboratorio](Corsi/Primo%20Anno/Programmazione%20dei%20Calcolatori%20con%20Laboratorio)
+- [Analisi Matematica](Corsi/Primo%20Anno/Analisi%20Matematica/README.md)
+- [Architettura dei Sistemi di Elaborazione](Corsi/Primo%20Anno/Architettura%20dei%20Sistemi%20di%20Elaborazione/README.md)
+- [Fisica](Corsi/Primo%20Anno/Fisica/README.md)
+- [Geometria ed Algebra](Corsi/Primo%20Anno/Geometria%20ed%20Algebra/README.md)
+- [Logica e Reti Logiche](Corsi/Primo%20Anno/Logica%20e%20Reti%20Logiche/README.md)
+- [Matematica Discreta](Corsi/Primo%20Anno/Matematica%20Discreta/README.md)
+- [Programmazione dei Calcolatori con Laboratorio](Corsi/Primo%20Anno/Programmazione%20dei%20Calcolatori%20con%20Laboratorio/README.md)
 ### Secondo Anno
-- [Algoritmi e Strutture Dati](Corsi/Secondo%20Anno/Algoritmi%20e%20Strutture%20Dati)
-- [Basi di Dati e di Conoscenza](Corsi/Secondo%20Anno/Basi%20di%20Dati%20e%20di%20Conoscenza)
-- [Calcolo delle Probabilità e Statistica](Corsi/Secondo%20Anno/Calcolo%20delle%20Probabilità%20e%20Statistica)
-- [Fondamenti di Informatica](Corsi/Secondo%20Anno/Fondamenti%20di%20Informatica)
-- [Linguaggi e Metodologie di Programmazione](Corsi/Secondo%20Anno/Linguaggi%20e%20Metodologie%20di%20Programmazione)
-- [Ricerca Operativa](Corsi/Secondo%20Anno/Ricerca%20Operativa)
-- [Sistemi Operativi e Reti](Corsi/Secondo%20Anno/Sistemi%20Operativi%20e%20Reti)
+- [Algoritmi e Strutture Dati](Corsi/Secondo%20Anno/Algoritmi%20e%20Strutture%20Dati/README.md)
+- [Basi di Dati e di Conoscenza](Corsi/Secondo%20Anno/Basi%20di%20Dati%20e%20di%20Conoscenza/README.md)
+- [Calcolo delle Probabilità e Statistica](Corsi/Secondo%20Anno/Calcolo%20delle%20Probabilità%20e%20Statistica/README.md)
+- [Fondamenti di Informatica](Corsi/Secondo%20Anno/Fondamenti%20di%20Informatica/README.md)
+- [Linguaggi e Metodologie di Programmazione](Corsi/Secondo%20Anno/Linguaggi%20e%20Metodologie%20di%20Programmazione/README.md)
+- [Ricerca Operativa](Corsi/Secondo%20Anno/Ricerca%20Operativa/README.md)
+- [Sistemi Operativi e Reti](Corsi/Secondo%20Anno/Sistemi%20Operativi%20e%20Reti/README.md)
 ### Terzo Anno
-- [Algoritmi per i Big Data](Corsi/Terzo%20Anno/Algoritmi%20per%20i%20Big%20Data)
-- [Calcolo Numerico](Corsi/Terzo%20Anno/Calcolo%20Numerico)
-- [Ingegneria del Software](Corsi/Terzo%20Anno/Ingegneria%20del%20Software)
-- [Intelligenza Artificiale](Corsi/Terzo%20Anno/Intelligenza%20Artificiale)
-- [Programmazione Java per Dispositivi Mobili](Corsi/Terzo%20Anno/Programmazione%20Java%20per%20Dispositivi%20Mobili)
-- [Programmazione Web](Corsi/Terzo%20Anno/Programmazione%20Web)
+- [Algoritmi per i Big Data](Corsi/Terzo%20Anno/Algoritmi%20per%20i%20Big%20Data/README.md)
+- [Calcolo Numerico](Corsi/Terzo%20Anno/Calcolo%20Numerico/README.md)
+- [Ingegneria del Software](Corsi/Terzo%20Anno/Ingegneria%20del%20Software/README.md)
+- [Intelligenza Artificiale](Corsi/Terzo%20Anno/Intelligenza%20Artificiale/README.md)
+- [Programmazione Java per Dispositivi Mobili](Corsi/Terzo%20Anno/Programmazione%20Java%20per%20Dispositivi%20Mobili/README.md)
+- [Programmazione Web](Corsi/Terzo%20Anno/Programmazione%20Web/README.md)
 
 ---
 ## Come usare questa repository

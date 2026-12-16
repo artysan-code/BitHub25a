@@ -708,12 +708,15 @@ p_{Y}(h)=\binom{h-1}{r-1}p^{r}(1-p)^{h-r}=\binom{h-1}{h-r}p^{r}(1-p)^{h-r}\quad\
 ##### Commento
 Si può verificare che $\displaystyle\sum_{k=0}^{\infty}p_{X}(k)=1$ e $\displaystyle\sum_{h=r}^{\infty}p_{Y}(h)=1$. Il prof non dà dettagli su come si verificano.
 ### Caso $r=1$: recupero della geometrica e della geometrica traslata
+
 $$\begin{array}{l|l}
 \text{Per ogni }k\geq 0\text{ intero} & \text{Per }h\geq 1\text{ intero} \\
 p_{X}(k)=\binom{k+1-1}{1-1}p^{1}(1-p)^{k}=(1-p)^{k}p & p_{Y}(h)=\binom{h-1}{1-1}p^{1}(1-p)^{h-1}=(1-p)^{h-1}p \\
 \text{oppure} & \text{oppure} \\
 p_{X}(k)=\binom{k+1-1}{k}p^{1}(1-p)^{k}=(1-p)^{k}p & p_{Y}(h)=\binom{h-1}{h-1}p^{1}(1-p)^{h-1}=(1-p)^{h-1}p
-\end{array}$$Si ritrovano esattamente le densità di [[02 - Modelli discreti#Calcolo delle densità discrete di $X$ e $Y$|$Geo(p)$ e $GeoTraslata(p)$]], come ci si aspettava.
+\end{array}$$
+
+Si ritrovano esattamente le densità di [$Geo(p)$ e $GeoTraslata(p)$](#Calcolo%20delle%20densit%C3%A0%20discrete%20di%20X%20e%20Y), come ci si aspettava.
 
 > [!info] Esercizi della lezione 09
 > Le pp. 9-20 della lezione 09 contengono esercizi sulla binomiale negativa; sono svolti qui sotto.

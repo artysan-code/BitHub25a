@@ -332,12 +332,15 @@ Calcolare la compressione della molla nell'istante in cui il blocco si ferma.
 ### Soluzione:
 #### Calcolo della compressione
 Si applica il teorema dell'energia cinetica, $W_{tot}​=\Delta K=K_{f}​-K_{i}$​. I lavori sono dovuti alla forza peso ($W_{g}$​) e alla forza elastica ($W_{el}​$). 
+
 $$\begin{array}{l}
 W_{g}​=mg\Delta h=mg(d+D)\sin\theta \\
 W_{el}​=-\frac{1}{2}KD^{2} \\
 K_{i}=\frac{1}{2}​mv_{0}^{2}​\quad\text{ e }\quad K_{f}​=0 \\
 mg(d+D)\sin\theta- \frac{1}{2}​KD^{2}=-\frac{1}{2}​mv_{0}^{2}
-\end{array}$$ Riorganizzando si ottiene un'equazione quadratica in $D$, la cui soluzione positiva è: $$D=\frac{mg\sin\theta}{K}+\sqrt{ \left( \frac{mg\sin\theta​}{K} \right)^{2}+\frac{2mgd\sin\theta}{K}​+\frac{mv_{0}^{2}}{K}}=0,1315 m$$  
+\end{array}$$
+
+Riorganizzando si ottiene un'equazione quadratica in $D$, la cui soluzione positiva è: $$D=\frac{mg\sin\theta}{K}+\sqrt{ \left( \frac{mg\sin\theta​}{K} \right)^{2}+\frac{2mgd\sin\theta}{K}​+\frac{mv_{0}^{2}}{K}}=0,1315 m$$  
 ## Serway, pr. 7.65
 a) In un sistema, si espone che l'energia potenziale $U(x)$ vale $5 J$ per $x=0$. La forza agente sul punto materiale è $\overset{\rightarrow}{F}=(8e^{-2x})\hat{i}$. 
 b) Si dice se la forza è conservativa o non conservativa e si spieghi come si fa a verificarlo.

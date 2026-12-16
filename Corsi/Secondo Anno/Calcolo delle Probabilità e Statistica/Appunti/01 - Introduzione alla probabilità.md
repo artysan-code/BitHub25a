@@ -48,7 +48,9 @@ A_{m}\cap A_{n}=\varnothing \\
 \end{array}\right]}\quad
 \text{disgiunti a due a due} \\\\
 \text{si ha}\quad P\left(\underset{n\geq 1}{\bigcup}A_{n}\right)=\displaystyle\sum_{n\geq 1}P(A_{n})\quad
-\end{matrix}$$ ^c9a1d2
+\end{matrix}$$
+
+^c9a1d2
 
 **Terminologia**: la terna $(\Omega,\mathcal{A},P)$ è detta *spazio di probabilità*.
 ##### Commenti

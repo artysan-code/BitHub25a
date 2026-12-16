@@ -43,6 +43,7 @@ p_{X}(x)\geq 0 & f_{X}(x)\geq 0 \\
 \end{array}$$
 
 #### Differenze
+
 $$\begin{array}{ll}
 \text{caso discreto} & \text{caso continuo} \\
 \hline
@@ -50,7 +51,9 @@ P(X=x)=0\ \forall x\in \mathbb{R}\ \text{è }\mathbf{falso} & P(X=x)=0\ \forall 
 \text{(non vero per }x\in S_{X}\text{)} & \\
 P(a\leq X\leq b),\ P(a\leq X<b),\dots\text{ possono differire} & P(a\leq X\leq b)=P(a\leq X<b)=P(a<X\leq b)=P(a<X<b) \\
 p_{X}\text{ definita in maniera univoca} & f_{X}\ \mathbf{non}\text{ definita in maniera univoca}
-\end{array}$$La differenza sulle probabilità degli intervalli segue dal fatto che nel continuo $P(X=a)=P(X=b)=0$: aggiungere o togliere gli estremi non cambia la probabilità. *(extra, non da slide)*
+\end{array}$$
+
+La differenza sulle probabilità degli intervalli segue dal fatto che nel continuo $P(X=a)=P(X=b)=0$: aggiungere o togliere gli estremi non cambia la probabilità. *(extra, non da slide)*
 ### Non unicità della densità (esempio)
 In generale, se $f_{X}$ è una densità continua, lo è anche una qualsiasi altra funzione $g_{X}$ per cui $\{x\in \mathbb{R}:f_{X}(x)\neq g_{X}(x)\}$ è finito o numerabile. Consideriamo $$f_{X}(x)=1_{[0,1]}(x)=\begin{cases}1 & x\in[0,1] \\ 0 & \text{altrimenti}\end{cases}\qquad g_{X}(x)=1_{(0,1)}(x)=\begin{cases}1 & x\in(0,1) \\ 0 & \text{altrimenti}\end{cases}$$Quindi $\{x:g_{X}(x)\neq f_{X}(x)\}=\{0,1\}$. In corrispondenza si vede che $$F_{X}(t)=\int_{-\infty}^{t}f_{X}(x)\,dx=\int_{-\infty}^{t}g_{X}(x)\,dx=\begin{cases}0 & t<0 \\ t & 0\leq t\leq 1 \\ 1 & t>1\end{cases}$$In entrambi i casi si ottiene la stessa $F_{X}$, perché contano le **aree** disegnate e non i valori di $f_{X}$ e $g_{X}$ nei punti $x=0$ e $x=1$. In effetti $F_{X}$ è una [funzione di distribuzione](02%20-%20Modelli%20discreti.md#Propriet%C3%A0%20della%20funzione%20di%20distribuzione%20F_%7BX%7D): è non decrescente, $F_{X}(x)\to 1$ per $x\to+\infty$, $F_{X}(x)\to 0$ per $x\to-\infty$, ed è continua (quindi anche continua a destra).
 

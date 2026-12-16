@@ -43,7 +43,7 @@ La repo è un **vault [Obsidian](https://obsidian.md/)**: Markdown con link rela
 2. In *Settings → Files and links* disattiva **Use [[Wikilinks]]** e imposta **New link format** su *Relative path to file*.
 3. Installa i **community plugin** necessari (*Settings → Community plugins → Browse*). La configurazione di Obsidian (`.obsidian/`) non è versionata: tema e impostazioni restano personali.
 
-La repo pesa oltre 800 MB, quasi tutti PDF dei docenti: per leggere solo qualche corso si può fare un clone parziale (vedi [CONTRIBUTING.md](CONTRIBUTING.md#lavorare-sulla-repo-con-strumenti-automatici)).
+La repo pesa circa 730 MB, quasi tutti PDF dei docenti: per leggere solo qualche corso si può fare un clone parziale (vedi [CONTRIBUTING.md](CONTRIBUTING.md#lavorare-sulla-repo-con-strumenti-automatici)).
 ### Plugin necessari
 - **LaTeX Suite** (`obsidian-latex-suite`) — scrittura e resa di formule LaTeX.
 - **Pseudocode** (`pseudocode-in-obs`) — resa degli pseudocodici in blocchi ` ```pseudo ` (stile LaTeX *algorithmic*); usato ad es. negli appunti di *Algoritmi e Strutture Dati*.

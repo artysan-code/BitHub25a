@@ -10,7 +10,7 @@ docenti:
   - Luciano Gualà
 propedeuticita:
   - Programmazione dei Calcolatori con Laboratorio
-aa: "2026/2027"
+aa: "2025/2026"
 stato: completa
 ---
 # Algoritmi e Strutture Dati

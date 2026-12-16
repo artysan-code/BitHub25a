@@ -228,7 +228,7 @@ Valgono per chi usa agenti, script o assistenti per leggere o scrivere note; le 
 
 **Dove sono le cose.** `indice.json` nella radice elenca i corsi con percorso, anno, docenti, CFU, `aa`, `stato`, note (percorso, titolo, parole), esercizi, tracce d'esame (data, modulo, tipo) e slide (percorso, byte): si parte da lì, senza scorrere le cartelle. La scheda di un corso è il suo `README.md`. Gli script sono in `.github/scripts/`.
 
-**Il testo pesa l'1%.** La repo supera gli 800 MB, quasi tutti PDF; le note Markdown sono pochi MB. Non serve clonarla intera: si usa un clone parziale, che scarica solo i file delle cartelle richieste.
+**Il testo pesa l'1%.** La repo pesa circa 730 MB, quasi tutti PDF; le note Markdown sono pochi MB. Non serve clonarla intera: si usa un clone parziale, che scarica solo i file delle cartelle richieste.
 
 ```
 git clone --filter=blob:none --sparse https://github.com/artysan-code/BitHub25a.git

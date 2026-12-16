@@ -74,9 +74,9 @@ Questo risultato è una conseguenza diretta del teorema Max-Flow Min-Cut: il tag
 > [!quote] Teorema — Hall (condizione di matrimonio, 1935) *(extra, non da slide)*
 > Un grafo bipartito $G = (L \cup R, E)$ ammette un **matching perfetto** che satura tutti i nodi di $L$ se e solo se, per ogni sottoinsieme $S \subseteq L$, il vicinato $N(S) \subseteq R$ soddisfa $|N(S)| \geq |S|$.
 
-→ **Palestra**: [riduzione del Bipartite Matching](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Riduzione%20del%20Bipartite%20Matching%20al%20Max-Flow)
+→ **Palestra**: [riduzione del Bipartite Matching](../../Esercizi/Modulo%20II/08%20-%20Applicazioni%20dei%20Flussi%20di%20Rete%20%28Esercizi%29.md#Riduzione%20del%20Bipartite%20Matching%20al%20Max-Flow)
 
-→ **Palestra**: [teorema di König](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Teorema%20di%20K%C3%B6nig%20e%20collegamento%20col%20Max-Flow)
+→ **Palestra**: [teorema di König](../../Esercizi/Modulo%20II/08%20-%20Applicazioni%20dei%20Flussi%20di%20Rete%20%28Esercizi%29.md#Teorema%20di%20K%C3%B6nig%20e%20collegamento%20col%20Max-Flow)
 ## Cammini Disgiunti (Disjoint Paths)
 ### Definizioni
 > [!quote] Definizione — Cammini arco-disgiunti
@@ -117,14 +117,14 @@ Questo è direttamente il teorema Max-Flow Min-Cut applicato a $G'$: la capacit�
 > [!warning] Cammini nodo-disgiunti *(extra, non da slide)*
 > Il problema dei **cammini nodo-disgiunti** (vertex-disjoint paths, nessun nodo interno in comune) si riduce al Max-Flow con una tecnica di **node splitting**: ogni nodo $v$ (eccetto $s$ e $t$) viene rimpiazzato da due nodi $v_{in}$ e $v_{out}$ collegati da un arco $(v_{in}, v_{out})$ di capacità 1. Ogni arco $(u,v)$ del grafo originale diventa $(u_{out}, v_{in})$ con capacità $+\infty$. Il massimo flusso nella rete risultante corrisponde al massimo numero di cammini nodo-disgiunti.
 
-→ **Palestra**: [cammini nodo-disgiunti e node splitting](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Riduzione%20dei%20cammini%20nodo-disgiunti%20al%20Max-Flow)
+→ **Palestra**: [cammini nodo-disgiunti e node splitting](../../Esercizi/Modulo%20II/08%20-%20Applicazioni%20dei%20Flussi%20di%20Rete%20%28Esercizi%29.md#Riduzione%20dei%20cammini%20nodo-disgiunti%20al%20Max-Flow)
 
 ![app cammini disgiunti non orientati](assets/app_cammini_disgiunti_non_orientati.png)
 Il caso non orientato, dove ogni arco va sdoppiato nei due versi.
 ### Complessità
 Con Ford-Fulkerson su capacità unitarie: al più $n$ aumentazioni (il flusso massimo non può eccedere il grado di $s$), ciascuna $O(m)$, per un totale di $O(mn)$.
 
-→ **Palestra**: [cammini arco-disgiunti](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Massimo%20numero%20di%20cammini%20arco-disgiunti)
+→ **Palestra**: [cammini arco-disgiunti](../../Esercizi/Modulo%20II/08%20-%20Applicazioni%20dei%20Flussi%20di%20Rete%20%28Esercizi%29.md#Massimo%20numero%20di%20cammini%20arco-disgiunti)
 ## Image Segmentation
 ### Il problema
 **Image segmentation** è il problema di dividere un'immagine in regioni coerenti, tipicamente separando oggetti di interesse (primo piano, *foreground*) dallo sfondo (*background*). È un problema centrale nell'elaborazione delle immagini: un'applicazione concreta è la segmentazione di organi in immagini mediche (es. fegato e vascolarizzazione epatica).
@@ -194,7 +194,7 @@ che è esattamente il **costo** da minimizzare.
 > [!info] Applicazione reale — GrabCut
 > L'algoritmo **GrabCut** (Rother, Kolmogorov, Blake, 2004) usa ripetutamente Min-Cut per la segmentazione interattiva di immagini. L'utente disegna un rettangolo attorno all'oggetto; l'algoritmo stima iterativamente i modelli di foreground e background (con distribuzioni gaussiane miste) e risolve Min-Cut ad ogni iterazione.
 
-→ **Palestra**: [Image Segmentation e Min-Cut](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Riduzione%20di%20Image%20Segmentation%20al%20Min-Cut)
+→ **Palestra**: [Image Segmentation e Min-Cut](../../Esercizi/Modulo%20II/08%20-%20Applicazioni%20dei%20Flussi%20di%20Rete%20%28Esercizi%29.md#Riduzione%20di%20Image%20Segmentation%20al%20Min-Cut)
 
 ![app image segmentation taglio](assets/app_image_segmentation_taglio.png)
 La lettura del taglio minimo: $A$ è il foreground, $B$ il background, e si paga $p_{ij}$ solo sulle coppie separate — cioè sulla frontiera.
@@ -269,7 +269,7 @@ Questa disuguaglianza è la **condizione di eliminazione combinatoria**: il nume
 > [!info] Certificato di eliminazione *(extra, non da slide)*
 > Quando $z$ è eliminato, il taglio minimo fornisce un **certificato esplicito**: il sottoinsieme $T$ di team che "dimostrano" l'eliminazione di $z$. Questo è il tipo di spiegazione che, ad esempio, può apparire in un articolo sportivo: "anche se Philly vincesse tutte le partite, Atlanta e New York hanno già vinto 83 + 78 = 161 partite e ne devono ancora giocare 6 tra loro, quindi insieme arriveranno a 167 vittorie: una delle due ne avrà almeno 84, più delle 83 di Philly".
 
-→ **Palestra**: [baseball elimination](../../Esercizi/Modulo%20II/Esercizi%2008%20-%20Applicazioni%20dei%20Flussi%20di%20Rete.md#Eliminazione%20matematica%20via%20Max-Flow)
+→ **Palestra**: [baseball elimination](../../Esercizi/Modulo%20II/08%20-%20Applicazioni%20dei%20Flussi%20di%20Rete%20%28Esercizi%29.md#Eliminazione%20matematica%20via%20Max-Flow)
 ## Riepilogo: costruzioni delle reti
 | Problema | Nodi speciali | Capacità archi | Soluzione letta da |
 |---|---|---|---|

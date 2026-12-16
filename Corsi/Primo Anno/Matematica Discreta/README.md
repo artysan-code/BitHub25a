@@ -273,7 +273,7 @@ Il programma del corso è quello che si trova qui sotto.
  - [ ] Profondita' di un elemento in un digrafo aciclico.
  - [ ] Un orario parallelo di tempo minimo in un digrafo aciclico e' dato dalla partizione il cui blocco i-esimo consiste di tutti gli elementi di profondita' i. 
 ## Materiale di riferimento
-- **Esami** in `Materiale Didattico/Esami/`: prove d'esame (`MatDisc15`, `MatDisc17`, `MatDisc18`, `MatDisc23`, `Esame`, `Prova_Esame`) e programma del corso in tre versioni (`Programma`, `Programma Ragionato`, `Programma_nel_Testo`).
+- **Esami** in `Materiale Didattico/Esami/`: prove d'esame (`scritto-2017-07-24-testo`, `scritto-2017-09-20-testo`, `scritto-2019-01-22-testo`, `scritto-2019-09-23-testo`, `scritto-2024-01-08-testo` e `Esame`, senza data) e programma del corso in tre versioni (`Programma`, `Programma Ragionato`, `Programma_nel_Testo`).
 - **Esercitazioni** in `Materiale Didattico/Esercitazioni/`: fogli di esercizi del docente numerati da 1 a 28 (insiemi, induzione, MCD, equazioni diofantee, inversa moltiplicativa, funzione di Eulero, RSA, coefficienti binomiali, inclusione-esclusione, ricorsioni, somme, asintotica, grafi, accoppiamenti, isomorfismi, reti di comunicazione) più `Extra_Esercizi vecchi esami`.
 - Il programma aggiornato è pubblicato sul Team del corso (dalle informazioni dell'A.A. 2023/2024).
 ## Note

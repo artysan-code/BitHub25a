@@ -28,7 +28,7 @@ La nota [Fondamenti di Informatica](Appunti/Fondamenti%20di%20Informatica.md) co
 Esercizi sulle macchine di Turing:
 - [Palindrome e Pari o Dispari](Esercizi/Palindrome%20e%20Pari%20o%20Dispari.md) — macchina di Turing per il linguaggio delle stringhe palindrome di lunghezza pari.
 - [Simulazione sugli 1](Esercizi/Simulazione%20sugli%201.md) — macchine per stringhe con numero di 1 (o 0) multiplo di un dato numero.
-- [Untitled](Esercizi/Untitled.md) — bozza: linguaggio delle stringhe con più 1 che 0.
+- [Macchina di Turing - più 1 che 0](Esercizi/Macchina%20di%20Turing%20-%20pi%C3%B9%201%20che%200.md) — bozza: linguaggio delle stringhe con più 1 che 0.
 ## Materiale di riferimento
 - **Slide** in `Materiale Didattico/Slide/`: `Lezione01-Introduzione.pdf`, `Lezione02-macchineDiTuring.pdf`.
 - **Libri e dispense** in `Materiale Didattico/Libri/`: `D01Introduzione.pdf`, `D02MacchineTuring.pdf`.

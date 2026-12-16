@@ -6,7 +6,7 @@ slide: ["02"]
 capitolo: "Demetrescu cap. 9"
 ---
 # Union-Find
-Il **tipo di dato Union-Find** (o *gestione degli insiemi disgiunti*) mantiene una collezione di insiemi disgiunti su cui è possibile eseguire efficientemente tre operazioni: creazione di un insieme, fusione di due insiemi e ricerca dell'insieme di appartenenza di un elemento. Strutture di questo tipo sono fondamentali nell'algoritmo di [Kruskal](03%20-%20Minimum%20Spanning%20Tree.md) e nel calcolo degli antenati comuni minimi. Gli item d'esame su questa struttura stanno nella palestra [Esercizi 02 - Union-Find](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md), richiamata sezione per sezione.
+Il **tipo di dato Union-Find** (o *gestione degli insiemi disgiunti*) mantiene una collezione di insiemi disgiunti su cui è possibile eseguire efficientemente tre operazioni: creazione di un insieme, fusione di due insiemi e ricerca dell'insieme di appartenenza di un elemento. Strutture di questo tipo sono fondamentali nell'algoritmo di [Kruskal](03%20-%20Minimum%20Spanning%20Tree.md) e nel calcolo degli antenati comuni minimi. Gli item d'esame su questa struttura stanno nella palestra [Esercizi 02 - Union-Find](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md), richiamata sezione per sezione.
 ## Il problema Union-Find
 Si vuole mantenere una collezione di insiemi disgiunti contenenti elementi distinti (ad esempio interi in $1 \ldots n$) durante l'esecuzione di una sequenza arbitraria delle seguenti operazioni:
 
@@ -28,7 +28,7 @@ L'obiettivo è progettare una struttura dati che sia efficiente su **sequenze ar
 
 Il bound spiega perché **tutte** le implementazioni viste più sotto hanno un termine additivo $n$ o $m$ nella complessità totale: nessuna scende sotto $\Omega(m+n)$, e le migliori vi si avvicinano aggiungendo solo un fattore $\alpha(m,n)$ praticamente costante.
 
-→ **Palestra**: [lower bound $\Omega(m+n)$ — 16/07/2024, 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Lower%20bound%20per%20qualunque%20struttura%20Union-Find)
+→ **Palestra**: [lower bound $\Omega(m+n)$ — 16/07/2024, 18/02/2025](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Lower%20bound%20per%20qualunque%20struttura%20Union-Find)
 ## QuickFind
 **Struttura**: una foresta di alberi di **altezza 1**. In ogni albero:
 - la **radice** contiene il nome dell'insieme;
@@ -116,7 +116,7 @@ La stessa sequenza sulla slide, con il conteggio dei cambi di puntatore affianca
 > [!info] Regola — il costo di una union lo paga il secondo argomento
 > In QuickFind base `union($A,B$)` rietichetta **sempre e solo** le foglie del **secondo** argomento, qualunque siano le dimensioni relative dei due insiemi. È il fatto strutturale da cui discendono sia le sequenze costose sia i controesempi richiesti all'esame: basta passare come secondo argomento un insieme già grande per pagare $\Theta(n)$ a ogni chiamata. Con la union by size questo non vale più — a essere rietichettato è sempre il più piccolo dei due, indipendentemente dall'ordine degli argomenti.
 
-→ **Palestra**: [tre union da $\Theta(n)$ — 18/07/2022, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Tre%20union%20ciascuna%20di%20costo%20%CE%98%28n%29)
+→ **Palestra**: [tre union da $\Theta(n)$ — 18/07/2022, max 5 righe](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Tre%20union%20ciascuna%20di%20costo%20%CE%98%28n%29)
 ### Euristica union by size (QuickFind)
 **Idea**: evitare che un nodo cambi padre troppo spesso. Nell'unione di $A$ e $B$, si attaccano gli elementi dell'insieme di **cardinalità minore** a quello di cardinalità maggiore; se necessario si aggiorna la radice per mantenere il nome corretto. Ogni insieme mantiene esplicitamente la propria **size** (numero di elementi).
 
@@ -165,13 +165,13 @@ Il costo di una singola `union`, dalla slide: due insiemi da $n/2$ elementi, e r
 | `union` | $O(n)$ | $O(\log n)$ |
 | Sequenza intera | — | $O(m + n \log n)$ |
 
-→ **Palestra**: [l'altezza resta 1 — 16/07/2024](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#QuickFind%20union%20by%20size%20altezza%20degli%20alberi)
+→ **Palestra**: [l'altezza resta 1 — 16/07/2024](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#QuickFind%20union%20by%20size%20altezza%20degli%20alberi)
 
-→ **Palestra**: [cambi di padre e raddoppio della size — 16/07/2024](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Cambi%20di%20padre%20e%20raddoppio%20della%20size)
+→ **Palestra**: [cambi di padre e raddoppio della size — 16/07/2024](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Cambi%20di%20padre%20e%20raddoppio%20della%20size)
 
-→ **Palestra**: [il bound $O(m+n\log n)$ — 16/07/2024, 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#QuickFind%20union%20by%20size%20costo%20della%20sequenza%20completa)
+→ **Palestra**: [il bound $O(m+n\log n)$ — 16/07/2024, 18/02/2025](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#QuickFind%20union%20by%20size%20costo%20della%20sequenza%20completa)
 
-→ **Palestra**: [enunciato delle prestazioni — 18/07/2022, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Enunciare%20le%20prestazioni%20della%20struttura)
+→ **Palestra**: [enunciato delle prestazioni — 18/07/2022, max 5 righe](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Enunciare%20le%20prestazioni%20della%20struttura)
 ## QuickUnion
 **Struttura**: una foresta di alberi di **altezza anche maggiore di 1**. In ogni albero:
 - la **radice** è l'elemento rappresentativo dell'insieme (il suo nome);
@@ -343,14 +343,14 @@ Sulla slide il lemma è enunciato e lasciato come esercizio («dim: provate a di
 | `find` | $O(\log n)$ |
 | Sequenza ($n$ makeSet, $n-1$ union, $m$ find) | $O(n + m \log n)$ |
 
-→ **Palestra**: [l'altezza non è 1 — 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#QuickUnion%20union%20by%20size%20altezza%20degli%20alberi)
+→ **Palestra**: [l'altezza non è 1 — 18/02/2025](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#QuickUnion%20union%20by%20size%20altezza%20degli%20alberi)
 
 > [!warning] È un bound sul caso peggiore, non ammortizzato
 > Il lemma $s \geq 2^h$ vincola l'altezza di **ogni** albero, in **ogni** momento: con la sola union by size la `find` costa $O(\log n)$ nel **caso peggiore**, non «in media» o «ammortizzato». Una singola `find` non può mai costare $\Theta(n)$ finché l'euristica è attiva — quel caso appartiene a QuickUnion **senza** euristiche, dove la sequenza $\text{union}(2,1), \text{union}(3,2), \ldots$ produce una lista. La distinzione fra *caso peggiore* e *ammortizzato* è la coppia di affermazioni su cui le tracce insistono di più.
 
-→ **Palestra**: [caso peggiore contro ammortizzato — 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#QuickUnion%20union%20by%20size%20find%20ammortizzato%20e%20caso%20peggiore)
+→ **Palestra**: [caso peggiore contro ammortizzato — 18/02/2025](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#QuickUnion%20union%20by%20size%20find%20ammortizzato%20e%20caso%20peggiore)
 
-→ **Palestra**: [costruire un albero di altezza $\Theta(\log n)$ — 16/07/2024, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Costruire%20un%20albero%20di%20altezza%20%CE%98%28log%20n%29)
+→ **Palestra**: [costruire un albero di altezza $\Theta(\log n)$ — 16/07/2024, max 5 righe](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Costruire%20un%20albero%20di%20altezza%20%CE%98%28log%20n%29)
 
 ![uf union by size quickunion](assets/uf_union_by_size_quickunion.png)
 Union by size in QuickUnion, dalla slide: la radice dell'albero con **meno nodi** diventa figlia della radice dell'altro. È l'euristica che tiene l'altezza a $O(\log n)$ — e si noti che agisce sulla *forma* dell'albero, al contrario di quanto fa in QuickFind, dove l'altezza resta 1 comunque.
@@ -478,17 +478,17 @@ Con Union-Find ottimale (rank + path compression), il costo totale della gestion
 >
 > L'errore che le tracce cercano è dimenticare il primo addendo: senza euristiche si risponde $O(n^2)$ guardando solo le union, mentre su grafo denso è l'ordinamento a dominare. Il secondo errore è credere che velocizzare la struttura velocizzi Kruskal: finché gli archi vanno ordinati, il costo resta $\Omega(m\log m)$ comunque.
 
-→ **Palestra**: [struttura, operazioni e uso in Kruskal — 19/02/2024, max 10 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Quale%20struttura%20quali%20operazioni%20come%20si%20usano)
+→ **Palestra**: [struttura, operazioni e uso in Kruskal — 19/02/2024, max 10 righe](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Quale%20struttura%20quali%20operazioni%20come%20si%20usano)
 
-→ **Palestra**: [QuickFind senza euristica — 13/06/2024](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20con%20QuickFind%20senza%20euristica)
+→ **Palestra**: [QuickFind senza euristica — 13/06/2024](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Kruskal%20con%20QuickFind%20senza%20euristica)
 
-→ **Palestra**: [$O(n^{3/2})$ archi — 27/09/2023, 1 riga](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20senza%20union%20by%20size%20con%20O%28n%5E%7B3%202%7D%29%20archi)
+→ **Palestra**: [$O(n^{3/2})$ archi — 27/09/2023, 1 riga](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Kruskal%20senza%20union%20by%20size%20con%20O%28n%5E%7B3%202%7D%29%20archi)
 
-→ **Palestra**: [QuickFind + ubs, archi ordinati — 18/02/2025](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20con%20QuickFind%20union%20by%20size%20archi%20gi%C3%A0%20ordinati)
+→ **Palestra**: [QuickFind + ubs, archi ordinati — 18/02/2025](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Kruskal%20con%20QuickFind%20union%20by%20size%20archi%20gi%C3%A0%20ordinati)
 
-→ **Palestra**: [QuickUnion + ubs, archi ordinati — 16/07/2024](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20con%20QuickUnion%20union%20by%20size%20archi%20gi%C3%A0%20ordinati)
+→ **Palestra**: [QuickUnion + ubs, archi ordinati — 16/07/2024](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Kruskal%20con%20QuickUnion%20union%20by%20size%20archi%20gi%C3%A0%20ordinati)
 
-→ **Palestra**: [find $O(\log\log n)$ — 28/09/2022, max 5 righe](../../Esercizi/Modulo%20II/Esercizi%2002%20-%20Union-Find.md#Kruskal%20con%20una%20Union-Find%20ipotetica)
+→ **Palestra**: [find $O(\log\log n)$ — 28/09/2022, max 5 righe](../../Esercizi/Modulo%20II/02%20-%20Union-Find%20%28Esercizi%29.md#Kruskal%20con%20una%20Union-Find%20ipotetica)
 ## Mappa nota ↔ slide
 Riferimenti a `Materiale Didattico/Modulo II/Slide/02_Union_find_2025.pdf` (72 pagine), per studiare sulla slide tenendo la nota come riscontro. Il deck è **in italiano** e segue il Demetrescu, non Kleinberg-Tardos.
 

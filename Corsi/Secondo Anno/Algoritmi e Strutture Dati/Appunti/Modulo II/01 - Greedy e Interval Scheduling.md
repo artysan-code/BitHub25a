@@ -11,7 +11,7 @@ Questa nota introduce il paradigma **greedy** e lo applica a due problemi:
 - **Interval Scheduling**: con una sola risorsa, eseguire il maggior numero possibile di attività;
 - **Interval Partitioning**: eseguire tutte le attività usando il minor numero possibile di risorse.
 
-La fonte sono le [slide 01](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf): ogni «slide p. N» è un link che apre il PDF a quella pagina. Come si scrive la risposta allo scritto è in fondo, in [5. Come si porta all'esame](#5.%20Come%20si%20porta%20all%27esame). Gli esercizi svolti sono nella palestra [Esercizi 01 - Greedy e Interval Scheduling](../../Esercizi/Modulo%20II/Esercizi%2001%20-%20Greedy%20e%20Interval%20Scheduling.md).
+La fonte sono le [slide 01](../../Materiale%20Didattico/Modulo%20II/Slide/01_Interval_scheduling_2025.pdf): ogni «slide p. N» è un link che apre il PDF a quella pagina. Come si scrive la risposta allo scritto è in fondo, in [5. Come si porta all'esame](#5.%20Come%20si%20porta%20all%27esame). Gli esercizi svolti sono nella palestra [Esercizi 01 - Greedy e Interval Scheduling](../../Esercizi/Modulo%20II/01%20-%20Greedy%20e%20Interval%20Scheduling%20%28Esercizi%29.md).
 
 Collegamenti: l'ordinamento è in [04 - Algoritmi di Ordinamento](../Modulo%20I/04%20-%20Algoritmi%20di%20Ordinamento.md), la coda con priorità in [07 - Code con Priorità e Heap](../Modulo%20I/07%20-%20Code%20con%20Priorit%C3%A0%20e%20Heap.md).
 ## 1. Il paradigma greedy
@@ -162,7 +162,7 @@ La prova ha due pezzi: un lemma per induzione (slide [p. 27](../../Materiale%20D
 ![Se l'ottimo avesse un job in più, j{k+1} inizierebbe dopo la fine di i_k e sarebbe libero per il greedy.](assets/is_teorema_schema.png)
 *Se l'ottimo avesse un job in più, $j_{k+1}$ inizierebbe dopo la fine di $i_k$ e sarebbe libero per il greedy.*
 ### 2.5 Le due tecniche di dimostrazione
-*(extra, non da slide: le slide fanno «lemma + teorema per assurdo» senza dare un nome alla tecnica; i nomi vengono da Kleinberg-Tardos §4.1)* I nomi però compaiono nelle tracce: nella traccia del [12/09/2023](../../Materiale%20Didattico/Modulo%20II/Esami/2022-2023/ASD_compito2023_09_12_mod2.pdf) un'affermazione parla di *Exchange Argument*. Conviene riconoscerli.
+*(extra, non da slide: le slide fanno «lemma + teorema per assurdo» senza dare un nome alla tecnica; i nomi vengono da Kleinberg-Tardos §4.1)* I nomi però compaiono nelle tracce: nella traccia del [12/09/2023](../../Materiale%20Didattico/Modulo%20II/Esami/2022-2023/scritto-2023-09-12-mod2-testo.pdf) un'affermazione parla di *Exchange Argument*. Conviene riconoscerli.
 
 **Greedy stays ahead, «il greedy non resta mai indietro».** Si sceglie una misura dei progressi passo per passo e si dimostra per induzione che il greedy è sempre almeno avanti quanto l'ottimo; all'ultimo passo se ne ricava che è ottimo. È esattamente la prova di 2.4: la misura è «quando finisce il $r$-esimo job». Si usa quando la soluzione cresce un pezzo alla volta.
 
@@ -316,7 +316,7 @@ Prima un'osservazione (slide [p. 50](../../Materiale%20Didattico/Modulo%20II/Sli
 
 **Perché i due problemi ordinano in modo diverso** *(extra, non da slide)*. In Interval Scheduling la risorsa è una sola e si vogliono accettare più job possibile: conviene liberarla il prima possibile, quindi si guarda chi finisce prima. In Interval Partitioning le lezioni si fanno tutte e si vogliono usare meno aule: si procede in ordine di inizio e si conta quante lezioni devono stare insieme. Il picco, la profondità, è il numero minimo di aule, e il greedy lo raggiunge esattamente.
 ## 5. Come si porta all'esame
-Allo scritto questi due problemi escono nell'Es. 2: in 9 tracce su 27, più una volta nell'Es. 1. La forma è quasi sempre la stessa: definizione, poi controesempio a un ordine sbagliato (o l'ordine giusto), poi dimostrazione. Le domande una per una, con le risposte modello, sono nella palestra [Esercizi 01 - Greedy e Interval Scheduling](../../Esercizi/Modulo%20II/Esercizi%2001%20-%20Greedy%20e%20Interval%20Scheduling.md).
+Allo scritto questi due problemi escono nell'Es. 2: in 9 tracce su 27, più una volta nell'Es. 1. La forma è quasi sempre la stessa: definizione, poi controesempio a un ordine sbagliato (o l'ordine giusto), poi dimostrazione. Le domande una per una, con le risposte modello, sono nella palestra [Esercizi 01 - Greedy e Interval Scheduling](../../Esercizi/Modulo%20II/01%20-%20Greedy%20e%20Interval%20Scheduling%20%28Esercizi%29.md).
 
 Le risposte qui sotto sono nostre: il professore non pubblica soluzioni, e non sappiamo con certezza cosa premia in correzione. Sono costruite sulle slide.
 ### 5.1 Lo schema di ogni risposta
@@ -328,7 +328,7 @@ Le risposte qui sotto sono nostre: il professore non pubblica soluzioni, e non s
 | Dimostrazione | 10 | i passi chiave in ordine, una riga ciascuno, e la conclusione |
 | Algoritmo e complessità | 5 | ordine, passata, struttura di supporto, costo di ogni fase, costo totale |
 ### 5.2 Due esercizi interi, scritti come sul foglio
-**Interval Scheduling**, Es. 2 della traccia del [21/01/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2023-2024/ASD_compito2025_01_21_mod2.pdf).
+**Interval Scheduling**, Es. 2 della traccia del [21/01/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2023-2024/scritto-2025-01-21-mod2-testo.pdf).
 
 *A. «Si definisca formalmente IS.» (Max 5 righe)*
 
@@ -347,7 +347,7 @@ Lemma: per ogni $r \leq k$, $f(i_r) \leq f(j_r)$. Per $r = 1$ vale perché il gr
 Per $r > 1$: $s(j_r) \geq f(j_{r-1}) \geq f(i_{r-1})$ per ipotesi induttiva, quindi $j_r$ era disponibile per il greedy, che ha preso quello che finisce prima: $f(i_r) \leq f(j_r)$.
 Teorema: se fosse $m > k$, per il lemma $s(j_{k+1}) \geq f(j_k) \geq f(i_k)$, quindi $j_{k+1}$ sarebbe compatibile con tutto il greedy, che l'avrebbe preso. Contraddizione: $m = k$.
 
-**Interval Partitioning**, Es. 2 della traccia del [22/09/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_09_22_mod2.pdf), identico a quello del [30/06/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_06_30_mod2.pdf).
+**Interval Partitioning**, Es. 2 della traccia del [22/09/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/scritto-2026-09-22-mod2-testo.pdf), identico a quello del [30/06/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/scritto-2026-06-30-mod2-testo.pdf).
 
 *1. «Si definisca formalmente il problema.» (Max 5 righe)*
 
@@ -391,13 +391,13 @@ Allora $d = \text{depth}$, il minimo possibile: il greedy è ottimo.
 **In generale.** Sforare il limite di righe. Prima si scrivono i passi chiave, poi, se resta spazio, i dettagli.
 ### 5.4 Dove è uscito
 **Interval Scheduling**
-- [22/06/2022](../../Materiale%20Didattico/Modulo%20II/Esami/2021-2022/ASD_compito2022_06_22_mod2.pdf): ordine giusto, controesempio per durata, proprietà chiave (il lemma).
-- [12/09/2023](../../Materiale%20Didattico/Modulo%20II/Esami/2022-2023/ASD_compito2023_09_12_mod2.pdf): Es. 1, affermazioni; una cita l'*Exchange Argument*.
-- [19/02/2024](../../Materiale%20Didattico/Modulo%20II/Esami/2022-2023/ASD_compito2024_02_19_mod2.pdf): definizione, controesempio per durata, ordine giusto, idea della dimostrazione.
-- [21/01/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2023-2024/ASD_compito2025_01_21_mod2.pdf): definizione, ordine giusto, idea della dimostrazione.
-- [20/07/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_07_20_mod2.pdf): definizione, controesempio per inizio, idea della dimostrazione.
+- [22/06/2022](../../Materiale%20Didattico/Modulo%20II/Esami/2021-2022/scritto-2022-06-22-mod2-testo.pdf): ordine giusto, controesempio per durata, proprietà chiave (il lemma).
+- [12/09/2023](../../Materiale%20Didattico/Modulo%20II/Esami/2022-2023/scritto-2023-09-12-mod2-testo.pdf): Es. 1, affermazioni; una cita l'*Exchange Argument*.
+- [19/02/2024](../../Materiale%20Didattico/Modulo%20II/Esami/2022-2023/scritto-2024-02-19-mod2-testo.pdf): definizione, controesempio per durata, ordine giusto, idea della dimostrazione.
+- [21/01/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2023-2024/scritto-2025-01-21-mod2-testo.pdf): definizione, ordine giusto, idea della dimostrazione.
+- [20/07/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/scritto-2026-07-20-mod2-testo.pdf): definizione, controesempio per inizio, idea della dimostrazione.
 
 **Interval Partitioning**
-- [28/09/2022](../../Materiale%20Didattico/Modulo%20II/Esami/2021-2022/ASD_compito2022_09_28_mod2.pdf) e [18/02/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2023-2024/ASD_compito2025_02_18_mod2.pdf): definizione, profondità e il suo ruolo.
-- [09/09/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2024-2025/ASD_compito2025_09_09_mod2.pdf): definizione, controesempio per fine, descrizione dell'algoritmo e complessità.
-- [30/06/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_06_30_mod2.pdf) e [22/09/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/ASD_compito2026_09_22_mod2.pdf): definizione, controesempio per fine, correttezza dell'ordine per inizio.
+- [28/09/2022](../../Materiale%20Didattico/Modulo%20II/Esami/2021-2022/scritto-2022-09-28-mod2-testo.pdf) e [18/02/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2023-2024/scritto-2025-02-18-mod2-testo.pdf): definizione, profondità e il suo ruolo.
+- [09/09/2025](../../Materiale%20Didattico/Modulo%20II/Esami/2024-2025/scritto-2025-09-09-mod2-testo.pdf): definizione, controesempio per fine, descrizione dell'algoritmo e complessità.
+- [30/06/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/scritto-2026-06-30-mod2-testo.pdf) e [22/09/2026](../../Materiale%20Didattico/Modulo%20II/Esami/2025-2026/scritto-2026-09-22-mod2-testo.pdf): definizione, controesempio per fine, correttezza dell'ordine per inizio.

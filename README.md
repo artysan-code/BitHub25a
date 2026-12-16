@@ -11,7 +11,6 @@ Gli appunti sono forniti "così come sono" senza garanzie di correttezza o compl
 ### Primo Anno
 - [Analisi Matematica](Corsi/Primo%20Anno/Analisi%20Matematica/README.md)
 - [Architettura dei Sistemi di Elaborazione](Corsi/Primo%20Anno/Architettura%20dei%20Sistemi%20di%20Elaborazione/README.md)
-- [Fisica](Corsi/Primo%20Anno/Fisica/README.md)
 - [Geometria ed Algebra](Corsi/Primo%20Anno/Geometria%20ed%20Algebra/README.md)
 - [Logica e Reti Logiche](Corsi/Primo%20Anno/Logica%20e%20Reti%20Logiche/README.md)
 - [Matematica Discreta](Corsi/Primo%20Anno/Matematica%20Discreta/README.md)
@@ -27,6 +26,7 @@ Gli appunti sono forniti "così come sono" senza garanzie di correttezza o compl
 ### Terzo Anno
 - [Algoritmi per i Big Data](Corsi/Terzo%20Anno/Algoritmi%20per%20i%20Big%20Data/README.md)
 - [Calcolo Numerico](Corsi/Terzo%20Anno/Calcolo%20Numerico/README.md)
+- [Fisica](Corsi/Terzo%20Anno/Fisica/README.md)
 - [Ingegneria del Software](Corsi/Terzo%20Anno/Ingegneria%20del%20Software/README.md)
 - [Intelligenza Artificiale](Corsi/Terzo%20Anno/Intelligenza%20Artificiale/README.md)
 - [Programmazione Java per Dispositivi Mobili](Corsi/Terzo%20Anno/Programmazione%20Java%20per%20Dispositivi%20Mobili/README.md)

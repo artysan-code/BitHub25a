@@ -30,7 +30,7 @@ Le note sono in `Appunti/`, una per modulo.
 ### Esercizi
 Programmi Prolog in `Esercizi/`: `introduction.pl`, `app-lista.pl`, `grafo.pl`.
 ## Materiale di riferimento
-- **Libri** in `Materiale Didattico/Libri/`: Blackburn, Bos, Striegnitz — *Learn Prolog Now!*; *Thinking in Java*, 4ª edizione.
+- **Libri consigliati** (non inclusi nella repo, per il diritto d'autore): Blackburn, Bos, Striegnitz — *Learn Prolog Now!*; *Thinking in Java*, 4ª edizione.
 - **Documentazione API Java 21** — <https://docs.oracle.com/en/java/javase/21/docs/api/>
 - **Java Tutorial (Oracle)** — <https://docs.oracle.com/javase/tutorial/>
 - **Baeldung** — <https://www.baeldung.com/>

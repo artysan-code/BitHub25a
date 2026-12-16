@@ -42,7 +42,7 @@ Si usano solo le sottocartelle seguenti, create quando arriva il primo file:
 | `Slide/` | slide e dispense delle lezioni |
 | `Esercitazioni/` | esercizi ed esercitazioni del docente (eventuale `Problem Set/` dentro) |
 | `Esami/` | tracce passate, simulazioni, regole e programma d'esame (eventualmente per anno: `Esami/2024-2025/`) |
-| `Libri/` | libri di testo e dispense estese |
+| `Libri/` | dispense del docente; mai libri di testo protetti da diritto d'autore: si citano nel README |
 | `Esempi/` | codice mostrato dal docente (corsi di programmazione) |
 | `Progetto/` | specifiche, linee guida e template del progetto d'esame |
 | `Risorse Studenti/` | materiale di altri studenti (appunti scansionati, foto di test) |

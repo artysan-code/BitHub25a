@@ -34,18 +34,23 @@ Gli appunti sono forniti "così come sono" senza garanzie di correttezza o compl
 
 ---
 ## Come usare questa repository
-La repo è un **vault [Obsidian](https://obsidian.md/)**: Markdown con wikilink, grafo, formule LaTeX e callout. Per leggerla al meglio:
-1. Clona la repo e aprila come vault: *File → Open vault → Open folder as vault*.
-2. Installa i **community plugin** necessari (*Settings → Community plugins → Browse*). La configurazione di Obsidian (`.obsidian/`) non è versionata: tema e impostazioni restano personali.
+La repo è un **vault [Obsidian](https://obsidian.md/)**: Markdown con link relativi, formule LaTeX, callout e pseudocodici. Le note sono file di testo normali: si leggono anche senza Obsidian.
 
-Puoi anche sfogliare i `.md` direttamente su GitHub, ma wikilink, alcuni callout e gli pseudocodici non rendono come in Obsidian.
+**Senza Obsidian.** Sfoglia i `.md` direttamente su GitHub, a partire dall'indice qui sopra: i link tra note, le immagini e i PDF funzionano perché sono Markdown relativo. Le formule si vedono anche su GitHub; i callout più particolari e gli pseudocodici (blocchi ` ```pseudo `) restano testo leggibile ma senza la resa grafica di Obsidian. Con qualunque editor basta aprire la cartella `Corsi/`. Un elenco leggibile da programmi di tutti i corsi, note, esercizi, tracce e slide è in [`indice.json`](indice.json).
+
+**Con Obsidian**, per leggerla al meglio:
+1. Clona la repo e aprila come vault: *File → Open vault → Open folder as vault*.
+2. In *Settings → Files and links* disattiva **Use [[Wikilinks]]** e imposta **New link format** su *Relative path to file*.
+3. Installa i **community plugin** necessari (*Settings → Community plugins → Browse*). La configurazione di Obsidian (`.obsidian/`) non è versionata: tema e impostazioni restano personali.
+
+La repo pesa oltre 800 MB, quasi tutti PDF dei docenti: per leggere solo qualche corso si può fare un clone parziale (vedi [CONTRIBUTING.md](CONTRIBUTING.md#lavorare-sulla-repo-con-strumenti-automatici)).
 ### Plugin necessari
 - **LaTeX Suite** (`obsidian-latex-suite`) — scrittura e resa di formule LaTeX.
 - **Pseudocode** (`pseudocode-in-obs`) — resa degli pseudocodici in blocchi ` ```pseudo ` (stile LaTeX *algorithmic*); usato ad es. negli appunti di *Algoritmi e Strutture Dati*.
 
 ---
 ## Contribuire
-Pull request e segnalazioni tramite Issues sono benvenute; ogni contributo è revisionato prima dell'accettazione. Leggi **[CONTRIBUTING.md](CONTRIBUTING.md)** per setup, struttura, naming e convenzioni di commit.
+Pull request e segnalazioni tramite Issues sono benvenute; ogni contributo è revisionato prima dell'accettazione. Leggi **[CONTRIBUTING.md](CONTRIBUTING.md)** per setup, struttura, nomi dei file, scheda dei corsi, controlli automatici e convenzioni di commit.
 
 ---
 ## Licenza

@@ -5,7 +5,7 @@ Grazie per voler contribuire! Questa repository è una raccolta di appunti unive
 2. Installa i **community plugin** elencati (`obsidian-latex-suite`, `pseudocode-in-obs`) da *Settings → Community plugins → Browse*.
 3. La cartella `.obsidian/` **non è versionata** (è nel `.gitignore`): tema, plugin e impostazioni del vault sono personali e non vanno mai committati.
 4. Imposta i due parametri che fanno scrivere a Obsidian link che funzionano anche fuori da Obsidian (*Settings → Files and links*):
-   - **Use [[Wikilinks]]**: disattivato;
+   - **Use `[[Wikilinks]]`**: disattivato;
    - **New link format**: *Relative path to file*.
 
    Così i link che Obsidian crea quando scrivi `[[` o trascini un file sono link Markdown relativi, validi su GitHub e per gli script.

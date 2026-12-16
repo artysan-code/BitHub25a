@@ -40,7 +40,7 @@ La repo è un **vault [Obsidian](https://obsidian.md/)**: Markdown con link rela
 
 **Con Obsidian**, per leggerla al meglio:
 1. Clona la repo e aprila come vault: *File → Open vault → Open folder as vault*.
-2. In *Settings → Files and links* disattiva **Use [[Wikilinks]]** e imposta **New link format** su *Relative path to file*.
+2. In *Settings → Files and links* disattiva **Use `[[Wikilinks]]`** e imposta **New link format** su *Relative path to file*.
 3. Installa i **community plugin** necessari (*Settings → Community plugins → Browse*). La configurazione di Obsidian (`.obsidian/`) non è versionata: tema e impostazioni restano personali.
 
 La repo pesa circa 730 MB, quasi tutti PDF dei docenti: per leggere solo qualche corso si può fare un clone parziale (vedi [CONTRIBUTING.md](CONTRIBUTING.md#lavorare-sulla-repo-con-strumenti-automatici)).

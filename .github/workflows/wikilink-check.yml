@@ -2,16 +2,8 @@ name: Wikilink check
 
 on:
   pull_request:
-    paths:
-      - '**/*.md'
-      - '.github/scripts/check-wikilinks.py'
-      - '.github/workflows/wikilink-check.yml'
   push:
     branches: [release]
-    paths:
-      - '**/*.md'
-      - '.github/scripts/check-wikilinks.py'
-      - '.github/workflows/wikilink-check.yml'
   workflow_dispatch:
 
 jobs:
@@ -20,7 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Il vault è senza wikilink rotti: si verifica tutto, non solo i file
-      # modificati, così anche una rinomina che rompe link in altre note fallisce.
-      - name: Verifica i wikilink interni di tutto il vault
-        run: python3 .github/scripts/check-wikilinks.py --strict
+      # Si verifica tutta la repo, non solo i file modificati: anche una rinomina
+      # che rompe link in altre note deve fallire.
+      - name: Link interni (note, heading, blocchi, immagini, PDF)
+        run: python3 .github/scripts/check-links.py --strict
+
+      - name: Nessun wikilink e formule su righe proprie
+        run: python3 .github/scripts/convert-links.py --check Corsi Hackathons
+
+      - name: indice.json aggiornato
+        run: python3 .github/scripts/build-index.py --check
+
+      - name: Test degli script
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'

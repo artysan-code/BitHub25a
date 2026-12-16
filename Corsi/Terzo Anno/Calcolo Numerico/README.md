@@ -11,6 +11,8 @@ docenti:
 propedeuticita:
   - Analisi Matematica
   - Matematica Discreta
+aa: ""
+stato: in corso
 ---
 # Calcolo Numerico
 Corso del prof. **Carlo Garoni** sull'approssimazione numerica di problemi non risolvibili in forma chiusa.

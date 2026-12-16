@@ -9,6 +9,8 @@ ssd: INF/01
 docenti:
   - Francesco Pasquale
 propedeuticita: []
+aa: "2025/2026"
+stato: solo scheda
 ---
 # Logica e Reti Logiche
 Corso del prof. **Francesco Pasquale** che fornisce le competenze fondamentali del ragionamento logico analitico e introduce i principi di progettazione e analisi dei circuiti logici.

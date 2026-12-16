@@ -9,6 +9,8 @@ ssd: FIS/01
 docenti:
   - Paolo Camarri
 propedeuticita: []
+aa: "2025/2026"
+stato: completa
 ---
 # Fisica
 Corso del prof. **Paolo Camarri** che fornisce le conoscenze della fisica di base e le metodologie per l'impostazione e la risoluzione di problemi (meccanica ed elettromagnetismo); richiede matematica di base ed elementi di analisi per funzioni di una variabile.

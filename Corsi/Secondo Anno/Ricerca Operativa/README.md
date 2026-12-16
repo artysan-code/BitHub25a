@@ -9,6 +9,8 @@ ssd: MAT/09
 docenti:
   - Massimiliano Caramia
 propedeuticita: []
+aa: ""
+stato: in corso
 ---
 # Ricerca Operativa
 Corso del prof. **Caramia** di programmazione lineare (PL) e programmazione lineare intera (PLI): modellazione, geometria del poliedro, metodo del simplesso, dualità e Branch & Bound. Propedeuticità: nessuna.

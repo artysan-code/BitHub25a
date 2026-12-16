@@ -10,6 +10,8 @@ docenti:
   - Andrea D'Ambrogio
 propedeuticita:
   - Linguaggi e Metodologie di Programmazione
+aa: "2025/2026"
+stato: in corso
 ---
 # Ingegneria del Software
 Corso del terzo anno sui metodi e le tecnologie per inquadrare la produzione del software in una disciplina ingegneristica: processo software, qualità, affidabilità e testing.

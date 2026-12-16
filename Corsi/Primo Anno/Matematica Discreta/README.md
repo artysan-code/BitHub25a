@@ -9,6 +9,8 @@ ssd: MAT/02
 docenti:
   - Francesco Brenti
 propedeuticita: []
+aa: "2023/2024"
+stato: in corso
 ---
 # Matematica Discreta
 Corso del prof. **Francesco Brenti** su teoria degli insiemi, teoria dei numeri, combinatoria enumerativa, grafi e asintotica: tra gli obiettivi, saper calcolare l'inversa moltiplicativa di una classe di resto, risolvere ricorsioni lineari a coefficienti costanti e codificare/decodificare messaggi con l'algoritmo RSA.

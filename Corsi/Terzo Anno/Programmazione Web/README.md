@@ -10,6 +10,8 @@ docenti:
   - Pierpaolo Loreti
   - Lorenzo Bracciale
 propedeuticita: []
+aa: "2025/2026"
+stato: completa
 ---
 # Programmazione Web
 Corso dei proff. **Pierpaolo Loreti** e **Lorenzo Bracciale** sulle **applicazioni web full stack** (Browser ⇔ Server web ⇔ Storage): come un'applicazione web viene costruita e come funziona, imparando facendo. Le lezioni puntano più sui principi che sulle istruzioni per scrivere codice, e l'esame premia soprattutto la **comprensione teorica**.

@@ -9,6 +9,8 @@ ssd: INF/01
 docenti:
   - Gianluca Rossi
 propedeuticita: []
+aa: "2025/2026"
+stato: solo scheda
 ---
 # Programmazione dei Calcolatori con Laboratorio
 Corso del prof. **Gianluca Rossi** che introduce il concetto di problema computazionale e di risoluzione automatica: analizzare la struttura di un problema, individuare metodi di risoluzione alternativi, confrontarli in termini di efficienza, implementarli in un linguaggio di programmazione (imperativo, con funzioni, puntatori e ricorsione) e valutarne la correttezza.

@@ -12,6 +12,8 @@ docenti:
 propedeuticita:
   - Architettura dei Sistemi di Elaborazione
   - Programmazione dei Calcolatori con Laboratorio
+aa: "2025/2026"
+stato: completa
 ---
 # Sistemi Operativi e Reti
 Corso annuale diviso in due moduli indipendenti: **Sistemi Operativi** (1° semestre, prof. **Danilo Croce**) e **Reti di Calcolatori** (2° semestre, prof. **Manuel Fiorelli**).

@@ -9,6 +9,8 @@ ssd: MAT/03
 docenti:
   - Efthymios Sofos
 propedeuticita: []
+aa: "2025/2026"
+stato: in corso
 ---
 # Geometria ed Algebra
 Corso del prof. **Efthymios Sofos** sugli argomenti di base di algebra lineare e geometria analitica; come prerequisito richiede il diploma liceale.

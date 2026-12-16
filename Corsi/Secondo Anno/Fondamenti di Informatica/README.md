@@ -10,6 +10,8 @@ docenti:
   - Miriam Di Ianni
 propedeuticita:
   - Matematica Discreta
+aa: "2025/2026"
+stato: in corso
 ---
 # Fondamenti di Informatica
 Corso della prof.ssa **Miriam Di Ianni** (A.A. 2025/2026) su calcolabilità e complessità. Ricevimento per email (miriam.di.ianni@gmail.com), in qualunque forma.

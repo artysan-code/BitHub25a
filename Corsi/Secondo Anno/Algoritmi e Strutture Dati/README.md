@@ -10,6 +10,8 @@ docenti:
   - Luciano Gualà
 propedeuticita:
   - Programmazione dei Calcolatori con Laboratorio
+aa: "2026/2027"
+stato: completa
 ---
 # Algoritmi e Strutture Dati
 Corso annuale del prof. **Luciano Gualà**, in due moduli (A = Modulo I, B = Modulo II): analisi e progettazione di **algoritmi efficienti** — strumenti teorici (notazioni asintotiche, ricorrenze) e tecniche di progettazione (greedy, divide-et-impera, programmazione dinamica). Propedeuticità: Programmazione dei Calcolatori con Laboratorio; consigliata Matematica Discreta.

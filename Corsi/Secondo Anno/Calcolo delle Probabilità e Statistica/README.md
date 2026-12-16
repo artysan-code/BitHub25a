@@ -10,6 +10,8 @@ docenti:
   - Claudio Macci
 propedeuticita:
   - Analisi Matematica
+aa: "2025/2026"
+stato: completa
 ---
 # Calcolo delle Probabilità e Statistica
 Corso del prof. **Claudio Macci** sul calcolo delle probabilità: spazi di probabilità, variabili aleatorie discrete e continue, speranza e momenti, legge dei grandi numeri e teorema del limite centrale. Gli appunti coprono le 24 lezioni del programma da 6 CFU.
@@ -33,6 +35,9 @@ Una nota per ciascuno dei sei esercizi dello scritto, con il metodo, gli eserciz
 - [05 - Speranza di variabile continua](Esercizi/05%20-%20Speranza%20di%20variabile%20continua.md)
 - [06 - Normale e teorema del limite centrale](Esercizi/06%20-%20Normale%20e%20teorema%20del%20limite%20centrale.md)
 - [Formulario](Esercizi/Formulario.md) — raccolta delle formule per ciascun esercizio.
+## Link ufficiali
+- [Pagina del docente](https://sites.google.com/view/claudiomacci/didattica-teaching)
+
 ## Materiale di riferimento
 - **Slide e lezioni** in `Materiale Didattico/Slide/` (`6 CFU/` e `8 CFU - Catene di Markov/`): lavagne scritte a mano, con lavagne aggiuntive e correzioni.
 - **Tracce d'esame** per anno accademico (2019-20 → 2025-26, fino all'appello del 4 settembre 2026) e simulazioni in `Materiale Didattico/Esami/`.

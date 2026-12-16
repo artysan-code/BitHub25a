@@ -11,6 +11,8 @@ docenti:
   - Armando Stellato
 propedeuticita:
   - Programmazione dei Calcolatori con Laboratorio
+aa: ""
+stato: solo scheda
 ---
 # Linguaggi e Metodologie di Programmazione
 Corso annuale in due moduli: **metodologie di programmazione e Java** (Modulo I, prof. **Zanzotto**) e **programmazione dichiarativa e Prolog** (Modulo II, prof. **Stellato**). Propedeuticità: Programmazione dei Calcolatori con Laboratorio.

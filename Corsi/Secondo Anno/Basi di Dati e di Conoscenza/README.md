@@ -11,6 +11,8 @@ docenti:
 propedeuticita:
   - Matematica Discreta
   - Programmazione dei Calcolatori con Laboratorio
+aa: "2025/2026"
+stato: completa
 ---
 # Basi di Dati e di Conoscenza
 Corso della prof.ssa **Paola Vocca** (`paola.vocca@uniroma2.it`) dedicato alla teoria delle basi di dati e del modello relazionale, alle metodologie di progettazione (concettuale, logica, fisica), ai linguaggi di interrogazione (algebra, calcolo, SQL) e alla programmazione avanzata di basi di dati (viste, trigger, transazioni, normalizzazione). Le propedeuticità (Matematica Discreta, Programmazione dei Calcolatori con Laboratorio) sono vincolanti solo per il CdL in Informatica.

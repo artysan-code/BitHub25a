@@ -9,6 +9,8 @@ ssd: INF/01
 docenti:
   - Alessandro Simonetta
 propedeuticita: []
+aa: "2025/2026"
+stato: completa
 ---
 # Architettura dei Sistemi di Elaborazione
 Corso del prof. **Alessandro Simonetta** sugli aspetti fondamentali dell'architettura dei sistemi di elaborazione, con riferimento ai principi di funzionamento dei microprocessori moderni e al rapporto tra architettura del calcolatore e software di base; richiede conoscenze sui sistemi di numerazione (binario, ottale, esadecimale).

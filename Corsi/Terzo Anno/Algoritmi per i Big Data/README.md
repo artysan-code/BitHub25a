@@ -12,6 +12,8 @@ propedeuticita:
   - Algoritmi e Strutture Dati
   - Matematica Discreta
   - Calcolo delle Probabilità e Statistica
+aa: "2026/2027"
+stato: in corso
 ---
 # Algoritmi per i Big Data
 Corso del terzo anno che estende Algoritmi e Strutture Dati ai grandi insiemi di dati: modelli e algoritmi per risolvere problemi su input massivi e complessi.

@@ -10,6 +10,8 @@ docenti:
   - Roberto Basili
 propedeuticita:
   - Programmazione dei Calcolatori con Laboratorio
+aa: "2026/2027"
+stato: in corso
 ---
 # Intelligenza Artificiale
 Corso del terzo anno sui fondamenti dell'IA: agenti razionali, ricerca, conoscenza, ragionamento logico, apprendimento automatico e linguaggio naturale.
@@ -59,6 +61,9 @@ Il programma del corso è nella sezione «Obiettivi del corso» qui sotto. Gli a
 	- Lezione 18 (02/12/2026), [apprendimento induttivo e spazio delle ipotesi](Appunti/08%20-%20Apprendimento%20automatico.md#Apprendimento%20induttivo%20e%20spazio%20delle%20ipotesi): l'apprendimento nel ciclo dell'agente, programma che apprende dall'esperienza, funzione obiettivo $f$ e ipotesi $h$, apprendimento supervisionato, classificazione e regressione, retta di regressione e minimi quadrati, polinomi di grado crescente, interpolazione e generalizzazione, training set e test set, rasoio di Ockham (AIMA cap. 19).
 
 Mancano le lezioni 10 (04/11/2026), 12 (11/11/2026) e 14 (18/11/2026, prova generale in aula), di cui non c'è registrazione. Le registrazioni ricevute come `AI 14` e `AI 16` sono le lezioni 11 e 13 nella numerazione di questi appunti (date ricavate dai metadati dei file).
+## Link ufficiali
+- [Sito del corso](http://sag.art.uniroma2.it/didattica/basili/IA_26_27/)
+
 ## Materiale di riferimento
 - **Slide** in `Materiale Didattico/Slide/`: `000_Intro_2026_27_v1.0.pdf` (Lezione 0, pubblicata il 05/10/2026 ma con contenuti in parte dell'a.a. 2025-26) e `000_From_Intro_AI_Short_For_Lab_25_26_v1.0.pdf` (introduzione all'IA, a.a. 2025-26). Le slide delle lezioni 2-6 del docente (la sua numerazione dei lucidi non coincide con quella delle lezioni negli appunti) sono state pubblicate sul sito. Ogni nota indica nel frontmatter (`slide`) i PDF usati e, nella riga di ogni lezione, l'intervallo di pagine:
 	- `000_Intro_2026_27_v1.0.pdf` (Lezione 0): [01 - Presentazione del corso](Appunti/01%20-%20Presentazione%20del%20corso.md);

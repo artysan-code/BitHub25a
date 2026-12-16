@@ -9,6 +9,8 @@ ssd: MAT/05
 docenti:
   - Roberto Tauraso
 propedeuticita: []
+aa: ""
+stato: solo scheda
 ---
 # Analisi Matematica
 Corso del prof. **Roberto Tauraso** che illustra alcuni concetti base del calcolo differenziale e integrale; richiede buone basi di matematica generale delle scuole superiori.
@@ -20,6 +22,9 @@ Regole dalla pagina del corso del docente (A.A. 2026/27); DidatticaWEB (A.A. 202
 - Le soluzioni delle prove vengono pubblicate a fine sessione; i testi degli scritti degli anni precedenti sono sulla pagina del docente.
 ## Programma e Appunti
 Gli appunti non ci sono ancora.
+## Link ufficiali
+- [Pagina web del docente](https://robertotauraso.github.io/)
+
 ## Materiale di riferimento
 Pagina web del docente (indicata su DidatticaWEB): [robertotauraso.github.io](https://robertotauraso.github.io/).
 - **Testi consigliati** (pagina del docente, A.A. 2026/27): M. Bramanti, C. D. Pagani, S. Salsa — *Analisi matematica 1* (Zanichelli); M. Bertsch, A. Dall'Aglio, L. Giacomelli — *Epsilon 1, Primo corso di Analisi Matematica* (McGraw-Hill); A. Languasco — *Analisi Matematica 1* (Hoepli). Per gli esercizi: B. P. Demidovich — *Esercizi e problemi di Analisi Matematica* (Editori Riuniti); S. Salsa, A. Squellati — *Esercizi di Matematica Vol. 1* (Zanichelli).

@@ -9,6 +9,10 @@ import re
 from fnmatch import fnmatch
 from urllib.parse import quote, unquote
 
+# Obsidian decodifica i link con decodeURI, che NON decodifica questi caratteri:
+# scritti come %3A, %2C, %24... il link in Obsidian non si apre. Restano in chiaro.
+URL_SAFE = "-._~;,/:@&=+$?"
+
 SCAN_DIRS = ("Corsi", "Hackathons")
 EXCLUDE_SUBSTR = ("/.obsidian/", "/.github/", "/.trash/", "/node_modules/", "/graphify-out/")
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp")
@@ -157,8 +161,8 @@ def mask_inline(line):
 # ---------------------------------------------------------------- indice del vault
 
 def norm_heading(text):
-    text = re.sub(r"[*_`$\\]", "", text)
-    text = re.sub(r"[:#|^/\[\]]", " ", text)
+    """Come Obsidian: la punteggiatura vale uno spazio, gli spazi si riducono."""
+    text = re.sub(r"""[!"#$%&()*+,.:;<=>?@^`{|}~/\[\]\\]""", " ", text)
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
@@ -348,7 +352,7 @@ def resolve_token(index, source, t):
 # ---------------------------------------------------------------- conversione
 
 def enc_path(rel):
-    return quote(rel, safe="/-._~")
+    return quote(rel, safe=URL_SAFE)
 
 
 def enc_frag(frag):
@@ -356,7 +360,16 @@ def enc_frag(frag):
         return ""
     if frag.startswith("^") or frag.startswith("page="):
         return "#" + frag
-    return "#" + "#".join(quote(h, safe="-._~") for h in frag.split("#"))
+    return "#" + "#".join(quote(heading_for_url(h), safe=URL_SAFE) for h in frag.split("#"))
+
+
+def heading_for_url(text):
+    """Toglie dal titolo i caratteri che nei link creano problemi in Obsidian.
+
+    `$` fa leggere il link come formula, `:` come indirizzo web, e gli altri
+    non vengono decodificati se scritti in percentuale. Nel confronto dei titoli
+    Obsidian tratta la punteggiatura come spazio, quindi il link resta esatto."""
+    return re.sub(r"\s+", " ", re.sub(r"[$:;,/?@&=+]", " ", text)).strip()
 
 
 def readable(name):

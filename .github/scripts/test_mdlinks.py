@@ -44,12 +44,12 @@ class LinkConversion(unittest.TestCase):
 
     def test_heading_accents_colon_parentheses(self):
         self.assertEqual(conv("[[02 - Notazioni (Asintotiche)#Perché è così sì|x]]"),
-                         f"[x]({N2}#Perch%C3%A9%20%C3%A8%20cos%C3%AC%3A%20s%C3%AC)")
+                         f"[x]({N2}#Perch%C3%A9%20%C3%A8%20cos%C3%AC%20s%C3%AC)")
         self.assertEqual(conv("[[02 - Notazioni (Asintotiche)#Teorema (Master)|T]]"), f"[T]({N2}#Teorema%20%28Master%29)")
 
     def test_heading_with_math_and_emphasis(self):
         out = conv("[[02 - Notazioni (Asintotiche)#L'ordine O(n) e forza|ord]]")
-        self.assertEqual(out, f"[ord]({N2}#L%27ordine%20%24O%28n%29%24%20e%20%2Aforza%2A)")
+        self.assertEqual(out, f"[ord]({N2}#L%27ordine%20O%28n%29%20e%20%2Aforza%2A)")
 
     def test_alias_with_math_and_emphasis(self):
         out = conv("[[02 - Notazioni (Asintotiche)#Teorema (Master)|il bound $O(m+n\\log n)$ e *forza*]]")
@@ -193,6 +193,21 @@ class Checker(unittest.TestCase):
         b = conv(a)
         self.assertNotEqual(a, b)
         self.assertEqual(mdlinks.strip_for_compare(a), mdlinks.strip_for_compare(b))
+
+
+class ObsidianEncodingTest(unittest.TestCase):
+    """Obsidian usa decodeURI: i caratteri riservati percent-encoded non si aprono."""
+
+    def test_reserved_characters_stay_plain(self):
+        url = mdlinks.quote("Tempo: O(n), 0/1 + $x$ = a?", safe=mdlinks.URL_SAFE)
+        for code in ("%3A", "%2C", "%2F", "%2B", "%24", "%3D", "%3F"):
+            self.assertNotIn(code, url)
+        self.assertIn("%28n%29", url)
+
+    def test_no_dollar_in_heading_url(self):
+        self.assertEqual(mdlinks.heading_for_url("Uniforme: $+1$ su ogni"), "Uniforme 1 su ogni")
+        self.assertEqual(mdlinks.norm_heading("Uniforme: $+1$ su ogni"),
+                         mdlinks.norm_heading("Uniforme 1 su ogni"))
 
 
 if __name__ == "__main__":

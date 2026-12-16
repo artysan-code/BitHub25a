@@ -5,7 +5,7 @@ Controlla, per ogni nota sotto PATH:
   1. l'insieme dei link risolti (sorgente, target, frammento) è identico (multiinsieme, non solo il conto);
   2. nessun `[[` rimasto fuori da codice e formule (esclusi i link non risolvibili, elencati);
   3. tolti i link e le righe vuote, il testo è identico a quello della revisione;
-  4. fence e `$` bilanciati (numero di `$` invariato, fence e `$$` in numero pari).
+  4. fence e `$` bilanciati (`$` fuori dai link invariati, fence e `$$` in numero pari).
 
 Uso: python3 .github/scripts/verify-conversion.py REV PATH   # exit 1 se qualcosa non torna
 """
@@ -56,8 +56,12 @@ def main():
                 print(f"  [[ rimasto {s}:{ln + 1}: {line.strip()[:100]}")
         fences = sum(1 for l in lines if mdlinks.FENCE_RE.match(l))
         ko, _ = mdlinks.classify(mdlinks.split_lines(o))
-        if o.count("$") != n.count("$"):
-            errors.append(f"numero di `$` cambiato: {s}")
+        # i `$` dentro i link spariscono (negli URL le formule dei heading sono codificate): si contano fuori dai link
+        so, sn = mdlinks.strip_for_compare(o), mdlinks.strip_for_compare(n)
+        if so.count("$") != sn.count("$") or sn.count("$") % 2:
+            errors.append(f"`$` fuori dai link cambiati o dispari: {s}")
+        if n.count("$") % 2:
+            errors.append(f"`$` dispari nel file: {s}")
         dd = sum(l.count("$$") for l, k in zip(lines, kinds) if k != "code")
         if dd % 2:
             errors.append(f"`$$` dispari: {s}")

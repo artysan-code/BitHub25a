@@ -62,6 +62,7 @@ Note in `Appunti/Modulo 12 CFU/`, relative al modulo da 12 CFU del corso (il pia
 - **SQL**: manuali in linea indicati dal docente (sintassi MySQL).
 - **Slide del corso**: in `Materiale Didattico/Slide/`.
 - **Esercitazioni** (con soluzioni) in `Materiale Didattico/Esercitazioni/`: dipendenze funzionali, forme normali, normalizzazione e progettazione fisica, progettazione concettuale-logica.
+- **Esami** in `Materiale Didattico/Esami/`: tracce degli scritti dal 2023 al 2026, alcune con soluzioni (`scritto-AAAA-MM-GG-testo.pdf`, `scritto-AAAA-MM-GG-testo-e-soluzione.pdf`; dello scritto del 13/07/2026 c'è anche lo schema ER, `scritto-2026-07-13-schema-er-soluzione.pdf`). Il file con le soluzioni del 29/01/2025 riporta in testa la data 15 luglio 2024: è un refuso, il contenuto è quello di gennaio.
 - **Progetto**: linee guida e template in `Materiale Didattico/Progetto/` (edizioni 2023-24 e 2025-26).
 ## Struttura della cartella
 ```
@@ -73,5 +74,6 @@ Basi di Dati e di Conoscenza/
 └── Materiale Didattico/
     ├── Slide/                # slide ufficiali del docente
     ├── Esercitazioni/        # tracce ed esercizi svolti con soluzioni
+    ├── Esami/                # tracce degli scritti passati e soluzioni
     └── Progetto/             # linee guida e template del progetto d'esame
 ```

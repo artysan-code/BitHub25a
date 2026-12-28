@@ -1507,7 +1507,116 @@
     }
    ],
    "stato": "completa",
-   "tracce": []
+   "tracce": [
+    {
+     "date": "2023-06-19",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2023-06-19-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-07-10",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2023-07-10-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-09-11",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2023-09-11-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2023-09-25",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2023-09-25-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-06-24",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2024-06-24-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-07-15",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2024-07-15-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-07-15",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2024-07-15-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2024-09-11",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2024-09-11-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2024-09-11",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2024-09-11-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2024-09-25",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2024-09-25-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-01-29",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2025-01-29-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-01-29",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2025-01-29-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2025-02-24",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2025-02-24-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2025-02-24",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2025-02-24-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2026-07-13",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2026-07-13-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-07-13",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2026-07-13-testo-e-soluzione.pdf",
+     "tipo": "testo-e-soluzione"
+    },
+    {
+     "date": "2026-09-07",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2026-09-07-testo.pdf",
+     "tipo": "testo"
+    },
+    {
+     "date": "2026-09-21",
+     "modulo": "",
+     "path": "Corsi/Secondo Anno/Basi di Dati e di Conoscenza/Materiale Didattico/Esami/scritto-2026-09-21-testo.pdf",
+     "tipo": "testo"
+    }
+   ]
   },
   {
    "aa": "2025/2026",
@@ -2628,27 +2737,32 @@
     {
      "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/01 - Introduzione al corso e al data mining.md",
      "title": "Introduzione al corso e al data mining",
-     "words": 3812
+     "words": 3808
     },
     {
      "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/02 - Algoritmi randomizzati e probabilità.md",
      "title": "Algoritmi randomizzati e probabilità",
-     "words": 13778
+     "words": 14686
     },
     {
      "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/03 - Ricerca di oggetti simili.md",
      "title": "Ricerca di oggetti simili",
-     "words": 7543
+     "words": 13314
     },
     {
      "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/04 - Funzioni hash universali.md",
      "title": "Funzioni hash universali",
-     "words": 4406
+     "words": 4419
     },
     {
      "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/05 - Data stream.md",
      "title": "Data stream",
-     "words": 24555
+     "words": 27384
+    },
+    {
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Appunti/06 - PageRank.md",
+     "title": "PageRank",
+     "words": 10183
     }
    ],
    "cfu": 6,
@@ -2670,6 +2784,10 @@
     {
      "bytes": 7189624,
      "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/Ch03-ABD-Andy_SLIDES 3.pdf"
+    },
+    {
+     "bytes": 3846546,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/Cont-Resolution-Slides-Andy.pdf"
     },
     {
      "bytes": 174416,
@@ -2700,6 +2818,10 @@
      "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/MITZ_UPFAL_Chapter-4.pdf"
     },
     {
+     "bytes": 561405,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/SLIDES_LSH_PREZZA_11_2026.pdf"
+    },
+    {
      "bytes": 4531836,
      "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/ch04-streams1_Andy_11_26.pdf"
     },
@@ -2714,6 +2836,14 @@
     {
      "bytes": 5083730,
      "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/ch04_2_ABD_Andy_SLIDES.pdf"
+    },
+    {
+     "bytes": 7277449,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/ch05-linkanalysis_andy_30-11-23.pdf"
+    },
+    {
+     "bytes": 3609838,
+     "path": "Corsi/Terzo Anno/Algoritmi per i Big Data/Materiale Didattico/Slide/ch05-linkanalysis_andy_II-11-12-23.pdf"
     },
     {
      "bytes": 1459714,

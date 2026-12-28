@@ -213,7 +213,7 @@ Giovedì si fa l'analisi del reservoir sampling. Le slide proseguono (pp. 40-48)
 Lezione 12 (12/11/2026), slide ch04-streams1_Andy_11_26, pp. 36-38, e slides_PER_RND_SAMPLING_11_2026 (*Notes for Distributed Random Sampling*, A. Clementi), pp. 12-21 (numeri di pagina del PDF): la dimostrazione per induzione che il **reservoir sampling** tiene ogni elemento con probabilità $\frac sn$, poi la versione più forte (Vitter, 1985) in cui l'intero campione è un sottoinsieme **uniforme** fra tutti quelli di dimensione $s$.
 
 > [!warning] Ricostruita dalle sole slide
-> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (ch04-streams1_Andy_11_26 pp. 36-38 e slides_PER_RND_SAMPLING_11_2026 pp. 12-21). Manca tutto ciò che il docente ha detto a voce, e l'assegnazione di questi argomenti a questa data è una deduzione: alla fine della lezione 11 il docente dice "l'analisi la facciamo giovedì", e nella lezione 15 ricorda di aver fatto "delle dimostrazioni molto rigorose che questo campione è distribuito uniformemente". Il deck PER_RND_SAMPLING è stato creato il 9/11, e nelle slide sui triangoli (vedi [05 - Data stream > Conteggio dei triangoli in uno stream di archi (TRIÈST-BASE)](#Conteggio%20dei%20triangoli%20in%20uno%20stream%20di%20archi%20%28TRI%C3%88ST-BASE%29)) la prova dell'uniformità del reservoir è barrata a mano con la nota "vedi lezioni precedenti". Non si sa se siano state fatte entrambe le dimostrazioni né in che ordine.
+> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide. Argomenti e data vengono dal **diario ufficiale delle lezioni** del docente, quindi sono certi; manca ciò che ha detto a voce. Le slide sono ch04-streams1_Andy_11_26 pp. 36-38 e slides_PER_RND_SAMPLING_11_2026 pp. 12-21. Il diario conferma **entrambe** le dimostrazioni: prima l'uniformità del singolo elemento, poi l'analisi più approfondita sui sottoinsiemi. La lezione era cominciata con [Fisher-Yates](#Permutazioni%20casuali%20e%20campionamento%20distribuito), qui nella sezione successiva.
 
 ### Il problema e l'algoritmo
 Il problema è quello introdotto alla fine della lezione 11 ([05 - Data stream > Campionare uno stream](#Campionare%20uno%20stream)): mantenere un campione $S$ di dimensione **fissa** $s$ di uno stream di lunghezza ignota, tale che dopo $n$ elementi ciascuno stia in $S$ con probabilità $\frac sn$ (slide ch04 p. 35). L'algoritmo $RS(s)$ è quello di [05 - Data stream > Reservoir sampling](#Reservoir%20sampling) (slide ch04 p. 36).
@@ -296,13 +296,187 @@ Riferimento principale (slide p. 21): J. S. Vitter, *Random Sampling with a Rese
 > Dimostra per induzione che il reservoir sampling $RS(s)$ mantiene ogni elemento visto con probabilità $\frac sn$. Poi dimostra la versione forte: ogni sottoinsieme di dimensione $s$ dei primi $k$ elementi è il campione con probabilità $1/\binom ks$ (i due casi $a_{k+1}\notin S'$ e $a_{k+1}\in S'$).
 
 ### Prossimi passi
-Il reservoir sampling viene usato subito come mattone per stimare il numero di triangoli in uno stream di archi (TRIÈST-BASE), con un reservoir di $M$ archi.
+Il 17/11 il reservoir sampling diventa il mattone per stimare il numero di triangoli in uno stream di archi (TRIÈST-BASE), con un reservoir di $M$ archi. Prima, l'altra parte della lezione del 12/11: le permutazioni casuali.
 
-## Conteggio dei triangoli in uno stream di archi (TRIÈST-BASE)
-Lezione 12 (12/11/2026, assegnazione probabile; può essere proseguita nella lezione 13 del 17/11), slide count-triangles-slides-andy-11-11-26, pp. 1-28: l'algoritmo **TRIÈST-BASE** (De Stefani, Epasto, Riondato, Upfal, 2016) stima il numero di triangoli, globali e incidenti a ogni vertice, di un grafo che arriva come stream di archi, tenendo in memoria al più $M$ archi scelti con il reservoir sampling; gli stimatori sono resi **non distorti** moltiplicando i conteggi sul campione per l'inverso della probabilità che tre archi fissati siano nel reservoir.
+## Permutazioni casuali e campionamento distribuito
+Lezione 12 (12/11/2026), slide slides_PER_RND_SAMPLING_11_2026 (*Notes for Distributed Random Sampling*), pp. 3-11 e 22-38 (numeri di pagina del PDF): l'algoritmo di **Fisher-Yates** per una permutazione casuale e il campione uniforme di dimensione fissa da un array, la sua combinazione con il reservoir sampling (**PRSA**) per mantenere un campione ordinato a caso, e il protocollo per **fondere** campioni uniformi tenuti da nodi diversi di una rete a stella, con la distribuzione **ipergeometrica**.
 
 > [!warning] Ricostruita dalle sole slide
-> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (count-triangles-slides-andy-11-11-26, pp. 1-28, con annotazioni a mano del docente). Manca tutto ciò che il docente ha detto a voce, e l'assegnazione di questi argomenti a questa data è una deduzione: il deck è datato 11/11 nel nome ed è un'esportazione da iPad con le annotazioni scritte a lezione (fino a p. 23) creata giovedì 12/11 alle 10:05, quindi annotato al più tardi quella mattina; nella lezione 15 il docente richiama "come abbiamo analizzato la stima del numero di triangoli di un grafo". Se la lezione 12 si è svolta più tardi quel giorno, o se l'argomento è stato completato il 17/11, l'assegnazione cambia.
+> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide. Argomenti e data vengono dal **diario ufficiale delle lezioni** del docente, quindi sono certi; manca ciò che ha detto a voce. Le slide sono slides_PER_RND_SAMPLING_11_2026 pp. 3-11 e 22-38. Il diario del 12/11 elenca **Fisher-Yates** e la sua applicazione al campione di dimensione fissa, prima del reservoir sampling. **Non** elenca invece PRSA, la fusione di campioni in una rete a stella e l'ipergeometrica: sono nelle slide, ma probabilmente non sono stati svolti.
+
+### Il quadro: tre problemi di campionamento
+Il deck si apre (pp. 3-5) con tre compiti:
+1. **Campione uniforme da un array**: dato $A$ di $n$ elementi in un array $\vec A[1:n]$, l'algoritmo di Fisher-Yates genera una permutazione u.a.r. $\vec A_\pi$; i primi $s$ elementi $\mathcal S$ sono (a) un sottoinsieme uniforme fra i $\binom ns$ di dimensione $s$ e (b) ordinati u.a.r. fra le $s!$ disposizioni.
+2. **Campione uniforme da uno stream** (il server $C$ riceve $a_1,a_2,\dots$): mantenere online un campione $\mathcal S(k)$ di dimensione $s$ senza rimpiazzo che (a1) alla fine del round $k$ sia uniforme sui sottoinsiemi di dimensione $s$ di $\vec A[1,k]$ e (b1) sia mantenuto in ordine casuale.
+3. **Campionamento distribuito**: in una rete a stella con server centrale $C$ e $m\geq2$ nodi periferici $P_1,\dots,P_m$, il dataset $A$ è partizionato in $A_1,\dots,A_m$ tenuti privatamente dai nodi; $C$ deve ottenere un campione di $A$ ottimizzando la **complessità in messaggi**. Il protocollo ingenuo (ogni nodo manda il proprio campione e la propria dimensione $n_i$) costa $\tilde\Theta(m\cdot s)$; quello ottimo, basato sul **principio delle decisioni differite**, costa $\tilde\Theta(m+s)$.
+
+### Fisher-Yates
+```pseudo
+\begin{algorithm}
+\caption{FYA (Fisher-Yates Shuffle)}
+\begin{algorithmic}
+\Require $\vec A[1:n]$ di $n$ interi distinti
+\Ensure una permutazione u.a.r. $\vec A_\pi$ di $\vec A$
+\State $\vec A_\pi[1:n] \gets A[1:n]$
+\For{$i \gets 1$ \textbf{to} $n$}
+	\State scegli $j$ uniformemente in $[i]$
+	\State scambia $\vec A_\pi[i]$ con $\vec A_\pi[j]$
+\EndFor
+\State \Return $\vec A_\pi[1:n]$
+\end{algorithmic}
+\end{algorithm}
+```
+(slide p. 7)
+
+> [!quote] Lemma 1 (slide p. 8)
+> Alla fine di ogni round $i=1,\dots,n$, il prefisso $\vec A_\pi[1:i]$ è una permutazione casuale dei primi $i$ elementi del vettore iniziale $A[1:i]$.
+
+**Dimostrazione** (per induzione su $i$, slide pp. 8-9). Sia $\langle a_1,\dots,a_i\rangle$ una qualunque disposizione di $A[1:i]$ e $\mathcal E(i)$ l'evento "$\vec A_\pi[1:i]=\langle a_1,\dots,a_i\rangle$"; si vuole $\Pr[\mathcal E(i)]=\frac1{i!}$.
+1. **Base** $i=1$: $\Pr[\mathcal E(1)]=1=\frac1{1!}$.
+2. **Ipotesi induttiva**: alla fine del round $i-1$, $\Pr[\mathcal E(i-1)]=\frac1{(i-1)!}$ per ogni disposizione dei primi $i-1$ elementi.
+3. Al round $i$ si sceglie $J(i)$ uniforme in $[i]$; due casi mutuamente esclusivi.
+4. **Caso a)** $J(i)=i$: nessuno scambio, l'unica configurazione favorevole è che l'elemento iniziale $\vec A[i]$ sia $a_i$ e che il prefisso al round $i-1$ fosse $\langle a_1,\dots,a_{i-1}\rangle$. Poiché $\Pr[J(i)=i]=\frac1i$, per indipendenza e ipotesi induttiva $\Pr[\mathcal E(i)]=\frac1{(i-1)!}\cdot\frac1i$.
+5. **Caso b)** $J(i)=k$ per qualche $k<i$: sia $a_i=x$. L'unica configurazione favorevole è che al round $i-1$ fosse $\vec A_\pi[1,i-1]=\langle a_1,\dots,a_k=x,\dots,a_{i-1}\rangle$, cioè con $x$ in posizione $k$ (e l'elemento iniziale $\vec A[i]$ uguale all'$a_k$ voluto, *nostra aggiunta*). La configurazione è unica e si ripete l'argomento del caso a).
+6. In entrambi i casi (nostra aggiunta: l'elemento iniziale $\vec A[i]$ deve finire nella posizione che ha nella disposizione voluta, quindi esattamente un valore di $J(i)$ è favorevole) si ottiene $\Pr[\mathcal E(i)]=\frac1{(i-1)!}\cdot\frac1i=\frac1{i!}$. $\blacksquare$
+
+> [!quote] FY-Sample e Lemma (slide p. 10)
+> **FY-Sample**$(\vec A[1:n],s)$: esegui FYA e restituisci $\mathcal S:=\vec A_\pi[1:s]$.
+> La distribuzione di $\mathcal S$ soddisfa: (a) come sottoinsieme non ordinato, $\mathcal S$ è uniforme sui $\binom ns$ sottoinsiemi; (b) $\vec{\mathcal S}[1:s]$ è ordinato u.a.r. fra le $s!$ disposizioni.
+
+**Dimostrazione** (slide p. 10). (a) Fissato un sottoinsieme $S\subset A$ di dimensione $s$: alla fine $\vec A[1:n]$ è una permutazione casuale completa, e le permutazioni che mettono gli elementi di $S$ nelle prime $s$ posizioni sono $s!\,(n-s)!$, quindi $\Pr[\mathcal S=S]=\frac{s!\,(n-s)!}{n!}=1/\binom ns$. (b) Conseguenza immediata di FYA. $\blacksquare$
+
+### Campione ordinato da uno stream: PRSA
+> [!quote] Problema P3 (slide p. 22)
+> Dato lo stream $a_1,\dots,a_k,\dots$, generare e mantenere a ogni round $k\geq1$ un campione ordinato $\vec{\mathcal S}(s,k)$ di dimensione $s$ tale che (a) sia scelto u.a.r. fra tutti i sottoinsiemi di dimensione $s$ di $\{a_1,\dots,a_k\}$; (b) i suoi elementi siano ordinati u.a.r.
+
+Si combinano RSA ([05 - Data stream > Seconda dimostrazione: il campione è un sottoinsieme uniforme](#Seconda%20dimostrazione%20il%20campione%20%C3%A8%20un%20sottoinsieme%20uniforme)) e FYA:
+
+```pseudo
+\begin{algorithm}
+\caption{PRSA (Permuting Reservoir Sampling Algorithm)}
+\begin{algorithmic}
+\Require stream $a_1,\dots,a_k,\dots$; $s \in [n]$
+\State $\vec{\mathcal S}(s,0)[1:s] \gets \vec 0$
+\For{$k \gets 1$ \textbf{to} $s$} \Comment{applica FYA}
+	\State $\vec{\mathcal S}(s,k)[k] \gets a_k$; scegli $i$ uniformemente in $[k]$
+	\State scambia $\vec{\mathcal S}(s,k)[i]$ con $\vec{\mathcal S}(s,k)[k]$
+\EndFor
+\For{$k \gets s+1, \dots$} \Comment{i due casi di RSA}
+	\State scegli $j$ uniformemente in $[k]$
+	\If{$j \leq s$} \Comment{caso (i)}
+		\State rimuovi $a_j$ da $\vec{\mathcal S}(s,k-1)[1:s]$; i primi $s-1$ elementi di $\vec{\mathcal S}(s,k)$ sono quelli rimasti, nell'ordine di $\vec{\mathcal S}(s,k-1)$
+		\State $\vec{\mathcal S}(s,k)[s] \gets a_k$; scegli $h$ uniformemente in $[s]$
+		\State scambia $\vec{\mathcal S}(s,k)[s]$ con $\vec{\mathcal S}(s,k)[h]$ \Comment{applica FYA}
+	\Else \Comment{caso (ii)}
+		\State scarta $a_k$; $\vec{\mathcal S}(s,k) \gets \vec{\mathcal S}(s,k-1)$
+	\EndIf
+\EndFor
+\State mantieni e restituisci $\vec{\mathcal S}(s,k)[1:s]$
+\end{algorithmic}
+\end{algorithm}
+```
+(slide p. 23)
+
+> [!quote] Teorema 2 (slide p. 24)
+> PRSA risolve il Problema P3 con spazio e tempo $\tilde O(s)$ per round. La procedura è descritta con copie distinte del vettore per chiarezza, ma tutte le operazioni si possono fare **in place** su un unico array di dimensione $s$.
+
+**Traccia della dimostrazione** (slide pp. 24-25). Le proprietà (a) e (b) seguono dal Teorema 1 e dal Lemma 2 (nostra aggiunta: presumibilmente il lemma su FY-Sample, che nelle slide non è numerato).
+1. Grazie alla strategia di RSA, l'insieme $\mathcal S(s,k)$ è uniforme sui $\binom ks$ sottoinsiemi.
+2. Per l'ordine, induzione su $k$: si assume $\vec{\mathcal S}(s,k-1)[1:s]$ ordinato u.a.r.
+3. **Caso (i)**, $a_k$ entra: il sottovettore $\vec{\mathcal S}(s,k)[1:s-1]$ è per costruzione una sotto-permutazione u.a.r. degli $s-1$ elementi sopravvissuti; inserendo $a_k$ in una posizione u.a.r. $h\in[s]$, l'analisi di FYA mostra che il vettore finale è ordinato u.a.r.
+4. **Caso (ii)**, $a_k$ scartato: banale, l'ordine casuale del round precedente si conserva. $\blacksquare$
+
+### Fondere campioni distribuiti
+> [!quote] Problema P4 (slide p. 27)
+> Rete a stella $G=(V,E)$ con $V=\{C,P_1,\dots,P_h\}$, $E=\{\{C,P_i\}:i=1,\dots,h\}$, $h\geq2$. $C$ deve mantenere un campione u.a.r. $\mathcal S$ di un dataset globale $D$ partizionato in $h$ sottoinsiemi disgiunti $D_1,\dots,D_h$, ciascuno gestito privatamente da $P_i$; $C$ non ha accesso diretto ai dati periferici.
+
+- **Idea banale**: $C$ chiede tutti i dati ai nodi e campiona $s$ elementi dall'unione.
+- **Idea di base**: i nodi generano campioni locali $\mathcal S_i$; $C$ decide, con un processo casuale locale, quanti elementi $s_i$ chiedere a ciascun $P_i$ per formare il campione globale.
+
+#### La distribuzione ipergeometrica
+> [!quote] Definizione (slide p. 28)
+> Dato un dataset di $n$ elementi, di cui $m$ "successi" (tipo 1) e $n-m$ "insuccessi" (tipo 2), il numero $X$ di successi in un campione u.a.r. **senza rimpiazzo** di dimensione $s$ ha distribuzione $X\sim\text{Hypergeometric}(n,m,s)$:
+>
+> $$\Pr[X=k]=\frac{\binom mk\binom{n-m}{s-k}}{\binom ns},\qquad k\in\{\max(0,s-(n-m)),\dots,\min(s,m)\}.$$
+
+> [!quote] Fatti (slide pp. 29-30)
+> - $\mathbb E[X]=s\cdot\frac mn$ e $\mathrm{Var}(X)=s\cdot\frac mn\cdot\frac{n-m}n\cdot\frac{n-s}{n-1}$; il termine $\frac{n-s}{n-1}$ è il **fattore di correzione per popolazione finita**.
+> - **Urna**: se $Y_1,\dots,Y_s$ sono le variabili binarie delle estrazioni ($Y_i=1$ se l'$i$-esima è un successo), $\Pr[Y_1=1]=\frac mn$, $\Pr[Y_2=1\mid Y_1=1]=\frac{m-1}{n-1}$, $\Pr[Y_2=1\mid Y_1=0]=\frac m{n-1}$.
+> - **Scambiabilità**: la sequenza è scambiabile, la probabilità di una sequenza dipende solo dal numero totale $k$ di successi:
+>
+> $$\Pr[Y_1=y_1\wedge\dots\wedge Y_s=y_s]=\frac{m!\,(n-m)!\,(n-s)!}{n!\,(m-k)!\,(n-m-(s-k))!}.$$
+
+Per $h\geq3$ (caso multivariato) la logica è simile ma i calcoli più complessi: le slide si limitano a $h=2$.
+
+#### Il protocollo WHS
+```pseudo
+\begin{algorithm}
+\caption{WHS (Weighted Hypergeometric Merging), $h=2$}
+\begin{algorithmic}
+\State $C$ chiede $|D_1|$ e $|D_2|$ a $P_1$ e $P_2$
+\State $C$ pone $n_1 \gets |D_1|$, $n_2 \gets |D_2|$, $n \gets n_1+n_2$ e genera $k \sim$ Hypergeometric$(n, n_1, s)$
+\State $C$ invia $k$ a $P_1$ e $s-k$ a $P_2$
+\State ogni $P_i$ estrae da $D_i$ un campione $\mathcal S_i$ di dimensione $s$
+\State $P_1$ estrae da $\mathcal S_1$ un sottoinsieme u.a.r. $\mathcal R_1$ di dimensione $k$; $P_2$ estrae da $\mathcal S_2$ un sottoinsieme u.a.r. $\mathcal R_2$ di dimensione $s-k$; li inviano a $C$
+\State $C$ mantiene $\mathcal S \gets \mathcal R_1 \cup \mathcal R_2$
+\end{algorithmic}
+\end{algorithm}
+```
+(slide p. 31)
+
+> [!warning] Refusi nella slide p. 31
+> La slide indica la dimensione di $D_2$ come "$\ell=n-m$" e al passo 5 scrive "$P_2$ extracts $\mathcal R_1$ from $\mathcal S_B$": va letto $\mathcal R_2$ da $\mathcal S_2$, come nel resto della prova *(nostra aggiunta)*. La prova assume implicitamente $n_1,n_2\geq s$, perché i campioni locali hanno dimensione $s$ *(nostra aggiunta)*.
+
+> [!quote] Teorema 6 (correttezza della fusione, slide p. 32)
+> Nel sistema a stella con $D=D_1\cup D_2$, il protocollo WHS genera un campione $\mathcal S$ u.a.r. di dimensione $s$, con complessità in messaggi $O(s+h)$, $h=2$. Cioè, per ogni $X\subset D$ di dimensione $s$: $\Pr[\mathcal S=X]=1/\binom ns$.
+
+**Dimostrazione** (slide pp. 33-38). Sia $X$ con $k$ elementi in $D_1$ e $s-k$ in $D_2$. $\Pr[\mathcal S=X]$ è il prodotto delle probabilità di tre eventi (indipendenti perché $C$, $P_1$, $P_2$ usano casualità separate, *nostra aggiunta*):
+1. $E_1$: la variabile ipergeometrica $K$ vale $k$:
+
+$$\Pr[E_1]=\frac{\binom{n_1}k\binom{n_2}{s-k}}{\binom ns}.$$
+
+2. $E_2$: $\mathcal S_1$ contiene $X\cap D_1$ e questi sono scelti come $\mathcal R_1$. La probabilità che un insieme fissato di $k$ elementi sia in un campione uniforme di dimensione $s$ fra $n_1$ è $\binom{n_1-k}{s-k}/\binom{n_1}s$ (si scelgono gli altri $s-k$); quella di sceglierli dal campione è $1/\binom sk$:
+
+$$\Pr[E_2]=\frac{\binom{n_1-k}{s-k}}{\binom{n_1}s}\cdot\frac1{\binom sk}.$$
+
+3. $E_3$: $\mathcal S_2$ contiene $X_2=X\cap D_2$ ($|X_2|=s-k$) e questi sono scelti come $\mathcal R_2$ (p. 35). **Inclusione**: i modi di formare $\mathcal S_2$ contenente $X_2$ sono $\binom{n_2-|X_2|}{s-|X_2|}$, quindi
+
+$$\Pr[X_2\subset\mathcal S_2]=\frac{\binom{n_2-(s-k)}{s-(s-k)}}{\binom{n_2}s}=\frac{\binom{n_2-s+k}k}{\binom{n_2}s}.$$
+
+**Selezione**: $\Pr[\text{scegliere }X_2\mid X_2\subset\mathcal S_2]=1/\binom s{s-k}$. Quindi
+
+$$\Pr[E_3]=\frac{\binom{n_2-s+k}k}{\binom{n_2}s\binom s{s-k}}.$$
+
+4. **Identità del comitato** (p. 36): $\binom NK\binom Kr=\binom Nr\binom{N-r}{K-r}$. Con $N=n_2$, $K=s$, $r=s-k$:
+
+$$\binom{n_2}s\binom s{s-k}=\binom{n_2}{s-k}\binom{n_2-(s-k)}{s-(s-k)}=\binom{n_2}{s-k}\binom{n_2-s+k}k,$$
+
+e sostituendo
+
+$$\Pr[E_3]=\frac{\binom{n_2-s+k}k}{\binom{n_2}{s-k}\binom{n_2-s+k}k}=\frac1{\binom{n_2}{s-k}}.$$
+
+5. Nel prodotto, il $\binom{n_2}{s-k}$ al numeratore di $\Pr[E_1]$ si cancella con il denominatore di $\Pr[E_3]$ (p. 37): il binomiale $\binom{n_2-s+k}k$ dell'inclusione locale è proprio ciò che serve a trasformare la scelta locale $\binom{n_2}s$ nella componente ipergeometrica $\binom{n_2}{s-k}$.
+6. Totale (p. 38):
+
+$$\Pr[\mathcal S=X]=\left[\frac{\binom{n_1}k\binom{n_2}{s-k}}{\binom ns}\right]\cdot\left[\frac{\binom{n_1-k}{s-k}}{\binom{n_1}s\binom sk}\right]\cdot\left[\frac1{\binom{n_2}{s-k}}\right]=\frac{\binom{n_1}k\binom{n_1-k}{s-k}}{\binom ns\binom{n_1}s\binom sk}.$$
+
+Per la stessa identità, $\binom{n_1}k\binom{n_1-k}{s-k}=\binom{n_1}s\binom sk$, e tutto si cancella:
+
+$$\Pr[\mathcal S=X]=\frac1{\binom ns}.$$
+
+Il campione è un campione casuale semplice (SRS). $\blacksquare$
+
+> [!question] Domanda tipica d'esame
+> Descrivi l'algoritmo di Fisher-Yates e dimostra che il prefisso dopo il round $i$ è una permutazione casuale. Descrivi il protocollo WHS per fondere i campioni di due nodi in una rete a stella e dimostra che il campione ottenuto è uniforme: qual è il ruolo della distribuzione ipergeometrica?
+
+### Prossimi passi
+Il 17/11 il reservoir sampling viene applicato agli archi di un grafo, per stimarne i triangoli.
+
+## Conteggio dei triangoli in uno stream di archi (TRIÈST-BASE)
+Lezione 13 (17/11/2026), prima parte, slide count-triangles-slides-andy-11-11-26, pp. 1-28: l'algoritmo **TRIÈST-BASE** (De Stefani, Epasto, Riondato, Upfal, 2016) stima il numero di triangoli, globali e incidenti a ogni vertice, di un grafo che arriva come stream di archi, tenendo in memoria al più $M$ archi scelti con il reservoir sampling; gli stimatori sono resi **non distorti** moltiplicando i conteggi sul campione per l'inverso della probabilità che tre archi fissati siano nel reservoir.
+
+> [!warning] Ricostruita dalle sole slide
+> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide. Argomenti e data vengono dal **diario ufficiale delle lezioni** del docente, quindi sono certi; manca ciò che ha detto a voce. Le slide sono count-triangles-slides-andy-11-11-26 pp. 1-28, con le annotazioni a mano del docente. Il diario del 17/11 parla di progetto dello sketch e **analisi della media**, senza varianza né concentrazione, come negli obiettivi delle slide.
 
 Obiettivi dichiarati (slide p. 2): costruire uno sketch campionario con memoria limitata (un reservoir di $M$ archi); mantenere **esattamente** i triangoli presenti nel campione, globali e per vertice; ricavare la probabilità che tre archi fissati siano nel reservoir; dimostrare che la correzione per questa probabilità rende gli stimatori non distorti. Fuori dalla lezione: varianza, concentrazione, la variante TRIÈST-IMPR e le cancellazioni di archi (solo stream *insertion-only*, solo l'**aspettazione**).
 
@@ -475,187 +649,13 @@ Riassunto delle slide (p. 26): TRIÈST-BASE conserva **al più $M$ archi**, quin
 > 4. Perché la prova locale non richiede una nuova probabilità di inclusione? (Un triangolo incidente a $v$ è comunque un insieme fissato di 3 archi: vale lo stesso Lemma 4.1.)
 
 ### Prossimi passi
-Le slide di questo periodo proseguono con due blocchi di cui non si sa la data: il campionamento con ordine casuale e il campionamento distribuito (deck PER_RND_SAMPLING), e le finestre scorrevoli con l'algoritmo DGIM (deck ch04-streams1).
-
-## Permutazioni casuali e campionamento distribuito
-Lezione 13 (17/11/2026, data incerta), slide slides_PER_RND_SAMPLING_11_2026 (*Notes for Distributed Random Sampling*), pp. 3-11 e 22-38 (numeri di pagina del PDF): l'algoritmo di **Fisher-Yates** per una permutazione casuale e il campione uniforme di dimensione fissa da un array, la sua combinazione con il reservoir sampling (**PRSA**) per mantenere un campione ordinato a caso, e il protocollo per **fondere** campioni uniformi tenuti da nodi diversi di una rete a stella, con la distribuzione **ipergeometrica**.
-
-> [!warning] Ricostruita dalle sole slide
-> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (slides_PER_RND_SAMPLING_11_2026, pp. 3-11 e 22-38). Manca tutto ciò che il docente ha detto a voce, e l'assegnazione di questi argomenti a questa data è una deduzione debole: il deck è stato creato il 9/11 per questo blocco di lezioni e la sua parte sul reservoir è stata usata per la lezione 12, ma nelle registrazioni delle lezioni 15-17 non c'è alcun riferimento a Fisher-Yates, al campionamento distribuito o all'ipergeometrica. Questi argomenti possono essere stati fatti nella lezione 12, nella 13 o non essere stati fatti affatto.
-
-### Il quadro: tre problemi di campionamento
-Il deck si apre (pp. 3-5) con tre compiti:
-1. **Campione uniforme da un array**: dato $A$ di $n$ elementi in un array $\vec A[1:n]$, l'algoritmo di Fisher-Yates genera una permutazione u.a.r. $\vec A_\pi$; i primi $s$ elementi $\mathcal S$ sono (a) un sottoinsieme uniforme fra i $\binom ns$ di dimensione $s$ e (b) ordinati u.a.r. fra le $s!$ disposizioni.
-2. **Campione uniforme da uno stream** (il server $C$ riceve $a_1,a_2,\dots$): mantenere online un campione $\mathcal S(k)$ di dimensione $s$ senza rimpiazzo che (a1) alla fine del round $k$ sia uniforme sui sottoinsiemi di dimensione $s$ di $\vec A[1,k]$ e (b1) sia mantenuto in ordine casuale.
-3. **Campionamento distribuito**: in una rete a stella con server centrale $C$ e $m\geq2$ nodi periferici $P_1,\dots,P_m$, il dataset $A$ è partizionato in $A_1,\dots,A_m$ tenuti privatamente dai nodi; $C$ deve ottenere un campione di $A$ ottimizzando la **complessità in messaggi**. Il protocollo ingenuo (ogni nodo manda il proprio campione e la propria dimensione $n_i$) costa $\tilde\Theta(m\cdot s)$; quello ottimo, basato sul **principio delle decisioni differite**, costa $\tilde\Theta(m+s)$.
-
-### Fisher-Yates
-```pseudo
-\begin{algorithm}
-\caption{FYA (Fisher-Yates Shuffle)}
-\begin{algorithmic}
-\Require $\vec A[1:n]$ di $n$ interi distinti
-\Ensure una permutazione u.a.r. $\vec A_\pi$ di $\vec A$
-\State $\vec A_\pi[1:n] \gets A[1:n]$
-\For{$i \gets 1$ \textbf{to} $n$}
-	\State scegli $j$ uniformemente in $[i]$
-	\State scambia $\vec A_\pi[i]$ con $\vec A_\pi[j]$
-\EndFor
-\State \Return $\vec A_\pi[1:n]$
-\end{algorithmic}
-\end{algorithm}
-```
-(slide p. 7)
-
-> [!quote] Lemma 1 (slide p. 8)
-> Alla fine di ogni round $i=1,\dots,n$, il prefisso $\vec A_\pi[1:i]$ è una permutazione casuale dei primi $i$ elementi del vettore iniziale $A[1:i]$.
-
-**Dimostrazione** (per induzione su $i$, slide pp. 8-9). Sia $\langle a_1,\dots,a_i\rangle$ una qualunque disposizione di $A[1:i]$ e $\mathcal E(i)$ l'evento "$\vec A_\pi[1:i]=\langle a_1,\dots,a_i\rangle$"; si vuole $\Pr[\mathcal E(i)]=\frac1{i!}$.
-1. **Base** $i=1$: $\Pr[\mathcal E(1)]=1=\frac1{1!}$.
-2. **Ipotesi induttiva**: alla fine del round $i-1$, $\Pr[\mathcal E(i-1)]=\frac1{(i-1)!}$ per ogni disposizione dei primi $i-1$ elementi.
-3. Al round $i$ si sceglie $J(i)$ uniforme in $[i]$; due casi mutuamente esclusivi.
-4. **Caso a)** $J(i)=i$: nessuno scambio, l'unica configurazione favorevole è che l'elemento iniziale $\vec A[i]$ sia $a_i$ e che il prefisso al round $i-1$ fosse $\langle a_1,\dots,a_{i-1}\rangle$. Poiché $\Pr[J(i)=i]=\frac1i$, per indipendenza e ipotesi induttiva $\Pr[\mathcal E(i)]=\frac1{(i-1)!}\cdot\frac1i$.
-5. **Caso b)** $J(i)=k$ per qualche $k<i$: sia $a_i=x$. L'unica configurazione favorevole è che al round $i-1$ fosse $\vec A_\pi[1,i-1]=\langle a_1,\dots,a_k=x,\dots,a_{i-1}\rangle$, cioè con $x$ in posizione $k$ (e l'elemento iniziale $\vec A[i]$ uguale all'$a_k$ voluto, *nostra aggiunta*). La configurazione è unica e si ripete l'argomento del caso a).
-6. In entrambi i casi (nostra aggiunta: l'elemento iniziale $\vec A[i]$ deve finire nella posizione che ha nella disposizione voluta, quindi esattamente un valore di $J(i)$ è favorevole) si ottiene $\Pr[\mathcal E(i)]=\frac1{(i-1)!}\cdot\frac1i=\frac1{i!}$. $\blacksquare$
-
-> [!quote] FY-Sample e Lemma (slide p. 10)
-> **FY-Sample**$(\vec A[1:n],s)$: esegui FYA e restituisci $\mathcal S:=\vec A_\pi[1:s]$.
-> La distribuzione di $\mathcal S$ soddisfa: (a) come sottoinsieme non ordinato, $\mathcal S$ è uniforme sui $\binom ns$ sottoinsiemi; (b) $\vec{\mathcal S}[1:s]$ è ordinato u.a.r. fra le $s!$ disposizioni.
-
-**Dimostrazione** (slide p. 10). (a) Fissato un sottoinsieme $S\subset A$ di dimensione $s$: alla fine $\vec A[1:n]$ è una permutazione casuale completa, e le permutazioni che mettono gli elementi di $S$ nelle prime $s$ posizioni sono $s!\,(n-s)!$, quindi $\Pr[\mathcal S=S]=\frac{s!\,(n-s)!}{n!}=1/\binom ns$. (b) Conseguenza immediata di FYA. $\blacksquare$
-
-### Campione ordinato da uno stream: PRSA
-> [!quote] Problema P3 (slide p. 22)
-> Dato lo stream $a_1,\dots,a_k,\dots$, generare e mantenere a ogni round $k\geq1$ un campione ordinato $\vec{\mathcal S}(s,k)$ di dimensione $s$ tale che (a) sia scelto u.a.r. fra tutti i sottoinsiemi di dimensione $s$ di $\{a_1,\dots,a_k\}$; (b) i suoi elementi siano ordinati u.a.r.
-
-Si combinano RSA ([05 - Data stream > Seconda dimostrazione: il campione è un sottoinsieme uniforme](#Seconda%20dimostrazione%20il%20campione%20%C3%A8%20un%20sottoinsieme%20uniforme)) e FYA:
-
-```pseudo
-\begin{algorithm}
-\caption{PRSA (Permuting Reservoir Sampling Algorithm)}
-\begin{algorithmic}
-\Require stream $a_1,\dots,a_k,\dots$; $s \in [n]$
-\State $\vec{\mathcal S}(s,0)[1:s] \gets \vec 0$
-\For{$k \gets 1$ \textbf{to} $s$} \Comment{applica FYA}
-	\State $\vec{\mathcal S}(s,k)[k] \gets a_k$; scegli $i$ uniformemente in $[k]$
-	\State scambia $\vec{\mathcal S}(s,k)[i]$ con $\vec{\mathcal S}(s,k)[k]$
-\EndFor
-\For{$k \gets s+1, \dots$} \Comment{i due casi di RSA}
-	\State scegli $j$ uniformemente in $[k]$
-	\If{$j \leq s$} \Comment{caso (i)}
-		\State rimuovi $a_j$ da $\vec{\mathcal S}(s,k-1)[1:s]$; i primi $s-1$ elementi di $\vec{\mathcal S}(s,k)$ sono quelli rimasti, nell'ordine di $\vec{\mathcal S}(s,k-1)$
-		\State $\vec{\mathcal S}(s,k)[s] \gets a_k$; scegli $h$ uniformemente in $[s]$
-		\State scambia $\vec{\mathcal S}(s,k)[s]$ con $\vec{\mathcal S}(s,k)[h]$ \Comment{applica FYA}
-	\Else \Comment{caso (ii)}
-		\State scarta $a_k$; $\vec{\mathcal S}(s,k) \gets \vec{\mathcal S}(s,k-1)$
-	\EndIf
-\EndFor
-\State mantieni e restituisci $\vec{\mathcal S}(s,k)[1:s]$
-\end{algorithmic}
-\end{algorithm}
-```
-(slide p. 23)
-
-> [!quote] Teorema 2 (slide p. 24)
-> PRSA risolve il Problema P3 con spazio e tempo $\tilde O(s)$ per round. La procedura è descritta con copie distinte del vettore per chiarezza, ma tutte le operazioni si possono fare **in place** su un unico array di dimensione $s$.
-
-**Traccia della dimostrazione** (slide pp. 24-25). Le proprietà (a) e (b) seguono dal Teorema 1 e dal Lemma 2 (nostra aggiunta: presumibilmente il lemma su FY-Sample, che nelle slide non è numerato).
-1. Grazie alla strategia di RSA, l'insieme $\mathcal S(s,k)$ è uniforme sui $\binom ks$ sottoinsiemi.
-2. Per l'ordine, induzione su $k$: si assume $\vec{\mathcal S}(s,k-1)[1:s]$ ordinato u.a.r.
-3. **Caso (i)**, $a_k$ entra: il sottovettore $\vec{\mathcal S}(s,k)[1:s-1]$ è per costruzione una sotto-permutazione u.a.r. degli $s-1$ elementi sopravvissuti; inserendo $a_k$ in una posizione u.a.r. $h\in[s]$, l'analisi di FYA mostra che il vettore finale è ordinato u.a.r.
-4. **Caso (ii)**, $a_k$ scartato: banale, l'ordine casuale del round precedente si conserva. $\blacksquare$
-
-### Fondere campioni distribuiti
-> [!quote] Problema P4 (slide p. 27)
-> Rete a stella $G=(V,E)$ con $V=\{C,P_1,\dots,P_h\}$, $E=\{\{C,P_i\}:i=1,\dots,h\}$, $h\geq2$. $C$ deve mantenere un campione u.a.r. $\mathcal S$ di un dataset globale $D$ partizionato in $h$ sottoinsiemi disgiunti $D_1,\dots,D_h$, ciascuno gestito privatamente da $P_i$; $C$ non ha accesso diretto ai dati periferici.
-
-- **Idea banale**: $C$ chiede tutti i dati ai nodi e campiona $s$ elementi dall'unione.
-- **Idea di base**: i nodi generano campioni locali $\mathcal S_i$; $C$ decide, con un processo casuale locale, quanti elementi $s_i$ chiedere a ciascun $P_i$ per formare il campione globale.
-
-#### La distribuzione ipergeometrica
-> [!quote] Definizione (slide p. 28)
-> Dato un dataset di $n$ elementi, di cui $m$ "successi" (tipo 1) e $n-m$ "insuccessi" (tipo 2), il numero $X$ di successi in un campione u.a.r. **senza rimpiazzo** di dimensione $s$ ha distribuzione $X\sim\text{Hypergeometric}(n,m,s)$:
->
-> $$\Pr[X=k]=\frac{\binom mk\binom{n-m}{s-k}}{\binom ns},\qquad k\in\{\max(0,s-(n-m)),\dots,\min(s,m)\}.$$
-
-> [!quote] Fatti (slide pp. 29-30)
-> - $\mathbb E[X]=s\cdot\frac mn$ e $\mathrm{Var}(X)=s\cdot\frac mn\cdot\frac{n-m}n\cdot\frac{n-s}{n-1}$; il termine $\frac{n-s}{n-1}$ è il **fattore di correzione per popolazione finita**.
-> - **Urna**: se $Y_1,\dots,Y_s$ sono le variabili binarie delle estrazioni ($Y_i=1$ se l'$i$-esima è un successo), $\Pr[Y_1=1]=\frac mn$, $\Pr[Y_2=1\mid Y_1=1]=\frac{m-1}{n-1}$, $\Pr[Y_2=1\mid Y_1=0]=\frac m{n-1}$.
-> - **Scambiabilità**: la sequenza è scambiabile, la probabilità di una sequenza dipende solo dal numero totale $k$ di successi:
->
-> $$\Pr[Y_1=y_1\wedge\dots\wedge Y_s=y_s]=\frac{m!\,(n-m)!\,(n-s)!}{n!\,(m-k)!\,(n-m-(s-k))!}.$$
-
-Per $h\geq3$ (caso multivariato) la logica è simile ma i calcoli più complessi: le slide si limitano a $h=2$.
-
-#### Il protocollo WHS
-```pseudo
-\begin{algorithm}
-\caption{WHS (Weighted Hypergeometric Merging), $h=2$}
-\begin{algorithmic}
-\State $C$ chiede $|D_1|$ e $|D_2|$ a $P_1$ e $P_2$
-\State $C$ pone $n_1 \gets |D_1|$, $n_2 \gets |D_2|$, $n \gets n_1+n_2$ e genera $k \sim$ Hypergeometric$(n, n_1, s)$
-\State $C$ invia $k$ a $P_1$ e $s-k$ a $P_2$
-\State ogni $P_i$ estrae da $D_i$ un campione $\mathcal S_i$ di dimensione $s$
-\State $P_1$ estrae da $\mathcal S_1$ un sottoinsieme u.a.r. $\mathcal R_1$ di dimensione $k$; $P_2$ estrae da $\mathcal S_2$ un sottoinsieme u.a.r. $\mathcal R_2$ di dimensione $s-k$; li inviano a $C$
-\State $C$ mantiene $\mathcal S \gets \mathcal R_1 \cup \mathcal R_2$
-\end{algorithmic}
-\end{algorithm}
-```
-(slide p. 31)
-
-> [!warning] Refusi nella slide p. 31
-> La slide indica la dimensione di $D_2$ come "$\ell=n-m$" e al passo 5 scrive "$P_2$ extracts $\mathcal R_1$ from $\mathcal S_B$": va letto $\mathcal R_2$ da $\mathcal S_2$, come nel resto della prova *(nostra aggiunta)*. La prova assume implicitamente $n_1,n_2\geq s$, perché i campioni locali hanno dimensione $s$ *(nostra aggiunta)*.
-
-> [!quote] Teorema 6 (correttezza della fusione, slide p. 32)
-> Nel sistema a stella con $D=D_1\cup D_2$, il protocollo WHS genera un campione $\mathcal S$ u.a.r. di dimensione $s$, con complessità in messaggi $O(s+h)$, $h=2$. Cioè, per ogni $X\subset D$ di dimensione $s$: $\Pr[\mathcal S=X]=1/\binom ns$.
-
-**Dimostrazione** (slide pp. 33-38). Sia $X$ con $k$ elementi in $D_1$ e $s-k$ in $D_2$. $\Pr[\mathcal S=X]$ è il prodotto delle probabilità di tre eventi (indipendenti perché $C$, $P_1$, $P_2$ usano casualità separate, *nostra aggiunta*):
-1. $E_1$: la variabile ipergeometrica $K$ vale $k$:
-
-$$\Pr[E_1]=\frac{\binom{n_1}k\binom{n_2}{s-k}}{\binom ns}.$$
-
-2. $E_2$: $\mathcal S_1$ contiene $X\cap D_1$ e questi sono scelti come $\mathcal R_1$. La probabilità che un insieme fissato di $k$ elementi sia in un campione uniforme di dimensione $s$ fra $n_1$ è $\binom{n_1-k}{s-k}/\binom{n_1}s$ (si scelgono gli altri $s-k$); quella di sceglierli dal campione è $1/\binom sk$:
-
-$$\Pr[E_2]=\frac{\binom{n_1-k}{s-k}}{\binom{n_1}s}\cdot\frac1{\binom sk}.$$
-
-3. $E_3$: $\mathcal S_2$ contiene $X_2=X\cap D_2$ ($|X_2|=s-k$) e questi sono scelti come $\mathcal R_2$ (p. 35). **Inclusione**: i modi di formare $\mathcal S_2$ contenente $X_2$ sono $\binom{n_2-|X_2|}{s-|X_2|}$, quindi
-
-$$\Pr[X_2\subset\mathcal S_2]=\frac{\binom{n_2-(s-k)}{s-(s-k)}}{\binom{n_2}s}=\frac{\binom{n_2-s+k}k}{\binom{n_2}s}.$$
-
-**Selezione**: $\Pr[\text{scegliere }X_2\mid X_2\subset\mathcal S_2]=1/\binom s{s-k}$. Quindi
-
-$$\Pr[E_3]=\frac{\binom{n_2-s+k}k}{\binom{n_2}s\binom s{s-k}}.$$
-
-4. **Identità del comitato** (p. 36): $\binom NK\binom Kr=\binom Nr\binom{N-r}{K-r}$. Con $N=n_2$, $K=s$, $r=s-k$:
-
-$$\binom{n_2}s\binom s{s-k}=\binom{n_2}{s-k}\binom{n_2-(s-k)}{s-(s-k)}=\binom{n_2}{s-k}\binom{n_2-s+k}k,$$
-
-e sostituendo
-
-$$\Pr[E_3]=\frac{\binom{n_2-s+k}k}{\binom{n_2}{s-k}\binom{n_2-s+k}k}=\frac1{\binom{n_2}{s-k}}.$$
-
-5. Nel prodotto, il $\binom{n_2}{s-k}$ al numeratore di $\Pr[E_1]$ si cancella con il denominatore di $\Pr[E_3]$ (p. 37): il binomiale $\binom{n_2-s+k}k$ dell'inclusione locale è proprio ciò che serve a trasformare la scelta locale $\binom{n_2}s$ nella componente ipergeometrica $\binom{n_2}{s-k}$.
-6. Totale (p. 38):
-
-$$\Pr[\mathcal S=X]=\left[\frac{\binom{n_1}k\binom{n_2}{s-k}}{\binom ns}\right]\cdot\left[\frac{\binom{n_1-k}{s-k}}{\binom{n_1}s\binom sk}\right]\cdot\left[\frac1{\binom{n_2}{s-k}}\right]=\frac{\binom{n_1}k\binom{n_1-k}{s-k}}{\binom ns\binom{n_1}s\binom sk}.$$
-
-Per la stessa identità, $\binom{n_1}k\binom{n_1-k}{s-k}=\binom{n_1}s\binom sk$, e tutto si cancella:
-
-$$\Pr[\mathcal S=X]=\frac1{\binom ns}.$$
-
-Il campione è un campione casuale semplice (SRS). $\blacksquare$
-
-> [!question] Domanda tipica d'esame
-> Descrivi l'algoritmo di Fisher-Yates e dimostra che il prefisso dopo il round $i$ è una permutazione casuale. Descrivi il protocollo WHS per fondere i campioni di due nodi in una rete a stella e dimostra che il campione ottenuto è uniforme: qual è il ruolo della distribuzione ipergeometrica?
-
-### Prossimi passi
-Il deck ch04-streams1 prosegue dopo il reservoir sampling con le query su una **finestra scorrevole** e l'algoritmo **DGIM**.
+Nella stessa lezione cominciano i problemi di **conteggio** su stream, con il limite inferiore per contare gli 1 in una finestra; il 19/11 l'algoritmo approssimato DGIM.
 
 ## Finestre scorrevoli e algoritmo DGIM
-Lezione 14 (19/11/2026, data incerta: potrebbe essere la 13 del 17/11), slide ch04-streams1_Andy_11_26, pp. 39-64 (numeri di pagina del PDF; il numero stampato è di uno più alto, di due dalla p. 61): le query sugli ultimi $N$ elementi di uno stream, il limite inferiore di $N$ bit per contare esattamente gli 1 negli ultimi $k$ bit, l'algoritmo approssimato **DGIM** (Datar, Gionis, Indyk, Motwani, SICOMP 2002) con spazio $O(\log^2N)$ ed errore al più del 50%, e l'estensione alle somme di interi. La lezione si è chiusa con l'introduzione del problema del **filtraggio**.
+Lezione 13 (17/11/2026), seconda parte, per il limite inferiore, e lezione 14 (19/11/2026) per DGIM e il filtraggio, slide ch04-streams1_Andy_11_26, pp. 39-64 (numeri di pagina del PDF; il numero stampato è di uno più alto, di due dalla p. 61): le query sugli ultimi $N$ elementi di uno stream, il limite inferiore di $N$ bit per contare esattamente gli 1 negli ultimi $k$ bit, l'algoritmo approssimato **DGIM** (Datar, Gionis, Indyk, Motwani, SICOMP 2002) con spazio $O(\log^2N)$ ed errore al più del 50%, e l'estensione alle somme di interi. La lezione si è chiusa con l'introduzione del problema del **filtraggio**.
 
 > [!warning] Ricostruita dalle sole slide
-> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (ch04-streams1_Andy_11_26, pp. 39-64). Manca tutto ciò che il docente ha detto a voce, e l'assegnazione di questi argomenti a questa data è una deduzione: le finestre scorrevoli e DGIM sono annunciate alla fine della lezione 11 come seguito del reservoir sampling e chiudono il deck ch04-streams1, che nel corso è seguito dal deck ch04_2 sul filtraggio; il filtraggio è stato introdotto "la volta scorsa" secondo la registrazione della lezione 15, cioè nella lezione 14. Nelle registrazioni 15-17 però DGIM non è mai citato: non è certo che sia stato fatto, né se nella lezione 13 o nella 14. Le annotazioni a mano presenti nel PDF (pp. 38 e 52) ci sono già nella versione dell'anno scorso, quindi non provano nulla.
+> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide. Argomenti e data vengono dal **diario ufficiale delle lezioni** del docente, quindi sono certi; manca ciò che ha detto a voce. Le slide sono ch04-streams1_Andy_11_26 pp. 39-64. Dal diario: il 17/11 l'introduzione ai problemi di conteggio e il limite inferiore lineare; il 19/11 DGIM con l'analisi di complessità e approssimazione, poi il problema del filtraggio con il *First-Cut Algorithm*, in modo informale. DGIM è stato ripreso nella [lezione di riepilogo del 22/12](#Ripasso%20del%2022%2012), che è registrata. L'estensione alle somme di interi e la riduzione dell'errore non compaiono nel diario.
 
 ### Query su una finestra scorrevole
 Un modello utile: le query riguardano una **finestra** di lunghezza $N$, cioè gli $N$ elementi più recenti (slide p. 40). Il caso interessante per i big data è quando $N$ è così grande che la finestra non sta in memoria né su disco, oppure ci sono così tanti stream che non si possono tenere le finestre di tutti. Con $N=6$ la finestra scorre di un carattere a ogni arrivo (p. 41), come in [05 - Data stream > Karp-Rabin sullo stream](#Karp-Rabin%20sullo%20stream).
@@ -767,6 +767,20 @@ $$\frac Y{\#1(I,N,k)}\leq\frac{\Sigma+2^{r-1}}{\Sigma+1}.\qquad(*)$$
 5. Da $(*)$: $\frac{\Sigma+2^{r-1}}{\Sigma+1}\leq1+\frac{2^{r-1}}{\Sigma+1}\leq1+\frac{2^{r-1}}{2^r}=1+0{,}5$ (la slide scrive $\frac\Sigma\Sigma+\frac{2^{r-1}}{2^r-1}\approx1+0{,}5$; il passaggio con $\Sigma+1\geq2^r$ è *nostra aggiunta*).
 6. Il caso $\#1(I,N,k)>Y$ è simile. $\blacksquare$
 
+### Ripasso del 22/12
+Lezione 22 (22/12/2026), lezione di riepilogo su argomenti proposti dagli studenti, seconda parte: il docente ripercorre DGIM dal problema alla dimostrazione dell'errore. Cosa aggiunge a quanto sopra:
+- **$N$ e $k$ hanno ruoli diversi**: $N$ è fissato **prima** che parta lo stream, e la struttura dati si progetta su $N$; $k$ arriva con la **query**, durante l'esecuzione, e può cambiare ogni volta.
+- **Perché i bucket di lunghezza fissata falliscono**: se $k$ cade dentro un blocco, si sa solo il totale dei suoi 1. Un **avversario** può metterli tutti da una parte o tutti dall'altra di $k$, e l'errore relativo non è controllabile né contandoli tutti né contandone zero. Con DGIM, per arrivare a un blocco grande bisogna aver già visto molti 1 **più recenti**, che sono contati esattamente: l'errore sull'ultimo blocco è piccolo rispetto a loro.
+- **Aggiornamento**: se arriva 0 non si fa nulla; se arriva 1 si crea un bucket da 1, e con tre bucket della stessa dimensione si fondono i due più vecchi, risalendo a cascata (come i ribilanciamenti in un AVL). Le dimensioni sono in numero logaritmico, quindi il tempo di aggiornamento nel caso peggiore è $O(\log N)$.
+- **Dove si sbaglia**: solo sull'ultimo bucket, quello che $k$ taglia. Se $k$ cade tra due bucket il conteggio dei precedenti è esatto.
+
+> [!info] Il caso peggiore nella dimostrazione
+> Il rapporto $\frac{\Sigma+2^{r-1}}{\Sigma+1}$ tende a 1 quando $\Sigma$ cresce, perché $\Sigma$ compare sopra e sotto. Il caso peggiore è quindi il $\Sigma$ più **piccolo** possibile, cioè tutti gli $a_j=1$: la serie geometrica $\Sigma=\sum_{j=0}^{r-1}2^j=2^r-1$. Da qui
+>
+> $$\frac{\Sigma+2^{r-1}}{\Sigma+1}\leq1+\frac{2^{r-1}}{\Sigma+1}\leq1+\frac{2^{r-1}}{2^r}=1{,}5$$
+>
+> A voce il docente usa $\Sigma\geq2^r-1$ in modo approssimato ("più o meno 0,5"): tenendo il $+1$ al denominatore il conto è esatto. Il numero vero di 1 è almeno $\Sigma+1$ perché l'ultimo bucket, per essere considerato, ne ha almeno uno nella finestra.
+
 ### Ridurre l'errore e sommare interi
 **Ridurre l'errore** (p. 61, informale): invece di 1 o 2 bucket per dimensione se ne ammettono $b-1$ o $b$ ($b>2$), tranne per la dimensione massima, di cui se ne possono avere fra 1 e $r$. L'errore diventa $O(1/r)$: scegliendo $r$ si bilanciano spazio ed errore.
 
@@ -787,14 +801,8 @@ Nella lezione 15 si completa il filtraggio con il **Bloom filter** e si passa al
 ## Bloom filter e stima delle frequenze
 Lezione 15 (24/11/2026), slide ch04-streams2_Andy_8_12_25 ("Further Tasks on Data Streams", adattamento di A. Clementi delle slide di mmds.org), pp. 12-24 (Bloom filter) e poi, "tornando indietro" al task 1, pp. 3-9 (campionamento e definizione del Count-Min), e note di Prezza (PREZZA_NOTES_V14_2025), sezione 5.3, pp. 90-92 (numeri di pagina del PDF; nelle slide ch04-streams2 il numero stampato coincide con quello del PDF fino alla p. 33, nelle note di Prezza è di uno più basso). Le stesse slide sul Bloom filter sono nel vecchio deck ch04_2_ABD_Andy_SLIDES alle pp. 3-15 (p. $k$ del vecchio deck = p. $k+9$ del nuovo), che però non contiene la parte sulle frequenze: dopo una digressione sulle dimostrazioni verificabili e l'uso dell'IA nella ricerca, si completa il **filtraggio** di uno stream con il **Bloom filter** (una funzione hash, poi $k$ funzioni hash in AND, scelta ottima di $k$), poi si passa alla **stima della frequenza** di un elemento: lo stimatore basato sul **campionamento** con rimpiazzo (non distorto, concentrazione con Chernoff additivo, dimensionamento $q=\Theta(\varepsilon^{-2}\log(1/\delta))$) e la definizione del **Count-Min sketch**, la cui analisi è rimandata a giovedì.
 
-> [!warning] Lezioni 12-14 mancanti
-> Questa lezione si appoggia alle lezioni 12 (12/11), 13 (17/11) e 14 (19/11), di cui non c'è registrazione. In particolare:
-> - il **problema del filtraggio** è stato introdotto "la volta scorsa" (lezione 14): impostazione e prima soluzione nelle slide ch04-streams2, pp. 12-16 (ch04_2_ABD_Andy_SLIDES, pp. 3-7); a lezione è stato comunque ripreso da capo (vedi sotto);
-> - la **dimostrazione del reservoir sampling** ("abbiamo fatto delle dimostrazioni molto rigorose"), che qui viene solo richiamata: slide ch04-streams1_Andy_11_26, pp. 36-38, e la traccia in [05 - Data stream > Reservoir sampling](#Reservoir%20sampling);
-> - la **stima del numero di triangoli** su uno stream di archi (TRIÈST-BASE, con reservoir di archi e stimatore reso non distorto), citata come esempio di stima per campionamento: slide count-triangles-slides-andy-11-11-26, pp. 1-28;
-> - probabilmente le **finestre scorrevoli** e l'algoritmo **DGIM**, annunciati alla fine della lezione 11: slide ch04-streams1_Andy_11_26, pp. 39-64.
->
-> Quali di questi argomenti siano stati fatti in quale lezione non si può ricostruire dalla registrazione.
+> [!info] Le lezioni precedenti
+> Questa lezione si appoggia alle lezioni 12 (12/11), 13 (17/11) e 14 (19/11), senza registrazione e ricostruite dalle slide sulla base del diario del docente: [reservoir sampling](#Analisi%20del%20reservoir%20sampling), [triangoli](#Conteggio%20dei%20triangoli%20in%20uno%20stream%20di%20archi%20%28TRI%C3%88ST-BASE%29), [DGIM e introduzione al filtraggio](#Finestre%20scorrevoli%20e%20algoritmo%20DGIM). Il problema del filtraggio, introdotto il 19/11 con il *First-Cut Algorithm*, a lezione è stato ripreso da capo (vedi sotto).
 
 ### Digressione: dimostrazioni verificabili e IA
 La registrazione comincia a digressione già avviata. Il docente sostiene che, con la diffusione degli strumenti di IA nella ricerca matematica, un risultato non dovrebbe poter essere **enunciato** finché non si ha in mano una dimostrazione **efficientemente verificabile**, e in particolare **umanamente** verificabile.
@@ -1793,4 +1801,301 @@ Uno studente chiede se con la sola indipendenza a coppie si possa fattorizzare a
 > [!question] Domanda tipica d'esame
 > Definisci una famiglia $k$-wise indipendente da $[n]$ a $\{-1,+1\}$. Perché non si usa una funzione completamente casuale? Calcola $\mathbb{E}[h(a)]$, $h(a)^2$, $\mathbb{E}[h(a)h(b)]$ per $a\neq b$ e $\mathbb{E}[h(a)h(b)h(c)h(d)]$ per chiavi distinte, dicendo che tipo di indipendenza serve in ciascun caso.
 ### Prossimi passi
-Giovedì (03/12/2026) si riprende dalla slide p. 13: esistono famiglie 4-wise indipendenti molto efficienti (polinomi di grado 3 su un campo finito, $O(\log n)$ bit per funzione e valutazione in tempo costante), di cui si darà solo l'enunciato, senza dimostrazione, come già fatto per le [funzioni hash universali](04%20-%20Funzioni%20hash%20universali.md). Poi la seconda variante dell'algoritmo AMS (*tug of war*, pp. 15-17): un contatore $z\gets z+h(x_i)$ e lo stimatore $z^2$, con la dimostrazione che $\mathbb{E}[z^2]=F_2$ (lemma 5.6.1, basta l'indipendenza a coppie) e, forse, l'analisi della varianza $\mathrm{Var}(z^2)\leq3F_2^2$ (lemma 5.6.2, dove serve la 4-wise independence), che permette di applicare il mean+median trick con $C=3$ (pp. 18-32).
+Giovedì (03/12/2026) si riprende dalla slide p. 13: esistono famiglie 4-wise indipendenti molto efficienti (polinomi di grado 3 su un campo finito, $O(\log n)$ bit per funzione e valutazione in tempo costante), di cui si darà solo l'enunciato, senza dimostrazione, come già fatto per le [funzioni hash universali](04%20-%20Funzioni%20hash%20universali.md). Poi la seconda variante dell'algoritmo AMS (*tug of war*, pp. 15-17): un contatore $z\gets z+h(x_i)$ e lo stimatore $z^2$, con la dimostrazione che $\mathbb{E}[z^2]=F_2$ (lemma 5.6.1, basta l'indipendenza a coppie) e l'analisi della varianza $\mathrm{Var}(z^2)\leq3F_2^2$ (lemma 5.6.2, dove serve la 4-wise independence), che permette di applicare il mean+median trick con $C=3$ (pp. 18-32).
+## AMS con funzioni hash 4-wise indipendenti
+Lezione 18 (03/12/2026), slide AMS_F2_estimator_slides_11_2026, pp. 13-34: la seconda variante dell'algoritmo AMS (**AMS2**, nelle note di Prezza *tug of war*), che stima $F_2$ con un solo contatore $z=\sum_ih(x_i)$ e una funzione hash $h:[n]\to\{-1,+1\}$ **4-wise indipendente**. Si dimostra che $z^2$ è uno stimatore non distorto di $F_2$ e che $\mathrm{Var}(z^2)\leq3F_2^2$, si applica il **mean+median trick** con $C=3$, si analizzano spazio e tempo, e si passa dalla stima di $F_2$ a quella della **norma euclidea** $\|\mathbf f\|_2$.
+
+> [!warning] Ricostruita dalle slide
+> Di questa lezione non c'è registrazione. Argomenti e data sono **certi**: vengono dal diario ufficiale del docente (nuova versione AMS2 con hash 4-wise indipendenti, stimatore *unbiased*, "sketch della prova" del bound sulla varianza, performance nel modello statico e online per la norma euclidea con means+median). Il contenuto è ricostruito dalle slide, dalla p. 13, da cui il docente aveva detto che avrebbe ripreso. Manca ciò che ha detto a voce: commenti, domande, quali passaggi ha davvero svolto. Del bound sulla varianza il diario dice solo "sketch"; le slide pp. 21-28 lo dimostrano per intero, e qui è riportato completo.
+
+La notazione è quella della [lezione 17](#Il%20problema%20e%20la%20garanzia%20di%20approssimazione): stream $x_1,\dots,x_m$ su $[n]$, frequenze $f_y$, $F_p=\sum_yf_y^p$.
+### Le funzioni hash 4-wise indipendenti esistono e costano poco
+La definizione e le identità sui segni sono in [05 - Data stream > Funzioni hash $k$-wise indipendenti](#Funzioni%20hash%20k%20-wise%20indipendenti). Restava da sapere se una famiglia 4-wise indipendente si può rappresentare in spazio molto minore di $n$. La risposta è sì, e le slide la danno senza dimostrazione.
+
+> [!quote] Risultato standard: hashing polinomiale (slide p. 13)
+> Per ogni $n\geq2$ esiste una famiglia di funzioni $h:[n]\to\{-1,+1\}$ che è 4-wise indipendente, si rappresenta con $O(\log n)$ bit per funzione e si valuta con $O(1)$ operazioni su un campo finito di dimensione $2^{\lceil\log_2n\rceil}$.
+>
+> **Costruzione.** Si scelgono quattro coefficienti $c_0,c_1,c_2,c_3$ uniformi e indipendenti nel campo $K=\mathbb F_{2^{\lceil\log_2n\rceil}}$ e si pone
+>
+> $$P(u)=c_0+c_1u+c_2u^2+c_3u^3,\qquad h(y)=(-1)^{L(P(\iota(y)))}$$
+>
+> dove $\iota:[n]\hookrightarrow K$ è un'iniezione fissata e $L:K\to\mathbb F_2$ è un funzionale lineare non nullo (ad esempio, un bit della rappresentazione).
+
+Non serve quindi memorizzare una tabella di $n$ segni: bastano i quattro coefficienti.
+
+**Costo** (slide p. 14):
+- **spazio**: quattro elementi del campo da $\lceil\log_2n\rceil$ bit ciascuno, in tutto $O(\log n)$ bit, compresa la descrizione del campo;
+- **valutazione**: con la regola di Horner, $P(u)=c_0+u\,(c_1+u\,(c_2+u\,c_3))$, tre moltiplicazioni e tre somme nel campo, più l'estrazione di un bit;
+- **tempo**: $O(1)$ se le operazioni nel campo hanno costo unitario; $O(\log^2n)$ operazioni sui bit con l'aritmetica binaria elementare.
+
+Per $n=1$ basta un solo segno casuale.
+
+> [!info] Perché funziona, in breve *(nostra aggiunta: le slide dicono che per l'analisi di AMS non serve)*
+> Fissate $t\leq4$ chiavi distinte, la mappa $(c_0,\dots,c_3)\mapsto(P(u_1),\dots,P(u_t))$ è lineare e suriettiva, perché per $t$ punti distinti passa sempre un polinomio di grado al più $t-1\leq3$. Coefficienti uniformi danno quindi $t$ valori uniformi e indipendenti in $K$. Un funzionale lineare non nullo vale 0 su metà di $K$ e 1 sull'altra metà, quindi i $t$ segni sono uniformi e indipendenti. È la generalizzazione della [retta casuale](04%20-%20Funzioni%20hash%20universali.md#Seconda%20costruzione%20una%20retta%20casuale): grado 1 per l'indipendenza a coppie, grado 3 per quella a quattro.
+### L'algoritmo AMS2
+> [!quote] Algoritmo AMS2 (slide p. 15; Algorithm 10, *Tug of war*, nelle note di Prezza)
+> - **Inizializzazione**: si estrae $h:[n]\to\{-1,+1\}$ da una famiglia 4-wise indipendente e si pone $z\gets0$.
+> - **Aggiornamento**: per ogni elemento $x_i$, $z\gets z+h(x_i)$.
+> - **Risposta** alla fine dello stream: $X=z^2$.
+>
+> Si memorizzano solo la funzione hash e un contatore intero **con segno**. La **stessa** $h$ si usa per tutta la passata.
+
+```pseudo
+\begin{algorithm}
+\caption{AMS2($x_1,\dots,x_m$)}
+\begin{algorithmic}
+\State estrai $h : [n] \to \{-1,+1\}$ da una famiglia 4-wise indipendente
+\State $z \gets 0$
+\For{$i \gets 1$ \textbf{to} $m$}
+	\State $z \gets z + h(x_i)$
+\EndFor
+\State \Return $z^2$
+\end{algorithmic}
+\end{algorithm}
+```
+
+L'immagine del tiro alla fune *(nostra aggiunta)*: $h$ assegna ogni chiave a una delle due squadre, e ogni occorrenza della chiave tira di 1 dalla parte della sua squadra. $z$ è la posizione finale della corda.
+
+Rispetto alla [prima variante](#La%20prima%20variante%20dell%27algoritmo%20AMS) la casualità non sta più nella **posizione** campionata ma nei **segni** assegnati alle chiavi: non serve conoscere la lunghezza dello stream, e ogni elemento contribuisce allo sketch *(nostra aggiunta)*.
+#### L'invariante dello sketch
+> [!quote] Invariante (slide p. 16)
+> Dopo aver letto $j$ elementi il contatore vale
+>
+> $$z_j=\sum_{i=1}^jh(x_i)=\sum_{y=1}^nf_y^{(j)}h(y)$$
+>
+> dove $f_y^{(j)}$ è la frequenza della chiave $y$ nel prefisso di lunghezza $j$.
+
+**Dimostrazione** (per induzione su $j$).
+1. **Base**: $z_0=0$ e tutte le frequenze iniziali sono 0.
+2. **Passo**: arriva la chiave $x_j$. Cambia solo la sua frequenza, $f_{x_j}^{(j)}=f_{x_j}^{(j-1)}+1$, quindi la somma a destra cresce di $h(x_j)$, che è proprio ciò che l'algoritmo aggiunge a $z$. $\blacksquare$
+
+Alla fine dello stream, raggruppando le occorrenze per chiave:
+
+$$z=\sum_{i=1}^mh(x_i)=\sum_{y=1}^nf_y\,h(y)\qquad(\star)$$
+
+È di nuovo il passaggio dal **tempo** ai **valori** usato per la prima variante. Funziona perché due occorrenze della stessa chiave hanno lo stesso segno. Lo sketch è **lineare** nel vettore delle frequenze (slide p. 33).
+
+> [!example] Esempio svolto (slide p. 17)
+> Stream $(2,1,2,3,2,1)$, $n=3$, $\mathbf f=(2,3,1)$, $F_2=4+9+1=14$. La funzione estratta assegna $h(1)=+1$, $h(2)=-1$, $h(3)=+1$.
+>
+> | $i$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+> |---|---|---|---|---|---|---|---|
+> | $x_i$ | – | 2 | 1 | 2 | 3 | 2 | 1 |
+> | $h(x_i)$ | – | $-1$ | $+1$ | $-1$ | $+1$ | $-1$ | $+1$ |
+> | $z_i$ | 0 | $-1$ | 0 | $-1$ | 0 | $-1$ | 0 |
+>
+> Questa esecuzione restituisce $z^2=0$, lontano da 14. Non vuol dire che lo stimatore sia distorto: il valore atteso è giusto, ma servono più copie per ridurre la varianza.
+### Lo stimatore è non distorto
+> [!quote] Lemma 5.6.1 di Prezza (slide p. 18)
+>
+> $$\mathbb{E}[z^2]=F_2$$
+>
+> Per questo lemma basta una famiglia **2-wise** indipendente.
+
+**Dimostrazione** (slide pp. 19-20).
+1. Da $(\star)$, si sviluppa il quadrato e si separano i termini diagonali ($a=b$) da quelli misti ($a\neq b$):
+
+$$z^2=\left(\sum_{a=1}^nf_ah(a)\right)\left(\sum_{b=1}^nf_bh(b)\right)=\sum_{a=1}^nf_a^2\,h(a)^2+2\sum_{1\leq a<b\leq n}f_af_b\,h(a)h(b)$$
+
+Il fattore 2 c'è perché ogni coppia non ordinata compare due volte nel prodotto, come $(a,b)$ e come $(b,a)$.
+2. Le frequenze sono **fissate** (dipendono dall'input, non da $h$), quindi per linearità escono dal valore atteso:
+
+$$\mathbb{E}[z^2]=\sum_{a=1}^nf_a^2\,\mathbb{E}[h(a)^2]+2\sum_{a<b}f_af_b\,\mathbb{E}[h(a)h(b)]$$
+
+3. **Termini diagonali**: $h(a)^2=1$ per ogni scelta di $h$, quindi la prima somma vale $\sum_af_a^2=F_2$.
+4. **Termini misti**: per $a\neq b$ i segni $h(a)$ e $h(b)$ sono indipendenti e hanno media 0, quindi $\mathbb{E}[h(a)h(b)]=\mathbb{E}[h(a)]\,\mathbb{E}[h(b)]=0$.
+5. Sostituendo, $\mathbb{E}[z^2]=F_2+2\sum_{a<b}f_af_b\cdot0=F_2$. $\blacksquare$
+### Il bound sulla varianza
+> [!quote] Lemma 5.6.2 di Prezza (slide p. 21)
+>
+> $$\mathrm{Var}(z^2)\leq3\,\mathbb{E}[z^2]^2=3F_2^2$$
+
+È l'ipotesi $\mathrm{Var}(X)\leq C\mu^2$ del [mean+median trick](#Da%20uno%20stimatore%20a%20una%20buona%20approssimazione), con $\mu=F_2$ e $C=3$.
+
+**Dimostrazione** (slide pp. 21-28).
+1. **Riduzione al momento quarto.** Per definizione di varianza e per il lemma precedente
+
+$$\mathrm{Var}(z^2)=\mathbb{E}[z^4]-\mathbb{E}[z^2]^2=\mathbb{E}[z^4]-F_2^2\leq\mathbb{E}[z^4]$$
+
+quindi basta mostrare $\mathbb{E}[z^4]\leq3F_2^2$.
+2. **Sviluppo.** Da $(\star)$ e per linearità
+
+$$\mathbb{E}[z^4]=\mathbb{E}\left[\left(\sum_{y=1}^nf_yh(y)\right)^4\right]=\sum_{a,b,c,d\in[n]}f_af_bf_cf_d\,\mathbb{E}[h(a)h(b)h(c)h(d)]$$
+
+La somma è sulle quadruple **ordinate**, con ripetizioni ammesse. Si classificano secondo quante volte compare ogni indice (slide p. 22):
+
+| Molteplicità | Esempio | Valore atteso del prodotto |
+|---|---|---|
+| $1+1+1+1$ | $a,b,c,d$ distinti | 0 |
+| $2+1+1$ | $a,a,b,c$ | 0 |
+| $3+1$ | $a,a,a,b$ | 0 |
+| $4$ | $a,a,a,a$ | 1 |
+| $2+2$ | $a,a,b,b$ | 1 |
+
+I casi sono tutti, perché queste sono le cinque partizioni dell'intero 4 *(nostra aggiunta)*.
+
+3. **Caso 1: almeno un indice compare esattamente una volta** (slide pp. 23-24). Per simmetria sia $a$ diverso da $b,c,d$. Le altre chiavi distinte sono al più tre, quindi per la 4-wise independence $h(a)$ è indipendente dal vettore dei loro segni, e in particolare dal prodotto $h(b)h(c)h(d)$, anche se alcuni di quegli indici coincidono:
+
+$$\mathbb{E}[h(a)h(b)h(c)h(d)]=\mathbb{E}[h(a)]\,\mathbb{E}[h(b)h(c)h(d)]=0$$
+
+Verifica esplicita dei tre tipi, con indici distinti in ogni riga:
+
+$$\begin{aligned}\mathbb{E}[h(a)h(b)h(c)h(d)]&=\mathbb{E}[h(a)]\,\mathbb{E}[h(b)]\,\mathbb{E}[h(c)]\,\mathbb{E}[h(d)]=0\\\mathbb{E}[h(a)^2h(b)h(c)]&=\mathbb{E}[h(b)h(c)]=0\\\mathbb{E}[h(a)^3h(b)]&=\mathbb{E}[h(a)h(b)]=0\end{aligned}$$
+
+Nella seconda e nella terza riga si usano $h(a)^2=1$, $h(a)^3=h(a)$ e la sola indipendenza a coppie.
+4. **Caso 2: quattro indici uguali** (slide p. 25). $h(a)^4=1$ deterministicamente, e per ogni chiave $a$ c'è una sola quadrupla $(a,a,a,a)$. Il contributo totale è $\sum_af_a^4=F_4$.
+5. **Caso 3: due coppie di indici uguali** (slide p. 26). Fissate due chiavi $a<b$, ogni disposizione contribuisce $f_a^2f_b^2\,\mathbb{E}[h(a)^2h(b)^2]=f_a^2f_b^2$. Le disposizioni sono $\binom42=6$ (si scelgono le due posizioni di $a$): $aabb,\ abab,\ abba,\ baab,\ baba,\ bbaa$. Il contributo totale è
+
+$$6\sum_{1\leq a<b\leq n}f_a^2f_b^2$$
+
+6. **Somma dei casi** (slide p. 27):
+
+$$\mathbb{E}[z^4]=F_4+6\sum_{a<b}f_a^2f_b^2$$
+
+7. **La stessa somma compare in $F_2^2$**:
+
+$$F_2^2=\left(\sum_{a=1}^nf_a^2\right)^2=\sum_{a=1}^nf_a^4+2\sum_{a<b}f_a^2f_b^2=F_4+2\sum_{a<b}f_a^2f_b^2$$
+
+da cui $2\sum_{a<b}f_a^2f_b^2=F_2^2-F_4$.
+8. **Conclusione** (slide p. 28). Sostituendo, e usando $F_4\geq0$:
+
+$$\mathbb{E}[z^4]=F_4+3\,(F_2^2-F_4)=3F_2^2-2F_4\leq3F_2^2$$
+
+e quindi $\mathrm{Var}(z^2)\leq\mathbb{E}[z^4]\leq3F_2^2$. $\blacksquare$
+
+> [!info] La varianza esatta (slide p. 28)
+> Sottraendo $\mathbb{E}[z^2]^2=F_2^2$ invece di trascurarlo si ottiene un'uguaglianza:
+>
+> $$\mathrm{Var}(z^2)=2F_2^2-2F_4\leq2F_2^2$$
+>
+> Il bound vale quindi anche con $C=2$; le slide proseguono con $C=3$. Se nello stream c'è una sola chiave, $F_4=F_2^2$ e la varianza è 0: infatti $z=\pm m$ e $z^2=m^2$ sempre *(nostra aggiunta)*.
+
+#### Dove serve la 4-wise independence
+Solo quando le quattro chiavi sono **tutte distinte**, per fattorizzare il valore atteso del prodotto di quattro segni (slide p. 24). In tutti gli altri casi, e nel lemma sul valore atteso, basta l'indipendenza a coppie.
+
+> [!example] Con la sola indipendenza a coppie il bound può fallire *(esempio nostro, verificato al calcolatore)*
+> Si prende $n=8$, uno stream in cui ogni chiave compare una volta ($F_2=8$, $F_4=8$) e la costruzione polinomiale su $\mathbb F_8$, enumerando tutti i coefficienti:
+> - **grado 3** (4-wise): $\mathbb{E}[z^2]=8$ e $\mathrm{Var}(z^2)=112=2\cdot64-2\cdot8$, come da formula;
+> - **grado 1** (solo a coppie): $\mathbb{E}[z^2]=8$ è ancora giusto, ma $\mathrm{Var}(z^2)=448>3F_2^2=192$.
+>
+> Con il grado 1, se $c_1=0$ (probabilità $\frac18$) tutte le chiavi hanno lo stesso segno e $z^2=64$, altrimenti $z=0$: la media torna, la concentrazione no.
+
+> [!example] Verifica sull'esempio della slide p. 17 *(nostra aggiunta)*
+> Con $\mathbf f=(2,3,1)$ e segni completamente casuali, $z=\pm2\pm3\pm1$ dà $z^2\in\{36,16,4,0\}$, ciascuno con probabilità $\frac14$.
+> - $\mathbb{E}[z^2]=\frac{36+16+4+0}4=14=F_2$.
+> - $\mathbb{E}[z^4]=\frac{1296+256+16+0}4=392$, e con $F_4=16+81+1=98$ la formula dà $3\cdot196-2\cdot98=392$.
+> - $\mathrm{Var}(z^2)=392-196=196=2\cdot196-2\cdot98$, sotto il bound $3F_2^2=588$.
+>
+> La deviazione standard è 14, quanto il valore da stimare: una sola copia non basta.
+
+> [!warning] Refusi nelle note di Prezza (sez. 5.6.1), corretti dalle slide (p. 34)
+> - Nelle note le somme con i fattori 2 e 6 sono scritte su $a\neq b$, che letto come coppie **ordinate** conterebbe tutto due volte: vanno intese su $a<b$.
+> - In un passaggio le note scrivono $\mathrm{Var}[z^4]\leq\mathbb{E}[z^4]$: la varianza da limitare è $\mathrm{Var}(z^2)$.
+### AMS2 con mean+median
+I due lemmi sono le ipotesi del [principio mean+median](#Il%20risultato%20generale) con $X=z^2$, $\mu=F_2$, $C=3$ (slide p. 29). I parametri sono
+
+$$s=\left\lceil\frac{3C}{\varepsilon^2}\right\rceil=\left\lceil\frac9{\varepsilon^2}\right\rceil,\qquad r=\text{il più piccolo intero dispari positivo con }r\geq18\ln\frac1\delta$$
+
+```pseudo
+\begin{algorithm}
+\caption{AMS2-MeanMedian($x_1,\dots,x_m,\varepsilon,\delta$)}
+\begin{algorithmic}
+\State $s \gets \lceil 9/\varepsilon^2 \rceil$
+\State $r \gets$ il più piccolo intero dispari positivo con $r \geq 18\ln(1/\delta)$
+\For{$j \gets 1$ \textbf{to} $r$}
+	\For{$i \gets 1$ \textbf{to} $s$}
+		\State estrai $h_{j,i}$ da una famiglia 4-wise indipendente \Comment{estrazioni indipendenti}
+		\State $z_{j,i} \gets 0$
+	\EndFor
+\EndFor
+\For{ogni elemento $x$ dello stream}
+	\State $z_{j,i} \gets z_{j,i} + h_{j,i}(x)$ per ogni $j,i$ \Comment{update}
+\EndFor
+\State $Y_j \gets \frac{1}{s}\sum_{i=1}^{s} z_{j,i}^2$ per ogni $j$ \Comment{query}
+\State \Return $\widehat F_2 = \mathrm{med}(Y_1,\dots,Y_r)$
+\end{algorithmic}
+\end{algorithm}
+```
+
+> [!quote] Corollario 5.6.3 di Prezza (slide p. 30)
+>
+> $$\Pr\big(|\widehat F_2-F_2|>\varepsilon F_2\big)\leq e^{-r/18}\leq\delta$$
+>
+> con una sola passata e $sr=O(\varepsilon^{-2}\log(1/\delta))$ copie, per $\delta\leq\frac12$.
+
+**Dimostrazione.**
+1. In ogni gruppo le copie sono indipendenti, quindi $\mathbb{E}[Y_j]=F_2$ e $\mathrm{Var}(Y_j)\leq\frac{3F_2^2}s$ ([mean trick](#Mean%20trick%20ridurre%20la%20varianza)).
+2. Per Chebyshev, e per la scelta $s\geq\frac9{\varepsilon^2}$:
+
+$$\Pr\big(|Y_j-F_2|>\varepsilon F_2\big)\leq\frac{3F_2^2}{s\,\varepsilon^2F_2^2}=\frac3{s\varepsilon^2}\leq\frac13$$
+
+3. Anche i gruppi sono indipendenti tra loro, quindi il [median trick](#Median%20trick%20amplificare%20la%20probabilit%C3%A0%20di%20successo) dà $\Pr(|\widehat F_2-F_2|>\varepsilon F_2)\leq e^{-r/18}\leq\delta$. $\blacksquare$
+
+> [!warning] Due indipendenze diverse *(nostra aggiunta)*
+> **Dentro** una copia i segni $h(1),\dots,h(n)$ sono solo 4-wise indipendenti, e basta per la varianza. **Tra** le copie le funzioni $h_{j,i}$ sono estratte in modo completamente indipendente: serve per sommare le varianze e per applicare Chernoff-Hoeffding alla mediana.
+### Spazio e tempo
+> [!quote] Spazio (slide p. 31)
+> In ogni copia $|z_{j,i}|\leq m$, perché ogni elemento sposta il contatore di 1: il contatore richiede $O(\log(m+1))$ bit e la funzione hash $O(\log(n+1))$ bit. In tutto
+>
+> $$O\left(\frac{1+\log(1/\delta)}{\varepsilon^2}\,\big(\log(n+1)+\log(m+1)\big)\right)\text{ bit}$$
+
+Nel modello word-RAM, con parole abbastanza grandi per contatori, semi e somme dei gruppi, sono $O(sr)$ **parole**. Con $\varepsilon$ e $\delta$ fissati lo spazio cresce solo **logaritmicamente** con l'universo e con la lunghezza dello stream (slide p. 33), contro gli $O(n\log(m+1))$ bit del vettore delle frequenze esatto.
+
+**Tempo** (slide p. 31, con aritmetica a costo unitario):
+- **update**: $O(sr)$ valutazioni di hash e somme per ogni elemento, quindi tempo $O(sr)$;
+- **query**: $O(sr)$ operazioni per quadrati e somme, più $O(r)$ per la mediana con la selezione in tempo lineare;
+- le somme intere dei gruppi si possono confrontare **prima** di dividere per $s$, quindi non serve l'aritmetica in virgola mobile.
+#### Modello statico e modello online
+Il diario parla di performance "sul modello statico ed online", ma le slide non usano questi termini: danno solo i costi di update e query. La lettura seguente è *nostra*.
+
+| | Statico | Online |
+|---|---|---|
+| Input | tutto lo stream è disponibile, si risponde una volta alla fine | gli elementi arrivano uno alla volta, una query può arrivare in ogni momento |
+| Tempo | $O(m\cdot sr)$ in totale, con una sola passata, più $O(sr)$ per la risposta | $O(sr)$ per ogni update e $O(sr)$ per ogni query |
+| Spazio di lavoro | $O(sr)$ parole | $O(sr)$ parole |
+
+Con $\varepsilon$ e $\delta$ costanti, $sr$ è una costante: tempo lineare in $m$ nel caso statico, costante per update e per query nel caso online. L'online funziona perché l'invariante vale per **ogni prefisso**: dopo $j$ elementi $z_j^2$ stima l'$F_2$ del prefisso, e non serve conoscere $m$ in anticipo.
+
+> [!warning] Che cosa garantisce $\delta$ nell'online *(nostra aggiunta)*
+> La garanzia vale per ogni **singolo** prefisso fissato, non per tutti insieme. Per avere tutte le $m$ risposte corrette con probabilità almeno $1-\delta$ si può usare lo [union bound](02%20-%20Algoritmi%20randomizzati%20e%20probabilit%C3%A0.md#Richiami%20di%20probabilit%C3%A0) con $\delta'=\frac\delta m$, cioè $r\geq18\ln\frac m\delta$ righe.
+
+> [!info] Aggiornamenti multipli e unione di sketch (note di Prezza, sez. 5.6.1; non nelle slide)
+> Dalla linearità seguono due proprietà. Un aggiornamento $f_y\gets f_y+\Delta$ si fa con $z\gets z+\Delta\,h(y)$. Lo sketch della concatenazione di due stream è la **somma** dei due contatori, purché calcolati con la stessa $h$ (Prezza lo lascia come esercizio): $\sum_yf_yh(y)+\sum_yg_yh(y)=\sum_y(f_y+g_y)h(y)$.
+### Dalla stima di $F_2$ alla norma euclidea
+Siccome $\|\mathbf f\|_2=\sqrt{F_2}$, lo stimatore naturale della norma è $\widehat L=\sqrt{\widehat F_2}$.
+
+> [!quote] Proposizione (slide p. 32)
+> Se $\widehat F_2$ soddisfa la garanzia di errore relativo $\varepsilon$, con $0<\varepsilon<1$, allora $\widehat L=\sqrt{\widehat F_2}$ è un'approssimazione $(1\pm\varepsilon)$ di $\|\mathbf f\|_2$, con la **stessa** probabilità di successo.
+
+**Dimostrazione.**
+1. Con probabilità almeno $1-\delta$ si ha $(1-\varepsilon)F_2\leq\widehat F_2\leq(1+\varepsilon)F_2$. La radice è crescente, quindi
+
+$$\sqrt{1-\varepsilon}\,\|\mathbf f\|_2\leq\sqrt{\widehat F_2}\leq\sqrt{1+\varepsilon}\,\|\mathbf f\|_2$$
+
+2. Per $0<\varepsilon<1$ vale $\sqrt{1-\varepsilon}\geq1-\varepsilon$, perché la radice di un numero in $(0,1)$ è maggiore del numero, e $\sqrt{1+\varepsilon}\leq1+\varepsilon$, perché la radice di un numero maggiore di 1 è minore del numero (le due motivazioni sono *nostra aggiunta*).
+3. Quindi $(1-\varepsilon)\|\mathbf f\|_2\leq\widehat L\leq(1+\varepsilon)\|\mathbf f\|_2$. $\blacksquare$
+
+> [!warning] $\widehat L$ non è uno stimatore non distorto *(nostra aggiunta)*
+> $\mathbb{E}[z^2]=F_2$ non implica $\mathbb{E}[|z|]=\sqrt{F_2}$. Nell'esempio con $\mathbf f=(2,3,1)$, $|z|\in\{6,4,2,0\}$ ha media 3, mentre $\|\mathbf f\|_2=\sqrt{14}\approx3{,}74$. Per questo la radice si prende **alla fine**, su $\widehat F_2$: si trasferisce la garanzia di approssimazione, non la non distorsione.
+
+### Riepilogo
+| Passo | Risultato | Che cosa serve |
+|---|---|---|
+| Sketch lineare | $z=\sum_yf_yh(y)$ | stessa $h$ per tutta la passata |
+| Valore atteso | $\mathbb{E}[z^2]=F_2$ | indipendenza a coppie |
+| Varianza | $\mathrm{Var}(z^2)\leq3F_2^2$ | 4-wise independence |
+| Mean+median | $\Pr(\lvert\widehat F_2-F_2\rvert>\varepsilon F_2)\leq\delta$ | copie indipendenti |
+
+(slide p. 33; la terza colonna è completata da noi)
+
+> [!question] Domanda tipica d'esame
+> Descrivi AMS2, dimostra che $z^2$ è uno stimatore non distorto di $F_2$ con varianza al più $3F_2^2$, e ricava spazio e tempo per un'approssimazione $(1\pm\varepsilon)$ della norma euclidea con probabilità almeno $1-\delta$. Traccia *(nostra)*:
+> 1. $z=\sum_yf_yh(y)$, raggruppando per chiave.
+> 2. Quadrato: la diagonale dà $F_2$, i termini misti si annullano (basta l'indipendenza a coppie).
+> 3. Quarta potenza: sopravvivono solo $aaaa$ (contributo $F_4$) e le 6 disposizioni di $aabb$; con $2\sum_{a<b}f_a^2f_b^2=F_2^2-F_4$ si ottiene $3F_2^2-2F_4$. Di' **dove** serve la 4-wise independence: nel caso di quattro chiavi distinte.
+> 4. Mean+median con $C=3$: $s=\lceil9/\varepsilon^2\rceil$, $r\geq18\ln(1/\delta)$ dispari.
+> 5. Costi: $O(sr)$ parole, $O(sr)$ per update e per query; poi la radice.
+>
+> Numeri: con $\varepsilon=0{,}1$ e $\delta=0{,}01$ si ha $s=900$, $r=83$, cioè $74\,700$ contatori, indipendentemente da $n$ e $m$ (che entrano solo nei bit per contatore e per seme).
+### Prossimi passi
+Con AMS2 si chiude il deck sul secondo momento. Dalla lezione 19 (10/12/2026) si passa al graph mining e alla link analysis: il problema del Web Information Retrieval e l'algoritmo PageRank, in [06 - PageRank](06%20-%20PageRank.md).

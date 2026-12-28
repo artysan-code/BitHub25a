@@ -11,6 +11,7 @@ slide:
   - "MITZ_UPFAL_Chapter-2.pdf"
   - "MITZ_UPFAL_Chapter-3.pdf"
   - "MEDIAN-andy-10-2025.pdf"
+  - "Cont-Resolution-Slides-Andy.pdf"
   - "MITZ_UPFAL_Chapter-4.pdf"
 ---
 # Algoritmi randomizzati e probabilità
@@ -106,7 +107,7 @@ $$\Pr[E_1\cap\dots\cap E_n]=\Pr[E_1]\cdot\Pr[E_2\mid E_1]\cdots\Pr[E_n\mid E_1\c
 > - Due figli: se il primo è femmina, la probabilità che lo sia anche il secondo è $\frac12$; se si sa solo che **almeno uno** è femmina, la probabilità che lo siano entrambi è $\frac{1/4}{3/4}=\frac13$.
 > - Due monete, una equa $A$ e una $B$ con testa su entrambe le facce, scelta a caso: lo spazio è $\{(A,t),(A,c),(B,t)\}$ con probabilità $\frac14,\frac14,\frac12$. Dato "testa", la probabilità di aver scelto $A$ è $\frac{1/4}{1/4+1/2}=\frac13$ (slide, pp. 31-32).
 #### Probabilità totale e legge di Bayes
-(Dalle slide, pp. 44-56: la probabilità totale è a p. 44, la legge di Bayes e le sue applicazioni non sono state viste a lezione.) Se $E_1,\dots,E_n$ sono eventi disgiunti la cui unione è $\Omega$, la **probabilità totale** è $\Pr[B]=\sum_i\Pr[B\mid E_i]\Pr[E_i]$ e la **legge di Bayes** inverte il condizionamento:
+(Dalle slide, pp. 44-56: la probabilità totale è a p. 44, la legge di Bayes e le sue applicazioni non risultano dalla registrazione, ma il diario delle lezioni le elenca tra gli argomenti dell'08/10: aumento della confidenza sull'esito di un algoritmo.) Se $E_1,\dots,E_n$ sono eventi disgiunti la cui unione è $\Omega$, la **probabilità totale** è $\Pr[B]=\sum_i\Pr[B\mid E_i]\Pr[E_i]$ e la **legge di Bayes** inverte il condizionamento:
 
 $$\Pr[E_j\mid B]=\frac{\Pr[B\mid E_j]\Pr[E_j]}{\sum_{i=1}^{n}\Pr[B\mid E_i]\Pr[E_i]}$$
 
@@ -539,7 +540,7 @@ $$\mathbb{E}[X] = \sum_{i=1}^{\infty} (1 - p)^{i - 1} = \frac{1}{p}$$
 
 Con una moneta equa servono in media 2 lanci per la prima testa; con probabilità di successo $1/150$ servono in media 150 tentativi.
 
-(Dalle slide, Chapter-3 p. 27 e Chapter-2 p. 41) Dimostrazione alternativa: si condiziona sul primo tentativo. Se $Z$ è il numero di tentativi dopo il primo, $\mathbb{E}[X]=(1-p)\mathbb{E}[Z+1]+p\cdot1$; per l'assenza di memoria $Z$ è geometrica come $X$, quindi $\mathbb{E}[X]=(1-p)\mathbb{E}[X]+1$, cioè $\mathbb{E}[X]=1/p$. Con lo stesso metodo (Chapter-3 pp. 30-32; non visto a lezione) $\mathbb{E}[X^2]=\frac{2-p}{p^2}$ e quindi $\mathrm{Var}[X]=\frac{1-p}{p^2}$.
+(Dalle slide, Chapter-3 p. 27 e Chapter-2 p. 41) Dimostrazione alternativa: si condiziona sul primo tentativo. Se $Z$ è il numero di tentativi dopo il primo, $\mathbb{E}[X]=(1-p)\mathbb{E}[Z+1]+p\cdot1$; per l'assenza di memoria $Z$ è geometrica come $X$, quindi $\mathbb{E}[X]=(1-p)\mathbb{E}[X]+1$, cioè $\mathbb{E}[X]=1/p$. Con lo stesso metodo (Chapter-3 pp. 30-32; svolto nella lezione 5, dal diario) $\mathbb{E}[X^2]=\frac{2-p}{p^2}$ e quindi $\mathrm{Var}[X]=\frac{1-p}{p^2}$.
 
 > [!question] Domanda tipica d'esame
 > Definisci la variabile geometrica, dimostra l'assenza di memoria e calcola $\mathbb{E}[X]$ in due modi.
@@ -559,7 +560,7 @@ $$\mathbb{E}[X] = \sum_{i=1}^{n} \frac{1}{p_i} = \sum_{i=1}^{n} \frac{n}{n - i +
 
 Lo stesso problema si enuncia come palline nelle scatole (dalle slide, Chapter-3 pp. 28-29): si lanciano palline in $n$ scatole indipendentemente e uniformemente, e $X$ è il numero di palline lanciate fino a che nessuna scatola è vuota; è il modello di [Bilanciamento del carico](#Bilanciamento%20del%20carico).
 
-(Dalle slide, Chapter-3 pp. 33-35; non visto a lezione.) Con Markov, $\Pr[X\ge2nH_n]\le\frac12$. Si fa meglio: le $X_i$ sono indipendenti e $\mathrm{Var}[X_i]\le1/p_i^2=\left(\frac n{n-i+1}\right)^2$, quindi $\mathrm{Var}[X]\le n^2\sum_{k=1}^n\frac1{k^2}\le\frac{\pi^2n^2}6$ e per Chebyshev $\Pr[|X-nH_n|\ge nH_n]\le\frac{\pi^2}{6H_n^2}=O\!\left(\frac1{\ln^2n}\right)$. Con un'analisi diretta: un fissato coupon manca dopo $n\ln n+cn$ pacchetti con probabilità $\left(1-\frac1n\right)^{n(\ln n+c)}<\frac1{e^cn}$, e per l'union bound ne manca almeno uno con probabilità minore di $e^{-c}$; dopo $2n\ln n$ pacchetti la probabilità è al più $\frac1n$.
+(Dalle slide, Chapter-3 pp. 33-35; l'analisi con Chebyshev è stata svolta nella lezione 5, dal diario.) Con Markov, $\Pr[X\ge2nH_n]\le\frac12$. Si fa meglio: le $X_i$ sono indipendenti e $\mathrm{Var}[X_i]\le1/p_i^2=\left(\frac n{n-i+1}\right)^2$, quindi $\mathrm{Var}[X]\le n^2\sum_{k=1}^n\frac1{k^2}\le\frac{\pi^2n^2}6$ e per Chebyshev $\Pr[|X-nH_n|\ge nH_n]\le\frac{\pi^2}{6H_n^2}=O\!\left(\frac1{\ln^2n}\right)$. Con un'analisi diretta: un fissato coupon manca dopo $n\ln n+cn$ pacchetti con probabilità $\left(1-\frac1n\right)^{n(\ln n+c)}<\frac1{e^cn}$, e per l'union bound ne manca almeno uno con probabilità minore di $e^{-c}$; dopo $2n\ln n$ pacchetti la probabilità è al più $\frac1n$.
 
 > [!question] Domanda tipica d'esame
 > Qual è il numero atteso di estrazioni per vedere tutti gli $n$ coupon almeno una volta? Spiega la divisione in epoche, perché la durata di ogni epoca è geometrica e con quale parametro, e dove si usa la linearità del valore atteso.
@@ -648,13 +649,10 @@ Due forme equivalenti, molto usate:
 > [!question] Domanda tipica d'esame
 > Enuncia e dimostra le disuguaglianze di Markov e di Chebyshev. Applicale alla probabilità di ottenere almeno $\frac34 n$ teste su $n$ lanci indipendenti e spiega perché Chebyshev dà un risultato molto migliore.
 ## Mediana randomizzata con il campionamento
-Lezione 5 (20/10/2026), slide MEDIAN-andy-10-2025, pp. 13-27: prima applicazione algoritmica della [disuguaglianza di Chebyshev](#Disuguaglianza%20di%20Chebyshev). Si calcola la **mediana** di $n$ elementi in tempo lineare con alta probabilità: si estrae un **campione casuale** di $n^{3/4}$ elementi, lo si usa per isolare un piccolo intervallo che contiene la mediana e si ordina solo quello. L'analisi mostra che i tre modi in cui l'algoritmo può fallire hanno ciascuno probabilità $O(n^{-1/4})$. Le pp. 28-41 (geometrica, coupon collector, legge dei grandi numeri) potrebbero essere state riprese nella stessa lezione: vedi [Il resto delle slide (pp. 28-41)](#Il%20resto%20delle%20slide%20%28pp.%2028-41%29).
+Lezione 5 (20/10/2026), slide MEDIAN-andy-10-2025, pp. 13-27: prima applicazione algoritmica della [disuguaglianza di Chebyshev](#Disuguaglianza%20di%20Chebyshev). Si calcola la **mediana** di $n$ elementi in tempo lineare con alta probabilità: si estrae un **campione casuale** di $n^{3/4}$ elementi, lo si usa per isolare un piccolo intervallo che contiene la mediana e si ordina solo quello. L'analisi mostra che i tre modi in cui l'algoritmo può fallire hanno ciascuno probabilità $O(n^{-1/4})$. Le pp. 28-41 (geometrica, coupon collector, legge dei grandi numeri) sono state svolte almeno in parte nella stessa lezione: vedi [Il resto delle slide (pp. 28-41)](#Il%20resto%20delle%20slide%20%28pp.%2028-41%29).
 
 > [!warning] Ricostruita dalle sole slide
-> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide (MEDIAN-andy-10-2025.pdf, versione annotata a mano dal docente del capitolo 3 del Mitzenmacher-Upfal; le pp. 13-27 corrispondono alle pp. 13-24 di MITZ_UPFAL_Chapter-3, più tre pagine scritte a mano, le pp. 16, 23 e 25). Manca tutto ciò che il docente ha detto a voce (spiegazioni, esempi alla lavagna, indicazioni d'esame), e l'assegnazione di questi argomenti alla lezione del 20/10 è una deduzione: la lezione 4 si è fermata alla disuguaglianza di Chebyshev (p. 12 delle stesse slide) e la lezione 6 si apre riprendendo "l'analisi del median della volta scorsa" e la [finestra di $\pm\sqrt n$](#Ripresa%20la%20mediana%20con%20il%20campionamento). Le annotazioni a mano potrebbero risalire alla lezione dell'anno precedente (il file è dell'ottobre 2025).
-### Il problema
-> [!quote] Mediana di un insieme
-> La **mediana** di un insieme $X$ di $n$ elementi distinti è il $\lceil n/2\rceil$-esimo elemento più grande. Se $n=2k+1$ è l'elemento in posizione $k+1$ nell'ordine crescente (slide p. 13).
+> Di questa lezione non c'è registrazione: la sezione è ricostruita dalle slide. Argomenti e data vengono dal **diario ufficiale delle lezioni** del docente, quindi sono certi; manca ciò che ha detto a voce. Le slide sono MEDIAN-andy-10-2025.pdf, versione annotata a mano del capitolo 3 del Mitzenmacher-Upfal (le pp. 13-27 corrispondono alle pp. 13-24 di MITZ_UPFAL_Chapter-3, più tre pagine scritte a mano, le pp. 16, 23 e 25); le annotazioni potrebbero risalire all'anno precedente (il file è dell'ottobre 2025). Dal diario: ripasso della varianza, algoritmo per la mediana analizzato con Chebyshev, varianza della geometrica applicata a *balls into bins* (il [coupon collector](#Il%20coupon%20collector)). La [lezione di riepilogo del 22/12](#Ripasso%20del%2022%2012), registrata, aggiunge che l'analisi di $E_3$ era stata **saltata**.
 
 È diversa dalla mediana di una variabile aleatoria vista nel [Valore atteso](#Valore%20atteso): qui è un elemento di un insieme finito. Ordinando l'insieme la si trova in $O(n\log n)$; esiste un algoritmo deterministico $O(n)$, ma è complicato e, annota il docente, "not suitable for most Big Data apps" (p. 13). L'obiettivo è un algoritmo randomizzato **semplice** e **lineare**.
 
@@ -835,11 +833,28 @@ $$\Pr[\mathcal E_{3,1}]\le\Pr\left[X\ge\tfrac12n^{3/4}-\sqrt n\right]\le\Pr\big[
 > Descrivi l'algoritmo randomizzato per la mediana, spiega perché è lineare e dimostra che fallisce con probabilità al più $n^{-1/4}$. Dove si usa Chebyshev, dove l'indipendenza dei campioni, dove lo union bound?
 >
 > *Traccia con numeri* (nostro esempio). Con $n\approx10^8$: $|R|=n^{3/4}=10^6$ e $\sqrt n=10^4$, quindi $d$ è il $490\,000$-esimo campione e $u$ il $510\,000$-esimo. Ogni elemento di $S$ entra nel campione con probabilità circa $n^{-1/4}=\frac1{100}$. $Y_1$ ha media $5\cdot10^5$ e varianza $2{,}5\cdot10^5$ (deviazione standard 500): la finestra $10^4$ è 20 deviazioni standard, e Chebyshev dà $\Pr[E_1]\le\frac{2{,}5\cdot10^5}{10^8}=\frac1{400}$. $C$ ha circa $2n^{3/4}=2\cdot10^6$ elementi e si fallisce se supera $4\cdot10^6$. In tutto l'algoritmo fallisce con probabilità al più $n^{-1/4}=\frac1{100}$. Se $\ell_d=49\,010\,000$ e $n=2k+1$ con $k=5\cdot10^7$, la mediana è l'elemento $k-\ell_d+1=990\,001$ di $C$ ordinato.
+### Ripasso del 22/12
+Lezione 22 (22/12/2026), lezione di riepilogo su argomenti proposti dagli studenti, prima parte: il docente rifà l'algoritmo e l'analisi di $E_1$. Cosa aggiunge a quanto sopra:
+- **A cosa serve questo argomento**: è un'applicazione di Chebyshev. Interessa capire quanto conta la **varianza** e come la si controlla, non i conti in sé.
+- **L'analisi di $E_3$ era stata saltata a lezione** perché più complicata; le idee probabilistiche sono le stesse di $E_1$ ed $E_2$. Qui la dà solo a voce, "per curiosità".
+- **Prima la logica, poi la probabilità**: se i test non falliscono, l'algoritmo trova la mediana con probabilità **1**. È un fatto combinatorio: $C$ non contiene solo i campioni, ma **tutti** gli elementi di $S$ compresi tra $d$ e $u$, quindi contiene $M$ e l'ordine dentro $C$ è quello di $S$ traslato di $\ell_d$. La probabilità entra solo nel dimostrare che i test falliscono di rado.
+- **Costo**: ordinare $R$ costa $O(n^{3/4}\log n)$, cioè è **sublineare**.
+
+> [!warning] Il $\lfloor n/2\rfloor$ dell'ultimo passo
+> Uno studente chiede se in $\lfloor n/2\rfloor-\ell_d+1$ la $n$ sia la taglia di $S$ o quella di $C$. È quella di **$S$**: si cerca la posizione della mediana nell'insieme intero, e $\ell_d$ elementi stanno già a sinistra di $C$. **Non** si prende la metà di $C$: se $d$ è il ventesimo elemento più piccolo, dentro $C$ si conta 20, 21, 22, ... fino a $n/2$. A voce il docente dice anche "più la metà di $C$", ma nella discussione si corregge.
+
+> [!info] Perché $\le$ e non $=$ nel passo con Chebyshev
+> $\Pr\big[Y_1<\mathbb{E}[Y_1]-\sqrt n\big]\le\Pr\big[|Y_1-\mathbb{E}[Y_1]|>\sqrt n\big]$ perché il valore assoluto comprende anche lo scostamento dall'altro lato, che qui non interessa. Attenzione al verso: $d$ finisce **a destra** della mediana quando i campioni **più piccoli** della mediana sono troppo **pochi** (a voce il docente dice prima "tanti", poi corregge in "meno di").
+
+> [!info] Perché anche per $E_3$ lo scostamento è $\sqrt n$
+> Uno studente osserva che la soglia su $|C|$ è dell'ordine di $n^{3/4}$ e si aspetta uno scostamento di $n^{3/4}$. Ma la variabile $X$ conta **campioni**, non elementi di $S$: ha media $\frac12n^{3/4}-2\sqrt n$ e la soglia è $\frac12n^{3/4}-\sqrt n$, quindi la differenza è $\sqrt n$, e Chebyshev dà ancora $\frac14n^{-1/4}$. Lo spostamento di $2n^{3/4}$ elementi in $S$ vale solo $2\sqrt n$ posizioni nel campione, perché ogni campione ne rappresenta $n^{1/4}$ (quest'ultima frase è una nostra aggiunta).
+
+Lo union bound è innocuo perché i casi cattivi sono in numero **costante**: la somma di un numero costante di probabilità $O(n^{-\epsilon})$ è ancora $O(n^{-\epsilon})$. Se i casi fossero un numero polinomiale bisognerebbe controllare l'esponente.
 ### Il resto delle slide (pp. 28-41)
-Dopo la mediana le slide riprendono la [distribuzione geometrica](#Distribuzione%20geometrica) (pp. 28-35) e il [coupon collector](#Il%20coupon%20collector) (pp. 31-38), poi la [media di più campioni e la legge debole dei grandi numeri](#Media%20di%20pi%C3%B9%20campioni%20e%20legge%20dei%20grandi%20numeri) (pp. 39-41). Il contenuto è già negli appunti della lezione 4, a cui si rimanda. Non si sa se queste pagine siano state svolte il 20/10: nella lezione 6, dopo la ripresa della mediana, il docente dice di aver "fatto la geometrica", ma la geometrica era già stata introdotta nella lezione 4. Le annotazioni a mano, forse dell'anno precedente, indicano cosa è stato svolto:
+Dopo la mediana le slide riprendono la [distribuzione geometrica](#Distribuzione%20geometrica) (pp. 28-35) e il [coupon collector](#Il%20coupon%20collector) (pp. 31-38), poi la [media di più campioni e la legge debole dei grandi numeri](#Media%20di%20pi%C3%B9%20campioni%20e%20legge%20dei%20grandi%20numeri) (pp. 39-41). Il contenuto è già negli appunti della lezione 4, a cui si rimanda. Dal diario delle lezioni, il 20/10 il docente ha fatto la **varianza della distribuzione geometrica** e la sua applicazione a *balls into bins*, per stimare in concentrazione il tempo di completamento (pp. 33-37), e il 22/10 è tornato sulla varianza della geometrica; la legge dei grandi numeri nel diario non compare. Le annotazioni a mano, forse dell'anno precedente, indicano cosa è stato svolto:
 - "Fare" sulla definizione della geometrica (p. 28) e "Yes" sull'assenza di memoria (p. 29); "fatto" sul valore atteso (p. 30), con "memoryless process" accanto a $\mathbb{E}[Z]=\mathbb{E}[X]$;
 - sul coupon collector (pp. 31-32): per ogni pallina e ogni scatola la probabilità di finirci è $\frac1n$, indipendentemente dalle altre palline; la fase $i$ è il "time target", con $X_1=1$ e $p_i$ = probabilità di scegliere una scatola vuota;
-- "Skip" sulla varianza della geometrica (p. 33);
+- "Skip" sulla varianza della geometrica (p. 33): vale per l'anno a cui risale l'annotazione, perché quest'anno il diario la elenca tra gli argomenti svolti;
 - sul bound con Chebyshev (p. 37) il docente annota che le $X_i$ sono **mutuamente indipendenti**, e per questo la varianza della somma è la somma delle varianze;
 - sul bound diretto (p. 38): l'evento è "c'è almeno una scatola vuota", e con $2n\ln n$ palline la probabilità è al più $\left(e^{-2\ln n}\right)\cdot n\le\frac1n$ per lo union bound;
 - "fare" sulla media di più campioni (p. 39); sulla legge debole (p. 41) il docente aggiunge $\mathbb{E}[\bar X_n]=\mathbb{E}[X_i]$ e $\Pr[|\bar X_n-\mathbb{E}[\bar X_n]|>\varepsilon]\le\frac{\mathrm{Var}[X_i]}{n\varepsilon^2}$, ottenuta dal teorema sulla media e da Chebyshev.
@@ -853,6 +868,41 @@ All'inizio si riprende l'algoritmo randomizzato per la **mediana** visto nella l
 - il campione ha $n^{3/4}$ elementi, **polinomialmente** più grande di $\sqrt n$ (il rapporto è $n^{1/4}$). Nel gergo del corso, una cosa è "leggermente più grande" se il rapporto è una costante, "abbastanza più grande" se è un logaritmo, "molto più grande" se è un polinomio;
 - se il campione fosse distribuito perfettamente, la sua mediana coinciderebbe con quella di $S$. Non lo è, ma può sbagliare di un fattore dell'ordine di $\sqrt n$: prendendo gli estremi $d$ e $u$ a circa metà campione $\pm\sqrt n$, la vera mediana cade tra i due con alta probabilità. Il contrario richiederebbe uno scostamento polinomialmente più grande della deviazione standard, che è altamente improbabile.
 L'algoritmo, gli eventi cattivi e l'analisi con Chebyshev sono nella [sezione della lezione 5](#Mediana%20randomizzata%20con%20il%20campionamento), ricostruita dalle slide.
+### Contention resolution
+Slide Cont-Resolution-Slides-Andy, pp. 4-7 (Kleinberg e Tardos, *Algorithm Design*, par. 13.1, con le annotazioni a mano del docente).
+
+> [!warning] Ricostruita dalle slide
+> Il diario delle lezioni elenca la *contention resolution* tra gli argomenti del 22/10, ma nella registrazione che abbiamo non compare: questa parte viene dalle slide.
+
+**Il problema.** $n$ processi $P_1,\dots,P_n$ vogliono accedere a una risorsa condivisa (un database); se due o più ci provano nello stesso istante, **nessuno** ci riesce. I processi **non possono comunicare**: serve un modo per rompere la simmetria. L'applicazione annotata dal docente è una rete wireless con **una sola frequenza radio**, su cui può trasmettere un solo nodo alla volta, e con nodi **anonimi**.
+
+> [!quote] Protocollo randomizzato
+> A ogni istante $t$ ciascun processo chiede l'accesso con probabilità $p=\frac1n$, indipendentemente dagli altri. Si ripete per $T=\Theta(n\log n)$ passi.
+
+> [!quote] Claim 1 (slide p. 5)
+> Sia $S[i,t]$ l'evento "il processo $i$ accede con successo al tempo $t$". Per $n\geq2$:
+>
+> $$\frac1{e\,n}\leq\Pr\big[S[i,t]\big]\leq\frac1{2n}$$
+
+**Dimostrazione.** Il processo $i$ deve chiedere l'accesso e gli altri $n-1$ no: per l'indipendenza $\Pr[S[i,t]]=p(1-p)^{n-1}$, che è massima per $p=\frac1n$ e vale $\frac1n\left(1-\frac1n\right)^{n-1}$. Al crescere di $n$ da 2, $\left(1-\frac1n\right)^{n-1}$ scende in modo monotono da $\frac12$ a $\frac1e$. $\blacksquare$
+
+> [!quote] Claim 2 (slide p. 6)
+> La probabilità che il processo $i$ fallisca in tutti i primi $\lceil en\rceil$ passi è al più $\frac1e$; dopo $\lceil en\rceil\lceil c\ln n\rceil$ passi è al più $n^{-c}$.
+
+**Dimostrazione.** Sia $F[i,t]$ l'evento "$i$ fallisce in tutti i passi da 1 a $t$". I tentativi in passi diversi sono indipendenti, quindi $\Pr[F[i,t]]\leq\left(1-\frac1{en}\right)^t$. Con $t=\lceil en\rceil$ si ottiene al più $\frac1e$; ripetendo $\lceil c\ln n\rceil$ volte, $\left(\frac1e\right)^{c\ln n}=n^{-c}$. $\blacksquare$
+
+> [!quote] Claim 3 (slide p. 7)
+> Con probabilità almeno $1-\frac1n$, dopo $2\lceil en\rceil\lceil\ln n\rceil$ passi **tutti** i processi hanno avuto accesso almeno una volta.
+
+**Dimostrazione.** L'evento cattivo è $F[t]=\bigcup_iF[i,t]$: almeno un processo ha sempre fallito. Per lo union bound, con $t=2\lceil en\rceil\lceil\ln n\rceil$ e il Claim 2 con $c=2$:
+
+$$\Pr\big[F[t]\big]\leq\sum_{i=1}^n\Pr\big[F[i,t]\big]\leq n\cdot n^{-2}=\frac1n\qquad\blacksquare$$
+
+> [!warning] Dove c'è indipendenza e dove no
+> Il docente annota che, fissato $t$, gli eventi $F[1,t],\dots,F[n,t]$ **non sono indipendenti**: se un processo ha successo in un passo, tutti gli altri in quel passo falliscono. Per questo si usa lo union bound, che non richiede indipendenza, e non il prodotto. Sono invece indipendenti i tentativi dello **stesso** processo in passi diversi (Claim 2). Nella slide p. 7 il tempo è scritto con una costante $c$ in più, $2\lceil en\rceil\lceil c\ln n\rceil$: il risultato $\frac1n$ è quello per $c=1$.
+
+> [!question] Domanda tipica d'esame
+> Descrivi il protocollo randomizzato per la contention resolution e dimostra che dopo $O(n\log n)$ passi tutti i processi hanno avuto accesso con probabilità almeno $1-\frac1n$. Dove serve l'indipendenza e dove lo union bound?
 ### I bound di Chernoff
 La parte probabilistica di questa lezione segue il libro di Kleinberg e Tardos, *Algorithm Design* (capitolo sugli algoritmi randomizzati). Il docente consiglia di studiare sul libro e non sulle slide, e per le varie forme del bound il capitolo 4 di Mitzenmacher e Upfal.
 
